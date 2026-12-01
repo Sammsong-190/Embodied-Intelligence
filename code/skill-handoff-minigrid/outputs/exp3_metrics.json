@@ -1,0 +1,423 @@
+{
+  "request_summary": [
+    {
+      "split": "test",
+      "skill": "pickup",
+      "n_requests": 120,
+      "n_already_satisfied": 0,
+      "n_decisive": 120,
+      "n_failures": 0,
+      "n_successes": 120,
+      "failure_rate_among_decisive": 0.0
+    },
+    {
+      "split": "test",
+      "skill": "unlock",
+      "n_requests": 120,
+      "n_already_satisfied": 0,
+      "n_decisive": 120,
+      "n_failures": 52,
+      "n_successes": 68,
+      "failure_rate_among_decisive": 0.43333333333333335
+    },
+    {
+      "split": "ood",
+      "skill": "pickup",
+      "n_requests": 60,
+      "n_already_satisfied": 0,
+      "n_decisive": 60,
+      "n_failures": 0,
+      "n_successes": 60,
+      "failure_rate_among_decisive": 0.0
+    },
+    {
+      "split": "ood",
+      "skill": "unlock",
+      "n_requests": 60,
+      "n_already_satisfied": 0,
+      "n_decisive": 60,
+      "n_failures": 29,
+      "n_successes": 31,
+      "failure_rate_among_decisive": 0.48333333333333334
+    }
+  ],
+  "fit": {
+    "pickup": {
+      "base": {
+        "kind": "constant",
+        "p": 0.0,
+        "n": 60,
+        "n_failures": 0,
+        "converged": true
+      },
+      "boundary": {
+        "kind": "lr",
+        "n": 180,
+        "n_failures": 120,
+        "converged": true,
+        "n_iter": 15
+      },
+      "random": {
+        "kind": "lr",
+        "n": 180,
+        "n_failures": 120,
+        "converged": true,
+        "n_iter": 15
+      }
+    },
+    "unlock": {
+      "base": {
+        "kind": "lr",
+        "n": 60,
+        "n_failures": 26,
+        "converged": true,
+        "n_iter": 9
+      },
+      "boundary": {
+        "kind": "lr",
+        "n": 180,
+        "n_failures": 146,
+        "converged": true,
+        "n_iter": 17
+      },
+      "random": {
+        "kind": "lr",
+        "n": 180,
+        "n_failures": 146,
+        "converged": true,
+        "n_iter": 14
+      }
+    }
+  },
+  "match": {
+    "written_before_fit": true,
+    "per_skill": {
+      "pickup": {
+        "pool_boundary_n": 900,
+        "pool_boundary_failures": 838,
+        "pool_random_n": 562,
+        "pool_random_failures": 517,
+        "matched_n": 120,
+        "matched_failures": 120,
+        "matched_successes": 0
+      },
+      "unlock": {
+        "pool_boundary_n": 900,
+        "pool_boundary_failures": 872,
+        "pool_random_n": 874,
+        "pool_random_failures": 850,
+        "matched_n": 120,
+        "matched_failures": 120,
+        "matched_successes": 0
+      }
+    },
+    "boundary_already_satisfied_skipped": 0,
+    "random_already_satisfied_skipped": 364,
+    "base_already_satisfied": 0,
+    "test_already_satisfied": 0,
+    "ood_already_satisfied": 0
+  },
+  "test_metrics": {
+    "pickup": {
+      "boundary_lr": {
+        "n": 120,
+        "n_failures": 0,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.004908100305878218,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": false
+      },
+      "random_lr": {
+        "n": 120,
+        "n_failures": 0,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.0050566838636038865,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": false
+      },
+      "base_lr": {
+        "n": 120,
+        "n_failures": 0,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.0,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": true
+      },
+      "single_frame_rule": {
+        "n": 120,
+        "n_failures": 0,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.0,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": true
+      },
+      "history_tracker": {
+        "n": 120,
+        "n_failures": 0,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.0,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": true
+      }
+    },
+    "unlock": {
+      "boundary_lr": {
+        "n": 120,
+        "n_failures": 52,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 28,
+        "failure_rate_at_coverage": 0.2916666666666667,
+        "brier": 0.01482355093754028,
+        "failure_auprc": 1.0,
+        "failure_auprc_note": "estimated",
+        "scores_constant": false
+      },
+      "random_lr": {
+        "n": 120,
+        "n_failures": 52,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 28,
+        "failure_rate_at_coverage": 0.2916666666666667,
+        "brier": 0.010097433059907462,
+        "failure_auprc": 1.0,
+        "failure_auprc_note": "estimated",
+        "scores_constant": false
+      },
+      "base_lr": {
+        "n": 120,
+        "n_failures": 52,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 28,
+        "failure_rate_at_coverage": 0.2916666666666667,
+        "brier": 0.006719806125315665,
+        "failure_auprc": 1.0,
+        "failure_auprc_note": "estimated",
+        "scores_constant": false
+      },
+      "single_frame_rule": {
+        "n": 120,
+        "n_failures": 52,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 43,
+        "failure_rate_at_coverage": 0.4479166666666667,
+        "brier": 0.5666666666666667,
+        "failure_auprc": 0.43333333333333335,
+        "failure_auprc_note": "estimated",
+        "scores_constant": true
+      },
+      "history_tracker": {
+        "n": 120,
+        "n_failures": 52,
+        "released_n": 96,
+        "actual_coverage": 0.8,
+        "released_failures": 28,
+        "failure_rate_at_coverage": 0.2916666666666667,
+        "brier": 0.0,
+        "failure_auprc": 1.0,
+        "failure_auprc_note": "estimated",
+        "scores_constant": false
+      }
+    }
+  },
+  "ood_metrics": {
+    "pickup": {
+      "boundary_lr": {
+        "n": 60,
+        "n_failures": 0,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.007096601420299687,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": false
+      },
+      "random_lr": {
+        "n": 60,
+        "n_failures": 0,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.007125880483742201,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": false
+      },
+      "base_lr": {
+        "n": 60,
+        "n_failures": 0,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.0,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": true
+      },
+      "single_frame_rule": {
+        "n": 60,
+        "n_failures": 0,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.0,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": true
+      },
+      "history_tracker": {
+        "n": 60,
+        "n_failures": 0,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 0,
+        "failure_rate_at_coverage": 0.0,
+        "brier": 0.0,
+        "failure_auprc": null,
+        "failure_auprc_note": "不可估计",
+        "scores_constant": true
+      }
+    },
+    "unlock": {
+      "boundary_lr": {
+        "n": 60,
+        "n_failures": 29,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 17,
+        "failure_rate_at_coverage": 0.3541666666666667,
+        "brier": 0.0109906556110475,
+        "failure_auprc": 1.0,
+        "failure_auprc_note": "estimated",
+        "scores_constant": false
+      },
+      "random_lr": {
+        "n": 60,
+        "n_failures": 29,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 17,
+        "failure_rate_at_coverage": 0.3541666666666667,
+        "brier": 0.011043923823616627,
+        "failure_auprc": 1.0,
+        "failure_auprc_note": "estimated",
+        "scores_constant": false
+      },
+      "base_lr": {
+        "n": 60,
+        "n_failures": 29,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 17,
+        "failure_rate_at_coverage": 0.3541666666666667,
+        "brier": 0.007192080226533783,
+        "failure_auprc": 1.0,
+        "failure_auprc_note": "estimated",
+        "scores_constant": false
+      },
+      "single_frame_rule": {
+        "n": 60,
+        "n_failures": 29,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 23,
+        "failure_rate_at_coverage": 0.4791666666666667,
+        "brier": 0.5166666666666667,
+        "failure_auprc": 0.48333333333333334,
+        "failure_auprc_note": "estimated",
+        "scores_constant": true
+      },
+      "history_tracker": {
+        "n": 60,
+        "n_failures": 29,
+        "released_n": 48,
+        "actual_coverage": 0.8,
+        "released_failures": 17,
+        "failure_rate_at_coverage": 0.3541666666666667,
+        "brier": 0.0,
+        "failure_auprc": 1.0,
+        "failure_auprc_note": "estimated",
+        "scores_constant": false
+      }
+    }
+  },
+  "bootstrap": {
+    "n_bootstrap_used": 2000,
+    "macro_boundary_minus_random_mean": 0.0,
+    "macro_ci95": [
+      0.0,
+      0.0
+    ],
+    "per_skill": {
+      "pickup": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_entirely_below_zero": false,
+        "ci_entirely_above_zero": false
+      },
+      "unlock": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_entirely_below_zero": false,
+        "ci_entirely_above_zero": false
+      }
+    },
+    "ci_entirely_below_zero": false,
+    "ci_entirely_above_zero": false,
+    "ci_includes_zero": true
+  },
+  "conclusion": {
+    "primary_boundary": 0.14583333333333334,
+    "primary_random": 0.14583333333333334,
+    "primary_base": 0.14583333333333334,
+    "primary_boundary_minus_random": 0.0,
+    "primary_boundary_minus_base": 0.0,
+    "primary_random_minus_base": 0.0,
+    "point_comparison": "equal",
+    "test_failure_counts": {
+      "pickup": 0,
+      "unlock": 52
+    },
+    "enough_failures": false,
+    "data_support_boundary_advantage": false,
+    "text": "边界采样与等预算随机采样的主终点失败率相同，数据不支持边界采样更优。"
+  },
+  "carry_cell_empty_on_all_scored_features": true,
+  "policy_test_wrong_key_rate": 0.43333333333333335,
+  "policy_test_reached_door_rate": 1.0,
+  "policy_test_reached_key_rate": 1.0
+}

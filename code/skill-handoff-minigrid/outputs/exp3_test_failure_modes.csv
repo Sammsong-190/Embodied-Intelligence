@@ -1,0 +1,4 @@
+split,skill,mode,n
+test,pickup,success,120
+test,unlock,success,68
+test,unlock,wrong_key_color,52

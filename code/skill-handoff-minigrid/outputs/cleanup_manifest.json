@@ -1,0 +1,84 @@
+{
+  "timestamp": "20261130T092508+0000",
+  "method": "mv on the same filesystem; no delete",
+  "moved": [
+    {
+      "original": "/gluster/envs/users/songhaoxuan/skillnav39/vulkan-user",
+      "moved_to": "/gluster/envs/users/songhaoxuan/quarantine-ai2thor-vulkan-20261130T092508+0000/vulkan-user",
+      "bytes_measured": 51267686,
+      "reason": "User-owned lavapipe/Vulkan extract created 2026-11-30 01:58 UTC. Not part of the conda package set. No process had it open."
+    },
+    {
+      "original": "/tmp/skillnav-vkdebs",
+      "moved_to": "/tmp/songhaoxuan-quarantine-ai2thor-vulkan-20261130T092508+0000/skillnav-vkdebs",
+      "bytes_measured": 10876752,
+      "reason": "User-owned libvulkan1 and mesa-vulkan-drivers deb packages downloaded for that test."
+    },
+    {
+      "original": "/home/songhaoxuan/.ai2thor",
+      "moved_to": "/home/songhaoxuan/embodied-nav/quarantine-ai2thor-vulkan-20261130T092508+0000/ai2thor-cache",
+      "bytes_measured": 767308092,
+      "reason": "User-owned AI2-THOR CloudRendering build cache created by the failed remote-render test."
+    },
+    {
+      "original": "/home/songhaoxuan/.config/unity3d",
+      "moved_to": "/home/songhaoxuan/embodied-nav/quarantine-ai2thor-vulkan-20261130T092508+0000/unity3d-config",
+      "bytes_measured": 16755,
+      "reason": "User-owned Unity player log from the lavapipe segfault."
+    }
+  ],
+  "recheck_when_experiments_started": [
+    {
+      "original_absent": true,
+      "quarantine_present": true,
+      "original": "/gluster/envs/users/songhaoxuan/skillnav39/vulkan-user",
+      "moved_to": "/gluster/envs/users/songhaoxuan/quarantine-ai2thor-vulkan-20261130T092508+0000/vulkan-user"
+    },
+    {
+      "original_absent": true,
+      "quarantine_present": true,
+      "original": "/tmp/skillnav-vkdebs",
+      "moved_to": "/tmp/songhaoxuan-quarantine-ai2thor-vulkan-20261130T092508+0000/skillnav-vkdebs"
+    },
+    {
+      "original_absent": true,
+      "quarantine_present": true,
+      "original": "/home/songhaoxuan/.ai2thor",
+      "moved_to": "/home/songhaoxuan/embodied-nav/quarantine-ai2thor-vulkan-20261130T092508+0000/ai2thor-cache"
+    },
+    {
+      "original_absent": true,
+      "quarantine_present": true,
+      "original": "/home/songhaoxuan/.config/unity3d",
+      "moved_to": "/home/songhaoxuan/embodied-nav/quarantine-ai2thor-vulkan-20261130T092508+0000/unity3d-config"
+    }
+  ],
+  "rescan": "A filename search for vulkan, lavapipe, lvp_icd, and skillnav-vk under the home directory, /tmp, and the user env root found only these quarantine directories.",
+  "not_moved": [
+    {
+      "path": "/home/songhaoxuan/embodied-nav/skill-handoff-nav",
+      "action": "left_in_place",
+      "reason": "Previous experiment project, not an installer, extracted runtime, temporary script, or crash log."
+    },
+    {
+      "path": "/gluster/envs/users/songhaoxuan/skillnav39",
+      "action": "left_in_place",
+      "reason": "Experiment environment retained. ai2thor remains installed."
+    }
+  ],
+  "protected_recheck": {
+    "/gluster/envs/users/songhaoxuan/vlnce": {
+      "present": true,
+      "mtime": 1795834775.2321737
+    },
+    "/home/songhaoxuan/embodied-nav/code/VLN-CE": {
+      "present": true,
+      "mtime": 1795925617.4029908
+    },
+    "/home/songhaoxuan/embodied-nav/code/habitat-lab": {
+      "present": true,
+      "mtime": 1795918492.9468603
+    }
+  },
+  "unchanged_packages": "ai2thor was not uninstalled. No sudo, no shared-cache wipe, no driver change."
+}

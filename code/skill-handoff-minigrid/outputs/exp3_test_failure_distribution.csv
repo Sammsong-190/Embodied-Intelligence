@@ -1,0 +1,3 @@
+split,skill,n_requests,n_already_satisfied,n_decisive,n_failures,n_successes,failure_rate_among_decisive
+test,pickup,120,0,120,0,120,0.0
+test,unlock,120,0,120,52,68,0.43333333333333335

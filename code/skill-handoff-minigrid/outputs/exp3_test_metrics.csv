@@ -1,0 +1,11 @@
+split,skill,method,n,n_failures,released_n,actual_coverage,released_failures,failure_rate_at_coverage,brier,failure_auprc,failure_auprc_note,scores_constant
+test,pickup,boundary_lr,120,0,96,0.8,0,0.0,0.004908100305878218,不可估计,不可估计,False
+test,pickup,random_lr,120,0,96,0.8,0,0.0,0.0050566838636038865,不可估计,不可估计,False
+test,pickup,base_lr,120,0,96,0.8,0,0.0,0.0,不可估计,不可估计,True
+test,pickup,single_frame_rule,120,0,96,0.8,0,0.0,0.0,不可估计,不可估计,True
+test,pickup,history_tracker,120,0,96,0.8,0,0.0,0.0,不可估计,不可估计,True
+test,unlock,boundary_lr,120,52,96,0.8,28,0.2916666666666667,0.01482355093754028,1.0,estimated,False
+test,unlock,random_lr,120,52,96,0.8,28,0.2916666666666667,0.010097433059907462,1.0,estimated,False
+test,unlock,base_lr,120,52,96,0.8,28,0.2916666666666667,0.006719806125315665,1.0,estimated,False
+test,unlock,single_frame_rule,120,52,96,0.8,43,0.4479166666666667,0.5666666666666667,0.43333333333333335,estimated,True
+test,unlock,history_tracker,120,52,96,0.8,28,0.2916666666666667,0.0,1.0,estimated,False

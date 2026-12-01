@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+
+# Downloaded environments and leftover graphics caches.
+/data/
+/quarantine*/
+/logs/
+/outputs/
+
+# Upstream clones with their own remotes.
+code/VLN-CE/
+code/habitat-lab/

@@ -1,0 +1,45 @@
+{
+  "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072303_146844/game.tw-pddl",
+  "actions": [
+    "go to sidetable 1",
+    "take alarmclock 2 from sidetable 1",
+    "go to desk 1",
+    "move alarmclock 2 to desk 1"
+  ],
+  "public": [
+    {
+      "step": 0,
+      "action": null,
+      "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk."
+    },
+    {
+      "step": 1,
+      "action": "go to sidetable 1",
+      "observation": "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 3, a alarmclock 2, a alarmclock 1, a creditcard 1, a desklamp 1, a keychain 1, a pen 3, a pen 2, and a pencil 3.",
+      "score": 0,
+      "done": false
+    },
+    {
+      "step": 2,
+      "action": "take alarmclock 2 from sidetable 1",
+      "observation": "You pick up the alarmclock 2 from the sidetable 1.",
+      "score": 0,
+      "done": false
+    },
+    {
+      "step": 3,
+      "action": "go to desk 1",
+      "observation": "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1.",
+      "score": 0,
+      "done": false
+    },
+    {
+      "step": 4,
+      "action": "move alarmclock 2 to desk 1",
+      "observation": "You move the alarmclock 2 to the desk 1.",
+      "score": 1,
+      "done": true
+    }
+  ],
+  "done": true
+}

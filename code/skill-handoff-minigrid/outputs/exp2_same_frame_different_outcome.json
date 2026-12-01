@@ -1,0 +1,212 @@
+{
+  "reproduced": true,
+  "failed_conditions": [],
+  "conditions": {
+    "当前公开输入相同": true,
+    "历史中有可区分的钥匙颜色": true,
+    "一次toggle结果相反": true,
+    "门状态保留": true
+  },
+  "pose": [
+    3,
+    2,
+    3
+  ],
+  "poses_equal": true,
+  "red_actions_before_toggle": [
+    0,
+    2,
+    2,
+    1,
+    2,
+    3,
+    1,
+    2,
+    2,
+    0
+  ],
+  "blue_actions_before_toggle": [
+    1,
+    2,
+    2,
+    0,
+    2,
+    3,
+    0,
+    2,
+    2,
+    1
+  ],
+  "toggle_action": 5,
+  "red_toggle": {
+    "already_satisfied": false,
+    "success": true,
+    "failure": false,
+    "satisfied_after": true
+  },
+  "blue_toggle": {
+    "already_satisfied": false,
+    "success": false,
+    "failure": true,
+    "satisfied_after": false
+  },
+  "red_carrying": {
+    "type": "key",
+    "color": "red"
+  },
+  "blue_carrying": {
+    "type": "key",
+    "color": "blue"
+  },
+  "current_public_input": {
+    "image": [
+      [
+        [
+          2,
+          5,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          5,
+          0
+        ],
+        [
+          4,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          5,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    ],
+    "direction": 3,
+    "mission": "open the locked door"
+  },
+  "current_inputs_equal": true,
+  "unmasked_current_differences": [
+    {
+      "index": [
+        1,
+        2
+      ],
+      "red": [
+        5,
+        0,
+        0
+      ],
+      "blue": [
+        5,
+        2,
+        0
+      ],
+      "is_carry_cell": true,
+      "is_front_cell": false
+    }
+  ],
+  "red_history_key_colors": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "red"
+    ],
+    [
+      "red"
+    ],
+    [],
+    [],
+    [],
+    [
+      "blue"
+    ],
+    []
+  ],
+  "blue_history_key_colors": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "blue"
+    ],
+    [
+      "blue"
+    ],
+    [],
+    [],
+    [],
+    [
+      "red"
+    ],
+    []
+  ],
+  "distinguishing_history_frames": [
+    {
+      "frame": 4,
+      "red_key_colors": [
+        "red"
+      ],
+      "blue_key_colors": [
+        "blue"
+      ]
+    },
+    {
+      "frame": 5,
+      "red_key_colors": [
+        "red"
+      ],
+      "blue_key_colors": [
+        "blue"
+      ]
+    },
+    {
+      "frame": 9,
+      "red_key_colors": [
+        "blue"
+      ],
+      "blue_key_colors": [
+        "red"
+      ]
+    }
+  ],
+  "front_cell_after_mask": [
+    4,
+    0,
+    2
+  ],
+  "note": "两条轨迹分别拾取红色和蓝色钥匙，再走到同一把锁着的红门前。公开输入遮住了当前帧和历史帧的手持格；门的状态通道保留。标签来自克隆状态上的一次 toggle。"
+}

@@ -1,0 +1,388 @@
+{
+  "minigrid_expectation": {
+    "image_axis": "image[x, y], x along width, y along height, agent rotated to face up",
+    "front_index_from_source": [
+      1,
+      1
+    ],
+    "carry_index_from_source": [
+      1,
+      2
+    ],
+    "source_note": "minigrid 2.3.1 gen_obs_grid places env.carrying at (view//2, view-1) after visibility is computed"
+  },
+  "image_shape": [
+    3,
+    3,
+    3
+  ],
+  "front_index": [
+    1,
+    1
+  ],
+  "carry_index": [
+    1,
+    2
+  ],
+  "front_matches_source": true,
+  "carry_matches_source": true,
+  "empty_encoding": [
+    1,
+    0,
+    0
+  ],
+  "empty_type_idx": 1,
+  "carried_ball_encoding": [
+    6,
+    4,
+    0
+  ],
+  "carried_key_encoding": [
+    5,
+    0,
+    0
+  ],
+  "locked_door_encoding": [
+    4,
+    0,
+    2
+  ],
+  "locked_state_measured": 2,
+  "locked_state_constant": 2,
+  "locked_state_matches_constant": true,
+  "after_matching_toggle": {
+    "is_locked": false,
+    "is_open": true,
+    "image_state": 0
+  },
+  "front_by_direction": {
+    "0": {
+      "world_front": [
+        3,
+        2
+      ],
+      "relative_coords": [
+        1,
+        1
+      ],
+      "encoding_hits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "image": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            6,
+            4,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "1": {
+      "world_front": [
+        3,
+        3
+      ],
+      "relative_coords": [
+        1,
+        1
+      ],
+      "encoding_hits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "image": [
+        [
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            6,
+            4,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "2": {
+      "world_front": [
+        3,
+        2
+      ],
+      "relative_coords": [
+        1,
+        1
+      ],
+      "encoding_hits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "image": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            6,
+            4,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "3": {
+      "world_front": [
+        3,
+        1
+      ],
+      "relative_coords": [
+        1,
+        1
+      ],
+      "encoding_hits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "image": [
+        [
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            6,
+            4,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  },
+  "object_to_idx": {
+    "unseen": 0,
+    "empty": 1,
+    "wall": 2,
+    "floor": 3,
+    "door": 4,
+    "key": 5,
+    "ball": 6,
+    "box": 7,
+    "goal": 8,
+    "lava": 9,
+    "agent": 10
+  },
+  "idx_to_object": {
+    "0": "unseen",
+    "1": "empty",
+    "2": "wall",
+    "3": "floor",
+    "4": "door",
+    "5": "key",
+    "6": "ball",
+    "7": "box",
+    "8": "goal",
+    "9": "lava",
+    "10": "agent"
+  },
+  "color_to_idx": {
+    "red": 0,
+    "green": 1,
+    "blue": 2,
+    "purple": 3,
+    "yellow": 4,
+    "grey": 5
+  },
+  "idx_to_color": {
+    "0": "red",
+    "1": "green",
+    "2": "blue",
+    "3": "purple",
+    "4": "yellow",
+    "5": "grey"
+  },
+  "state_to_idx": {
+    "open": 0,
+    "closed": 1,
+    "locked": 2
+  },
+  "ball_was_in_front_before_pickup": [
+    6,
+    4,
+    0
+  ]
+}

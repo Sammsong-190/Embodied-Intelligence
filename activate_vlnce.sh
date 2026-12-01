@@ -1,0 +1,10 @@
+export VLNCE_ROOT=/home/songhaoxuan/embodied-nav/code/VLN-CE
+export HABITAT_ROOT=/home/songhaoxuan/embodied-nav/code/habitat-lab
+export VLNCE_ENV=/gluster/envs/users/songhaoxuan/vlnce
+export PATH="$VLNCE_ENV/bin:$PATH"
+export LOCAL_ENV=/tmp/songhaoxuan-vlnce-local
+export PYTHONPATH="$HABITAT_ROOT:$VLNCE_ROOT:$LOCAL_ENV/lib/python3.6/site-packages"
+export LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu/atlas:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:$LOCAL_ENV/lib:$VLNCE_ENV/lib:${LD_LIBRARY_PATH:-}"
+export CUDA_VISIBLE_DEVICES=0
+export TF_CPP_MIN_LOG_LEVEL=2
+export PYTHONNOUSERSITE=1

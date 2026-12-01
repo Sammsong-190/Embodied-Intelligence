@@ -1,0 +1,29 @@
+{
+  "interpreter": {
+    "executable": "/gluster/envs/users/songhaoxuan/skillnav39/bin/python3.9",
+    "prefix": "/gluster/envs/users/songhaoxuan/skillnav39",
+    "version": "3.9.25"
+  },
+  "reset_image_shape": [
+    3,
+    3,
+    3
+  ],
+  "reset_direction": 3,
+  "step_image_shape": [
+    3,
+    3,
+    3
+  ],
+  "reward": 0.0,
+  "terminated": false,
+  "truncated": false,
+  "render_mode": null,
+  "device": "cpu",
+  "observation": "structured image, direction, mission",
+  "final_pose_after_more_steps": [
+    2,
+    2,
+    3
+  ]
+}

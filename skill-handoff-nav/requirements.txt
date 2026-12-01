@@ -1,0 +1,11 @@
+pip<25
+setuptools<70
+wheel
+pyyaml
+ai2thor==4.2.0
+numpy==1.24.4
+pandas
+pillow
+matplotlib
+scikit-learn
+tqdm

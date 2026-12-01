@@ -1,0 +1,53 @@
+{
+  "preinstall": {
+    "ai2thor": "4.2.0",
+    "numpy": "1.24.4",
+    "pandas": "2.3.3",
+    "pillow": "11.3.0",
+    "matplotlib": "3.9.4",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.13.1",
+    "opencv-python": "4.11.0.86",
+    "setuptools": "69.5.1",
+    "pip": "24.3.1",
+    "typing_extensions": "4.16.0",
+    "gymnasium": null,
+    "minigrid": null,
+    "pygame": null,
+    "cloudpickle": null,
+    "farama-notifications": null
+  },
+  "postinstall": {
+    "ai2thor": "4.2.0",
+    "numpy": "1.24.4",
+    "pandas": "2.3.3",
+    "pillow": "11.3.0",
+    "matplotlib": "3.9.4",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.13.1",
+    "opencv-python": "4.11.0.86",
+    "setuptools": "69.5.1",
+    "pip": "24.3.1",
+    "typing_extensions": "4.16.0",
+    "gymnasium": "0.29.1",
+    "minigrid": "2.3.1",
+    "pygame": "2.6.1",
+    "cloudpickle": "3.1.3",
+    "farama-notifications": "0.0.6"
+  },
+  "install": {
+    "command": "skillnav39/bin/python -m pip install --constraint constraints-preinstall.txt -i https://pypi.tuna.tsinghua.edu.cn/simple minigrid==2.3.1 gymnasium==0.29.1 pygame==2.6.1 cloudpickle==3.1.3 farama-notifications==0.0.6",
+    "index": "https://pypi.tuna.tsinghua.edu.cn/simple",
+    "reason_for_index": "files.pythonhosted.org timed out during the dry-run download of pygame; the resolver had already kept numpy 1.24.4.",
+    "constraint_prevented_core_upgrades": true,
+    "newly_installed": [
+      "minigrid==2.3.1",
+      "gymnasium==0.29.1",
+      "pygame==2.6.1",
+      "cloudpickle==3.1.3",
+      "farama-notifications==0.0.6"
+    ]
+  },
+  "host": "songhaoxuan",
+  "user": "songhaoxuan"
+}

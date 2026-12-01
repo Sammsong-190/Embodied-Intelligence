@@ -1,0 +1,15 @@
+skill,case,n,already_satisfied,compared,disagreements,execution_success,rule_success
+pickup,success,6,0,6,0,6,6
+pickup,wrong_orientation,6,0,6,0,0,0
+pickup,hands_full,6,0,6,0,0,0
+pickup,already_satisfied,6,6,0,0,0,0
+pickup,random_state,64,17,47,0,0,0
+unlock,success,6,0,6,0,6,6
+unlock,wrong_orientation,6,0,6,0,0,0
+unlock,hands_full,6,0,6,0,0,0
+unlock,already_satisfied,6,6,0,0,0,0
+unlock,missing_key,6,0,6,0,0,0
+unlock,wrong_key_color,6,0,6,0,0,0
+unlock,random_state,64,11,53,0,0,0
+pickup,TOTAL,88,23,65,0,6,6
+unlock,TOTAL,100,17,83,0,6,6

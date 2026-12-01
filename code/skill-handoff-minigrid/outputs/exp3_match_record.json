@@ -1,0 +1,28 @@
+{
+  "written_before_fit": true,
+  "per_skill": {
+    "pickup": {
+      "pool_boundary_n": 900,
+      "pool_boundary_failures": 838,
+      "pool_random_n": 562,
+      "pool_random_failures": 517,
+      "matched_n": 120,
+      "matched_failures": 120,
+      "matched_successes": 0
+    },
+    "unlock": {
+      "pool_boundary_n": 900,
+      "pool_boundary_failures": 872,
+      "pool_random_n": 874,
+      "pool_random_failures": 850,
+      "matched_n": 120,
+      "matched_failures": 120,
+      "matched_successes": 0
+    }
+  },
+  "boundary_already_satisfied_skipped": 0,
+  "random_already_satisfied_skipped": 364,
+  "base_already_satisfied": 0,
+  "test_already_satisfied": 0,
+  "ood_already_satisfied": 0
+}

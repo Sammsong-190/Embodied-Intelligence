@@ -1,0 +1,2206 @@
+{
+  "summary": {
+    "episodes": 5,
+    "issued_requests": 53,
+    "successes": 5,
+    "failures": 48,
+    "tracker_false_accept": 0,
+    "tracker_false_reject": 0,
+    "already_satisfied": 0,
+    "issue_conditions": {
+      "no_listed_instance_request_type_1": 48,
+      "contents_list_names_this_instance": 5
+    },
+    "unexpected_feedback": 0,
+    "skipped_unsolvable": 0
+  },
+  "episodes": [
+    {
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072303_146844/game.tw-pddl",
+      "object_type": "alarmclock",
+      "done": false,
+      "won": false,
+      "steps": [
+        {
+          "action": null,
+          "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk."
+        },
+        {
+          "action": "go to bed 1",
+          "observation": "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1."
+        },
+        {
+          "action": "take alarmclock 1 from bed 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to desk 1",
+          "observation": "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1."
+        },
+        {
+          "action": "take alarmclock 1 from desk 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 3",
+          "observation": "You arrive at drawer 3. The drawer 3 is closed."
+        },
+        {
+          "action": "open drawer 3",
+          "observation": "You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 3",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "open drawer 2",
+          "observation": "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 1",
+          "observation": "You arrive at drawer 1. The drawer 1 is closed."
+        },
+        {
+          "action": "open drawer 1",
+          "observation": "You open the drawer 1. The drawer 1 is open. In it, you see a cd 2."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to garbagecan 1",
+          "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from garbagecan 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to laundryhamper 1",
+          "observation": "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from laundryhamper 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to shelf 2",
+          "observation": "You arrive at shelf 2. On the shelf 2, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from shelf 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to shelf 1",
+          "observation": "You arrive at shelf 1. On the shelf 1, you see a cd 1, and a pen 1."
+        },
+        {
+          "action": "take alarmclock 1 from shelf 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to sidetable 1",
+          "observation": "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 3, a alarmclock 2, a alarmclock 1, a creditcard 1, a desklamp 1, a keychain 1, a pen 3, a pen 2, and a pencil 3."
+        },
+        {
+          "action": "take alarmclock 3 from sidetable 1",
+          "observation": "You pick up the alarmclock 3 from the sidetable 1."
+        }
+      ],
+      "requests": [
+        {
+          "receptacle": "bed 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from bed 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "desk 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from desk 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 3",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 3",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 2."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "garbagecan 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from garbagecan 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "laundryhamper 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from laundryhamper 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "shelf 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from shelf 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 2. On the shelf 2, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "shelf 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from shelf 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 2. On the shelf 2, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see a cd 1, and a pen 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "sidetable 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "contents_list_names_this_instance",
+          "request": "take alarmclock 3 from sidetable 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put a alarmclock in desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a pencil 2, a pencil 1, and a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a cellphone 2.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 2. On the shelf 2, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see a cd 1, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 3, a alarmclock 2, a alarmclock 1, a creditcard 1, a desklamp 1, a keychain 1, a pen 3, a pen 2, and a pencil 3."
+          ],
+          "tracker_predicts_success": true,
+          "execution_feedback": "You pick up the alarmclock 3 from the sidetable 1.",
+          "label_success": true,
+          "verification_only": {
+            "command_in_admissible_before_step": true
+          }
+        }
+      ],
+      "unexpected_feedback": [],
+      "split": "train_dev",
+      "index": 0
+    },
+    {
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072329_828593/game.tw-pddl",
+      "object_type": "alarmclock",
+      "done": false,
+      "won": false,
+      "steps": [
+        {
+          "action": null,
+          "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk."
+        },
+        {
+          "action": "go to bed 1",
+          "observation": "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1."
+        },
+        {
+          "action": "take alarmclock 1 from bed 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to desk 1",
+          "observation": "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2."
+        },
+        {
+          "action": "take alarmclock 1 from desk 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 3",
+          "observation": "You arrive at drawer 3. The drawer 3 is closed."
+        },
+        {
+          "action": "open drawer 3",
+          "observation": "You open the drawer 3. The drawer 3 is open. In it, you see a pencil 1."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 3",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "open drawer 2",
+          "observation": "You open the drawer 2. The drawer 2 is open. In it, you see a book 1."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 1",
+          "observation": "You arrive at drawer 1. The drawer 1 is closed."
+        },
+        {
+          "action": "open drawer 1",
+          "observation": "You open the drawer 1. The drawer 1 is open. In it, you see a remotecontrol 1."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to garbagecan 1",
+          "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from garbagecan 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to laundryhamper 1",
+          "observation": "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from laundryhamper 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to shelf 2",
+          "observation": "You arrive at shelf 2. On the shelf 2, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from shelf 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to shelf 1",
+          "observation": "You arrive at shelf 1. On the shelf 1, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from shelf 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to sidetable 1",
+          "observation": "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 2, a alarmclock 1, a creditcard 1, a desklamp 1, a keychain 1, and a pen 1."
+        },
+        {
+          "action": "take alarmclock 2 from sidetable 1",
+          "observation": "You pick up the alarmclock 2 from the sidetable 1."
+        }
+      ],
+      "requests": [
+        {
+          "receptacle": "bed 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from bed 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "desk 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from desk 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 3",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 3",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a pencil 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a pencil 1.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a book 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a pencil 1.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a book 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a remotecontrol 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "garbagecan 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from garbagecan 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a pencil 1.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a book 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "laundryhamper 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from laundryhamper 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a pencil 1.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a book 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "shelf 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from shelf 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a pencil 1.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a book 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 2. On the shelf 2, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "shelf 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from shelf 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a pencil 1.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a book 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 2. On the shelf 2, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "sidetable 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "contents_list_names_this_instance",
+          "request": "take alarmclock 2 from sidetable 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 2, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 3, a laptop 2, a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 2, a bowl 1, a cd 3, a cd 2, a cd 1, a cellphone 1, a keychain 2, and a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 3. The drawer 3 is closed.",
+            "You open the drawer 3. The drawer 3 is open. In it, you see a pencil 1.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a book 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a remotecontrol 1.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at laundryhamper 1. On the laundryhamper 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 2. On the shelf 2, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 2, a alarmclock 1, a creditcard 1, a desklamp 1, a keychain 1, and a pen 1."
+          ],
+          "tracker_predicts_success": true,
+          "execution_feedback": "You pick up the alarmclock 2 from the sidetable 1.",
+          "label_success": true,
+          "verification_only": {
+            "command_in_admissible_before_step": true
+          }
+        }
+      ],
+      "unexpected_feedback": [],
+      "split": "train_dev",
+      "index": 1
+    },
+    {
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002100_024659/game.tw-pddl",
+      "object_type": "alarmclock",
+      "done": false,
+      "won": false,
+      "steps": [
+        {
+          "action": null,
+          "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk."
+        },
+        {
+          "action": "go to bed 1",
+          "observation": "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1."
+        },
+        {
+          "action": "take alarmclock 1 from bed 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 4",
+          "observation": "You arrive at cabinet 4. The cabinet 4 is closed."
+        },
+        {
+          "action": "open cabinet 4",
+          "observation": "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 4",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 3",
+          "observation": "You arrive at cabinet 3. The cabinet 3 is closed."
+        },
+        {
+          "action": "open cabinet 3",
+          "observation": "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 3",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 2",
+          "observation": "You arrive at cabinet 2. The cabinet 2 is closed."
+        },
+        {
+          "action": "open cabinet 2",
+          "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "open cabinet 1",
+          "observation": "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to desk 1",
+          "observation": "You arrive at desk 1. On the desk 1, you see a book 3, a box 1, a cellphone 1, a creditcard 1, a keychain 3, a keychain 2, a pen 2, and a pen 1."
+        },
+        {
+          "action": "take alarmclock 1 from desk 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 2",
+          "observation": "You arrive at drawer 2. The drawer 2 is closed."
+        },
+        {
+          "action": "open drawer 2",
+          "observation": "You open the drawer 2. The drawer 2 is open. In it, you see a pencil 2."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 1",
+          "observation": "You arrive at drawer 1. The drawer 1 is closed."
+        },
+        {
+          "action": "open drawer 1",
+          "observation": "You open the drawer 1. The drawer 1 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to garbagecan 1",
+          "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see a cd 1, and a pencil 3."
+        },
+        {
+          "action": "take alarmclock 1 from garbagecan 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to shelf 1",
+          "observation": "You arrive at shelf 1. On the shelf 1, you see a creditcard 2."
+        },
+        {
+          "action": "take alarmclock 1 from shelf 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to sidetable 1",
+          "observation": "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 1, a keychain 1, and a pencil 1."
+        },
+        {
+          "action": "take alarmclock 1 from sidetable 1",
+          "observation": "You pick up the alarmclock 1 from the sidetable 1."
+        }
+      ],
+      "requests": [
+        {
+          "receptacle": "bed 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from bed 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 4",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 4",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 3",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 3",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "desk 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from desk 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 3, a box 1, a cellphone 1, a creditcard 1, a keychain 3, a keychain 2, a pen 2, and a pen 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 3, a box 1, a cellphone 1, a creditcard 1, a keychain 3, a keychain 2, a pen 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a pencil 2."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 3, a box 1, a cellphone 1, a creditcard 1, a keychain 3, a keychain 2, a pen 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "garbagecan 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from garbagecan 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 3, a box 1, a cellphone 1, a creditcard 1, a keychain 3, a keychain 2, a pen 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see a cd 1, and a pencil 3."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "shelf 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from shelf 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 3, a box 1, a cellphone 1, a creditcard 1, a keychain 3, a keychain 2, a pen 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see a cd 1, and a pencil 3.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see a creditcard 2."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "sidetable 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "contents_list_names_this_instance",
+          "request": "take alarmclock 1 from sidetable 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 2, a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 3, a box 1, a cellphone 1, a creditcard 1, a keychain 3, a keychain 2, a pen 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a pencil 2.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see a cd 1, and a pencil 3.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see a creditcard 2.",
+            "Nothing happens.",
+            "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 1, a keychain 1, and a pencil 1."
+          ],
+          "tracker_predicts_success": true,
+          "execution_feedback": "You pick up the alarmclock 1 from the sidetable 1.",
+          "label_success": true,
+          "verification_only": {
+            "command_in_admissible_before_step": true
+          }
+        }
+      ],
+      "unexpected_feedback": [],
+      "split": "train_dev",
+      "index": 2
+    },
+    {
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002122_419694/game.tw-pddl",
+      "object_type": "alarmclock",
+      "done": false,
+      "won": false,
+      "steps": [
+        {
+          "action": null,
+          "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk."
+        },
+        {
+          "action": "go to bed 1",
+          "observation": "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1."
+        },
+        {
+          "action": "take alarmclock 1 from bed 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 4",
+          "observation": "You arrive at cabinet 4. The cabinet 4 is closed."
+        },
+        {
+          "action": "open cabinet 4",
+          "observation": "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 4",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 3",
+          "observation": "You arrive at cabinet 3. The cabinet 3 is closed."
+        },
+        {
+          "action": "open cabinet 3",
+          "observation": "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 3",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 2",
+          "observation": "You arrive at cabinet 2. The cabinet 2 is closed."
+        },
+        {
+          "action": "open cabinet 2",
+          "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "open cabinet 1",
+          "observation": "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to desk 1",
+          "observation": "You arrive at desk 1. On the desk 1, you see a box 1, a cellphone 1, a creditcard 3, a keychain 3, a pen 2, and a pencil 1."
+        },
+        {
+          "action": "take alarmclock 1 from desk 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 2",
+          "observation": "You arrive at drawer 2. The drawer 2 is closed."
+        },
+        {
+          "action": "open drawer 2",
+          "observation": "You open the drawer 2. The drawer 2 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 1",
+          "observation": "You arrive at drawer 1. The drawer 1 is closed."
+        },
+        {
+          "action": "open drawer 1",
+          "observation": "You open the drawer 1. The drawer 1 is open. In it, you see a creditcard 2, a creditcard 1, and a keychain 2."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to garbagecan 1",
+          "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see a cd 2."
+        },
+        {
+          "action": "take alarmclock 1 from garbagecan 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to shelf 1",
+          "observation": "You arrive at shelf 1. On the shelf 1, you see a pen 3."
+        },
+        {
+          "action": "take alarmclock 1 from shelf 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to sidetable 1",
+          "observation": "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 1, a cd 1, a keychain 1, and a pen 1."
+        },
+        {
+          "action": "take alarmclock 1 from sidetable 1",
+          "observation": "You pick up the alarmclock 1 from the sidetable 1."
+        }
+      ],
+      "requests": [
+        {
+          "receptacle": "bed 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from bed 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 4",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 4",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 3",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 3",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "desk 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from desk 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a box 1, a cellphone 1, a creditcard 3, a keychain 3, a pen 2, and a pencil 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a box 1, a cellphone 1, a creditcard 3, a keychain 3, a pen 2, and a pencil 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a box 1, a cellphone 1, a creditcard 3, a keychain 3, a pen 2, and a pencil 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a creditcard 2, a creditcard 1, and a keychain 2."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "garbagecan 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from garbagecan 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a box 1, a cellphone 1, a creditcard 3, a keychain 3, a pen 2, and a pencil 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a creditcard 2, a creditcard 1, and a keychain 2.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see a cd 2."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "shelf 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from shelf 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a box 1, a cellphone 1, a creditcard 3, a keychain 3, a pen 2, and a pencil 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a creditcard 2, a creditcard 1, and a keychain 2.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see a pen 3."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "sidetable 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "contents_list_names_this_instance",
+          "request": "take alarmclock 1 from sidetable 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 3, a laptop 2, a laptop 1, a pillow 2, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a box 1, a cellphone 1, a creditcard 3, a keychain 3, a pen 2, and a pencil 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a creditcard 2, a creditcard 1, and a keychain 2.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see a pen 3.",
+            "Nothing happens.",
+            "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 1, a cd 1, a keychain 1, and a pen 1."
+          ],
+          "tracker_predicts_success": true,
+          "execution_feedback": "You pick up the alarmclock 1 from the sidetable 1.",
+          "label_success": true,
+          "verification_only": {
+            "command_in_admissible_before_step": true
+          }
+        }
+      ],
+      "unexpected_feedback": [],
+      "split": "train_dev",
+      "index": 3
+    },
+    {
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190909_115859_563203/game.tw-pddl",
+      "object_type": "alarmclock",
+      "done": false,
+      "won": false,
+      "steps": [
+        {
+          "action": null,
+          "observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk."
+        },
+        {
+          "action": "go to bed 1",
+          "observation": "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1."
+        },
+        {
+          "action": "take alarmclock 1 from bed 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 4",
+          "observation": "You arrive at cabinet 4. The cabinet 4 is closed."
+        },
+        {
+          "action": "open cabinet 4",
+          "observation": "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 4",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 3",
+          "observation": "You arrive at cabinet 3. The cabinet 3 is closed."
+        },
+        {
+          "action": "open cabinet 3",
+          "observation": "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 3",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 2",
+          "observation": "You arrive at cabinet 2. The cabinet 2 is closed."
+        },
+        {
+          "action": "open cabinet 2",
+          "observation": "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to cabinet 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "open cabinet 1",
+          "observation": "You open the cabinet 1. The cabinet 1 is open. In it, you see a cd 2."
+        },
+        {
+          "action": "take alarmclock 1 from cabinet 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to desk 1",
+          "observation": "You arrive at desk 1. On the desk 1, you see a book 1, a box 1, a cellphone 2, and a pen 1."
+        },
+        {
+          "action": "take alarmclock 1 from desk 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 2",
+          "observation": "You arrive at drawer 2. The drawer 2 is closed."
+        },
+        {
+          "action": "open drawer 2",
+          "observation": "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1, and a keychain 1."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 2",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to drawer 1",
+          "observation": "You arrive at drawer 1. The drawer 1 is closed."
+        },
+        {
+          "action": "open drawer 1",
+          "observation": "You open the drawer 1. The drawer 1 is open. In it, you see a cd 1."
+        },
+        {
+          "action": "take alarmclock 1 from drawer 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to garbagecan 1",
+          "observation": "You arrive at garbagecan 1. On the garbagecan 1, you see nothing."
+        },
+        {
+          "action": "take alarmclock 1 from garbagecan 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to shelf 1",
+          "observation": "You arrive at shelf 1. On the shelf 1, you see a cellphone 3, and a pen 2."
+        },
+        {
+          "action": "take alarmclock 1 from shelf 1",
+          "observation": "Nothing happens."
+        },
+        {
+          "action": "go to sidetable 1",
+          "observation": "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 1, a creditcard 1, and a pencil 1."
+        },
+        {
+          "action": "take alarmclock 1 from sidetable 1",
+          "observation": "You pick up the alarmclock 1 from the sidetable 1."
+        }
+      ],
+      "requests": [
+        {
+          "receptacle": "bed 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from bed 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 4",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 4",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 3",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 3",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "cabinet 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from cabinet 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see a cd 2."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "desk 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from desk 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 1, a box 1, a cellphone 2, and a pen 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 2",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 2",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 1, a box 1, a cellphone 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1, and a keychain 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "drawer 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from drawer 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 1, a box 1, a cellphone 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1, and a keychain 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 1."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "garbagecan 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from garbagecan 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 1, a box 1, a cellphone 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1, and a keychain 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 1.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "shelf 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "no_listed_instance_request_type_1",
+          "request": "take alarmclock 1 from shelf 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 1, a box 1, a cellphone 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1, and a keychain 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 1.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see a cellphone 3, and a pen 2."
+          ],
+          "tracker_predicts_success": false,
+          "execution_feedback": "Nothing happens.",
+          "label_success": false,
+          "verification_only": {
+            "command_in_admissible_before_step": false
+          }
+        },
+        {
+          "receptacle": "sidetable 1",
+          "already_satisfied": false,
+          "issued": true,
+          "condition": "contents_list_names_this_instance",
+          "request": "take alarmclock 1 from sidetable 1",
+          "public_history_before_request": [
+            "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.",
+            "You arrive at bed 1. On the bed 1, you see a laptop 1, and a pillow 1.",
+            "Nothing happens.",
+            "You arrive at cabinet 4. The cabinet 4 is closed.",
+            "You open the cabinet 4. The cabinet 4 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 3. The cabinet 3 is closed.",
+            "You open the cabinet 3. The cabinet 3 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "You arrive at cabinet 2. The cabinet 2 is closed.",
+            "You open the cabinet 2. The cabinet 2 is open. In it, you see nothing.",
+            "Nothing happens.",
+            "Nothing happens.",
+            "You open the cabinet 1. The cabinet 1 is open. In it, you see a cd 2.",
+            "Nothing happens.",
+            "You arrive at desk 1. On the desk 1, you see a book 1, a box 1, a cellphone 2, and a pen 1.",
+            "Nothing happens.",
+            "You arrive at drawer 2. The drawer 2 is closed.",
+            "You open the drawer 2. The drawer 2 is open. In it, you see a cellphone 1, and a keychain 1.",
+            "Nothing happens.",
+            "You arrive at drawer 1. The drawer 1 is closed.",
+            "You open the drawer 1. The drawer 1 is open. In it, you see a cd 1.",
+            "Nothing happens.",
+            "You arrive at garbagecan 1. On the garbagecan 1, you see nothing.",
+            "Nothing happens.",
+            "You arrive at shelf 1. On the shelf 1, you see a cellphone 3, and a pen 2.",
+            "Nothing happens.",
+            "You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 1, a creditcard 1, and a pencil 1."
+          ],
+          "tracker_predicts_success": true,
+          "execution_feedback": "You pick up the alarmclock 1 from the sidetable 1.",
+          "label_success": true,
+          "verification_only": {
+            "command_in_admissible_before_step": true
+          }
+        }
+      ],
+      "unexpected_feedback": [],
+      "split": "train_dev",
+      "index": 4
+    }
+  ]
+}

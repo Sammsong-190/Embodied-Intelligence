@@ -1,0 +1,153 @@
+{
+  "explanation": "已安装 MiniGrid 把正前方物体写在旋转后观测的测量索引 [1, 1]，把手持物写在测量索引 [1, 2]。锁定门的状态通道测量值为 2。只用这两格的规则，在脚本覆盖的成功、朝向错误、手满、缺钥匙、钥匙颜色错误，以及随机状态下，与真实 pickup/toggle 没有不一致。already_satisfied 已单独计数，不进入不一致分母。",
+  "totals": {
+    "pickup": {
+      "n": 88,
+      "already_satisfied": 23,
+      "compared": 65,
+      "disagreements": 0,
+      "execution_success": 6,
+      "rule_success": 6
+    },
+    "unlock": {
+      "n": 100,
+      "already_satisfied": 17,
+      "compared": 83,
+      "disagreements": 0,
+      "execution_success": 6,
+      "rule_success": 6
+    }
+  },
+  "by_case": [
+    {
+      "skill": "pickup",
+      "case": "success",
+      "n": 6,
+      "already_satisfied": 0,
+      "compared": 6,
+      "disagreements": 0,
+      "execution_success": 6,
+      "rule_success": 6
+    },
+    {
+      "skill": "pickup",
+      "case": "wrong_orientation",
+      "n": 6,
+      "already_satisfied": 0,
+      "compared": 6,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    },
+    {
+      "skill": "pickup",
+      "case": "hands_full",
+      "n": 6,
+      "already_satisfied": 0,
+      "compared": 6,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    },
+    {
+      "skill": "pickup",
+      "case": "already_satisfied",
+      "n": 6,
+      "already_satisfied": 6,
+      "compared": 0,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    },
+    {
+      "skill": "pickup",
+      "case": "random_state",
+      "n": 64,
+      "already_satisfied": 17,
+      "compared": 47,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    },
+    {
+      "skill": "unlock",
+      "case": "success",
+      "n": 6,
+      "already_satisfied": 0,
+      "compared": 6,
+      "disagreements": 0,
+      "execution_success": 6,
+      "rule_success": 6
+    },
+    {
+      "skill": "unlock",
+      "case": "wrong_orientation",
+      "n": 6,
+      "already_satisfied": 0,
+      "compared": 6,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    },
+    {
+      "skill": "unlock",
+      "case": "hands_full",
+      "n": 6,
+      "already_satisfied": 0,
+      "compared": 6,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    },
+    {
+      "skill": "unlock",
+      "case": "already_satisfied",
+      "n": 6,
+      "already_satisfied": 6,
+      "compared": 0,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    },
+    {
+      "skill": "unlock",
+      "case": "missing_key",
+      "n": 6,
+      "already_satisfied": 0,
+      "compared": 6,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    },
+    {
+      "skill": "unlock",
+      "case": "wrong_key_color",
+      "n": 6,
+      "already_satisfied": 0,
+      "compared": 6,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    },
+    {
+      "skill": "unlock",
+      "case": "random_state",
+      "n": 64,
+      "already_satisfied": 11,
+      "compared": 53,
+      "disagreements": 0,
+      "execution_success": 0,
+      "rule_success": 0
+    }
+  ],
+  "front_index": [
+    1,
+    1
+  ],
+  "carry_index": [
+    1,
+    2
+  ],
+  "locked_state_measured": 2,
+  "disagreement_example_count": 0
+}

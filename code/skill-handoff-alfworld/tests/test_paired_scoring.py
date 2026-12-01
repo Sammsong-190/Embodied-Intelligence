@@ -9,7 +9,13 @@ import json
 import os
 import unittest
 
-from skill_handoff_alfworld.protocol import order_cheap_first
+from skill_handoff_alfworld.protocol import (
+    KNOWN_RECEPTACLE_TYPES,
+    NEEDS_OPEN_TYPES,
+    ONE_GO_TYPES,
+    order_cheap_first,
+    order_target_conditional,
+)
 from skill_handoff_alfworld.run_paired import (
     _order_row,
     compare_destination_deferral,
@@ -17,7 +23,11 @@ from skill_handoff_alfworld.run_paired import (
     finalize_order_rows,
     make_pair,
     match_old_traces,
+    nondestination_containers,
+    placement_types,
     play,
+    recompute_cheap_totals,
+    same_problem,
     score_episode,
     select_probe_games,
     summarize_listed_pairs,
@@ -34,6 +44,7 @@ OUTPUTS = os.path.join(os.path.dirname(__file__), "..", "outputs")
 SAVED = os.path.join(OUTPUTS, "paired_gate.json")
 PROBE = os.path.join(OUTPUTS, "order_probe.json")
 DEV_GATED = os.path.join(OUTPUTS, "dev_order_gated.json")
+CHEAP = os.path.join(OUTPUTS, "cheap_first.json")
 
 
 def episode(actions, observations, stopped, object_type="alarmclock", run_error=None):
@@ -263,6 +274,79 @@ class PairedScoring(unittest.TestCase):
         dev_summary, _dev_rows = finalize_order_rows(dev["episodes"])
         self.assertEqual(dev_summary["original_containers_by_room"]["307"], [10, 10])
         self.assertEqual(dev_summary["original_containers_by_room"]["310"], [11, 11, 11])
+
+    def test_unknown_receptacle_type_is_rejected(self):
+        with self.assertRaises(ValueError):
+            order_cheap_first(["mysterybox 1", "desk 1"], "desk")
+        with self.assertRaises(ValueError):
+            order_target_conditional(["mysterybox 1"], "desk", "alarmclock", {})
+
+    def test_go_and_open_count_as_one_container(self):
+        names = nondestination_containers(
+            ["go to drawer 1", "open drawer 1", "go to desk 1"],
+            "shelf",
+            3,
+            True,
+        )
+        self.assertEqual(names, ["drawer 1", "desk 1"])
+
+    def test_arms_must_share_the_problem(self):
+        shared = {
+            "game": "/games/a.tw-pddl",
+            "object_type": "alarmclock",
+            "budget": 80,
+            "initial_receptacles": ["bed 1", "desk 1"],
+        }
+        self.assertTrue(same_problem([dict(shared), dict(shared)]))
+        other = dict(shared)
+        other["initial_receptacles"] = ["desk 1", "bed 1"]
+        self.assertFalse(same_problem([shared, other]))
+
+    def test_target_counts_reorder_only_inside_a_cost_layer(self):
+        names = ["drawer 2", "desk 1", "cabinet 1", "sidetable 1", "drawer 1", "countertop 1"]
+        self.assertEqual(
+            order_target_conditional(names, "desk", "alarmclock", {}),
+            order_cheap_first(names, "desk"),
+        )
+        ordered = order_target_conditional(names, "desk", "alarmclock", {
+            "sidetable": 5,
+            "countertop": 1,
+            "drawer": 3,
+        })
+        self.assertEqual(
+            ordered,
+            ["sidetable 1", "countertop 1", "drawer 2", "drawer 1", "cabinet 1", "desk 1"],
+        )
+        self.assertTrue(ONE_GO_TYPES.isdisjoint(NEEDS_OPEN_TYPES))
+        self.assertEqual(len(KNOWN_RECEPTACLE_TYPES), 37)
+
+    def test_placement_counts_use_only_the_named_object(self):
+        text = "\n".join([
+            "(objectType AlarmClock_bar__a AlarmClockType)",
+            "(objectType CellPhone_bar__b CellPhoneType)",
+            "(inReceptacle AlarmClock_bar__a Sink_bar__c)",
+            "(inReceptacle CellPhone_bar__b Drawer_bar__d)",
+            "(inReceptacle ?o ?r)",
+        ])
+        self.assertEqual(placement_types(text, "alarmclock"), {"sinkbasin"})
+
+    def test_saved_cheap_first_totals_come_from_commands(self):
+        with open(CHEAP) as handle:
+            episodes = json.load(handle)["episodes"]
+        totals = recompute_cheap_totals(episodes)
+        self.assertEqual(totals["episodes"], 75)
+        self.assertEqual(totals["total_steps_control"], 1007)
+        self.assertEqual(totals["total_steps_cheap_first"], 438)
+        self.assertEqual(totals["total_containers_control"], 659)
+        self.assertEqual(totals["total_containers_cheap_first"], 391)
+        self.assertEqual(
+            (totals["steps_faster"], totals["steps_tied"], totals["steps_slower"]),
+            (32, 34, 9),
+        )
+        self.assertEqual(
+            (totals["containers_fewer"], totals["containers_tied"], totals["containers_more"]),
+            (32, 32, 11),
+        )
 
 
 if __name__ == "__main__":

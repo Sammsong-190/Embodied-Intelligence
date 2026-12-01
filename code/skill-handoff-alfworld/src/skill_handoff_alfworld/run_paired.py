@@ -12,11 +12,13 @@ regenerated here. This module's entry point runs the gated order comparisons.
 
 import json
 import os
+import random
+import re
 import sys
 import traceback
 from collections import defaultdict
 
-from skill_handoff_alfworld.protocol import listed_instances
+from skill_handoff_alfworld.protocol import NEEDS_OPEN_TYPES, listed_instances, require_known_receptacle
 from skill_handoff_alfworld.run_pilot import list_games, run_episode
 
 OUT = "/home/songhaoxuan/embodied-nav/code/skill-handoff-alfworld/outputs"
@@ -891,6 +893,531 @@ def write_offline_summaries():
     return {"probe": probe_summary, "dev": dev_summary}
 
 
+_PDDL_OBJECT = re.compile(r"\(objectType\s+(\S+)\s+(\S+)\)")
+_PDDL_IN = re.compile(r"\(inReceptacle\s+(\S+)\s+(\S+)\)")
+B2_BOOTSTRAP_RESAMPLES = 10000
+B2_BOOTSTRAP_SEED = 0
+B2_TOP_TWO_ROOM_SHARE_MAX = 0.5
+B2_NEAR_ORACLE_CONTAINERS = 0.5
+
+
+# PDDL names the fixture. The text initial list names the basin the agent can visit.
+PDDL_RECEPTACLE_ALIASES = {
+    "sink": "sinkbasin",
+    "bathtub": "bathtubbasin",
+}
+
+
+def _pddl_word(symbol):
+    head = symbol.split("_bar__", 1)[0]
+    if head.endswith("Type"):
+        head = head[:-4]
+    word = head.lower()
+    return PDDL_RECEPTACLE_ALIASES.get(word, word)
+
+
+def placement_types(pddl_text, object_type):
+    """Receptacle types that contain the object in one training PDDL state."""
+    wanted = object_type.lower()
+    objects = {
+        obj for obj, typ in _PDDL_OBJECT.findall(pddl_text)
+        if not obj.startswith("?") and not typ.startswith("?") and _pddl_word(typ) == wanted
+    }
+    found = set()
+    for obj, receptacle in _PDDL_IN.findall(pddl_text):
+        if obj.startswith("?") or receptacle.startswith("?"):
+            continue
+        if obj in objects:
+            found.add(_pddl_word(receptacle))
+    return found
+
+
+def build_type_table(train_games, excluded_object_rooms):
+    """Count training games by object type and receptacle type.
+
+    ``excluded_object_rooms`` are ``(object, room)`` pairs. Every trial in an
+    excluded pair is omitted, so an evaluation room does not vote.
+    """
+    counts = defaultdict(lambda: defaultdict(int))
+    rooms = defaultdict(set)
+    used = []
+    for path in train_games:
+        obj, _dest, room = task_folder_fields(path)
+        key = (obj.lower(), room)
+        if key in excluded_object_rooms:
+            continue
+        with open(os.path.join(os.path.dirname(path), "initial_state.pddl")) as handle:
+            found = placement_types(handle.read(), obj.lower())
+        for receptacle in found:
+            require_known_receptacle(receptacle + " 1")
+            counts[obj.lower()][receptacle] += 1
+        rooms[obj.lower()].add(room)
+        used.append(path)
+    plain = {
+        obj: dict(sorted(table.items()))
+        for obj, table in sorted(counts.items())
+    }
+    return plain, {obj: sorted(values) for obj, values in rooms.items()}, used
+
+
+def oracle_receptacles(game, object_type, name="oracle-facts"):
+    """Privileged receptacle names for the diagnostic arm only."""
+    import textworld
+    import textworld.gym
+    from alfworld.agents.environment.alfred_tw_env import AlfredDemangler
+
+    request = textworld.EnvInfos(facts=True)
+    env_id = textworld.gym.register_games(
+        [game],
+        request,
+        max_episode_steps=2,
+        name=name,
+        wrappers=[AlfredDemangler(shuffle=False)],
+    )
+    env = textworld.gym.make(env_id)
+    try:
+        _observation, info = env.reset()
+        facts = info["facts"]
+    finally:
+        env.close()
+    locations = set()
+    receptacles = []
+    prefix = object_type.lower() + " "
+    for fact in facts:
+        args = [arg.name for arg in fact.arguments]
+        if fact.name == "objectatlocation" and args[0].startswith(prefix):
+            locations.add(args[1])
+        elif fact.name == "receptacleatlocation":
+            receptacles.append((args[0], args[1]))
+    return [name for name, loc in receptacles if loc in locations]
+
+
+def same_problem(episodes):
+    """Both arms must be the same game, goal, budget, and initial receptacle list."""
+    if len(episodes) < 2:
+        return False
+    games = [episode.get("game") for episode in episodes]
+    types = [episode.get("object_type") for episode in episodes]
+    budgets = [episode.get("budget") for episode in episodes]
+    initial = [tuple(episode.get("initial_receptacles") or ()) for episode in episodes]
+    if any(value is None for value in games + types + budgets):
+        return False
+    if not initial[0]:
+        return False
+    return len(set(games)) == 1 and len(set(types)) == 1 and len(set(budgets)) == 1 and len(set(initial)) == 1
+
+
+def _discovery_type(commands, listing_steps, found):
+    command = _discovery_command(commands, listing_steps, found)
+    if not command:
+        return None
+    if command.startswith("go to "):
+        name = command[len("go to "):]
+    elif command.startswith("open "):
+        name = command[len("open "):]
+    else:
+        return None
+    return require_known_receptacle(name)
+
+
+def _arm_metrics(episode, destination):
+    seen = score_episode(episode, event="listed")
+    containers = []
+    if seen["scored"]:
+        containers = nondestination_containers(
+            seen["commands"], destination, seen["primary_steps"], seen["success"],
+        )
+    return {
+        "scored": seen["scored"],
+        "steps": seen["primary_steps"],
+        "found": seen["success"],
+        "timeout": seen["timeout"],
+        "search_exhausted": seen["search_exhausted"],
+        "stopped": seen["stopped"],
+        "commands": seen.get("commands") or [],
+        "containers": containers,
+        "container_count": len(containers),
+    }
+
+
+def bootstrap_mean_ci(values, resamples=B2_BOOTSTRAP_RESAMPLES, seed=B2_BOOTSTRAP_SEED):
+    if not values:
+        return None
+    rng = random.Random(seed)
+    count = len(values)
+    means = []
+    for _draw in range(resamples):
+        total = 0.0
+        for _item in range(count):
+            total += values[rng.randrange(count)]
+        means.append(total / count)
+    means.sort()
+    low = int(0.025 * (resamples - 1))
+    high = int(0.975 * (resamples - 1))
+    return [means[low], means[high]]
+
+
+def _pair_tally(rows, left_key, right_key):
+    diffs = [row[left_key] - row[right_key] for row in rows]
+    return {
+        "mean_difference": _mean(diffs),
+        "median_difference": _median(diffs),
+        "fewer": sum(1 for value in diffs if value > 0),
+        "tied": sum(1 for value in diffs if value == 0),
+        "more": sum(1 for value in diffs if value < 0),
+        "ci95": bootstrap_mean_ci(diffs),
+    }
+
+
+def summarize_b2(rows):
+    """Summarize B1, B2, and Oracle from per-episode commands."""
+    valid = []
+    for row in rows:
+        if not row.get("valid"):
+            continue
+        current = dict(row)
+        for arm in ("b1", "b2", "oracle"):
+            current[arm + "_container_count"] = len(nondestination_containers(
+                current[arm + "_commands"],
+                current["destination"],
+                current[arm + "_steps"],
+                current[arm + "_found"],
+            ))
+        valid.append(current)
+    eligible = [row for row in valid if row.get("has_statistics")]
+    held_out = [row for row in valid if not row.get("has_statistics")]
+
+    def block(group):
+        if not group:
+            return {"episodes": 0}
+        container = _pair_tally(group, "b1_container_count", "b2_container_count")
+        steps = _pair_tally(group, "b1_steps", "b2_steps")
+        by_room = defaultdict(int)
+        for row in group:
+            by_room[row["room"]] += row["b1_container_count"] - row["b2_container_count"]
+        ranked = sorted(by_room.items(), key=lambda item: item[1], reverse=True)
+        net = sum(by_room.values())
+        top = ranked[:2]
+        share = (sum(value for _room, value in top) / net) if net else None
+        groups = {"one_go": [], "needs_open": [], "not_found": []}
+        by_object = defaultdict(list)
+        for row in group:
+            kind = row.get("b1_discovery_type")
+            if kind in NEEDS_OPEN_TYPES:
+                bucket = "needs_open"
+            elif kind is None:
+                bucket = "not_found"
+            else:
+                bucket = "one_go"
+            groups[bucket].append(row)
+            by_object[row["object"]].append(row)
+        return {
+            "episodes": len(group),
+            "mean_containers_b1": _mean([row["b1_container_count"] for row in group]),
+            "mean_containers_b2": _mean([row["b2_container_count"] for row in group]),
+            "mean_containers_oracle": _mean([row["oracle_container_count"] for row in group]),
+            "median_containers_b1": _median([row["b1_container_count"] for row in group]),
+            "median_containers_b2": _median([row["b2_container_count"] for row in group]),
+            "median_containers_oracle": _median([row["oracle_container_count"] for row in group]),
+            "total_containers_b1": sum(row["b1_container_count"] for row in group),
+            "total_containers_b2": sum(row["b2_container_count"] for row in group),
+            "total_containers_oracle": sum(row["oracle_container_count"] for row in group),
+            "mean_steps_b1": _mean([row["b1_steps"] for row in group]),
+            "mean_steps_b2": _mean([row["b2_steps"] for row in group]),
+            "mean_steps_oracle": _mean([row["oracle_steps"] for row in group]),
+            "median_steps_b1": _median([row["b1_steps"] for row in group]),
+            "median_steps_b2": _median([row["b2_steps"] for row in group]),
+            "total_steps_b1": sum(row["b1_steps"] for row in group),
+            "total_steps_b2": sum(row["b2_steps"] for row in group),
+            "total_steps_oracle": sum(row["oracle_steps"] for row in group),
+            "containers_vs_b1": container,
+            "steps_vs_b1": steps,
+            "top_two_rooms": [{"room": room, "container_difference": value} for room, value in top],
+            "top_two_room_share": share,
+            "timeouts_b1": sum(1 for row in group if row["b1_timeout"]),
+            "timeouts_b2": sum(1 for row in group if row["b2_timeout"]),
+            "timeouts_oracle": sum(1 for row in group if row["oracle_timeout"]),
+            "search_exhausted_b1": sum(1 for row in group if row["b1_search_exhausted"]),
+            "search_exhausted_b2": sum(1 for row in group if row["b2_search_exhausted"]),
+            "search_exhausted_oracle": sum(1 for row in group if row["oracle_search_exhausted"]),
+            "by_discovery": {
+                kind: {
+                    "episodes": len(members),
+                    "mean_container_difference": _mean([
+                        row["b1_container_count"] - row["b2_container_count"] for row in members
+                    ]),
+                    "mean_step_difference": _mean([
+                        row["b1_steps"] - row["b2_steps"] for row in members
+                    ]),
+                }
+                for kind, members in groups.items()
+            },
+            "by_object": [
+                {
+                    "object": obj,
+                    "episodes": len(members),
+                    "mean_container_difference": _mean([
+                        row["b1_container_count"] - row["b2_container_count"] for row in members
+                    ]),
+                    "mean_step_difference": _mean([
+                        row["b1_steps"] - row["b2_steps"] for row in members
+                    ]),
+                    "containers_fewer": sum(
+                        1 for row in members if row["b1_container_count"] > row["b2_container_count"]
+                    ),
+                    "containers_tied": sum(
+                        1 for row in members if row["b1_container_count"] == row["b2_container_count"]
+                    ),
+                    "containers_more": sum(
+                        1 for row in members if row["b1_container_count"] < row["b2_container_count"]
+                    ),
+                }
+                for obj, members in sorted(by_object.items())
+            ],
+            "slower_containers": [
+                {
+                    "game": row["game"],
+                    "object": row["object"],
+                    "room": row["room"],
+                    "b1_containers": row["b1_container_count"],
+                    "b2_containers": row["b2_container_count"],
+                    "b1_steps": row["b1_steps"],
+                    "b2_steps": row["b2_steps"],
+                }
+                for row in group
+                if row["b2_container_count"] > row["b1_container_count"]
+            ],
+        }
+
+    decision_block = block(eligible)
+    containers_down = (
+        decision_block.get("mean_containers_b1") is not None
+        and decision_block.get("mean_containers_b2") is not None
+        and decision_block["mean_containers_b1"] > decision_block["mean_containers_b2"]
+    )
+    actions_down = (
+        decision_block.get("mean_steps_b1") is not None
+        and decision_block.get("mean_steps_b2") is not None
+        and decision_block["mean_steps_b1"] > decision_block["mean_steps_b2"]
+    )
+    ci = (decision_block.get("containers_vs_b1") or {}).get("ci95")
+    ci_positive = bool(ci) and ci[0] > 0
+    share = decision_block.get("top_two_room_share")
+    concentrated = share is not None and share > B2_TOP_TWO_ROOM_SHARE_MAX
+    near_oracle = (
+        decision_block.get("mean_containers_oracle") is not None
+        and abs(decision_block["mean_containers_b1"] - decision_block["mean_containers_oracle"]) <= B2_NEAR_ORACLE_CONTAINERS
+        and abs(decision_block["mean_containers_b2"] - decision_block["mean_containers_oracle"]) <= B2_NEAR_ORACLE_CONTAINERS
+    )
+    if containers_down and actions_down and ci_positive and not concentrated:
+        label = "b2_beats_b1"
+    elif actions_down and not containers_down:
+        label = "actions_only"
+    else:
+        label = "b2_does_not_beat_b1"
+    return {
+        "attempted_pairs": len(rows),
+        "valid_pairs": len(valid),
+        "error_pairs": len(rows) - len(valid),
+        "decision_set": decision_block,
+        "held_out_object_types": block(held_out),
+        "decision": {
+            "label": label,
+            "containers_down": containers_down,
+            "actions_down": actions_down,
+            "container_ci_above_zero": ci_positive,
+            "concentrated_in_two_rooms": concentrated,
+            "near_oracle": near_oracle,
+            "thresholds": {
+                "top_two_room_share_max": B2_TOP_TWO_ROOM_SHARE_MAX,
+                "near_oracle_mean_containers": B2_NEAR_ORACLE_CONTAINERS,
+                "bootstrap_resamples": B2_BOOTSTRAP_RESAMPLES,
+                "bootstrap_seed": B2_BOOTSTRAP_SEED,
+            },
+        },
+    }
+
+
+def recompute_cheap_totals(episodes):
+    """Rebuild the 75-game comparison from stored commands, not the summary."""
+    control_steps = []
+    cheap_steps = []
+    control_containers = []
+    cheap_containers = []
+    for row in episodes:
+        destination = row["destination"]
+        control_steps.append(row["control_steps_to_listing"])
+        cheap_steps.append(row["cheap_first_steps_to_listing"])
+        control_containers.append(len(nondestination_containers(
+            row["control_commands"], destination, row["control_steps_to_listing"], row["control_found"],
+        )))
+        cheap_containers.append(len(nondestination_containers(
+            row["cheap_first_commands"], destination, row["cheap_first_steps_to_listing"], row["cheap_first_found"],
+        )))
+    step_diff = [left - right for left, right in zip(control_steps, cheap_steps)]
+    container_diff = [left - right for left, right in zip(control_containers, cheap_containers)]
+    return {
+        "episodes": len(episodes),
+        "total_steps_control": sum(control_steps),
+        "total_steps_cheap_first": sum(cheap_steps),
+        "total_containers_control": sum(control_containers),
+        "total_containers_cheap_first": sum(cheap_containers),
+        "steps_faster": sum(1 for value in step_diff if value > 0),
+        "steps_tied": sum(1 for value in step_diff if value == 0),
+        "steps_slower": sum(1 for value in step_diff if value < 0),
+        "containers_fewer": sum(1 for value in container_diff if value > 0),
+        "containers_tied": sum(1 for value in container_diff if value == 0),
+        "containers_more": sum(1 for value in container_diff if value < 0),
+    }
+
+
+def run_b2():
+    """Compare B1, within-layer target counts, and an oracle on the frozen 75 games.
+
+    The count table is written before any evaluation episode. It omits every
+    trial whose object type and room match an evaluation game.
+    """
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "cheap_first_manifest.json")) as handle:
+        evaluation = json.load(handle)["games"]
+    excluded = {(item["object"].lower(), item["room"]) for item in evaluation}
+    train_games, _skipped = list_games("train")
+    table, stat_rooms, used_paths = build_type_table(train_games, excluded)
+    for item in evaluation:
+        obj = item["object"].lower()
+        if item["room"] in set(stat_rooms.get(obj, [])):
+            raise RuntimeError("evaluation room leaked into the statistics: %s %s" % (obj, item["room"]))
+    manifest = {
+        "rule": (
+            "Evaluation games are the frozen 75-game cheap-first manifest. "
+            "Statistics use every other train pick_and_place_simple trial whose "
+            "object type and room are not an evaluation pair. Counts are game-level "
+            "votes from initial_state.pddl. B2 reorders only inside a B1 cost layer. "
+            "Oracle reads privileged facts and is not used to build the table."
+        ),
+        "decision_set": (
+            "Games whose object type has at least one statistics room. "
+            "Object types with an empty row are an identity check, not the decision set."
+        ),
+        "thresholds": {
+            "top_two_room_share_max": B2_TOP_TWO_ROOM_SHARE_MAX,
+            "near_oracle_mean_containers": B2_NEAR_ORACLE_CONTAINERS,
+            "bootstrap_resamples": B2_BOOTSTRAP_RESAMPLES,
+            "bootstrap_seed": B2_BOOTSTRAP_SEED,
+        },
+        "needs_open": sorted(NEEDS_OPEN_TYPES),
+        "statistics_games": len(used_paths),
+        "statistics_rooms": stat_rooms,
+        "type_counts": table,
+        "games": evaluation,
+    }
+    manifest_path = os.path.join(OUT, "b2_manifest.json")
+    _write_json(manifest_path, manifest)
+    print("B2 MANIFEST %s stats %s" % (len(evaluation), len(used_paths)), flush=True)
+    rows = []
+    for index, item in enumerate(evaluation):
+        print("B2 %s %s room %s" % (index, item["object"], item["room"]), flush=True)
+        counts = table.get(item["object"].lower(), {})
+        b1 = play(
+            item["game"], "b2-%s-b1" % index,
+            visit_order="cheap_first", skip_unlisted_take=True,
+        )
+        b2 = play(
+            item["game"], "b2-%s-b2" % index,
+            visit_order="target_conditional", skip_unlisted_take=True, type_counts=counts,
+        )
+        try:
+            first = oracle_receptacles(
+                item["game"],
+                b1.get("object_type") or item["object"].lower(),
+                name="oracle-facts-%s" % index,
+            )
+            if not first:
+                raise RuntimeError("oracle found no receptacle")
+            oracle = play(
+                item["game"], "b2-%s-oracle" % index,
+                visit_order="oracle", skip_unlisted_take=True, oracle_first=first,
+            )
+            oracle_error = None
+        except Exception:
+            oracle = {"game": item["game"], "run_error": traceback.format_exc(), "steps": [], "requests": []}
+            oracle_error = oracle["run_error"]
+        aligned = same_problem([b1, b2, oracle]) and not (b1.get("run_error") or b2.get("run_error") or oracle_error)
+        destination = item["destination"]
+        left = _arm_metrics(b1, destination)
+        middle = _arm_metrics(b2, destination)
+        right = _arm_metrics(oracle, destination)
+        valid = aligned and left["scored"] and middle["scored"] and right["scored"]
+        row = {
+            "index": index,
+            "game": item["game"],
+            "object": item["object"],
+            "room": item["room"],
+            "destination": destination,
+            "has_statistics": bool(counts),
+            "valid": valid,
+            "budget": b1.get("budget"),
+            "object_type": b1.get("object_type"),
+            "initial_receptacles": b1.get("initial_receptacles"),
+            "oracle_first": first if oracle_error is None else None,
+            "run_error": b1.get("run_error") or b2.get("run_error") or oracle_error,
+            "config": {
+                "b1": {"visit_order": "cheap_first", "skip_unlisted_take": True},
+                "b2": {"visit_order": "target_conditional", "skip_unlisted_take": True},
+                "oracle": {"visit_order": "oracle", "skip_unlisted_take": True},
+            },
+        }
+        if not valid:
+            rows.append(row)
+            continue
+        if not same_problem([b1, b2, oracle]):
+            row["valid"] = False
+            row["run_error"] = "arms do not share game, object type, budget, and initial receptacles"
+            rows.append(row)
+            continue
+        row.update({
+            "b1_steps": left["steps"],
+            "b1_found": left["found"],
+            "b1_timeout": left["timeout"],
+            "b1_search_exhausted": left["search_exhausted"],
+            "b1_commands": left["commands"],
+            "b1_containers": left["containers"],
+            "b2_steps": middle["steps"],
+            "b2_found": middle["found"],
+            "b2_timeout": middle["timeout"],
+            "b2_search_exhausted": middle["search_exhausted"],
+            "b2_commands": middle["commands"],
+            "b2_containers": middle["containers"],
+            "oracle_steps": right["steps"],
+            "oracle_found": right["found"],
+            "oracle_timeout": right["timeout"],
+            "oracle_search_exhausted": right["search_exhausted"],
+            "oracle_commands": right["commands"],
+            "oracle_containers": right["containers"],
+            "b1_discovery_type": _discovery_type(left["commands"], left["steps"], left["found"]),
+        })
+        rows.append(row)
+    summary = summarize_b2(rows)
+    _write_json(os.path.join(OUT, "b2_compare.json"), {"summary": summary, "episodes": rows})
+    print("B2", json.dumps(summary["decision"]), flush=True)
+    print("B2SET", json.dumps({
+        "episodes": summary["decision_set"].get("episodes"),
+        "containers": [
+            summary["decision_set"].get("total_containers_b1"),
+            summary["decision_set"].get("total_containers_b2"),
+            summary["decision_set"].get("total_containers_oracle"),
+        ],
+        "steps": [
+            summary["decision_set"].get("total_steps_b1"),
+            summary["decision_set"].get("total_steps_b2"),
+            summary["decision_set"].get("total_steps_oracle"),
+        ],
+        "held_out": summary["held_out_object_types"].get("episodes"),
+    }), flush=True)
+    if summary["error_pairs"]:
+        raise SystemExit(3)
+
+
 def main():
     command = sys.argv[1] if len(sys.argv) > 1 else "probe"
     if command == "summarize":
@@ -902,10 +1429,13 @@ def main():
     if command == "cheap-first":
         run_cheap_first()
         return
+    if command == "b2":
+        run_b2()
+        return
     if command == "probe":
         run_gated_dev_and_probe()
         return
-    raise SystemExit("usage: python -m skill_handoff_alfworld.run_paired [summarize|cheap-first|probe]")
+    raise SystemExit("usage: python -m skill_handoff_alfworld.run_paired [summarize|cheap-first|b2|probe]")
 
 
 if __name__ == "__main__":

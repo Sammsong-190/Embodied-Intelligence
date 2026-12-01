@@ -22,7 +22,10 @@ from skill_handoff_alfworld.protocol import (
     goal_type,
     label_success,
     order_cheap_first,
+    require_known_receptacle,
     order_destination_last,
+    order_oracle,
+    order_target_conditional,
     receptacles_of,
     tracker_predicts_success,
 )
@@ -77,7 +80,7 @@ def take_feedback_known(text):
 
 
 def run_episode(game, name, env=None, skip_unlisted_take=False, visit_order="original",
-                max_episode_steps=80):
+                max_episode_steps=80, type_counts=None, oracle_first=None):
     if env is None:
         env = make_env(game, name, max_episode_steps=max_episode_steps)
     observation, infos = env.reset()
@@ -86,12 +89,22 @@ def run_episode(game, name, env=None, skip_unlisted_take=False, visit_order="ori
     requests = []
     unexpected = []
     object_type = goal_type(observation)
-    names = receptacles_of(observation)
+    initial_receptacles = receptacles_of(observation)
+    for name in initial_receptacles:
+        require_known_receptacle(name)
     if visit_order == "destination_last":
-        names = order_destination_last(names, destination_type(observation))
+        names = order_destination_last(initial_receptacles, destination_type(observation))
     elif visit_order == "cheap_first":
-        names = order_cheap_first(names, destination_type(observation))
-    elif visit_order != "original":
+        names = order_cheap_first(initial_receptacles, destination_type(observation))
+    elif visit_order == "target_conditional":
+        names = order_target_conditional(
+            initial_receptacles, destination_type(observation), object_type, type_counts,
+        )
+    elif visit_order == "oracle":
+        names = order_oracle(initial_receptacles, oracle_first)
+    elif visit_order == "original":
+        names = list(initial_receptacles)
+    else:
         raise ValueError(f"unknown visit order: {visit_order}")
     done = False
     score = 0
@@ -192,6 +205,8 @@ def run_episode(game, name, env=None, skip_unlisted_take=False, visit_order="ori
     return {
         "game": game,
         "object_type": object_type,
+        "budget": max_episode_steps,
+        "initial_receptacles": initial_receptacles,
         "visit_order": visit_order,
         "skip_unlisted_take": bool(skip_unlisted_take),
         "done": bool(done),

@@ -1,0 +1,13 @@
+---
+description: Commit and push finished work in this repository without waiting for another push request
+alwaysApply: true
+---
+
+# Push finished work
+
+When a requested change or a recorded experiment result in this repository is complete, commit it and push to `origin` on the current branch. Do not wait for a separate「推送」.
+
+- Author each commit with `git -c user.name='Sammsong-190' -c user.email='Sammsong-190@users.noreply.github.com'`. Do not change git config.
+- Leave unrelated dirty files, secrets, and protected trees unstaged: `/gluster/envs/users/songhaoxuan/vlnce`, `code/VLN-CE`, `code/habitat-lab`, `skillnav39`, `skill-handoff-nav`.
+- Do not force-push, skip hooks, or amend a commit that has already been pushed.
+- If the commit or push fails, report the error and stop.

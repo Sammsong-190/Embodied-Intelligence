@@ -32,18 +32,20 @@ def destination_type(observation):
 
 def order_destination_last(names, destination):
     """Stable order that visits the task destination after every other receptacle."""
+    dest = destination.lower()
+
     def is_destination(name):
-        return name.rsplit(" ", 1)[0] == destination
+        return require_known_receptacle(name) == dest
 
     return [name for name in names if not is_destination(name)] + [
         name for name in names if is_destination(name)
     ]
 
 
-# ALFWorld opens these classes before their contents are public
-# (alfworld.gen.constants.OPENABLE_CLASS_LIST). Every other receptacle type
-# is inspected from the arrival sentence. Frozen before the cheap-first
-# comparison and not fit to that comparison's outcomes.
+# Closed partition of alfworld.gen.constants.RECEPTACLES. Openable classes are
+# OPENABLE_CLASS_LIST. Every other class is inspected from the arrival sentence.
+# A receptacle type outside this table is an error. The table is not fit to
+# an episode's outcome, and it does not say where a target is.
 NEEDS_OPEN_TYPES = frozenset({
     "box",
     "cabinet",
@@ -52,25 +54,109 @@ NEEDS_OPEN_TYPES = frozenset({
     "microwave",
     "safe",
 })
+ONE_GO_TYPES = frozenset({
+    "armchair",
+    "bathtubbasin",
+    "bed",
+    "bowl",
+    "cart",
+    "coffeetable",
+    "coffeemachine",
+    "countertop",
+    "cup",
+    "desk",
+    "diningtable",
+    "dresser",
+    "garbagecan",
+    "handtowelholder",
+    "laundryhamper",
+    "mug",
+    "ottoman",
+    "paintinghanger",
+    "pan",
+    "plate",
+    "pot",
+    "shelf",
+    "sidetable",
+    "sinkbasin",
+    "sofa",
+    "stoveburner",
+    "toaster",
+    "toilet",
+    "toiletpaperhanger",
+    "towelholder",
+    "tvstand",
+})
+KNOWN_RECEPTACLE_TYPES = ONE_GO_TYPES | NEEDS_OPEN_TYPES
+
+
+def receptacle_type_word(name):
+    return name.rsplit(" ", 1)[0].lower()
+
+
+def require_known_receptacle(name):
+    """Return the type word, or raise if it is outside the frozen table."""
+    word = receptacle_type_word(name)
+    if word not in KNOWN_RECEPTACLE_TYPES:
+        raise ValueError("receptacle type %r is not in the frozen type table" % word)
+    return word
+
+
+def _cost_layer(word, destination):
+    if word == destination:
+        return 2
+    if word in NEEDS_OPEN_TYPES:
+        return 1
+    return 0
 
 
 def order_cheap_first(names, destination, needs_open=NEEDS_OPEN_TYPES):
     """Visit one-go receptacles, then openable ones, then the destination.
 
     Relative order inside each group is unchanged. A destination stays in
-    the last group even when its type is openable.
+    the last group even when its type is openable. ``needs_open`` is accepted
+    for callers that pass the frozen set; types outside the frozen table error.
     """
+    del needs_open
     dest = destination.lower()
 
     def group(name):
-        word = name.rsplit(" ", 1)[0].lower()
-        if word == dest:
-            return 2
-        if word in needs_open:
-            return 1
-        return 0
+        word = require_known_receptacle(name)
+        return _cost_layer(word, dest)
 
     return sorted(names, key=group)
+
+
+def order_target_conditional(names, destination, object_type, type_counts):
+    """B1 cost layers, with training counts breaking ties inside a layer.
+
+    ``type_counts`` maps receptacle type to how many other-room training games
+    held this object type. The true receptacle of the current game is not an
+    argument. Instances of one receptacle type keep their original order.
+    """
+    if not object_type:
+        raise ValueError("object type is required")
+    dest = destination.lower()
+    counts = type_counts or {}
+
+    def key(item):
+        index, name = item
+        word = require_known_receptacle(name)
+        return (_cost_layer(word, dest), -int(counts.get(word, 0)), index)
+
+    return [name for _index, name in sorted(enumerate(names), key=key)]
+
+
+def order_oracle(names, first):
+    """Visit receptacles that hold the target, then everything else.
+
+    ``first`` is privileged and is only for the diagnostic arm. Order inside
+    each block is the original public order.
+    """
+    for name in names:
+        require_known_receptacle(name)
+    leading = [name for name in names if name in set(first or [])]
+    return leading + [name for name in names if name not in set(first or [])]
 
 
 def parse_name_list(text):

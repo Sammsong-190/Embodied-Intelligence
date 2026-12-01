@@ -1,0 +1,473 @@
+{
+  "rule": "After dropping the five development paths, each object type contributes the first sorted trial from its smallest room and, when a second room exists, from its largest room. The destination label is the token in that chosen trial's folder.",
+  "skip_unlisted_take": true,
+  "visit_orders": [
+    "original",
+    "destination_last"
+  ],
+  "budget": 80,
+  "games": [
+    {
+      "object": "AlarmClock",
+      "room": 310,
+      "destination": "Shelf",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Shelf-310/trial_T20190907_151339_403808/game.tw-pddl"
+    },
+    {
+      "object": "AlarmClock",
+      "room": 329,
+      "destination": "DiningTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-DiningTable-329/trial_T20190909_011727_722798/game.tw-pddl"
+    },
+    {
+      "object": "Book",
+      "room": 201,
+      "destination": "Sofa",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Book-None-Sofa-201/trial_T20190908_132524_528227/game.tw-pddl"
+    },
+    {
+      "object": "Book",
+      "room": 329,
+      "destination": "SideTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Book-None-SideTable-329/trial_T20190908_050528_227725/game.tw-pddl"
+    },
+    {
+      "object": "Bowl",
+      "room": 6,
+      "destination": "Fridge",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Bowl-None-Fridge-6/trial_T20190906_230933_751794/game.tw-pddl"
+    },
+    {
+      "object": "Bowl",
+      "room": 201,
+      "destination": "CoffeeTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Bowl-None-CoffeeTable-201/trial_T20190907_171714_885383/game.tw-pddl"
+    },
+    {
+      "object": "Box",
+      "room": 205,
+      "destination": "Sofa",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Box-None-Sofa-205/trial_T20190907_214755_478301/game.tw-pddl"
+    },
+    {
+      "object": "Box",
+      "room": 225,
+      "destination": "ArmChair",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Box-None-ArmChair-225/trial_T20190908_151218_514571/game.tw-pddl"
+    },
+    {
+      "object": "Bread",
+      "room": 15,
+      "destination": "Microwave",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Bread-None-Microwave-15/trial_T20190907_040932_836330/game.tw-pddl"
+    },
+    {
+      "object": "ButterKnife",
+      "room": 8,
+      "destination": "Drawer",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-ButterKnife-None-Drawer-8/trial_T20190907_142645_859732/game.tw-pddl"
+    },
+    {
+      "object": "ButterKnife",
+      "room": 28,
+      "destination": "SideTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-ButterKnife-None-SideTable-28/trial_T20190908_133024_466656/game.tw-pddl"
+    },
+    {
+      "object": "CD",
+      "room": 310,
+      "destination": "Shelf",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CD-None-Shelf-310/trial_T20190908_125951_058277/game.tw-pddl"
+    },
+    {
+      "object": "CD",
+      "room": 330,
+      "destination": "Shelf",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CD-None-Shelf-330/trial_T20190906_201313_428328/game.tw-pddl"
+    },
+    {
+      "object": "Candle",
+      "room": 401,
+      "destination": "Cart",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Candle-None-Cart-401/trial_T20190909_081855_856149/game.tw-pddl"
+    },
+    {
+      "object": "Candle",
+      "room": 430,
+      "destination": "Cart",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Candle-None-Cart-430/trial_T20190909_055319_119903/game.tw-pddl"
+    },
+    {
+      "object": "CellPhone",
+      "room": 302,
+      "destination": "Drawer",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CellPhone-None-Drawer-302/trial_T20190907_235359_470335/game.tw-pddl"
+    },
+    {
+      "object": "CellPhone",
+      "room": 330,
+      "destination": "Dresser",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CellPhone-None-Dresser-330/trial_T20190909_052323_195252/game.tw-pddl"
+    },
+    {
+      "object": "Cloth",
+      "room": 401,
+      "destination": "Cart",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Cloth-None-Cart-401/trial_T20190909_054512_021256/game.tw-pddl"
+    },
+    {
+      "object": "Cloth",
+      "room": 417,
+      "destination": "Toilet",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Cloth-None-Toilet-417/trial_T20190908_163125_420468/game.tw-pddl"
+    },
+    {
+      "object": "CreditCard",
+      "room": 201,
+      "destination": "ArmChair",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CreditCard-None-ArmChair-201/trial_T20190908_124413_314288/game.tw-pddl"
+    },
+    {
+      "object": "CreditCard",
+      "room": 329,
+      "destination": "DiningTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CreditCard-None-DiningTable-329/trial_T20190909_003233_231673/game.tw-pddl"
+    },
+    {
+      "object": "DishSponge",
+      "room": 5,
+      "destination": "Cabinet",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-DishSponge-None-Cabinet-5/trial_T20190906_192821_060129/game.tw-pddl"
+    },
+    {
+      "object": "DishSponge",
+      "room": 430,
+      "destination": "Toilet",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-DishSponge-None-Toilet-430/trial_T20190907_144839_536922/game.tw-pddl"
+    },
+    {
+      "object": "Egg",
+      "room": 4,
+      "destination": "Microwave",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Egg-None-Microwave-4/trial_T20190906_234424_765112/game.tw-pddl"
+    },
+    {
+      "object": "Egg",
+      "room": 7,
+      "destination": "Fridge",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Egg-None-Fridge-7/trial_T20190906_164825_242073/game.tw-pddl"
+    },
+    {
+      "object": "Fork",
+      "room": 12,
+      "destination": "Drawer",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Fork-None-Drawer-12/trial_T20190907_151014_567960/game.tw-pddl"
+    },
+    {
+      "object": "Glassbottle",
+      "room": 16,
+      "destination": "Fridge",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Glassbottle-None-Fridge-16/trial_T20190908_045933_322597/game.tw-pddl"
+    },
+    {
+      "object": "Glassbottle",
+      "room": 23,
+      "destination": "CounterTop",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Glassbottle-None-CounterTop-23/trial_T20190907_122220_401927/game.tw-pddl"
+    },
+    {
+      "object": "HandTowel",
+      "room": 412,
+      "destination": "Cabinet",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-HandTowel-None-Cabinet-412/trial_T20190906_200536_690975/game.tw-pddl"
+    },
+    {
+      "object": "HandTowel",
+      "room": 428,
+      "destination": "Toilet",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-HandTowel-None-Toilet-428/trial_T20190908_064234_237470/game.tw-pddl"
+    },
+    {
+      "object": "Kettle",
+      "room": 1,
+      "destination": "Shelf",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Kettle-None-Shelf-1/trial_T20190907_011711_519188/game.tw-pddl"
+    },
+    {
+      "object": "Kettle",
+      "room": 18,
+      "destination": "Cabinet",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Kettle-None-Cabinet-18/trial_T20190909_013018_393040/game.tw-pddl"
+    },
+    {
+      "object": "KeyChain",
+      "room": 203,
+      "destination": "Ottoman",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-KeyChain-None-Ottoman-203/trial_T20190908_123648_878822/game.tw-pddl"
+    },
+    {
+      "object": "KeyChain",
+      "room": 330,
+      "destination": "SideTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-KeyChain-None-SideTable-330/trial_T20190908_132741_547490/game.tw-pddl"
+    },
+    {
+      "object": "Knife",
+      "room": 3,
+      "destination": "SideTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Knife-None-SideTable-3/trial_T20190906_214318_430974/game.tw-pddl"
+    },
+    {
+      "object": "Laptop",
+      "room": 203,
+      "destination": "Ottoman",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Laptop-None-Ottoman-203/trial_T20190908_110606_176017/game.tw-pddl"
+    },
+    {
+      "object": "Laptop",
+      "room": 306,
+      "destination": "Desk",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Laptop-None-Desk-306/trial_T20190909_074933_198388/game.tw-pddl"
+    },
+    {
+      "object": "Lettuce",
+      "room": 25,
+      "destination": "CounterTop",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Lettuce-None-CounterTop-25/trial_T20190907_000040_764797/game.tw-pddl"
+    },
+    {
+      "object": "Mug",
+      "room": 311,
+      "destination": "Dresser",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Mug-None-Dresser-311/trial_T20190909_152854_416951/game.tw-pddl"
+    },
+    {
+      "object": "Mug",
+      "room": 329,
+      "destination": "SideTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Mug-None-SideTable-329/trial_T20190909_032329_497305/game.tw-pddl"
+    },
+    {
+      "object": "Newspaper",
+      "room": 203,
+      "destination": "Ottoman",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Newspaper-None-Ottoman-203/trial_T20190908_173724_161102/game.tw-pddl"
+    },
+    {
+      "object": "Newspaper",
+      "room": 224,
+      "destination": "Sofa",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Newspaper-None-Sofa-224/trial_T20190909_111201_894666/game.tw-pddl"
+    },
+    {
+      "object": "Pan",
+      "room": 8,
+      "destination": "CounterTop",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pan-None-CounterTop-8/trial_T20190908_105438_904625/game.tw-pddl"
+    },
+    {
+      "object": "Pan",
+      "room": 15,
+      "destination": "DiningTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pan-None-DiningTable-15/trial_T20190908_182429_612085/game.tw-pddl"
+    },
+    {
+      "object": "Pen",
+      "room": 305,
+      "destination": "Drawer",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pen-None-Drawer-305/trial_T20190907_224025_871983/game.tw-pddl"
+    },
+    {
+      "object": "Pen",
+      "room": 330,
+      "destination": "Shelf",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pen-None-Shelf-330/trial_T20190908_145341_930096/game.tw-pddl"
+    },
+    {
+      "object": "Pencil",
+      "room": 302,
+      "destination": "Desk",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pencil-None-Desk-302/trial_T20190908_032739_677771/game.tw-pddl"
+    },
+    {
+      "object": "Pencil",
+      "room": 330,
+      "destination": "Dresser",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pencil-None-Dresser-330/trial_T20190909_071051_120393/game.tw-pddl"
+    },
+    {
+      "object": "PepperShaker",
+      "room": 5,
+      "destination": "Drawer",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-PepperShaker-None-Drawer-5/trial_T20190908_195236_701456/game.tw-pddl"
+    },
+    {
+      "object": "PepperShaker",
+      "room": 27,
+      "destination": "CounterTop",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-PepperShaker-None-CounterTop-27/trial_T20190909_010815_295286/game.tw-pddl"
+    },
+    {
+      "object": "Pillow",
+      "room": 206,
+      "destination": "ArmChair",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pillow-None-ArmChair-206/trial_T20190909_011649_821132/game.tw-pddl"
+    },
+    {
+      "object": "Pillow",
+      "room": 321,
+      "destination": "ArmChair",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pillow-None-ArmChair-321/trial_T20190908_104920_763828/game.tw-pddl"
+    },
+    {
+      "object": "Plate",
+      "room": 218,
+      "destination": "Dresser",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Plate-None-Dresser-218/trial_T20190907_013508_041432/game.tw-pddl"
+    },
+    {
+      "object": "Potato",
+      "room": 30,
+      "destination": "Microwave",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Potato-None-Microwave-30/trial_T20190907_015902_274312/game.tw-pddl"
+    },
+    {
+      "object": "RemoteControl",
+      "room": 206,
+      "destination": "ArmChair",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-RemoteControl-None-ArmChair-206/trial_T20190909_035937_333619/game.tw-pddl"
+    },
+    {
+      "object": "RemoteControl",
+      "room": 311,
+      "destination": "Dresser",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-RemoteControl-None-Dresser-311/trial_T20190907_154740_977701/game.tw-pddl"
+    },
+    {
+      "object": "SaltShaker",
+      "room": 26,
+      "destination": "DiningTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SaltShaker-None-DiningTable-26/trial_T20190907_113736_672101/game.tw-pddl"
+    },
+    {
+      "object": "SoapBar",
+      "room": 401,
+      "destination": "Cart",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SoapBar-None-Cart-401/trial_T20190907_054853_603987/game.tw-pddl"
+    },
+    {
+      "object": "SoapBar",
+      "room": 416,
+      "destination": "GarbageCan",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SoapBar-None-GarbageCan-416/trial_T20190908_020805_738262/game.tw-pddl"
+    },
+    {
+      "object": "SoapBottle",
+      "room": 11,
+      "destination": "GarbageCan",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SoapBottle-None-GarbageCan-11/trial_T20190908_175640_840876/game.tw-pddl"
+    },
+    {
+      "object": "SoapBottle",
+      "room": 430,
+      "destination": "Cart",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SoapBottle-None-Cart-430/trial_T20190909_100630_359013/game.tw-pddl"
+    },
+    {
+      "object": "SprayBottle",
+      "room": 403,
+      "destination": "Cabinet",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SprayBottle-None-Cabinet-403/trial_T20190908_220946_946277/game.tw-pddl"
+    },
+    {
+      "object": "SprayBottle",
+      "room": 428,
+      "destination": "GarbageCan",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SprayBottle-None-GarbageCan-428/trial_T20190909_101535_306889/game.tw-pddl"
+    },
+    {
+      "object": "Statue",
+      "room": 201,
+      "destination": "CoffeeTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Statue-None-CoffeeTable-201/trial_T20190908_124645_879712/game.tw-pddl"
+    },
+    {
+      "object": "Statue",
+      "room": 319,
+      "destination": "Dresser",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Statue-None-Dresser-319/trial_T20190909_122415_877633/game.tw-pddl"
+    },
+    {
+      "object": "TissueBox",
+      "room": 229,
+      "destination": "SideTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-TissueBox-None-SideTable-229/trial_T20190908_114048_231845/game.tw-pddl"
+    },
+    {
+      "object": "TissueBox",
+      "room": 427,
+      "destination": "GarbageCan",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-TissueBox-None-GarbageCan-427/trial_T20190907_173833_468791/game.tw-pddl"
+    },
+    {
+      "object": "ToiletPaper",
+      "room": 401,
+      "destination": "ToiletPaperHanger",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-401/trial_T20190908_215205_687893/game.tw-pddl"
+    },
+    {
+      "object": "ToiletPaper",
+      "room": 430,
+      "destination": "ToiletPaperHanger",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-430/trial_T20190908_102028_194585/game.tw-pddl"
+    },
+    {
+      "object": "Tomato",
+      "room": 5,
+      "destination": "Microwave",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Tomato-None-Microwave-5/trial_T20190908_174001_568929/game.tw-pddl"
+    },
+    {
+      "object": "Tomato",
+      "room": 26,
+      "destination": "DiningTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Tomato-None-DiningTable-26/trial_T20190908_010907_122466/game.tw-pddl"
+    },
+    {
+      "object": "Vase",
+      "room": 204,
+      "destination": "Safe",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Vase-None-Safe-204/trial_T20190907_023343_425395/game.tw-pddl"
+    },
+    {
+      "object": "Vase",
+      "room": 209,
+      "destination": "SideTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Vase-None-SideTable-209/trial_T20190909_053321_571622/game.tw-pddl"
+    },
+    {
+      "object": "Watch",
+      "room": 201,
+      "destination": "CoffeeTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Watch-None-CoffeeTable-201/trial_T20190908_124509_296941/game.tw-pddl"
+    },
+    {
+      "object": "Watch",
+      "room": 326,
+      "destination": "DiningTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Watch-None-DiningTable-326/trial_T20190908_132712_949739/game.tw-pddl"
+    },
+    {
+      "object": "WineBottle",
+      "room": 7,
+      "destination": "Shelf",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-WineBottle-None-Shelf-7/trial_T20190907_200104_945677/game.tw-pddl"
+    },
+    {
+      "object": "WineBottle",
+      "room": 15,
+      "destination": "DiningTable",
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-WineBottle-None-DiningTable-15/trial_T20190906_184006_967003/game.tw-pddl"
+    }
+  ]
+}

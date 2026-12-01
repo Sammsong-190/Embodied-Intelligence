@@ -1,0 +1,554 @@
+{
+  "summary": {
+    "attempted_pairs": 5,
+    "valid_pairs": 5,
+    "error_pairs": 0,
+    "skip_unlisted_take": true,
+    "budget": 80,
+    "original_found": 5,
+    "destination_last_found": 5,
+    "mean_original_steps_to_listing": 15.4,
+    "mean_destination_last_steps_to_listing": 14.4,
+    "listing_steps_original": [
+      13,
+      13,
+      17,
+      17,
+      17
+    ],
+    "listing_steps_destination_last": [
+      12,
+      12,
+      16,
+      16,
+      16
+    ],
+    "timeouts_original": 0,
+    "timeouts_destination_last": 0,
+    "destination_last_slower": 0,
+    "prior_ungated_result": {
+      "mean_original": 25.0,
+      "mean_destination_last": 23.0,
+      "file": "dev_order_baseline.json"
+    },
+    "predicted_from_old_traces": {
+      "original": [
+        13,
+        13,
+        17,
+        17,
+        17
+      ],
+      "destination_last": [
+        12,
+        12,
+        16,
+        16,
+        16
+      ],
+      "means": [
+        15.4,
+        14.4
+      ]
+    },
+    "gated_original_matches_old_trace_without_failed_takes": true,
+    "first_divergences": []
+  },
+  "episodes": [
+    {
+      "index": 0,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072303_146844/game.tw-pddl",
+      "object_type": "alarmclock",
+      "valid": true,
+      "config": {
+        "original": {
+          "visit_order": "original",
+          "skip_unlisted_take": true
+        },
+        "destination_last": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "original_steps_to_listing": 13,
+      "original_found": true,
+      "original_env_actions_to_listing": 13,
+      "original_steps_to_pickup": 14,
+      "original_picked": true,
+      "original_containers": [
+        "bed 1",
+        "desk 1",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "laundryhamper 1",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "original_action_counts": {
+        "go": 10,
+        "open": 3,
+        "take": 1
+      },
+      "original_commands": [
+        "go to bed 1",
+        "go to desk 1",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to laundryhamper 1",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 3 from sidetable 1"
+      ],
+      "destination_last_steps_to_listing": 12,
+      "destination_last_found": true,
+      "destination_last_steps_to_pickup": 13,
+      "destination_last_picked": true,
+      "destination_last_containers": [
+        "bed 1",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "laundryhamper 1",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "destination_last_action_counts": {
+        "go": 9,
+        "open": 3,
+        "take": 1
+      },
+      "destination_last_commands": [
+        "go to bed 1",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to laundryhamper 1",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 3 from sidetable 1"
+      ],
+      "steps_saved": 1,
+      "stopped_original": "pickup",
+      "stopped_destination_last": "pickup"
+    },
+    {
+      "index": 1,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072329_828593/game.tw-pddl",
+      "object_type": "alarmclock",
+      "valid": true,
+      "config": {
+        "original": {
+          "visit_order": "original",
+          "skip_unlisted_take": true
+        },
+        "destination_last": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "original_steps_to_listing": 13,
+      "original_found": true,
+      "original_env_actions_to_listing": 13,
+      "original_steps_to_pickup": 14,
+      "original_picked": true,
+      "original_containers": [
+        "bed 1",
+        "desk 1",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "laundryhamper 1",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "original_action_counts": {
+        "go": 10,
+        "open": 3,
+        "take": 1
+      },
+      "original_commands": [
+        "go to bed 1",
+        "go to desk 1",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to laundryhamper 1",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 2 from sidetable 1"
+      ],
+      "destination_last_steps_to_listing": 12,
+      "destination_last_found": true,
+      "destination_last_steps_to_pickup": 13,
+      "destination_last_picked": true,
+      "destination_last_containers": [
+        "bed 1",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "laundryhamper 1",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "destination_last_action_counts": {
+        "go": 9,
+        "open": 3,
+        "take": 1
+      },
+      "destination_last_commands": [
+        "go to bed 1",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to laundryhamper 1",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 2 from sidetable 1"
+      ],
+      "steps_saved": 1,
+      "stopped_original": "pickup",
+      "stopped_destination_last": "pickup"
+    },
+    {
+      "index": 2,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002100_024659/game.tw-pddl",
+      "object_type": "alarmclock",
+      "valid": true,
+      "config": {
+        "original": {
+          "visit_order": "original",
+          "skip_unlisted_take": true
+        },
+        "destination_last": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "original_steps_to_listing": 17,
+      "original_found": true,
+      "original_env_actions_to_listing": 17,
+      "original_steps_to_pickup": 18,
+      "original_picked": true,
+      "original_containers": [
+        "bed 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "desk 1",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "original_action_counts": {
+        "go": 11,
+        "open": 6,
+        "take": 1
+      },
+      "original_commands": [
+        "go to bed 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to desk 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 1 from sidetable 1"
+      ],
+      "destination_last_steps_to_listing": 16,
+      "destination_last_found": true,
+      "destination_last_steps_to_pickup": 17,
+      "destination_last_picked": true,
+      "destination_last_containers": [
+        "bed 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "destination_last_action_counts": {
+        "go": 10,
+        "open": 6,
+        "take": 1
+      },
+      "destination_last_commands": [
+        "go to bed 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 1 from sidetable 1"
+      ],
+      "steps_saved": 1,
+      "stopped_original": "pickup",
+      "stopped_destination_last": "pickup"
+    },
+    {
+      "index": 3,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002122_419694/game.tw-pddl",
+      "object_type": "alarmclock",
+      "valid": true,
+      "config": {
+        "original": {
+          "visit_order": "original",
+          "skip_unlisted_take": true
+        },
+        "destination_last": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "original_steps_to_listing": 17,
+      "original_found": true,
+      "original_env_actions_to_listing": 17,
+      "original_steps_to_pickup": 18,
+      "original_picked": true,
+      "original_containers": [
+        "bed 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "desk 1",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "original_action_counts": {
+        "go": 11,
+        "open": 6,
+        "take": 1
+      },
+      "original_commands": [
+        "go to bed 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to desk 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 1 from sidetable 1"
+      ],
+      "destination_last_steps_to_listing": 16,
+      "destination_last_found": true,
+      "destination_last_steps_to_pickup": 17,
+      "destination_last_picked": true,
+      "destination_last_containers": [
+        "bed 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "destination_last_action_counts": {
+        "go": 10,
+        "open": 6,
+        "take": 1
+      },
+      "destination_last_commands": [
+        "go to bed 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 1 from sidetable 1"
+      ],
+      "steps_saved": 1,
+      "stopped_original": "pickup",
+      "stopped_destination_last": "pickup"
+    },
+    {
+      "index": 4,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190909_115859_563203/game.tw-pddl",
+      "object_type": "alarmclock",
+      "valid": true,
+      "config": {
+        "original": {
+          "visit_order": "original",
+          "skip_unlisted_take": true
+        },
+        "destination_last": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "original_steps_to_listing": 17,
+      "original_found": true,
+      "original_env_actions_to_listing": 17,
+      "original_steps_to_pickup": 18,
+      "original_picked": true,
+      "original_containers": [
+        "bed 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "desk 1",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "original_action_counts": {
+        "go": 11,
+        "open": 6,
+        "take": 1
+      },
+      "original_commands": [
+        "go to bed 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to desk 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 1 from sidetable 1"
+      ],
+      "destination_last_steps_to_listing": 16,
+      "destination_last_found": true,
+      "destination_last_steps_to_pickup": 17,
+      "destination_last_picked": true,
+      "destination_last_containers": [
+        "bed 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "destination_last_action_counts": {
+        "go": 10,
+        "open": 6,
+        "take": 1
+      },
+      "destination_last_commands": [
+        "go to bed 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take alarmclock 1 from sidetable 1"
+      ],
+      "steps_saved": 1,
+      "stopped_original": "pickup",
+      "stopped_destination_last": "pickup"
+    }
+  ]
+}

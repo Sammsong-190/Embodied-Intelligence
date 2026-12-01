@@ -15,11 +15,29 @@ ARRIVE_RE = re.compile(r"^You arrive at ([A-Za-z]+ \d+)\.")
 OPEN_RE = re.compile(r"^You open the ([A-Za-z]+ \d+)\.")
 
 
-def goal_type(observation):
+def task_parts(observation):
     match = TASK_RE.search(observation)
     if not match:
         raise ValueError("task sentence not in the public observation")
-    return match.group(1)
+    return match.group(1), match.group(2)
+
+
+def goal_type(observation):
+    return task_parts(observation)[0]
+
+
+def destination_type(observation):
+    return task_parts(observation)[1]
+
+
+def order_destination_last(names, destination):
+    """Stable order that visits the task destination after every other receptacle."""
+    def is_destination(name):
+        return name.rsplit(" ", 1)[0] == destination
+
+    return [name for name in names if not is_destination(name)] + [
+        name for name in names if is_destination(name)
+    ]
 
 
 def parse_name_list(text):
@@ -101,15 +119,24 @@ def already_satisfied(public_history, object_type):
     return picked
 
 
+TAKE_RE = re.compile(r"^take (\S+ \d+) from ([A-Za-z]+ \d+)$")
+
+
 def tracker_predicts_success(public_history, request):
-    """True only when the requested instance is in the latest public sentence."""
+    """True only when this take matches the latest public sentence.
+
+    The instance must be in that sentence's contents, and the source
+    receptacle in the command must be the receptacle that sentence names.
+    `book 1` does not match a listing of `book 10`.
+    """
     latest = public_history[-1]
-    listed = set(contents_of(latest))
-    parts = request.split(" ")
-    # "take {type} {id} from {receptacle...}"
-    if len(parts) < 4 or parts[0] != "take" or parts[3] != "from":
+    match = TAKE_RE.match(request)
+    if not match:
         return False
-    return f"{parts[1]} {parts[2]}" in listed
+    instance, source = match.group(1), match.group(2)
+    if arrived_receptacle(latest) != source:
+        return False
+    return instance in contents_of(latest)
 
 
 def label_success(execution_feedback):

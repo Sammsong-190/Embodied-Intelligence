@@ -462,6 +462,9 @@ def match_pools(boundary, random_pool, cap: int, seed: int):
     random_fail, random_ok = parts(random_pool)
     n_fail = min(len(boundary_fail), len(random_fail))
     n_ok = min(len(boundary_ok), len(random_ok))
+    # Recorded protocol: fill the cap with failures first. Once failures
+    # cover the cap, successes that are still in the pool stay out of the
+    # matched set. The saved metrics used this rule; do not retune it here.
     if n_fail + n_ok > cap:
         n_fail_used = min(n_fail, cap)
         n_ok_used = min(n_ok, cap - n_fail_used)

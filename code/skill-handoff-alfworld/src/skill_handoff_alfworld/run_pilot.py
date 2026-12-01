@@ -18,8 +18,10 @@ from skill_handoff_alfworld.protocol import (
     already_satisfied,
     arrived_receptacle,
     choose_take,
+    destination_type,
     goal_type,
     label_success,
+    order_destination_last,
     receptacles_of,
     tracker_predicts_success,
 )
@@ -52,7 +54,7 @@ def list_games(split):
     return games, skipped
 
 
-def make_env(game, name):
+def make_env(game, name, max_episode_steps=80):
     request_infos = textworld.EnvInfos(
         feedback=True,
         admissible_commands=True,
@@ -62,7 +64,7 @@ def make_env(game, name):
     env_id = textworld.gym.register_games(
         [game],
         request_infos,
-        max_episode_steps=80,
+        max_episode_steps=max_episode_steps,
         name=name,
         wrappers=[AlfredDemangler(shuffle=False)],
     )
@@ -73,34 +75,56 @@ def take_feedback_known(text):
     return text in EXPECTED_TAKE_EXACT or text.startswith(EXPECTED_TAKE_PREFIXES)
 
 
-def run_episode(game, name):
-    env = make_env(game, name)
+def run_episode(game, name, env=None, skip_unlisted_take=False, visit_order="original",
+                max_episode_steps=80):
+    if env is None:
+        env = make_env(game, name, max_episode_steps=max_episode_steps)
     observation, infos = env.reset()
     public = [observation]
-    steps = [{"action": None, "observation": observation}]
+    steps = [{"action": None, "observation": observation, "done": False}]
     requests = []
     unexpected = []
     object_type = goal_type(observation)
+    names = receptacles_of(observation)
+    if visit_order == "destination_last":
+        names = order_destination_last(names, destination_type(observation))
+    elif visit_order != "original":
+        raise ValueError(f"unknown visit order: {visit_order}")
     done = False
-    for receptacle in receptacles_of(observation):
+    score = 0
+
+    def execute(command):
+        nonlocal observation, score, done, infos
+        if done:
+            raise RuntimeError(f"refusing to step after termination: {command}")
+        observation, score, done, infos = env.step(command)
+        public.append(observation)
+        steps.append({
+            "action": command,
+            "observation": observation,
+            "done": bool(done),
+        })
+        return observation
+
+    for receptacle in names:
         if done:
             break
-        observation, _score, done, infos = env.step(f"go to {receptacle}")
-        public.append(observation)
-        steps.append({"action": f"go to {receptacle}", "observation": observation})
+        observation = execute(f"go to {receptacle}")
+        if done:
+            break
         if observation == "Nothing happens.":
-            observation, _score, done, infos = env.step(f"open {receptacle}")
-            public.append(observation)
-            steps.append({"action": f"open {receptacle}", "observation": observation})
+            observation = execute(f"open {receptacle}")
+            if done:
+                break
             if observation == "Nothing happens.":
                 continue
             if not observation.startswith("You open the "):
                 unexpected.append(observation)
                 break
         elif f"The {receptacle} is closed." in observation:
-            observation, _score, done, infos = env.step(f"open {receptacle}")
-            public.append(observation)
-            steps.append({"action": f"open {receptacle}", "observation": observation})
+            observation = execute(f"open {receptacle}")
+            if done:
+                break
             if not observation.startswith("You open the "):
                 unexpected.append(observation)
                 break
@@ -118,9 +142,21 @@ def run_episode(game, name):
             })
             break
         command, condition = choose_take(observation, object_type, receptacle)
+        if skip_unlisted_take and condition == "no_listed_instance_request_type_1":
+            requests.append({
+                "receptacle": receptacle,
+                "already_satisfied": False,
+                "issued": False,
+                "skipped_unlisted": True,
+                "condition": condition,
+                "request": command,
+            })
+            continue
         predicts = tracker_predicts_success(public, command)
         admissible = list(infos.get("admissible_commands") or [])
-        observation, _score, done, infos = env.step(command)
+        if done:
+            break
+        observation = execute(command)
         if not take_feedback_known(observation):
             unexpected.append(observation)
         success = label_success(observation)
@@ -130,7 +166,7 @@ def run_episode(game, name):
             "issued": True,
             "condition": condition,
             "request": command,
-            "public_history_before_request": list(public),
+            "public_history_before_request": list(public[:-1]),
             "tracker_predicts_success": predicts,
             "execution_feedback": observation,
             "label_success": success,
@@ -138,24 +174,45 @@ def run_episode(game, name):
                 "command_in_admissible_before_step": command in admissible,
             },
         })
-        public.append(observation)
-        steps.append({"action": command, "observation": observation})
-        if success:
+        if success or done:
             break
+    env_actions = sum(1 for step in steps if step["action"])
+    picked = any(item.get("issued") and item.get("label_success") for item in requests)
+    if picked:
+        stopped = "pickup"
+    elif done and env_actions >= max_episode_steps:
+        stopped = "step_limit"
+    elif unexpected:
+        stopped = "unexpected"
+    else:
+        stopped = "visited_all"
     return {
         "game": game,
         "object_type": object_type,
+        "visit_order": visit_order,
+        "skip_unlisted_take": bool(skip_unlisted_take),
         "done": bool(done),
         "won": bool(infos.get("won")),
+        "score": score,
+        "env_actions": env_actions,
+        "stopped": stopped,
         "steps": steps,
         "requests": requests,
         "unexpected_feedback": unexpected,
+        "error": None,
     }
 
 
 def summarize(episodes):
+    """Request metrics cover finished episodes only.
+
+    An episode with ``error`` set is counted in ``episodes_with_error`` and
+    left out of the request, success, and tracker tallies. A crash therefore
+    cannot appear as a clean episode with zero requests and zero tracker errors.
+    """
+    finished = [episode for episode in episodes if not episode.get("error")]
     issued = []
-    for episode in episodes:
+    for episode in finished:
         for request in episode["requests"]:
             if request.get("issued"):
                 issued.append(request)
@@ -170,14 +227,16 @@ def summarize(episodes):
         if (not item["tracker_predicts_success"]) and item["label_success"]
     )
     satisfied = sum(
-        1 for episode in episodes for item in episode["requests"]
+        1 for episode in finished for item in episode["requests"]
         if item.get("already_satisfied")
     )
     conditions = {}
     for item in issued:
         conditions[item["condition"]] = conditions.get(item["condition"], 0) + 1
     return {
-        "episodes": len(episodes),
+        "episodes_attempted": len(episodes),
+        "episodes": len(finished),
+        "episodes_with_error": len(episodes) - len(finished),
         "issued_requests": len(issued),
         "successes": success,
         "failures": failure,
@@ -185,7 +244,7 @@ def summarize(episodes):
         "tracker_false_reject": false_reject,
         "already_satisfied": satisfied,
         "issue_conditions": conditions,
-        "unexpected_feedback": sum(len(ep["unexpected_feedback"]) for ep in episodes),
+        "unexpected_feedback": sum(len(ep.get("unexpected_feedback") or []) for ep in finished),
     }
 
 
@@ -218,7 +277,6 @@ def main():
             print(f"EVAL {split} {index}", flush=True)
             try:
                 episode = run_episode(game, f"{split}-{index}")
-                episode["error"] = None
             except Exception:
                 episode = {
                     "game": game,
@@ -226,6 +284,7 @@ def main():
                     "steps": [],
                     "unexpected_feedback": [],
                     "error": traceback.format_exc(),
+                    "excluded_from_metrics": True,
                 }
             episode["split"] = split
             episode["index"] = index
@@ -240,6 +299,8 @@ def main():
     with open(os.path.join(OUT, "eval_episodes.json"), "w") as handle:
         json.dump(payload, handle)
     print("EVAL", json.dumps({"by_split": by_split, "overall": overall}), flush=True)
+    if overall["episodes_with_error"]:
+        raise SystemExit(3)
 
 
 if __name__ == "__main__":

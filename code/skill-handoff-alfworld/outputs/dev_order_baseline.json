@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "episodes": 5,
+    "original_found": 5,
+    "destination_last_found": 5,
+    "mean_original": 25.0,
+    "mean_destination_last": 23.0,
+    "total_steps_saved": 10
+  },
+  "episodes": [
+    {
+      "index": 0,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072303_146844/game.tw-pddl",
+      "object_type": "alarmclock",
+      "original_steps_to_listing": 22,
+      "original_found": true,
+      "destination_last_steps_to_listing": 20,
+      "destination_last_found": true,
+      "steps_saved": 2,
+      "run_error": null
+    },
+    {
+      "index": 1,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072329_828593/game.tw-pddl",
+      "object_type": "alarmclock",
+      "original_steps_to_listing": 22,
+      "original_found": true,
+      "destination_last_steps_to_listing": 20,
+      "destination_last_found": true,
+      "steps_saved": 2,
+      "run_error": null
+    },
+    {
+      "index": 2,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002100_024659/game.tw-pddl",
+      "object_type": "alarmclock",
+      "original_steps_to_listing": 27,
+      "original_found": true,
+      "destination_last_steps_to_listing": 25,
+      "destination_last_found": true,
+      "steps_saved": 2,
+      "run_error": null
+    },
+    {
+      "index": 3,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002122_419694/game.tw-pddl",
+      "object_type": "alarmclock",
+      "original_steps_to_listing": 27,
+      "original_found": true,
+      "destination_last_steps_to_listing": 25,
+      "destination_last_found": true,
+      "steps_saved": 2,
+      "run_error": null
+    },
+    {
+      "index": 4,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190909_115859_563203/game.tw-pddl",
+      "object_type": "alarmclock",
+      "original_steps_to_listing": 27,
+      "original_found": true,
+      "destination_last_steps_to_listing": 25,
+      "destination_last_found": true,
+      "steps_saved": 2,
+      "run_error": null
+    }
+  ]
+}

@@ -1,0 +1,5830 @@
+{
+  "summary": {
+    "attempted_pairs": 75,
+    "valid_pairs": 75,
+    "error_pairs": 0,
+    "skip_unlisted_take": true,
+    "budget": 80,
+    "objects": 41,
+    "rooms": 47,
+    "control_found": 75,
+    "cheap_first_found": 75,
+    "total_steps_control": 1007,
+    "total_steps_cheap_first": 438,
+    "total_steps_saved": 569,
+    "mean_steps_control": 13.426666666666666,
+    "mean_steps_cheap_first": 5.84,
+    "median_steps_saved": 0,
+    "total_nondestination_containers_control": 659,
+    "total_nondestination_containers_cheap_first": 391,
+    "mean_nondestination_containers_control": 8.786666666666667,
+    "mean_nondestination_containers_cheap_first": 5.213333333333333,
+    "steps_faster": 32,
+    "steps_tied": 34,
+    "steps_slower": 9,
+    "containers_fewer": 32,
+    "containers_tied": 32,
+    "containers_more": 11,
+    "timeouts_control": 0,
+    "timeouts_cheap_first": 0,
+    "search_exhausted_control": 0,
+    "search_exhausted_cheap_first": 0,
+    "slower_games": [
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Bowl-None-Fridge-6/trial_T20190906_231022_136645/game.tw-pddl",
+        "object": "Bowl",
+        "room": 6,
+        "control_steps": 2,
+        "cheap_first_steps": 14,
+        "steps_saved": -12
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CD-None-Shelf-310/trial_T20190908_130024_429688/game.tw-pddl",
+        "object": "CD",
+        "room": 310,
+        "control_steps": 9,
+        "cheap_first_steps": 12,
+        "steps_saved": -3
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Cloth-None-Toilet-417/trial_T20190908_163225_559074/game.tw-pddl",
+        "object": "Cloth",
+        "room": 417,
+        "control_steps": 8,
+        "cheap_first_steps": 15,
+        "steps_saved": -7
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CreditCard-None-DiningTable-329/trial_T20190909_013555_714877/game.tw-pddl",
+        "object": "CreditCard",
+        "room": 329,
+        "control_steps": 2,
+        "cheap_first_steps": 4,
+        "steps_saved": -2
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SaltShaker-None-DiningTable-26/trial_T20190907_113755_093001/game.tw-pddl",
+        "object": "SaltShaker",
+        "room": 26,
+        "control_steps": 11,
+        "cheap_first_steps": 23,
+        "steps_saved": -12
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SprayBottle-None-GarbageCan-428/trial_T20190909_101548_443245/game.tw-pddl",
+        "object": "SprayBottle",
+        "room": 428,
+        "control_steps": 6,
+        "cheap_first_steps": 13,
+        "steps_saved": -7
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Tomato-None-Microwave-5/trial_T20190918_171755_707602/game.tw-pddl",
+        "object": "Tomato",
+        "room": 5,
+        "control_steps": 52,
+        "cheap_first_steps": 62,
+        "steps_saved": -10
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Watch-None-CoffeeTable-201/trial_T20190908_124638_700872/game.tw-pddl",
+        "object": "Watch",
+        "room": 201,
+        "control_steps": 8,
+        "cheap_first_steps": 13,
+        "steps_saved": -5
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-WineBottle-None-Shelf-7/trial_T20190908_114629_589874/game.tw-pddl",
+        "object": "WineBottle",
+        "room": 7,
+        "control_steps": 2,
+        "cheap_first_steps": 13,
+        "steps_saved": -11
+      }
+    ],
+    "timeout_games": []
+  },
+  "episodes": [
+    {
+      "index": 0,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Shelf-310/trial_T20190907_151357_096210/game.tw-pddl",
+      "object": "AlarmClock",
+      "room": 310,
+      "destination": "Shelf",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 10,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to desk 1",
+        "take alarmclock 3 from desk 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "desk 1"
+      ],
+      "control_nondestination_container_count": 6,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "go to desk 1",
+        "take alarmclock 3 from desk 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1",
+        "desk 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 8,
+      "containers_saved": 4
+    },
+    {
+      "index": 1,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-DiningTable-329/trial_T20190909_011821_404731/game.tw-pddl",
+      "object": "AlarmClock",
+      "room": 329,
+      "destination": "DiningTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 9,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "go to drawer 4",
+        "go to drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to sidetable 2",
+        "take alarmclock 1 from sidetable 2"
+      ],
+      "control_nondestination_containers": [
+        "bed 1",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "sidetable 2"
+      ],
+      "control_nondestination_container_count": 7,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "go to garbagecan 1",
+        "go to sidetable 2",
+        "take alarmclock 1 from sidetable 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1",
+        "garbagecan 1",
+        "sidetable 2"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 6,
+      "containers_saved": 4
+    },
+    {
+      "index": 2,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Book-None-Sofa-201/trial_T20190908_132554_397223/game.tw-pddl",
+      "object": "Book",
+      "room": 201,
+      "destination": "Sofa",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 4,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "go to diningtable 2",
+        "take book 1 from diningtable 2"
+      ],
+      "control_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "coffeetable 1",
+        "diningtable 2"
+      ],
+      "control_nondestination_container_count": 4,
+      "cheap_first_steps_to_listing": 4,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "go to diningtable 2",
+        "take book 1 from diningtable 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "coffeetable 1",
+        "diningtable 2"
+      ],
+      "cheap_first_nondestination_container_count": 4,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 3,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Book-None-SideTable-329/trial_T20190908_050554_865588/game.tw-pddl",
+      "object": "Book",
+      "room": 329,
+      "destination": "SideTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 1,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "take book 1 from bed 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 1"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 1,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "take book 1 from bed 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1"
+      ],
+      "cheap_first_nondestination_container_count": 1,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 4,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Bowl-None-Fridge-6/trial_T20190906_231022_136645/game.tw-pddl",
+      "object": "Bowl",
+      "room": 6,
+      "destination": "Fridge",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 15",
+        "open cabinet 15",
+        "take bowl 3 from cabinet 15"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 15"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 14,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 4",
+        "go to countertop 3",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to sinkbasin 1",
+        "go to stoveburner 4",
+        "go to stoveburner 3",
+        "go to stoveburner 2",
+        "go to stoveburner 1",
+        "go to toaster 1",
+        "go to cabinet 15",
+        "open cabinet 15",
+        "take bowl 3 from cabinet 15"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 4",
+        "countertop 3",
+        "countertop 2",
+        "countertop 1",
+        "garbagecan 1",
+        "sinkbasin 1",
+        "stoveburner 4",
+        "stoveburner 3",
+        "stoveburner 2",
+        "stoveburner 1",
+        "toaster 1",
+        "cabinet 15"
+      ],
+      "cheap_first_nondestination_container_count": 13,
+      "steps_saved": -12,
+      "containers_saved": -12
+    },
+    {
+      "index": 5,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Bowl-None-CoffeeTable-201/trial_T20190907_171756_784651/game.tw-pddl",
+      "object": "Bowl",
+      "room": 201,
+      "destination": "CoffeeTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 11,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to diningtable 2",
+        "go to diningtable 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to sidetable 2",
+        "go to sidetable 1",
+        "take bowl 1 from sidetable 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "diningtable 2",
+        "diningtable 1",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "sidetable 2",
+        "sidetable 1"
+      ],
+      "control_nondestination_container_count": 9,
+      "cheap_first_steps_to_listing": 7,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to diningtable 2",
+        "go to diningtable 1",
+        "go to garbagecan 1",
+        "go to sidetable 2",
+        "go to sidetable 1",
+        "take bowl 1 from sidetable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "diningtable 2",
+        "diningtable 1",
+        "garbagecan 1",
+        "sidetable 2",
+        "sidetable 1"
+      ],
+      "cheap_first_nondestination_container_count": 7,
+      "steps_saved": 4,
+      "containers_saved": 2
+    },
+    {
+      "index": 6,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Box-None-Sofa-205/trial_T20190907_214830_497445/game.tw-pddl",
+      "object": "Box",
+      "room": 205,
+      "destination": "Sofa",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 3,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to diningtable 1",
+        "take box 1 from diningtable 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "diningtable 1"
+      ],
+      "control_nondestination_container_count": 3,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to diningtable 1",
+        "take box 1 from diningtable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "diningtable 1"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 7,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Box-None-ArmChair-225/trial_T20190908_182813_945109/game.tw-pddl",
+      "object": "Box",
+      "room": 225,
+      "destination": "ArmChair",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 13,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to coffeetable 1",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "go to sofa 2",
+        "go to sofa 1",
+        "take box 1 from sofa 1"
+      ],
+      "control_nondestination_containers": [
+        "coffeetable 1",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 1",
+        "sofa 2",
+        "sofa 1"
+      ],
+      "control_nondestination_container_count": 12,
+      "cheap_first_steps_to_listing": 11,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeetable 1",
+        "go to garbagecan 1",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "go to sofa 2",
+        "go to sofa 1",
+        "take box 1 from sofa 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeetable 1",
+        "garbagecan 1",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 1",
+        "sofa 2",
+        "sofa 1"
+      ],
+      "cheap_first_nondestination_container_count": 11,
+      "steps_saved": 2,
+      "containers_saved": 1
+    },
+    {
+      "index": 8,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Bread-None-Microwave-15/trial_T20190907_040949_061246/game.tw-pddl",
+      "object": "Bread",
+      "room": 15,
+      "destination": "Microwave",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 21,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "take bread 1 from countertop 2"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 2"
+      ],
+      "control_nondestination_container_count": 13,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "take bread 1 from countertop 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 19,
+      "containers_saved": 11
+    },
+    {
+      "index": 9,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-ButterKnife-None-Drawer-8/trial_T20190918_144242_057762/game.tw-pddl",
+      "object": "ButterKnife",
+      "room": 8,
+      "destination": "Drawer",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 40,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 18",
+        "open cabinet 18",
+        "go to cabinet 17",
+        "open cabinet 17",
+        "go to cabinet 16",
+        "open cabinet 16",
+        "go to cabinet 15",
+        "open cabinet 15",
+        "go to cabinet 14",
+        "open cabinet 14",
+        "go to cabinet 13",
+        "open cabinet 13",
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 4",
+        "go to countertop 3",
+        "go to countertop 2",
+        "take butterknife 1 from countertop 2"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 18",
+        "cabinet 17",
+        "cabinet 16",
+        "cabinet 15",
+        "cabinet 14",
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 4",
+        "countertop 3",
+        "countertop 2"
+      ],
+      "control_nondestination_container_count": 22,
+      "cheap_first_steps_to_listing": 4,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 4",
+        "go to countertop 3",
+        "go to countertop 2",
+        "take butterknife 1 from countertop 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 4",
+        "countertop 3",
+        "countertop 2"
+      ],
+      "cheap_first_nondestination_container_count": 4,
+      "steps_saved": 36,
+      "containers_saved": 18
+    },
+    {
+      "index": 10,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-ButterKnife-None-SideTable-28/trial_T20190908_133040_811710/game.tw-pddl",
+      "object": "ButterKnife",
+      "room": 28,
+      "destination": "SideTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 24,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "go to cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to diningtable 2",
+        "take butterknife 2 from diningtable 2"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1",
+        "diningtable 2"
+      ],
+      "control_nondestination_container_count": 15,
+      "cheap_first_steps_to_listing": 4,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to diningtable 2",
+        "take butterknife 2 from diningtable 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1",
+        "diningtable 2"
+      ],
+      "cheap_first_nondestination_container_count": 4,
+      "steps_saved": 20,
+      "containers_saved": 11
+    },
+    {
+      "index": 11,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CD-None-Shelf-310/trial_T20190908_130024_429688/game.tw-pddl",
+      "object": "CD",
+      "room": 310,
+      "destination": "Shelf",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 9,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "take cd 1 from cabinet 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1"
+      ],
+      "control_nondestination_container_count": 5,
+      "cheap_first_steps_to_listing": 12,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "go to desk 1",
+        "go to garbagecan 1",
+        "go to sidetable 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "take cd 1 from cabinet 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1",
+        "desk 1",
+        "garbagecan 1",
+        "sidetable 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1"
+      ],
+      "cheap_first_nondestination_container_count": 8,
+      "steps_saved": -3,
+      "containers_saved": -3
+    },
+    {
+      "index": 12,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CD-None-Shelf-330/trial_T20190906_201328_424086/game.tw-pddl",
+      "object": "CD",
+      "room": 330,
+      "destination": "Shelf",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 33,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to bed 1",
+        "go to drawer 16",
+        "open drawer 16",
+        "go to drawer 15",
+        "open drawer 15",
+        "go to drawer 14",
+        "open drawer 14",
+        "go to drawer 13",
+        "open drawer 13",
+        "go to drawer 12",
+        "open drawer 12",
+        "go to drawer 11",
+        "open drawer 11",
+        "go to drawer 10",
+        "open drawer 10",
+        "go to drawer 9",
+        "open drawer 9",
+        "go to drawer 8",
+        "open drawer 8",
+        "go to drawer 7",
+        "open drawer 7",
+        "go to drawer 6",
+        "go to drawer 5",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to dresser 2",
+        "take cd 2 from dresser 2"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "bed 1",
+        "drawer 16",
+        "drawer 15",
+        "drawer 14",
+        "drawer 13",
+        "drawer 12",
+        "drawer 11",
+        "drawer 10",
+        "drawer 9",
+        "drawer 8",
+        "drawer 7",
+        "drawer 6",
+        "drawer 5",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "dresser 2"
+      ],
+      "control_nondestination_container_count": 19,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to bed 1",
+        "go to dresser 2",
+        "take cd 2 from dresser 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "bed 1",
+        "dresser 2"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 30,
+      "containers_saved": 16
+    },
+    {
+      "index": 13,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Candle-None-Cart-401/trial_T20190909_081920_801026/game.tw-pddl",
+      "object": "Candle",
+      "room": 401,
+      "destination": "Cart",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 10,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "go to garbagecan 1",
+        "go to handtowelholder 2",
+        "go to handtowelholder 1",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sinkbasin 1",
+        "go to toilet 1",
+        "take candle 1 from toilet 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1",
+        "garbagecan 1",
+        "handtowelholder 2",
+        "handtowelholder 1",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sinkbasin 1",
+        "toilet 1"
+      ],
+      "control_nondestination_container_count": 10,
+      "cheap_first_steps_to_listing": 10,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "go to garbagecan 1",
+        "go to handtowelholder 2",
+        "go to handtowelholder 1",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sinkbasin 1",
+        "go to toilet 1",
+        "take candle 1 from toilet 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1",
+        "garbagecan 1",
+        "handtowelholder 2",
+        "handtowelholder 1",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sinkbasin 1",
+        "toilet 1"
+      ],
+      "cheap_first_nondestination_container_count": 10,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 14,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Candle-None-Cart-430/trial_T20190909_055342_835891/game.tw-pddl",
+      "object": "Candle",
+      "room": 430,
+      "destination": "Cart",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "go to countertop 1",
+        "take candle 1 from countertop 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1",
+        "countertop 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "go to countertop 1",
+        "take candle 1 from countertop 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1",
+        "countertop 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 15,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CellPhone-None-Drawer-302/trial_T20190907_235412_132976/game.tw-pddl",
+      "object": "CellPhone",
+      "room": 302,
+      "destination": "Drawer",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 1,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "take cellphone 1 from bed 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 1"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 1,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "take cellphone 1 from bed 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1"
+      ],
+      "cheap_first_nondestination_container_count": 1,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 16,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CellPhone-None-Dresser-330/trial_T20190909_064340_559511/game.tw-pddl",
+      "object": "CellPhone",
+      "room": 330,
+      "destination": "Dresser",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to bed 1",
+        "take cellphone 1 from bed 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "bed 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to bed 1",
+        "take cellphone 1 from bed 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "bed 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 17,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Cloth-None-Cart-401/trial_T20190909_054522_876529/game.tw-pddl",
+      "object": "Cloth",
+      "room": 401,
+      "destination": "Cart",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 1,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "take cloth 3 from bathtubbasin 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 1,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "take cloth 3 from bathtubbasin 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1"
+      ],
+      "cheap_first_nondestination_container_count": 1,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 18,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Cloth-None-Toilet-417/trial_T20190908_163225_559074/game.tw-pddl",
+      "object": "Cloth",
+      "room": 417,
+      "destination": "Toilet",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 8,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "take cloth 1 from cabinet 1"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1"
+      ],
+      "control_nondestination_container_count": 4,
+      "cheap_first_steps_to_listing": 15,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to handtowelholder 1",
+        "go to sinkbasin 2",
+        "go to sinkbasin 1",
+        "go to toiletpaperhanger 1",
+        "go to towelholder 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "take cloth 1 from cabinet 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "countertop 1",
+        "garbagecan 1",
+        "handtowelholder 1",
+        "sinkbasin 2",
+        "sinkbasin 1",
+        "toiletpaperhanger 1",
+        "towelholder 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1"
+      ],
+      "cheap_first_nondestination_container_count": 11,
+      "steps_saved": -7,
+      "containers_saved": -7
+    },
+    {
+      "index": 19,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CreditCard-None-ArmChair-201/trial_T20190908_124445_444943/game.tw-pddl",
+      "object": "CreditCard",
+      "room": 201,
+      "destination": "ArmChair",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 7,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to coffeetable 1",
+        "go to diningtable 2",
+        "go to diningtable 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "take creditcard 2 from drawer 1"
+      ],
+      "control_nondestination_containers": [
+        "coffeetable 1",
+        "diningtable 2",
+        "diningtable 1",
+        "drawer 2",
+        "drawer 1"
+      ],
+      "control_nondestination_container_count": 5,
+      "cheap_first_steps_to_listing": 7,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeetable 1",
+        "go to diningtable 2",
+        "go to diningtable 1",
+        "go to garbagecan 1",
+        "go to sidetable 2",
+        "go to sidetable 1",
+        "go to sofa 1",
+        "take creditcard 3 from sofa 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeetable 1",
+        "diningtable 2",
+        "diningtable 1",
+        "garbagecan 1",
+        "sidetable 2",
+        "sidetable 1",
+        "sofa 1"
+      ],
+      "cheap_first_nondestination_container_count": 7,
+      "steps_saved": 0,
+      "containers_saved": -2
+    },
+    {
+      "index": 20,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-CreditCard-None-DiningTable-329/trial_T20190909_013555_714877/game.tw-pddl",
+      "object": "CreditCard",
+      "room": 329,
+      "destination": "DiningTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "go to drawer 4",
+        "take creditcard 4 from drawer 4"
+      ],
+      "control_nondestination_containers": [
+        "bed 1",
+        "drawer 4"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 4,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "go to garbagecan 1",
+        "go to sidetable 2",
+        "go to sidetable 1",
+        "take creditcard 3 from sidetable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1",
+        "garbagecan 1",
+        "sidetable 2",
+        "sidetable 1"
+      ],
+      "cheap_first_nondestination_container_count": 4,
+      "steps_saved": -2,
+      "containers_saved": -2
+    },
+    {
+      "index": 21,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-DishSponge-None-Cabinet-5/trial_T20190906_192854_230657/game.tw-pddl",
+      "object": "DishSponge",
+      "room": 5,
+      "destination": "Cabinet",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "take dishsponge 4 from countertop 3"
+      ],
+      "control_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 3"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "take dishsponge 4 from countertop 3"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 3"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 22,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-DishSponge-None-Toilet-430/trial_T20190907_144850_467372/game.tw-pddl",
+      "object": "DishSponge",
+      "room": 430,
+      "destination": "Toilet",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "go to cart 1",
+        "take dishsponge 4 from cart 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1",
+        "cart 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "go to cart 1",
+        "take dishsponge 4 from cart 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1",
+        "cart 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 23,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Egg-None-Microwave-4/trial_T20190906_234455_731960/game.tw-pddl",
+      "object": "Egg",
+      "room": 4,
+      "destination": "Microwave",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 6,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "take egg 1 from countertop 3"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 3"
+      ],
+      "control_nondestination_container_count": 4,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "take egg 1 from countertop 3"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 3"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 4,
+      "containers_saved": 2
+    },
+    {
+      "index": 24,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Egg-None-Fridge-7/trial_T20190919_044140_870607/game.tw-pddl",
+      "object": "Egg",
+      "room": 7,
+      "destination": "Fridge",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 28,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 13",
+        "open cabinet 13",
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "take egg 1 from countertop 2"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 2"
+      ],
+      "control_nondestination_container_count": 15,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "take egg 1 from countertop 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 26,
+      "containers_saved": 13
+    },
+    {
+      "index": 25,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Fork-None-Drawer-12/trial_T20190907_151034_037531/game.tw-pddl",
+      "object": "Fork",
+      "room": 12,
+      "destination": "Drawer",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 36,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 19",
+        "open cabinet 19",
+        "go to cabinet 18",
+        "open cabinet 18",
+        "go to cabinet 17",
+        "go to cabinet 16",
+        "go to cabinet 15",
+        "open cabinet 15",
+        "go to cabinet 14",
+        "open cabinet 14",
+        "go to cabinet 13",
+        "open cabinet 13",
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "go to cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "take fork 2 from countertop 3"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 19",
+        "cabinet 18",
+        "cabinet 17",
+        "cabinet 16",
+        "cabinet 15",
+        "cabinet 14",
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 3"
+      ],
+      "control_nondestination_container_count": 21,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "take fork 2 from countertop 3"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 3"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 34,
+      "containers_saved": 19
+    },
+    {
+      "index": 26,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Glassbottle-None-Fridge-16/trial_T20190908_045957_988347/game.tw-pddl",
+      "object": "Glassbottle",
+      "room": 16,
+      "destination": "Fridge",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 27",
+        "open cabinet 27",
+        "take glassbottle 3 from cabinet 27"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 27"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "take glassbottle 2 from countertop 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": -1
+    },
+    {
+      "index": 27,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Glassbottle-None-CounterTop-23/trial_T20190907_122237_574960/game.tw-pddl",
+      "object": "Glassbottle",
+      "room": 23,
+      "destination": "CounterTop",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 4,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 10",
+        "go to cabinet 9",
+        "go to cabinet 8",
+        "go to cabinet 7",
+        "take glassbottle 4 from cabinet 7"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7"
+      ],
+      "control_nondestination_container_count": 4,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to diningtable 1",
+        "take glassbottle 2 from diningtable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "diningtable 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 2,
+      "containers_saved": 2
+    },
+    {
+      "index": 28,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-HandTowel-None-Cabinet-412/trial_T20190906_200550_674090/game.tw-pddl",
+      "object": "HandTowel",
+      "room": 412,
+      "destination": "Cabinet",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 3,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to handtowelholder 2",
+        "take handtowel 1 from handtowelholder 2"
+      ],
+      "control_nondestination_containers": [
+        "countertop 1",
+        "garbagecan 1",
+        "handtowelholder 2"
+      ],
+      "control_nondestination_container_count": 3,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to handtowelholder 2",
+        "take handtowel 1 from handtowelholder 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "countertop 1",
+        "garbagecan 1",
+        "handtowelholder 2"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 29,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-HandTowel-None-Toilet-428/trial_T20190908_064252_498410/game.tw-pddl",
+      "object": "HandTowel",
+      "room": 428,
+      "destination": "Toilet",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 9,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to countertop 1",
+        "take handtowel 1 from countertop 1"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "countertop 1"
+      ],
+      "control_nondestination_container_count": 5,
+      "cheap_first_steps_to_listing": 1,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to countertop 1",
+        "take handtowel 1 from countertop 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "countertop 1"
+      ],
+      "cheap_first_nondestination_container_count": 1,
+      "steps_saved": 8,
+      "containers_saved": 4
+    },
+    {
+      "index": 30,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Kettle-None-Shelf-1/trial_T20190907_011728_518941/game.tw-pddl",
+      "object": "Kettle",
+      "room": 1,
+      "destination": "Shelf",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 45,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to drawer 9",
+        "open drawer 9",
+        "go to drawer 8",
+        "go to drawer 7",
+        "open drawer 7",
+        "go to drawer 6",
+        "open drawer 6",
+        "go to drawer 5",
+        "open drawer 5",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to fridge 1",
+        "open fridge 1",
+        "go to garbagecan 1",
+        "go to microwave 1",
+        "open microwave 1",
+        "go to sinkbasin 1",
+        "go to stoveburner 4",
+        "take kettle 1 from stoveburner 4"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 3",
+        "countertop 2",
+        "countertop 1",
+        "drawer 9",
+        "drawer 8",
+        "drawer 7",
+        "drawer 6",
+        "drawer 5",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "fridge 1",
+        "garbagecan 1",
+        "microwave 1",
+        "sinkbasin 1",
+        "stoveburner 4"
+      ],
+      "control_nondestination_container_count": 27,
+      "cheap_first_steps_to_listing": 7,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to sinkbasin 1",
+        "go to stoveburner 4",
+        "take kettle 1 from stoveburner 4"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 3",
+        "countertop 2",
+        "countertop 1",
+        "garbagecan 1",
+        "sinkbasin 1",
+        "stoveburner 4"
+      ],
+      "cheap_first_nondestination_container_count": 7,
+      "steps_saved": 38,
+      "containers_saved": 20
+    },
+    {
+      "index": 31,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Kettle-None-Cabinet-18/trial_T20190918_172244_129893/game.tw-pddl",
+      "object": "Kettle",
+      "room": 18,
+      "destination": "Cabinet",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 5,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "open countertop 2",
+        "go to countertop 1",
+        "go to diningtable 1",
+        "take kettle 1 from diningtable 1"
+      ],
+      "control_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1",
+        "diningtable 1"
+      ],
+      "control_nondestination_container_count": 4,
+      "cheap_first_steps_to_listing": 5,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "open countertop 2",
+        "go to countertop 1",
+        "go to diningtable 1",
+        "take kettle 1 from diningtable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1",
+        "diningtable 1"
+      ],
+      "cheap_first_nondestination_container_count": 4,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 32,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-KeyChain-None-Ottoman-203/trial_T20190908_123712_283630/game.tw-pddl",
+      "object": "KeyChain",
+      "room": 203,
+      "destination": "Ottoman",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 18,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "go to diningtable 1",
+        "go to drawer 7",
+        "open drawer 7",
+        "go to drawer 6",
+        "open drawer 6",
+        "go to drawer 5",
+        "open drawer 5",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to sidetable 1",
+        "take keychain 2 from sidetable 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1",
+        "diningtable 1",
+        "drawer 7",
+        "drawer 6",
+        "drawer 5",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "sidetable 1"
+      ],
+      "control_nondestination_container_count": 12,
+      "cheap_first_steps_to_listing": 5,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "go to diningtable 1",
+        "go to garbagecan 1",
+        "go to sidetable 1",
+        "take keychain 2 from sidetable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1",
+        "diningtable 1",
+        "garbagecan 1",
+        "sidetable 1"
+      ],
+      "cheap_first_nondestination_container_count": 5,
+      "steps_saved": 13,
+      "containers_saved": 7
+    },
+    {
+      "index": 33,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-KeyChain-None-SideTable-330/trial_T20190908_132812_060735/game.tw-pddl",
+      "object": "KeyChain",
+      "room": 330,
+      "destination": "SideTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 1,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "take keychain 2 from armchair 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 1,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "take keychain 2 from armchair 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1"
+      ],
+      "cheap_first_nondestination_container_count": 1,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 34,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Laptop-None-Ottoman-203/trial_T20190908_110656_971485/game.tw-pddl",
+      "object": "Laptop",
+      "room": 203,
+      "destination": "Ottoman",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "take laptop 1 from coffeetable 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "take laptop 1 from coffeetable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 35,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Laptop-None-Desk-306/trial_T20190909_074957_218283/game.tw-pddl",
+      "object": "Laptop",
+      "room": 306,
+      "destination": "Desk",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 1,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "take laptop 1 from bed 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 1"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 1,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "take laptop 1 from bed 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1"
+      ],
+      "cheap_first_nondestination_container_count": 1,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 36,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Lettuce-None-CounterTop-25/trial_T20190907_000052_389529/game.tw-pddl",
+      "object": "Lettuce",
+      "room": 25,
+      "destination": "CounterTop",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 34,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 13",
+        "go to cabinet 12",
+        "go to cabinet 11",
+        "go to cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to drawer 5",
+        "open drawer 5",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to fridge 1",
+        "open fridge 1",
+        "take lettuce 1 from fridge 1"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "drawer 5",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "fridge 1"
+      ],
+      "control_nondestination_container_count": 20,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to garbagecan 1",
+        "go to sinkbasin 1",
+        "take lettuce 2 from sinkbasin 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "garbagecan 1",
+        "sinkbasin 1"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 31,
+      "containers_saved": 17
+    },
+    {
+      "index": 37,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Mug-None-Dresser-311/trial_T20190909_152910_413839/game.tw-pddl",
+      "object": "Mug",
+      "room": 311,
+      "destination": "Dresser",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 4,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to bed 1",
+        "go to countertop 1",
+        "take mug 2 from countertop 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "bed 1",
+        "countertop 1"
+      ],
+      "control_nondestination_container_count": 4,
+      "cheap_first_steps_to_listing": 4,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to bed 1",
+        "go to countertop 1",
+        "take mug 2 from countertop 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "bed 1",
+        "countertop 1"
+      ],
+      "cheap_first_nondestination_container_count": 4,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 38,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Newspaper-None-Ottoman-203/trial_T20190908_173745_461691/game.tw-pddl",
+      "object": "Newspaper",
+      "room": 203,
+      "destination": "Ottoman",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 3,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "go to diningtable 1",
+        "take newspaper 2 from diningtable 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1",
+        "diningtable 1"
+      ],
+      "control_nondestination_container_count": 3,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "go to diningtable 1",
+        "take newspaper 2 from diningtable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1",
+        "diningtable 1"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 39,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Newspaper-None-Sofa-224/trial_T20190909_111228_873546/game.tw-pddl",
+      "object": "Newspaper",
+      "room": 224,
+      "destination": "Sofa",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 26,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to cabinet 1",
+        "go to drawer 21",
+        "open drawer 21",
+        "go to drawer 20",
+        "open drawer 20",
+        "go to drawer 19",
+        "open drawer 19",
+        "go to drawer 18",
+        "open drawer 18",
+        "go to drawer 17",
+        "open drawer 17",
+        "go to drawer 16",
+        "open drawer 16",
+        "go to drawer 15",
+        "open drawer 15",
+        "go to drawer 14",
+        "open drawer 14",
+        "go to drawer 13",
+        "open drawer 13",
+        "go to drawer 12",
+        "open drawer 12",
+        "go to drawer 11",
+        "open drawer 11",
+        "go to drawer 10",
+        "open drawer 10",
+        "take newspaper 3 from drawer 10"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "cabinet 1",
+        "drawer 21",
+        "drawer 20",
+        "drawer 19",
+        "drawer 18",
+        "drawer 17",
+        "drawer 16",
+        "drawer 15",
+        "drawer 14",
+        "drawer 13",
+        "drawer 12",
+        "drawer 11",
+        "drawer 10"
+      ],
+      "control_nondestination_container_count": 14,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to dresser 1",
+        "take newspaper 2 from dresser 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "dresser 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 24,
+      "containers_saved": 12
+    },
+    {
+      "index": 40,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pan-None-CounterTop-8/trial_T20190908_105520_133293/game.tw-pddl",
+      "object": "Pan",
+      "room": 8,
+      "destination": "CounterTop",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 60,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 18",
+        "open cabinet 18",
+        "go to cabinet 17",
+        "open cabinet 17",
+        "go to cabinet 16",
+        "open cabinet 16",
+        "go to cabinet 15",
+        "open cabinet 15",
+        "go to cabinet 14",
+        "open cabinet 14",
+        "go to cabinet 13",
+        "open cabinet 13",
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to drawer 7",
+        "open drawer 7",
+        "go to drawer 6",
+        "open drawer 6",
+        "go to drawer 5",
+        "open drawer 5",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to fridge 1",
+        "open fridge 1",
+        "go to garbagecan 1",
+        "go to microwave 1",
+        "open microwave 1",
+        "go to sinkbasin 1",
+        "go to stoveburner 4",
+        "go to stoveburner 3",
+        "go to stoveburner 2",
+        "take pan 1 from stoveburner 2"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 18",
+        "cabinet 17",
+        "cabinet 16",
+        "cabinet 15",
+        "cabinet 14",
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "drawer 7",
+        "drawer 6",
+        "drawer 5",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "fridge 1",
+        "garbagecan 1",
+        "microwave 1",
+        "sinkbasin 1",
+        "stoveburner 4",
+        "stoveburner 3",
+        "stoveburner 2"
+      ],
+      "control_nondestination_container_count": 33,
+      "cheap_first_steps_to_listing": 6,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to garbagecan 1",
+        "go to sinkbasin 1",
+        "go to stoveburner 4",
+        "go to stoveburner 3",
+        "go to stoveburner 2",
+        "take pan 1 from stoveburner 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "garbagecan 1",
+        "sinkbasin 1",
+        "stoveburner 4",
+        "stoveburner 3",
+        "stoveburner 2"
+      ],
+      "cheap_first_nondestination_container_count": 6,
+      "steps_saved": 54,
+      "containers_saved": 27
+    },
+    {
+      "index": 41,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pan-None-DiningTable-15/trial_T20190908_182454_235938/game.tw-pddl",
+      "object": "Pan",
+      "room": 15,
+      "destination": "DiningTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 22,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "go to countertop 1",
+        "take pan 1 from countertop 1"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1"
+      ],
+      "control_nondestination_container_count": 14,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "go to countertop 1",
+        "take pan 1 from countertop 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 19,
+      "containers_saved": 11
+    },
+    {
+      "index": 42,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pen-None-Drawer-305/trial_T20190907_224041_853486/game.tw-pddl",
+      "object": "Pen",
+      "room": 305,
+      "destination": "Drawer",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "go to desk 1",
+        "take pen 2 from desk 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 1",
+        "desk 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "go to desk 1",
+        "take pen 2 from desk 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1",
+        "desk 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 43,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pen-None-Shelf-330/trial_T20190908_145416_946403/game.tw-pddl",
+      "object": "Pen",
+      "room": 330,
+      "destination": "Shelf",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 33,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to bed 1",
+        "go to drawer 16",
+        "open drawer 16",
+        "go to drawer 15",
+        "open drawer 15",
+        "go to drawer 14",
+        "open drawer 14",
+        "go to drawer 13",
+        "open drawer 13",
+        "go to drawer 12",
+        "open drawer 12",
+        "go to drawer 11",
+        "open drawer 11",
+        "go to drawer 10",
+        "open drawer 10",
+        "go to drawer 9",
+        "open drawer 9",
+        "go to drawer 8",
+        "open drawer 8",
+        "go to drawer 7",
+        "open drawer 7",
+        "go to drawer 6",
+        "go to drawer 5",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to dresser 2",
+        "take pen 3 from dresser 2"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "bed 1",
+        "drawer 16",
+        "drawer 15",
+        "drawer 14",
+        "drawer 13",
+        "drawer 12",
+        "drawer 11",
+        "drawer 10",
+        "drawer 9",
+        "drawer 8",
+        "drawer 7",
+        "drawer 6",
+        "drawer 5",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "dresser 2"
+      ],
+      "control_nondestination_container_count": 19,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to bed 1",
+        "go to dresser 2",
+        "take pen 3 from dresser 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "bed 1",
+        "dresser 2"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 30,
+      "containers_saved": 16
+    },
+    {
+      "index": 44,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pencil-None-Desk-302/trial_T20190908_032836_462632/game.tw-pddl",
+      "object": "Pencil",
+      "room": 302,
+      "destination": "Desk",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 14,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "go to garbagecan 1",
+        "go to safe 1",
+        "open safe 1",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "take pencil 3 from shelf 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 1",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "safe 1",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1"
+      ],
+      "control_nondestination_container_count": 11,
+      "cheap_first_steps_to_listing": 7,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "go to garbagecan 1",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "take pencil 3 from shelf 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1",
+        "garbagecan 1",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1"
+      ],
+      "cheap_first_nondestination_container_count": 7,
+      "steps_saved": 7,
+      "containers_saved": 4
+    },
+    {
+      "index": 45,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pencil-None-Dresser-330/trial_T20190909_071208_686774/game.tw-pddl",
+      "object": "Pencil",
+      "room": 330,
+      "destination": "Dresser",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 36,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to bed 1",
+        "go to drawer 16",
+        "open drawer 16",
+        "go to drawer 15",
+        "open drawer 15",
+        "go to drawer 14",
+        "open drawer 14",
+        "go to drawer 13",
+        "open drawer 13",
+        "go to drawer 12",
+        "open drawer 12",
+        "go to drawer 11",
+        "open drawer 11",
+        "go to drawer 10",
+        "open drawer 10",
+        "go to drawer 9",
+        "open drawer 9",
+        "go to drawer 8",
+        "open drawer 8",
+        "go to drawer 7",
+        "open drawer 7",
+        "go to drawer 6",
+        "go to drawer 5",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 2",
+        "take pencil 1 from sidetable 2"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "bed 1",
+        "drawer 16",
+        "drawer 15",
+        "drawer 14",
+        "drawer 13",
+        "drawer 12",
+        "drawer 11",
+        "drawer 10",
+        "drawer 9",
+        "drawer 8",
+        "drawer 7",
+        "drawer 6",
+        "drawer 5",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 2"
+      ],
+      "control_nondestination_container_count": 22,
+      "cheap_first_steps_to_listing": 6,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to bed 1",
+        "go to garbagecan 1",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 2",
+        "take pencil 1 from sidetable 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "bed 1",
+        "garbagecan 1",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 2"
+      ],
+      "cheap_first_nondestination_container_count": 6,
+      "steps_saved": 30,
+      "containers_saved": 16
+    },
+    {
+      "index": 46,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-PepperShaker-None-Drawer-5/trial_T20190908_195258_714603/game.tw-pddl",
+      "object": "PepperShaker",
+      "room": 5,
+      "destination": "Drawer",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 43,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 20",
+        "open cabinet 20",
+        "go to cabinet 19",
+        "open cabinet 19",
+        "go to cabinet 18",
+        "open cabinet 18",
+        "go to cabinet 17",
+        "open cabinet 17",
+        "go to cabinet 16",
+        "open cabinet 16",
+        "go to cabinet 15",
+        "open cabinet 15",
+        "go to cabinet 14",
+        "open cabinet 14",
+        "go to cabinet 13",
+        "open cabinet 13",
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "go to countertop 2",
+        "take peppershaker 2 from countertop 2"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 20",
+        "cabinet 19",
+        "cabinet 18",
+        "cabinet 17",
+        "cabinet 16",
+        "cabinet 15",
+        "cabinet 14",
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 3",
+        "countertop 2"
+      ],
+      "control_nondestination_container_count": 23,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "go to countertop 2",
+        "take peppershaker 2 from countertop 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 3",
+        "countertop 2"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 40,
+      "containers_saved": 20
+    },
+    {
+      "index": 47,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-PepperShaker-None-CounterTop-27/trial_T20190909_010836_535047/game.tw-pddl",
+      "object": "PepperShaker",
+      "room": 27,
+      "destination": "CounterTop",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 8,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "take peppershaker 2 from cabinet 9"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9"
+      ],
+      "control_nondestination_container_count": 4,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to diningtable 1",
+        "take peppershaker 4 from diningtable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "diningtable 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 6,
+      "containers_saved": 2
+    },
+    {
+      "index": 48,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pillow-None-ArmChair-206/trial_T20190909_011712_191509/game.tw-pddl",
+      "object": "Pillow",
+      "room": 206,
+      "destination": "ArmChair",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 17,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to coffeetable 1",
+        "go to garbagecan 1",
+        "go to shelf 14",
+        "go to shelf 13",
+        "go to shelf 12",
+        "go to shelf 11",
+        "go to shelf 10",
+        "go to shelf 9",
+        "go to shelf 8",
+        "go to shelf 7",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sofa 1",
+        "take pillow 1 from sofa 1"
+      ],
+      "control_nondestination_containers": [
+        "coffeetable 1",
+        "garbagecan 1",
+        "shelf 14",
+        "shelf 13",
+        "shelf 12",
+        "shelf 11",
+        "shelf 10",
+        "shelf 9",
+        "shelf 8",
+        "shelf 7",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sofa 1"
+      ],
+      "control_nondestination_container_count": 17,
+      "cheap_first_steps_to_listing": 17,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeetable 1",
+        "go to garbagecan 1",
+        "go to shelf 14",
+        "go to shelf 13",
+        "go to shelf 12",
+        "go to shelf 11",
+        "go to shelf 10",
+        "go to shelf 9",
+        "go to shelf 8",
+        "go to shelf 7",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sofa 1",
+        "take pillow 1 from sofa 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeetable 1",
+        "garbagecan 1",
+        "shelf 14",
+        "shelf 13",
+        "shelf 12",
+        "shelf 11",
+        "shelf 10",
+        "shelf 9",
+        "shelf 8",
+        "shelf 7",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sofa 1"
+      ],
+      "cheap_first_nondestination_container_count": 17,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 49,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Pillow-None-ArmChair-321/trial_T20190908_104935_443304/game.tw-pddl",
+      "object": "Pillow",
+      "room": 321,
+      "destination": "ArmChair",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 1,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "take pillow 2 from bed 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 1"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 1,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "take pillow 2 from bed 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1"
+      ],
+      "cheap_first_nondestination_container_count": 1,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 50,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Plate-None-Dresser-218/trial_T20190907_013555_841038/game.tw-pddl",
+      "object": "Plate",
+      "room": 218,
+      "destination": "Dresser",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 13,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to coffeetable 1",
+        "go to diningtable 1",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to sidetable 2",
+        "go to sidetable 1",
+        "take plate 1 from sidetable 1"
+      ],
+      "control_nondestination_containers": [
+        "coffeetable 1",
+        "diningtable 1",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "sidetable 2",
+        "sidetable 1"
+      ],
+      "control_nondestination_container_count": 9,
+      "cheap_first_steps_to_listing": 5,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeetable 1",
+        "go to diningtable 1",
+        "go to garbagecan 1",
+        "go to sidetable 2",
+        "go to sidetable 1",
+        "take plate 1 from sidetable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeetable 1",
+        "diningtable 1",
+        "garbagecan 1",
+        "sidetable 2",
+        "sidetable 1"
+      ],
+      "cheap_first_nondestination_container_count": 5,
+      "steps_saved": 8,
+      "containers_saved": 4
+    },
+    {
+      "index": 51,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Potato-None-Microwave-30/trial_T20190907_015922_868391/game.tw-pddl",
+      "object": "Potato",
+      "room": 30,
+      "destination": "Microwave",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 29,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 13",
+        "open cabinet 13",
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 4",
+        "go to countertop 3",
+        "take potato 4 from countertop 3"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 4",
+        "countertop 3"
+      ],
+      "control_nondestination_container_count": 16,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 4",
+        "go to countertop 3",
+        "take potato 4 from countertop 3"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 4",
+        "countertop 3"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 26,
+      "containers_saved": 13
+    },
+    {
+      "index": 52,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-RemoteControl-None-ArmChair-206/trial_T20190909_035950_335914/game.tw-pddl",
+      "object": "RemoteControl",
+      "room": 206,
+      "destination": "ArmChair",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 17,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to coffeetable 1",
+        "go to garbagecan 1",
+        "go to shelf 14",
+        "go to shelf 13",
+        "go to shelf 12",
+        "go to shelf 11",
+        "go to shelf 10",
+        "go to shelf 9",
+        "go to shelf 8",
+        "go to shelf 7",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sofa 1",
+        "take remotecontrol 2 from sofa 1"
+      ],
+      "control_nondestination_containers": [
+        "coffeetable 1",
+        "garbagecan 1",
+        "shelf 14",
+        "shelf 13",
+        "shelf 12",
+        "shelf 11",
+        "shelf 10",
+        "shelf 9",
+        "shelf 8",
+        "shelf 7",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sofa 1"
+      ],
+      "control_nondestination_container_count": 17,
+      "cheap_first_steps_to_listing": 17,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeetable 1",
+        "go to garbagecan 1",
+        "go to shelf 14",
+        "go to shelf 13",
+        "go to shelf 12",
+        "go to shelf 11",
+        "go to shelf 10",
+        "go to shelf 9",
+        "go to shelf 8",
+        "go to shelf 7",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sofa 1",
+        "take remotecontrol 2 from sofa 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeetable 1",
+        "garbagecan 1",
+        "shelf 14",
+        "shelf 13",
+        "shelf 12",
+        "shelf 11",
+        "shelf 10",
+        "shelf 9",
+        "shelf 8",
+        "shelf 7",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sofa 1"
+      ],
+      "cheap_first_nondestination_container_count": 17,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 53,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-RemoteControl-None-Dresser-311/trial_T20190907_154756_629170/game.tw-pddl",
+      "object": "RemoteControl",
+      "room": 311,
+      "destination": "Dresser",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 5,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to bed 1",
+        "go to countertop 1",
+        "go to diningtable 1",
+        "take remotecontrol 1 from diningtable 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "bed 1",
+        "countertop 1",
+        "diningtable 1"
+      ],
+      "control_nondestination_container_count": 5,
+      "cheap_first_steps_to_listing": 5,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to bed 1",
+        "go to countertop 1",
+        "go to diningtable 1",
+        "take remotecontrol 1 from diningtable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "bed 1",
+        "countertop 1",
+        "diningtable 1"
+      ],
+      "cheap_first_nondestination_container_count": 5,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 54,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SaltShaker-None-DiningTable-26/trial_T20190907_113755_093001/game.tw-pddl",
+      "object": "SaltShaker",
+      "room": 26,
+      "destination": "DiningTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 11,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "take saltshaker 1 from cabinet 5"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5"
+      ],
+      "control_nondestination_container_count": 6,
+      "cheap_first_steps_to_listing": 23,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to sinkbasin 1",
+        "go to stoveburner 4",
+        "go to stoveburner 3",
+        "open stoveburner 3",
+        "go to stoveburner 2",
+        "go to stoveburner 1",
+        "open stoveburner 1",
+        "go to toaster 1",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "take saltshaker 1 from cabinet 5"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1",
+        "garbagecan 1",
+        "sinkbasin 1",
+        "stoveburner 4",
+        "stoveburner 3",
+        "stoveburner 2",
+        "stoveburner 1",
+        "toaster 1",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5"
+      ],
+      "cheap_first_nondestination_container_count": 16,
+      "steps_saved": -12,
+      "containers_saved": -10
+    },
+    {
+      "index": 55,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SoapBar-None-Drawer-409/trial_T20190909_100430_737876/game.tw-pddl",
+      "object": "SoapBar",
+      "room": 409,
+      "destination": "Drawer",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 1,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to countertop 1",
+        "take soapbar 1 from countertop 1"
+      ],
+      "control_nondestination_containers": [
+        "countertop 1"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 1,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to countertop 1",
+        "take soapbar 1 from countertop 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "countertop 1"
+      ],
+      "cheap_first_nondestination_container_count": 1,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 56,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SoapBar-None-GarbageCan-416/trial_T20190908_020828_777495/game.tw-pddl",
+      "object": "SoapBar",
+      "room": 416,
+      "destination": "GarbageCan",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 1,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to countertop 1",
+        "take soapbar 1 from countertop 1"
+      ],
+      "control_nondestination_containers": [
+        "countertop 1"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 1,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to countertop 1",
+        "take soapbar 1 from countertop 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "countertop 1"
+      ],
+      "cheap_first_nondestination_container_count": 1,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 57,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SoapBottle-None-Toilet-405/trial_T20190908_015553_305032/game.tw-pddl",
+      "object": "SoapBottle",
+      "room": 405,
+      "destination": "Toilet",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 12,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to countertop 1",
+        "take soapbottle 2 from countertop 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "countertop 1"
+      ],
+      "control_nondestination_container_count": 7,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "go to countertop 1",
+        "take soapbottle 2 from countertop 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1",
+        "countertop 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 10,
+      "containers_saved": 5
+    },
+    {
+      "index": 58,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SoapBottle-None-Cart-430/trial_T20190909_100644_741963/game.tw-pddl",
+      "object": "SoapBottle",
+      "room": 430,
+      "destination": "Cart",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "go to countertop 1",
+        "take soapbottle 3 from countertop 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1",
+        "countertop 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "go to countertop 1",
+        "take soapbottle 3 from countertop 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1",
+        "countertop 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 59,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SprayBottle-None-Cabinet-403/trial_T20190908_221024_103153/game.tw-pddl",
+      "object": "SprayBottle",
+      "room": 403,
+      "destination": "Cabinet",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 8,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to handtowelholder 1",
+        "go to shelf 1",
+        "go to sinkbasin 2",
+        "go to sinkbasin 1",
+        "go to toilet 1",
+        "take spraybottle 1 from toilet 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1",
+        "countertop 1",
+        "garbagecan 1",
+        "handtowelholder 1",
+        "shelf 1",
+        "sinkbasin 2",
+        "sinkbasin 1",
+        "toilet 1"
+      ],
+      "control_nondestination_container_count": 8,
+      "cheap_first_steps_to_listing": 8,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to handtowelholder 1",
+        "go to shelf 1",
+        "go to sinkbasin 2",
+        "go to sinkbasin 1",
+        "go to toilet 1",
+        "take spraybottle 1 from toilet 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1",
+        "countertop 1",
+        "garbagecan 1",
+        "handtowelholder 1",
+        "shelf 1",
+        "sinkbasin 2",
+        "sinkbasin 1",
+        "toilet 1"
+      ],
+      "cheap_first_nondestination_container_count": 8,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 60,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-SprayBottle-None-GarbageCan-428/trial_T20190909_101548_443245/game.tw-pddl",
+      "object": "SprayBottle",
+      "room": 428,
+      "destination": "GarbageCan",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 6,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "take spraybottle 2 from cabinet 2"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2"
+      ],
+      "control_nondestination_container_count": 3,
+      "cheap_first_steps_to_listing": 13,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to countertop 1",
+        "go to handtowelholder 1",
+        "go to sinkbasin 2",
+        "go to sinkbasin 1",
+        "go to toilet 1",
+        "go to toiletpaperhanger 1",
+        "go to towelholder 1",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "take spraybottle 2 from cabinet 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "countertop 1",
+        "handtowelholder 1",
+        "sinkbasin 2",
+        "sinkbasin 1",
+        "toilet 1",
+        "toiletpaperhanger 1",
+        "towelholder 1",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2"
+      ],
+      "cheap_first_nondestination_container_count": 10,
+      "steps_saved": -7,
+      "containers_saved": -7
+    },
+    {
+      "index": 61,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Statue-None-CoffeeTable-201/trial_T20190908_124709_477856/game.tw-pddl",
+      "object": "Statue",
+      "room": 201,
+      "destination": "CoffeeTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 3,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to diningtable 2",
+        "take statue 2 from diningtable 2"
+      ],
+      "control_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "diningtable 2"
+      ],
+      "control_nondestination_container_count": 3,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to diningtable 2",
+        "take statue 2 from diningtable 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "diningtable 2"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 62,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Statue-None-Dresser-319/trial_T20190909_122723_912052/game.tw-pddl",
+      "object": "Statue",
+      "room": 319,
+      "destination": "Dresser",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 31,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 1",
+        "go to drawer 10",
+        "open drawer 10",
+        "go to drawer 9",
+        "open drawer 9",
+        "go to drawer 8",
+        "open drawer 8",
+        "go to drawer 7",
+        "open drawer 7",
+        "go to drawer 6",
+        "open drawer 6",
+        "go to drawer 5",
+        "open drawer 5",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 9",
+        "go to shelf 8",
+        "go to shelf 7",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "take statue 1 from shelf 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 1",
+        "drawer 10",
+        "drawer 9",
+        "drawer 8",
+        "drawer 7",
+        "drawer 6",
+        "drawer 5",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 9",
+        "shelf 8",
+        "shelf 7",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1"
+      ],
+      "control_nondestination_container_count": 21,
+      "cheap_first_steps_to_listing": 11,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 1",
+        "go to garbagecan 1",
+        "go to shelf 9",
+        "go to shelf 8",
+        "go to shelf 7",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "take statue 1 from shelf 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 1",
+        "garbagecan 1",
+        "shelf 9",
+        "shelf 8",
+        "shelf 7",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1"
+      ],
+      "cheap_first_nondestination_container_count": 11,
+      "steps_saved": 20,
+      "containers_saved": 10
+    },
+    {
+      "index": 63,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-TissueBox-None-SideTable-229/trial_T20190908_114112_465371/game.tw-pddl",
+      "object": "TissueBox",
+      "room": 229,
+      "destination": "SideTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "take tissuebox 1 from coffeetable 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "take tissuebox 1 from coffeetable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 64,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-TissueBox-None-GarbageCan-427/trial_T20190907_173922_758000/game.tw-pddl",
+      "object": "TissueBox",
+      "room": 427,
+      "destination": "GarbageCan",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "go to countertop 1",
+        "take tissuebox 3 from countertop 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1",
+        "countertop 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "go to countertop 1",
+        "take tissuebox 3 from countertop 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1",
+        "countertop 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 65,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-401/trial_T20190908_215223_949164/game.tw-pddl",
+      "object": "ToiletPaper",
+      "room": 401,
+      "destination": "ToiletPaperHanger",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "go to cart 1",
+        "take toiletpaper 2 from cart 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1",
+        "cart 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "go to cart 1",
+        "take toiletpaper 2 from cart 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1",
+        "cart 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 66,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-430/trial_T20190908_102045_139402/game.tw-pddl",
+      "object": "ToiletPaper",
+      "room": 430,
+      "destination": "ToiletPaperHanger",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 16,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bathtubbasin 1",
+        "go to cart 1",
+        "go to countertop 1",
+        "go to drawer 4",
+        "open drawer 4",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to handtowelholder 1",
+        "go to shelf 1",
+        "go to sinkbasin 1",
+        "go to toilet 1",
+        "take toiletpaper 2 from toilet 1"
+      ],
+      "control_nondestination_containers": [
+        "bathtubbasin 1",
+        "cart 1",
+        "countertop 1",
+        "drawer 4",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "handtowelholder 1",
+        "shelf 1",
+        "sinkbasin 1",
+        "toilet 1"
+      ],
+      "control_nondestination_container_count": 12,
+      "cheap_first_steps_to_listing": 8,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bathtubbasin 1",
+        "go to cart 1",
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to handtowelholder 1",
+        "go to shelf 1",
+        "go to sinkbasin 1",
+        "go to toilet 1",
+        "take toiletpaper 2 from toilet 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bathtubbasin 1",
+        "cart 1",
+        "countertop 1",
+        "garbagecan 1",
+        "handtowelholder 1",
+        "shelf 1",
+        "sinkbasin 1",
+        "toilet 1"
+      ],
+      "cheap_first_nondestination_container_count": 8,
+      "steps_saved": 8,
+      "containers_saved": 4
+    },
+    {
+      "index": 67,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Tomato-None-Microwave-5/trial_T20190918_171755_707602/game.tw-pddl",
+      "object": "Tomato",
+      "room": 5,
+      "destination": "Microwave",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 52,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 20",
+        "open cabinet 20",
+        "go to cabinet 19",
+        "open cabinet 19",
+        "go to cabinet 18",
+        "open cabinet 18",
+        "go to cabinet 17",
+        "open cabinet 17",
+        "go to cabinet 16",
+        "open cabinet 16",
+        "go to cabinet 15",
+        "open cabinet 15",
+        "go to cabinet 14",
+        "open cabinet 14",
+        "go to cabinet 13",
+        "open cabinet 13",
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to fridge 1",
+        "open fridge 1",
+        "take tomato 2 from fridge 1"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 20",
+        "cabinet 19",
+        "cabinet 18",
+        "cabinet 17",
+        "cabinet 16",
+        "cabinet 15",
+        "cabinet 14",
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 3",
+        "countertop 2",
+        "countertop 1",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "fridge 1"
+      ],
+      "control_nondestination_container_count": 28,
+      "cheap_first_steps_to_listing": 62,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sinkbasin 1",
+        "go to stoveburner 4",
+        "go to stoveburner 3",
+        "go to stoveburner 2",
+        "go to stoveburner 1",
+        "go to toaster 1",
+        "go to cabinet 20",
+        "open cabinet 20",
+        "go to cabinet 19",
+        "open cabinet 19",
+        "go to cabinet 18",
+        "open cabinet 18",
+        "go to cabinet 17",
+        "open cabinet 17",
+        "go to cabinet 16",
+        "open cabinet 16",
+        "go to cabinet 15",
+        "open cabinet 15",
+        "go to cabinet 14",
+        "open cabinet 14",
+        "go to cabinet 13",
+        "open cabinet 13",
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "open cabinet 1",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to fridge 1",
+        "open fridge 1",
+        "take tomato 2 from fridge 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 3",
+        "countertop 2",
+        "countertop 1",
+        "garbagecan 1",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sinkbasin 1",
+        "stoveburner 4",
+        "stoveburner 3",
+        "stoveburner 2",
+        "stoveburner 1",
+        "toaster 1",
+        "cabinet 20",
+        "cabinet 19",
+        "cabinet 18",
+        "cabinet 17",
+        "cabinet 16",
+        "cabinet 15",
+        "cabinet 14",
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "fridge 1"
+      ],
+      "cheap_first_nondestination_container_count": 38,
+      "steps_saved": -10,
+      "containers_saved": -10
+    },
+    {
+      "index": 68,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Tomato-None-Microwave-13/trial_T20190908_125158_098734/game.tw-pddl",
+      "object": "Tomato",
+      "room": 13,
+      "destination": "Microwave",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 47,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 26",
+        "go to cabinet 25",
+        "go to cabinet 24",
+        "go to cabinet 23",
+        "go to cabinet 22",
+        "open cabinet 22",
+        "go to cabinet 21",
+        "go to cabinet 20",
+        "open cabinet 20",
+        "go to cabinet 19",
+        "open cabinet 19",
+        "go to cabinet 18",
+        "open cabinet 18",
+        "go to cabinet 17",
+        "open cabinet 17",
+        "go to cabinet 16",
+        "open cabinet 16",
+        "go to cabinet 15",
+        "go to cabinet 14",
+        "open cabinet 14",
+        "go to cabinet 13",
+        "open cabinet 13",
+        "go to cabinet 12",
+        "open cabinet 12",
+        "go to cabinet 11",
+        "go to cabinet 10",
+        "open cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "open cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "go to countertop 2",
+        "take tomato 2 from countertop 2"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 26",
+        "cabinet 25",
+        "cabinet 24",
+        "cabinet 23",
+        "cabinet 22",
+        "cabinet 21",
+        "cabinet 20",
+        "cabinet 19",
+        "cabinet 18",
+        "cabinet 17",
+        "cabinet 16",
+        "cabinet 15",
+        "cabinet 14",
+        "cabinet 13",
+        "cabinet 12",
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 3",
+        "countertop 2"
+      ],
+      "control_nondestination_container_count": 29,
+      "cheap_first_steps_to_listing": 3,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 3",
+        "go to countertop 2",
+        "take tomato 2 from countertop 2"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 3",
+        "countertop 2"
+      ],
+      "cheap_first_nondestination_container_count": 3,
+      "steps_saved": 44,
+      "containers_saved": 26
+    },
+    {
+      "index": 69,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Vase-None-Safe-204/trial_T20190919_000130_908789/game.tw-pddl",
+      "object": "Vase",
+      "room": 204,
+      "destination": "Safe",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "take vase 3 from coffeetable 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "take vase 3 from coffeetable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 70,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Vase-None-SideTable-209/trial_T20190909_053401_266687/game.tw-pddl",
+      "object": "Vase",
+      "room": 209,
+      "destination": "SideTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "take vase 4 from coffeetable 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1"
+      ],
+      "control_nondestination_container_count": 2,
+      "cheap_first_steps_to_listing": 2,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 1",
+        "go to coffeetable 1",
+        "take vase 4 from coffeetable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 1",
+        "coffeetable 1"
+      ],
+      "cheap_first_nondestination_container_count": 2,
+      "steps_saved": 0,
+      "containers_saved": 0
+    },
+    {
+      "index": 71,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Watch-None-CoffeeTable-201/trial_T20190908_124638_700872/game.tw-pddl",
+      "object": "Watch",
+      "room": 201,
+      "destination": "CoffeeTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 8,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to diningtable 2",
+        "go to diningtable 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "take watch 1 from drawer 1"
+      ],
+      "control_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "diningtable 2",
+        "diningtable 1",
+        "drawer 2",
+        "drawer 1"
+      ],
+      "control_nondestination_container_count": 6,
+      "cheap_first_steps_to_listing": 13,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to armchair 2",
+        "go to armchair 1",
+        "go to diningtable 2",
+        "go to diningtable 1",
+        "go to garbagecan 1",
+        "go to sidetable 2",
+        "go to sidetable 1",
+        "go to sofa 1",
+        "go to tvstand 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "take watch 1 from drawer 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "armchair 2",
+        "armchair 1",
+        "diningtable 2",
+        "diningtable 1",
+        "garbagecan 1",
+        "sidetable 2",
+        "sidetable 1",
+        "sofa 1",
+        "tvstand 1",
+        "drawer 2",
+        "drawer 1"
+      ],
+      "cheap_first_nondestination_container_count": 11,
+      "steps_saved": -5,
+      "containers_saved": -5
+    },
+    {
+      "index": 72,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-Watch-None-DiningTable-326/trial_T20190912_074626_851427/game.tw-pddl",
+      "object": "Watch",
+      "room": 326,
+      "destination": "DiningTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 22,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to bed 2",
+        "go to bed 1",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to garbagecan 1",
+        "go to shelf 14",
+        "go to shelf 13",
+        "go to shelf 12",
+        "go to shelf 11",
+        "go to shelf 10",
+        "go to shelf 9",
+        "go to shelf 8",
+        "go to shelf 7",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take watch 2 from sidetable 1"
+      ],
+      "control_nondestination_containers": [
+        "bed 2",
+        "bed 1",
+        "drawer 2",
+        "drawer 1",
+        "garbagecan 1",
+        "shelf 14",
+        "shelf 13",
+        "shelf 12",
+        "shelf 11",
+        "shelf 10",
+        "shelf 9",
+        "shelf 8",
+        "shelf 7",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "control_nondestination_container_count": 20,
+      "cheap_first_steps_to_listing": 18,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to bed 2",
+        "go to bed 1",
+        "go to garbagecan 1",
+        "go to shelf 14",
+        "go to shelf 13",
+        "go to shelf 12",
+        "go to shelf 11",
+        "go to shelf 10",
+        "go to shelf 9",
+        "go to shelf 8",
+        "go to shelf 7",
+        "go to shelf 6",
+        "go to shelf 5",
+        "go to shelf 4",
+        "go to shelf 3",
+        "go to shelf 2",
+        "go to shelf 1",
+        "go to sidetable 1",
+        "take watch 2 from sidetable 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "bed 2",
+        "bed 1",
+        "garbagecan 1",
+        "shelf 14",
+        "shelf 13",
+        "shelf 12",
+        "shelf 11",
+        "shelf 10",
+        "shelf 9",
+        "shelf 8",
+        "shelf 7",
+        "shelf 6",
+        "shelf 5",
+        "shelf 4",
+        "shelf 3",
+        "shelf 2",
+        "shelf 1",
+        "sidetable 1"
+      ],
+      "cheap_first_nondestination_container_count": 18,
+      "steps_saved": 4,
+      "containers_saved": 2
+    },
+    {
+      "index": 73,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-WineBottle-None-Shelf-7/trial_T20190908_114629_589874/game.tw-pddl",
+      "object": "WineBottle",
+      "room": 7,
+      "destination": "Shelf",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 2,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 13",
+        "open cabinet 13",
+        "take winebottle 2 from cabinet 13"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 13"
+      ],
+      "control_nondestination_container_count": 1,
+      "cheap_first_steps_to_listing": 13,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to diningtable 1",
+        "go to garbagecan 1",
+        "go to sinkbasin 1",
+        "go to stoveburner 4",
+        "go to stoveburner 3",
+        "go to stoveburner 2",
+        "go to stoveburner 1",
+        "go to toaster 1",
+        "go to cabinet 13",
+        "open cabinet 13",
+        "take winebottle 2 from cabinet 13"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1",
+        "diningtable 1",
+        "garbagecan 1",
+        "sinkbasin 1",
+        "stoveburner 4",
+        "stoveburner 3",
+        "stoveburner 2",
+        "stoveburner 1",
+        "toaster 1",
+        "cabinet 13"
+      ],
+      "cheap_first_nondestination_container_count": 12,
+      "steps_saved": -11,
+      "containers_saved": -11
+    },
+    {
+      "index": 74,
+      "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-WineBottle-None-DiningTable-15/trial_T20190906_184025_017468/game.tw-pddl",
+      "object": "WineBottle",
+      "room": 15,
+      "destination": "DiningTable",
+      "valid": true,
+      "config": {
+        "control": {
+          "visit_order": "destination_last",
+          "skip_unlisted_take": true
+        },
+        "cheap_first": {
+          "visit_order": "cheap_first",
+          "skip_unlisted_take": true
+        }
+      },
+      "run_error": null,
+      "control_steps_to_listing": 31,
+      "control_found": true,
+      "control_timeout": false,
+      "control_search_exhausted": false,
+      "control_stopped": "pickup",
+      "control_commands": [
+        "go to cabinet 11",
+        "open cabinet 11",
+        "go to cabinet 10",
+        "go to cabinet 9",
+        "open cabinet 9",
+        "go to cabinet 8",
+        "open cabinet 8",
+        "go to cabinet 7",
+        "open cabinet 7",
+        "go to cabinet 6",
+        "go to cabinet 5",
+        "open cabinet 5",
+        "go to cabinet 4",
+        "open cabinet 4",
+        "go to cabinet 3",
+        "open cabinet 3",
+        "go to cabinet 2",
+        "open cabinet 2",
+        "go to cabinet 1",
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to drawer 3",
+        "open drawer 3",
+        "go to drawer 2",
+        "open drawer 2",
+        "go to drawer 1",
+        "open drawer 1",
+        "go to fridge 1",
+        "open fridge 1",
+        "go to garbagecan 1",
+        "take winebottle 2 from garbagecan 1"
+      ],
+      "control_nondestination_containers": [
+        "cabinet 11",
+        "cabinet 10",
+        "cabinet 9",
+        "cabinet 8",
+        "cabinet 7",
+        "cabinet 6",
+        "cabinet 5",
+        "cabinet 4",
+        "cabinet 3",
+        "cabinet 2",
+        "cabinet 1",
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1",
+        "drawer 3",
+        "drawer 2",
+        "drawer 1",
+        "fridge 1",
+        "garbagecan 1"
+      ],
+      "control_nondestination_container_count": 19,
+      "cheap_first_steps_to_listing": 4,
+      "cheap_first_found": true,
+      "cheap_first_timeout": false,
+      "cheap_first_search_exhausted": false,
+      "cheap_first_stopped": "pickup",
+      "cheap_first_commands": [
+        "go to coffeemachine 1",
+        "go to countertop 2",
+        "go to countertop 1",
+        "go to garbagecan 1",
+        "take winebottle 2 from garbagecan 1"
+      ],
+      "cheap_first_nondestination_containers": [
+        "coffeemachine 1",
+        "countertop 2",
+        "countertop 1",
+        "garbagecan 1"
+      ],
+      "cheap_first_nondestination_container_count": 4,
+      "steps_saved": 27,
+      "containers_saved": 15
+    }
+  ]
+}

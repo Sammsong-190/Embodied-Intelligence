@@ -21,6 +21,7 @@ from skill_handoff_alfworld.protocol import (
     destination_type,
     goal_type,
     label_success,
+    order_cheap_first,
     order_destination_last,
     receptacles_of,
     tracker_predicts_success,
@@ -88,6 +89,8 @@ def run_episode(game, name, env=None, skip_unlisted_take=False, visit_order="ori
     names = receptacles_of(observation)
     if visit_order == "destination_last":
         names = order_destination_last(names, destination_type(observation))
+    elif visit_order == "cheap_first":
+        names = order_cheap_first(names, destination_type(observation))
     elif visit_order != "original":
         raise ValueError(f"unknown visit order: {visit_order}")
     done = False

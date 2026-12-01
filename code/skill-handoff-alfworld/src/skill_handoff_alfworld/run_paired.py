@@ -12,6 +12,7 @@ regenerated here. This module's entry point runs the gated order comparisons.
 
 import json
 import os
+import sys
 import traceback
 from collections import defaultdict
 
@@ -227,32 +228,203 @@ def _receptacle_type(name):
     return name.rsplit(" ", 1)[0].lower()
 
 
-def destination_actions_before_listing(commands, destination, listing_steps, found=True):
-    """Count ``go``/``open`` actions at the task destination before first sight.
-
-    Folder names are CamelCase and commands are lowercase, so the type word
-    is compared case-insensitively. A final ``go to`` that itself reveals the
-    object is the discovery step and is not part of this cost.
-    """
-    used = list(commands[:listing_steps] if found else commands)
+def _is_destination_command(command, destination):
     dest = destination.lower()
-    if used and used[-1].startswith("go to ") and _receptacle_type(used[-1][len("go to "):]) == dest:
-        used = used[:-1]
-    cost = 0
+    if command.startswith("go to "):
+        return _receptacle_type(command[len("go to "):]) == dest
+    if command.startswith("open "):
+        return _receptacle_type(command[len("open "):]) == dest
+    return False
+
+
+def split_deferred_destination(commands, destination, listing_steps, found=True):
+    """Separate a listing prefix into kept commands and deferred destination actions.
+
+    The kept sequence drops ``go``/``open`` actions at the destination.
+    When the listing action itself is ``go to`` that destination, it is the
+    discovery step and stays in the kept sequence. Savings can equal the
+    number of removed actions while the kept commands still name different
+    receptacles; callers compare the kept commands separately.
+    """
+    prefix = list(commands[:listing_steps] if found else commands)
+    discovery = []
+    body = prefix
+    if found and prefix and prefix[-1].startswith("go to ") and _is_destination_command(prefix[-1], destination):
+        discovery = [prefix[-1]]
+        body = prefix[:-1]
+    kept = []
+    removed = []
     index = 0
-    while index < len(used):
-        command = used[index]
-        if command.startswith("go to ") and _receptacle_type(command[len("go to "):]) == dest:
-            cost += 1
+    while index < len(body):
+        command = body[index]
+        if command.startswith("go to ") and _is_destination_command(command, destination):
+            removed.append(command)
             index += 1
-            if index < len(used):
-                nxt = used[index]
-                if nxt.startswith("open ") and _receptacle_type(nxt[len("open "):]) == dest:
-                    cost += 1
+            if index < len(body):
+                nxt = body[index]
+                if nxt.startswith("open ") and _is_destination_command(nxt, destination):
+                    removed.append(nxt)
                     index += 1
             continue
+        kept.append(command)
         index += 1
-    return cost
+    return kept + discovery, removed
+
+
+def destination_actions_before_listing(commands, destination, listing_steps, found=True):
+    """Count deferred destination ``go``/``open`` actions before first sight."""
+    _kept, removed = split_deferred_destination(commands, destination, listing_steps, found)
+    return len(removed)
+
+
+def first_command_difference(left, right):
+    """Return the first unequal command, with positions counted from 1."""
+    for index, (one, other) in enumerate(zip(left, right), start=1):
+        if one != other:
+            return {"at": index, "left": one, "right": other, "left_length": len(left), "right_length": len(right)}
+    if len(left) != len(right):
+        index = min(len(left), len(right)) + 1
+        return {
+            "at": index,
+            "left": left[index - 1] if index - 1 < len(left) else None,
+            "right": right[index - 1] if index - 1 < len(right) else None,
+            "left_length": len(left),
+            "right_length": len(right),
+        }
+    return None
+
+
+def listing_prefix(commands, listing_steps, found):
+    return list(commands[:listing_steps] if found else commands)
+
+
+def outcome_from_record(found, stopped, commands, budget=BUDGET):
+    """Recover timeout and search-exhausted from a stored arm.
+
+    This is the same rule as ``score_episode``. A short finished search has
+    primary score 80 and ``search_exhausted``; it is not a timeout.
+    """
+    success = bool(found)
+    timed_out = (not success) and (stopped == "step_limit" or len(commands) >= budget)
+    return {
+        "timeout": timed_out,
+        "search_exhausted": (not success) and not timed_out,
+    }
+
+
+def with_outcome_flags(row):
+    """Copy a stored row and fill timeout flags when an older file omitted them."""
+    row = dict(row)
+    if row.get("valid") and "original_timeout" not in row:
+        flags = outcome_from_record(row["original_found"], row.get("stopped_original"), row["original_commands"])
+        row["original_timeout"] = flags["timeout"]
+        row["original_search_exhausted"] = flags["search_exhausted"]
+        flags = outcome_from_record(
+            row["destination_last_found"], row.get("stopped_destination_last"), row["destination_last_commands"],
+        )
+        row["destination_last_timeout"] = flags["timeout"]
+        row["destination_last_search_exhausted"] = flags["search_exhausted"]
+    return row
+
+
+def compare_destination_deferral(row):
+    """Check savings and the remaining command sequence as separate claims."""
+    _obj, dest, _room = task_folder_fields(row["game"])
+    kept, removed = split_deferred_destination(
+        row["original_commands"], dest, row["original_steps_to_listing"], row["original_found"],
+    )
+    other = listing_prefix(
+        row["destination_last_commands"], row["destination_last_steps_to_listing"], row["destination_last_found"],
+    )
+    difference = first_command_difference(kept, other)
+    label = row.get("destination")
+    return {
+        "game": row["game"],
+        "destination_from_path": dest,
+        "destination_label": label,
+        "destination_label_matches_path": (label or "").lower() == dest.lower(),
+        "destination_actions_before_listing": len(removed),
+        "steps_saved": row["steps_saved"],
+        "savings_equal_destination_actions": row["steps_saved"] == len(removed),
+        "sequence_matches_after_removing_destination": difference is None,
+        "first_difference": difference,
+    }
+
+
+def expected_listing_commands(old_episode):
+    """Old dev trace with failed takes removed, through the first listing."""
+    expected = []
+    for step in old_episode["steps"]:
+        action = step.get("action")
+        if not action:
+            continue
+        if listed_instances(step["observation"], old_episode["object_type"]):
+            expected.append(action)
+            break
+        if action.startswith("take "):
+            continue
+        expected.append(action)
+    return expected
+
+
+def match_old_traces(rows, old_episodes):
+    """Pair each new row with the old episode that has the same game path.
+
+    An invalid row is reported as an error and is not compared with the next
+    valid row. A valid row with no old episode is missing. Command mismatches
+    are separate from both.
+    """
+    old_by_game = {}
+    for old in old_episodes:
+        old_by_game.setdefault(old["game"], old)
+    errors = []
+    missing = []
+    divergences = []
+    matched = []
+    for row in rows:
+        game = row.get("game")
+        if not row.get("valid"):
+            errors.append({"game": game, "index": row.get("index"), "run_error": row.get("run_error")})
+            continue
+        old = old_by_game.get(game)
+        if old is None:
+            missing.append({"game": game, "index": row.get("index")})
+            continue
+        expected = expected_listing_commands(old)
+        actual = listing_prefix(row["original_commands"], row["original_steps_to_listing"], row["original_found"])
+        if actual != expected:
+            difference = first_command_difference(actual, expected)
+            divergences.append({
+                "game": game,
+                "index": row.get("index"),
+                "at": None if difference is None else difference["at"],
+                "actual": None if difference is None else difference["left"],
+                "expected": None if difference is None else difference["right"],
+            })
+        else:
+            matched.append(game)
+    return {
+        "errors": errors,
+        "missing": missing,
+        "divergences": divergences,
+        "matched_games": matched,
+    }
+
+
+def _median(values):
+    ordered = sorted(values)
+    count = len(ordered)
+    if count == 0:
+        return None
+    mid = count // 2
+    if count % 2:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2
+
+
+def _discovery_command(commands, listing_steps, found):
+    prefix = listing_prefix(commands, listing_steps, found)
+    return prefix[-1] if prefix and found else None
 
 
 def _order_row(game, index, original, moved):
@@ -298,12 +470,144 @@ def _order_row(game, index, original, moved):
         "steps_saved": seen_original["primary_steps"] - seen_moved["primary_steps"],
         "stopped_original": seen_original["stopped"],
         "stopped_destination_last": seen_moved["stopped"],
+        "original_timeout": seen_original["timeout"],
+        "original_search_exhausted": seen_original["search_exhausted"],
+        "destination_last_timeout": seen_moved["timeout"],
+        "destination_last_search_exhausted": seen_moved["search_exhausted"],
     })
     return row
 
 
 def _mean(values):
     return (sum(values) / len(values)) if values else None
+
+
+def _write_json(path, payload, indent=2):
+    temporary = path + ".tmp"
+    with open(temporary, "w") as handle:
+        json.dump(payload, handle, indent=indent)
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, path)
+
+
+def containers_by_room(rows):
+    grouped = {}
+    for row in rows:
+        if not row.get("valid") or "original_containers" not in row:
+            continue
+        _obj, _dest, room = task_folder_fields(row["game"])
+        grouped.setdefault(str(room), []).append(len(row["original_containers"]))
+    return grouped
+
+
+def summarize_listed_pairs(rows):
+    """Summarize listing-step pairs from each row's own timeout flag.
+
+    ``timeout`` and ``search_exhausted`` come from the row. A search that
+    finishes early without the target keeps primary score 80 and is counted
+    only as search-exhausted.
+    """
+    prepared = [with_outcome_flags(row) for row in rows]
+    valid = [row for row in prepared if row.get("valid")]
+    saved = [row["steps_saved"] for row in valid]
+    return {
+        "attempted_pairs": len(prepared),
+        "valid_pairs": len(valid),
+        "error_pairs": len(prepared) - len(valid),
+        "original_found": sum(1 for row in valid if row["original_found"]),
+        "destination_last_found": sum(1 for row in valid if row["destination_last_found"]),
+        "total_steps_original": sum(row["original_steps_to_listing"] for row in valid),
+        "total_steps_destination_last": sum(row["destination_last_steps_to_listing"] for row in valid),
+        "total_steps_saved": sum(saved),
+        "mean_original_steps_to_listing": _mean([row["original_steps_to_listing"] for row in valid]),
+        "mean_destination_last_steps_to_listing": _mean([row["destination_last_steps_to_listing"] for row in valid]),
+        "listing_steps_original": [row["original_steps_to_listing"] for row in valid],
+        "listing_steps_destination_last": [row["destination_last_steps_to_listing"] for row in valid],
+        "median_steps_saved": _median(saved),
+        "timeouts_original": sum(1 for row in valid if row["original_timeout"]),
+        "timeouts_destination_last": sum(1 for row in valid if row["destination_last_timeout"]),
+        "search_exhausted_original": sum(1 for row in valid if row["original_search_exhausted"]),
+        "search_exhausted_destination_last": sum(1 for row in valid if row["destination_last_search_exhausted"]),
+        "destination_last_faster": sum(1 for item in saved if item > 0),
+        "tied": sum(1 for item in saved if item == 0),
+        "destination_last_slower": sum(1 for item in saved if item < 0),
+    }
+
+
+def finalize_order_rows(rows):
+    """Attach outcome flags and the two destination-deferral checks."""
+    prepared = []
+    comparisons = []
+    for row in rows:
+        current = with_outcome_flags(row)
+        if current.get("valid"):
+            comparison = compare_destination_deferral(current)
+            current["destination"] = comparison["destination_from_path"]
+            current["destination_actions_before_listing"] = comparison["destination_actions_before_listing"]
+            current["savings_equal_destination_actions"] = comparison["savings_equal_destination_actions"]
+            current["sequence_matches_after_removing_destination"] = comparison["sequence_matches_after_removing_destination"]
+            current["first_difference"] = comparison["first_difference"]
+            current["original_discovery_command"] = _discovery_command(
+                current["original_commands"], current["original_steps_to_listing"], current["original_found"],
+            )
+            current["destination_last_discovery_command"] = _discovery_command(
+                current["destination_last_commands"],
+                current["destination_last_steps_to_listing"],
+                current["destination_last_found"],
+            )
+            comparisons.append(comparison)
+        prepared.append(current)
+    summary = summarize_listed_pairs(prepared)
+    summary["savings_equal_destination_actions"] = sum(
+        1 for item in comparisons if item["steps_saved"] != 0 and item["savings_equal_destination_actions"]
+    )
+    summary["savings_from_something_else"] = sum(
+        1 for item in comparisons if not item["savings_equal_destination_actions"]
+    )
+    summary["sequence_matches"] = sum(
+        1 for item in comparisons if item["sequence_matches_after_removing_destination"]
+    )
+    summary["sequence_mismatches"] = [
+        {
+            "game": item["game"],
+            "destination": item["destination_from_path"],
+            "first_difference": item["first_difference"],
+        }
+        for item in comparisons
+        if not item["sequence_matches_after_removing_destination"]
+    ]
+    summary["destination_label_mismatches"] = [
+        {
+            "game": item["game"],
+            "label": item["destination_label"],
+            "path": item["destination_from_path"],
+        }
+        for item in comparisons
+        if not item["destination_label_matches_path"]
+    ]
+    ranked = sorted(
+        (item for item in comparisons if item["steps_saved"]),
+        key=lambda item: item["steps_saved"],
+        reverse=True,
+    )
+    largest = []
+    for item in ranked[:2]:
+        _obj, _dest, room = task_folder_fields(item["game"])
+        largest.append({
+            "object": _obj,
+            "room": room,
+            "steps_saved": item["steps_saved"],
+            "game": item["game"],
+        })
+    summary["largest_savings"] = largest
+    if summary["total_steps_saved"]:
+        summary["largest_two_share"] = sum(item["steps_saved"] for item in largest) / summary["total_steps_saved"]
+    else:
+        summary["largest_two_share"] = None
+    summary["original_containers_by_room"] = containers_by_room(prepared)
+    return summary, prepared
 
 
 def run_gated_dev_and_probe():
@@ -316,56 +620,30 @@ def run_gated_dev_and_probe():
         original = play(game, f"devgate-{index}-orig", visit_order="original", skip_unlisted_take=True)
         moved = play(game, f"devgate-{index}-dest", visit_order="destination_last", skip_unlisted_take=True)
         dev_rows.append(_order_row(game, index, original, moved))
-    dev_valid = [row for row in dev_rows if row["valid"]]
-    dev_summary = {
-        "attempted_pairs": len(dev_rows),
-        "valid_pairs": len(dev_valid),
-        "error_pairs": len(dev_rows) - len(dev_valid),
-        "skip_unlisted_take": True,
-        "budget": BUDGET,
-        "original_found": sum(1 for row in dev_valid if row["original_found"]),
-        "destination_last_found": sum(1 for row in dev_valid if row["destination_last_found"]),
-        "mean_original_steps_to_listing": _mean([row["original_steps_to_listing"] for row in dev_valid]),
-        "mean_destination_last_steps_to_listing": _mean([row["destination_last_steps_to_listing"] for row in dev_valid]),
-        "listing_steps_original": [row["original_steps_to_listing"] for row in dev_valid],
-        "listing_steps_destination_last": [row["destination_last_steps_to_listing"] for row in dev_valid],
-        "timeouts_original": sum(1 for row in dev_valid if row["original_steps_to_listing"] == BUDGET and not row["original_found"]),
-        "timeouts_destination_last": sum(1 for row in dev_valid if row["destination_last_steps_to_listing"] == BUDGET and not row["destination_last_found"]),
-        "destination_last_slower": sum(1 for row in dev_valid if row["steps_saved"] < 0),
-        "prior_ungated_result": {"mean_original": 25.0, "mean_destination_last": 23.0, "file": "dev_order_baseline.json"},
-        "predicted_from_old_traces": {"original": [13, 13, 17, 17, 17], "destination_last": [12, 12, 16, 16, 16], "means": [15.4, 14.4]},
+    dev_summary, dev_rows = finalize_order_rows(dev_rows)
+    dev_summary["skip_unlisted_take"] = True
+    dev_summary["budget"] = BUDGET
+    dev_summary["prior_ungated_result"] = {
+        "mean_original": 25.0,
+        "mean_destination_last": 23.0,
+        "file": "dev_order_baseline.json",
+    }
+    dev_summary["predicted_from_old_traces"] = {
+        "original": [13, 13, 17, 17, 17],
+        "destination_last": [12, 12, 16, 16, 16],
+        "means": [15.4, 14.4],
     }
     old_path = os.path.join(OUT, "dev_episodes.json")
     if os.path.exists(old_path):
         with open(old_path) as handle:
             old_episodes = json.load(handle)["episodes"]
-        divergences = []
-        for row, old in zip(dev_valid, old_episodes):
-            expected = []
-            for step in old["steps"]:
-                action = step.get("action")
-                if not action:
-                    continue
-                observation = step["observation"]
-                if listed_instances(observation, old["object_type"]):
-                    expected.append(action)
-                    break
-                if action.startswith("take "):
-                    continue
-                expected.append(action)
-            actual = row["original_commands"][:row["original_steps_to_listing"]]
-            if actual != expected:
-                mismatch_at = next((i for i, (a, b) in enumerate(zip(actual, expected)) if a != b), min(len(actual), len(expected)))
-                divergences.append({
-                    "index": row["index"],
-                    "at": mismatch_at,
-                    "actual": actual[mismatch_at] if mismatch_at < len(actual) else None,
-                    "expected": expected[mismatch_at] if mismatch_at < len(expected) else None,
-                })
-        dev_summary["gated_original_matches_old_trace_without_failed_takes"] = not divergences
-        dev_summary["first_divergences"] = divergences
-    with open(os.path.join(OUT, "dev_order_gated.json"), "w") as handle:
-        json.dump({"summary": dev_summary, "episodes": dev_rows}, handle, indent=2)
+        trace_match = match_old_traces(dev_rows, old_episodes)
+        dev_summary["trace_match"] = trace_match
+        dev_summary["gated_original_matches_old_trace_without_failed_takes"] = (
+            trace_match["divergences"] == [] and trace_match["missing"] == []
+        )
+        dev_summary["first_divergences"] = trace_match["divergences"]
+    _write_json(os.path.join(OUT, "dev_order_gated.json"), {"summary": dev_summary, "episodes": dev_rows})
     print("DEVGATED", json.dumps(dev_summary), flush=True)
 
     train_games, _skipped = list_games("train")
@@ -393,53 +671,241 @@ def run_gated_dev_and_probe():
         row["room"] = item["room"]
         row["destination"] = item["destination"]
         probe_rows.append(row)
-    probe_valid = [row for row in probe_rows if row["valid"]]
-    only_destination = 0
-    other_gain = 0
-    for row in probe_valid:
-        if not row["original_found"]:
-            continue
-        _obj, dest, _room = task_folder_fields(row["game"])
-        row["destination"] = dest
-        cost = destination_actions_before_listing(
-            row["original_commands"], dest, row["original_steps_to_listing"], found=True,
-        )
-        row["destination_actions_before_listing"] = cost
-        if row["steps_saved"] == 0:
-            continue
-        if row["steps_saved"] == cost:
-            only_destination += 1
-        else:
-            other_gain += 1
-    probe_summary = {
-        "attempted_pairs": len(probe_rows),
-        "valid_pairs": len(probe_valid),
-        "error_pairs": len(probe_rows) - len(probe_valid),
-        "skip_unlisted_take": True,
-        "objects": len({row["object"] for row in probe_rows}),
-        "rooms": len({row["room"] for row in probe_rows}),
-        "original_found": sum(1 for row in probe_valid if row["original_found"]),
-        "destination_last_found": sum(1 for row in probe_valid if row["destination_last_found"]),
-        "mean_original_steps_to_listing": _mean([row["original_steps_to_listing"] for row in probe_valid]),
-        "mean_destination_last_steps_to_listing": _mean([row["destination_last_steps_to_listing"] for row in probe_valid]),
-        "timeouts_original": sum(1 for row in probe_valid if not row["original_found"]),
-        "timeouts_destination_last": sum(1 for row in probe_valid if not row["destination_last_found"]),
-        "destination_last_slower": sum(1 for row in probe_valid if row["steps_saved"] < 0),
-        "destination_last_faster": sum(1 for row in probe_valid if row["steps_saved"] > 0),
-        "tied": sum(1 for row in probe_valid if row["steps_saved"] == 0),
-        "savings_equal_destination_visits": only_destination,
-        "savings_from_something_else": other_gain,
-    }
-    # Drop full command lists from the summary file's bulk by keeping them; the file is the record.
-    with open(os.path.join(OUT, "order_probe.json"), "w") as handle:
-        json.dump({"summary": probe_summary, "episodes": probe_rows}, handle)
+    probe_summary, probe_rows = finalize_order_rows(probe_rows)
+    probe_summary["skip_unlisted_take"] = True
+    probe_summary["objects"] = len({row["object"] for row in probe_rows})
+    probe_summary["rooms"] = len({row["room"] for row in probe_rows})
+    _write_json(os.path.join(OUT, "order_probe.json"), {"summary": probe_summary, "episodes": probe_rows})
     print("PROBE", json.dumps(probe_summary), flush=True)
     if dev_summary["error_pairs"] or probe_summary["error_pairs"]:
         raise SystemExit(3)
 
 
+def nondestination_containers(commands, destination, listing_steps, found):
+    """Unique non-destination receptacles touched through the listing action."""
+    seen = []
+    dest = destination.lower()
+    for command in listing_prefix(commands, listing_steps, found):
+        if command.startswith("go to "):
+            name = command[len("go to "):]
+        elif command.startswith("open "):
+            name = command[len("open "):]
+        else:
+            continue
+        if _receptacle_type(name) == dest or name in seen:
+            continue
+        seen.append(name)
+    return seen
+
+
+def _cheap_row(item, index, control, experiment):
+    left = score_episode(control, event="listed")
+    right = score_episode(experiment, event="listed")
+    valid = left["scored"] and right["scored"]
+    destination = item["destination"]
+    row = {
+        "index": index,
+        "game": item["game"],
+        "object": item["object"],
+        "room": item["room"],
+        "destination": destination,
+        "valid": valid,
+        "config": {
+            "control": {"visit_order": "destination_last", "skip_unlisted_take": True},
+            "cheap_first": {"visit_order": "cheap_first", "skip_unlisted_take": True},
+        },
+        "run_error": control.get("run_error") or experiment.get("run_error"),
+    }
+    if not valid:
+        row["steps_saved"] = None
+        row["containers_saved"] = None
+        return row
+    left_containers = nondestination_containers(
+        left["commands"], destination, left["primary_steps"], left["success"],
+    )
+    right_containers = nondestination_containers(
+        right["commands"], destination, right["primary_steps"], right["success"],
+    )
+    row.update({
+        "control_steps_to_listing": left["primary_steps"],
+        "control_found": left["success"],
+        "control_timeout": left["timeout"],
+        "control_search_exhausted": left["search_exhausted"],
+        "control_stopped": left["stopped"],
+        "control_commands": left["commands"],
+        "control_nondestination_containers": left_containers,
+        "control_nondestination_container_count": len(left_containers),
+        "cheap_first_steps_to_listing": right["primary_steps"],
+        "cheap_first_found": right["success"],
+        "cheap_first_timeout": right["timeout"],
+        "cheap_first_search_exhausted": right["search_exhausted"],
+        "cheap_first_stopped": right["stopped"],
+        "cheap_first_commands": right["commands"],
+        "cheap_first_nondestination_containers": right_containers,
+        "cheap_first_nondestination_container_count": len(right_containers),
+        "steps_saved": left["primary_steps"] - right["primary_steps"],
+        "containers_saved": len(left_containers) - len(right_containers),
+    })
+    return row
+
+
+def summarize_cheap_rows(rows):
+    valid = [row for row in rows if row.get("valid")]
+    slower = [row for row in valid if row["steps_saved"] < 0]
+    timeouts = [row for row in valid if row["control_timeout"] or row["cheap_first_timeout"]]
+    return {
+        "attempted_pairs": len(rows),
+        "valid_pairs": len(valid),
+        "error_pairs": len(rows) - len(valid),
+        "skip_unlisted_take": True,
+        "budget": BUDGET,
+        "objects": len({row["object"] for row in rows}),
+        "rooms": len({row["room"] for row in rows}),
+        "control_found": sum(1 for row in valid if row["control_found"]),
+        "cheap_first_found": sum(1 for row in valid if row["cheap_first_found"]),
+        "total_steps_control": sum(row["control_steps_to_listing"] for row in valid),
+        "total_steps_cheap_first": sum(row["cheap_first_steps_to_listing"] for row in valid),
+        "total_steps_saved": sum(row["steps_saved"] for row in valid),
+        "mean_steps_control": _mean([row["control_steps_to_listing"] for row in valid]),
+        "mean_steps_cheap_first": _mean([row["cheap_first_steps_to_listing"] for row in valid]),
+        "median_steps_saved": _median([row["steps_saved"] for row in valid]),
+        "total_nondestination_containers_control": sum(row["control_nondestination_container_count"] for row in valid),
+        "total_nondestination_containers_cheap_first": sum(row["cheap_first_nondestination_container_count"] for row in valid),
+        "mean_nondestination_containers_control": _mean([row["control_nondestination_container_count"] for row in valid]),
+        "mean_nondestination_containers_cheap_first": _mean([row["cheap_first_nondestination_container_count"] for row in valid]),
+        "steps_faster": sum(1 for row in valid if row["steps_saved"] > 0),
+        "steps_tied": sum(1 for row in valid if row["steps_saved"] == 0),
+        "steps_slower": len(slower),
+        "containers_fewer": sum(1 for row in valid if row["containers_saved"] > 0),
+        "containers_tied": sum(1 for row in valid if row["containers_saved"] == 0),
+        "containers_more": sum(1 for row in valid if row["containers_saved"] < 0),
+        "timeouts_control": sum(1 for row in valid if row["control_timeout"]),
+        "timeouts_cheap_first": sum(1 for row in valid if row["cheap_first_timeout"]),
+        "search_exhausted_control": sum(1 for row in valid if row["control_search_exhausted"]),
+        "search_exhausted_cheap_first": sum(1 for row in valid if row["cheap_first_search_exhausted"]),
+        "slower_games": [
+            {
+                "game": row["game"],
+                "object": row["object"],
+                "room": row["room"],
+                "control_steps": row["control_steps_to_listing"],
+                "cheap_first_steps": row["cheap_first_steps_to_listing"],
+                "steps_saved": row["steps_saved"],
+            }
+            for row in slower
+        ],
+        "timeout_games": [
+            {
+                "game": row["game"],
+                "object": row["object"],
+                "room": row["room"],
+                "control_timeout": row["control_timeout"],
+                "cheap_first_timeout": row["cheap_first_timeout"],
+            }
+            for row in timeouts
+        ],
+    }
+
+
+def run_cheap_first():
+    """Both arms gate takes and put the destination last. Only the remaining order changes.
+
+    The manifest, including the frozen openable-type table, is written before
+    the first episode.
+    """
+    from skill_handoff_alfworld.protocol import NEEDS_OPEN_TYPES
+
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "dev_order_gated.json")) as handle:
+        dev_games = [row["game"] for row in json.load(handle)["episodes"]]
+    with open(os.path.join(OUT, "order_probe_manifest.json")) as handle:
+        probe_games = [item["game"] for item in json.load(handle)["games"]]
+    train_games, _skipped = list_games("train")
+    manifest = select_probe_games(train_games, list(dev_games) + list(probe_games))
+    manifest_path = os.path.join(OUT, "cheap_first_manifest.json")
+    _write_json(manifest_path, {
+        "rule": (
+            "Drop the five development games and the 77-game destination-last probe. "
+            "Each remaining object type contributes the first sorted trial from its smallest "
+            "remaining room and, when another room remains, from its largest remaining room."
+        ),
+        "excluded_development_games": len(dev_games),
+        "excluded_probe_games": len(probe_games),
+        "both_arms": {"skip_unlisted_take": True, "destination_placed_last": True, "budget": BUDGET},
+        "control": "destination_last; other receptacles keep their original relative order",
+        "experiment": "cheap_first",
+        "type_table_frozen_before_results": {
+            "source": "alfworld.gen.constants.OPENABLE_CLASS_LIST",
+            "needs_open": sorted(NEEDS_OPEN_TYPES),
+            "one_go": "every other receptacle type in the initial public list",
+            "within_group": "original relative order",
+        },
+        "container_count": (
+            "Unique non-destination receptacles touched by go or open through the listing action, "
+            "including the receptacle that first lists the target when that receptacle is not the destination."
+        ),
+        "games": manifest,
+    })
+    print(f"CHEAP MANIFEST {len(manifest)}", flush=True)
+    rows = []
+    for index, item in enumerate(manifest):
+        print(f"CHEAP {index} {item['object']} room {item['room']}", flush=True)
+        control = play(item["game"], f"cheap-{index}-dest", visit_order="destination_last", skip_unlisted_take=True)
+        experiment = play(item["game"], f"cheap-{index}-cheap", visit_order="cheap_first", skip_unlisted_take=True)
+        rows.append(_cheap_row(item, index, control, experiment))
+    summary = summarize_cheap_rows(rows)
+    _write_json(os.path.join(OUT, "cheap_first.json"), {"summary": summary, "episodes": rows})
+    print("CHEAP", json.dumps(summary), flush=True)
+    if summary["error_pairs"]:
+        raise SystemExit(3)
+
+
+def write_offline_summaries():
+    """Rebuild the saved order summaries from the stored commands."""
+    probe_path = os.path.join(OUT, "order_probe.json")
+    with open(probe_path) as handle:
+        probe = json.load(handle)
+    probe_summary, probe_rows = finalize_order_rows(probe["episodes"])
+    probe_summary["skip_unlisted_take"] = True
+    probe_summary["objects"] = len({row.get("object") for row in probe_rows})
+    probe_summary["rooms"] = len({row.get("room") for row in probe_rows})
+    _write_json(probe_path, {"summary": probe_summary, "episodes": probe_rows})
+
+    dev_path = os.path.join(OUT, "dev_order_gated.json")
+    with open(dev_path) as handle:
+        dev = json.load(handle)
+    with open(os.path.join(OUT, "dev_episodes.json")) as handle:
+        old_episodes = json.load(handle)["episodes"]
+    dev_summary, dev_rows = finalize_order_rows(dev["episodes"])
+    trace_match = match_old_traces(dev_rows, old_episodes)
+    dev_summary["skip_unlisted_take"] = True
+    dev_summary["budget"] = dev.get("summary", {}).get("budget", BUDGET)
+    dev_summary["prior_ungated_result"] = dev.get("summary", {}).get("prior_ungated_result")
+    dev_summary["predicted_from_old_traces"] = dev.get("summary", {}).get("predicted_from_old_traces")
+    dev_summary["trace_match"] = trace_match
+    dev_summary["gated_original_matches_old_trace_without_failed_takes"] = (
+        trace_match["divergences"] == [] and trace_match["missing"] == []
+    )
+    dev_summary["first_divergences"] = trace_match["divergences"]
+    _write_json(dev_path, {"summary": dev_summary, "episodes": dev_rows})
+    return {"probe": probe_summary, "dev": dev_summary}
+
+
 def main():
-    run_gated_dev_and_probe()
+    command = sys.argv[1] if len(sys.argv) > 1 else "probe"
+    if command == "summarize":
+        report = write_offline_summaries()
+        print(json.dumps(report, ensure_ascii=False), flush=True)
+        if report["probe"]["sequence_mismatches"] or report["probe"]["error_pairs"]:
+            raise SystemExit(1)
+        return
+    if command == "cheap-first":
+        run_cheap_first()
+        return
+    if command == "probe":
+        run_gated_dev_and_probe()
+        return
+    raise SystemExit("usage: python -m skill_handoff_alfworld.run_paired [summarize|cheap-first|probe]")
 
 
 if __name__ == "__main__":

@@ -9,12 +9,18 @@ import json
 import os
 import unittest
 
+from skill_handoff_alfworld.protocol import order_cheap_first
 from skill_handoff_alfworld.run_paired import (
+    _order_row,
+    compare_destination_deferral,
     destination_actions_before_listing,
+    finalize_order_rows,
     make_pair,
+    match_old_traces,
     play,
     score_episode,
     select_probe_games,
+    summarize_listed_pairs,
     summarize_pairs,
 )
 
@@ -24,9 +30,10 @@ INITIAL = (
     "Your task is to: put a alarmclock in desk."
 )
 
-SAVED = os.path.join(
-    os.path.dirname(__file__), "..", "outputs", "paired_gate.json"
-)
+OUTPUTS = os.path.join(os.path.dirname(__file__), "..", "outputs")
+SAVED = os.path.join(OUTPUTS, "paired_gate.json")
+PROBE = os.path.join(OUTPUTS, "order_probe.json")
+DEV_GATED = os.path.join(OUTPUTS, "dev_order_gated.json")
 
 
 def episode(actions, observations, stopped, object_type="alarmclock", run_error=None):
@@ -76,6 +83,18 @@ class PairedScoring(unittest.TestCase):
         self.assertTrue(scored["search_exhausted"])
         self.assertEqual(listed["primary_steps"], 80)
         self.assertFalse(listed["success"])
+        found = episode(
+            ["go to sidetable 1"],
+            ["You arrive at sidetable 1. On the sidetable 1, you see a alarmclock 1."],
+            "pickup",
+        )
+        row = _order_row("/games/exhausted.tw-pddl", 0, missed, found)
+        summary = summarize_listed_pairs([row])
+        self.assertEqual(summary["timeouts_original"], 0)
+        self.assertEqual(summary["search_exhausted_original"], 1)
+        self.assertEqual(summary["total_steps_original"], 80)
+        self.assertFalse(row["original_timeout"])
+        self.assertTrue(row["original_search_exhausted"])
 
     def test_success_on_the_80th_action_stays_a_success(self):
         actions = ["go to bed %d" % i for i in range(1, 80)]
@@ -133,6 +152,117 @@ class PairedScoring(unittest.TestCase):
         commands = ["go to desk 1", "go to drawer 1", "open drawer 1", "go to sidetable 1"]
         self.assertEqual(destination_actions_before_listing(commands, "Desk", 4), 1)
         self.assertEqual(destination_actions_before_listing(commands, "Desk", 1), 0)
+
+    def test_equal_step_savings_can_hide_a_different_container(self):
+        row = {
+            "valid": True,
+            "game": "/data/train/pick_and_place_simple-AlarmClock-None-Desk-1/trial_a/game.tw-pddl",
+            "destination": "SideTable",
+            "original_found": True,
+            "destination_last_found": True,
+            "original_steps_to_listing": 3,
+            "destination_last_steps_to_listing": 3,
+            "steps_saved": 0,
+            "original_commands": ["go to bed 1", "go to drawer 1", "go to sidetable 1"],
+            "destination_last_commands": ["go to bed 1", "go to shelf 1", "go to sidetable 1"],
+        }
+        comparison = compare_destination_deferral(row)
+        self.assertTrue(comparison["savings_equal_destination_actions"])
+        self.assertFalse(comparison["destination_label_matches_path"])
+        self.assertFalse(comparison["sequence_matches_after_removing_destination"])
+        self.assertEqual(comparison["first_difference"]["at"], 2)
+        self.assertEqual(comparison["first_difference"]["left"], "go to drawer 1")
+        self.assertEqual(comparison["first_difference"]["right"], "go to shelf 1")
+
+    def test_second_episode_error_still_matches_the_third_by_path(self):
+        listing = "On the sidetable 1, you see a alarmclock 1."
+
+        def old_episode(game, actions):
+            steps = [{"action": None, "observation": "start"}]
+            for action in actions[:-1]:
+                observation = "Nothing happens." if action.startswith("take ") else "You arrive at somewhere."
+                steps.append({"action": action, "observation": observation})
+            steps.append({"action": actions[-1], "observation": listing})
+            return {"game": game, "object_type": "alarmclock", "steps": steps}
+
+        game_a = "/games/a.tw-pddl"
+        game_b = "/games/b.tw-pddl"
+        game_c = "/games/c.tw-pddl"
+        report = match_old_traces(
+            [
+                {
+                    "valid": True,
+                    "game": game_a,
+                    "index": 0,
+                    "original_found": True,
+                    "original_steps_to_listing": 2,
+                    "original_commands": ["go to bed 1", "go to sidetable 1"],
+                },
+                {"valid": False, "game": game_b, "index": 1, "run_error": "boom"},
+                {
+                    "valid": True,
+                    "game": game_c,
+                    "index": 2,
+                    "original_found": True,
+                    "original_steps_to_listing": 2,
+                    "original_commands": ["go to shelf 1", "go to sidetable 1"],
+                },
+            ],
+            [
+                old_episode(game_a, ["go to bed 1", "take alarmclock 1 from bed 1", "go to sidetable 1"]),
+                old_episode(game_b, ["go to desk 1", "go to drawer 1"]),
+                old_episode(game_c, ["go to shelf 1", "take alarmclock 1 from shelf 1", "go to sidetable 1"]),
+            ],
+        )
+        self.assertEqual([item["game"] for item in report["errors"]], [game_b])
+        self.assertEqual(report["missing"], [])
+        self.assertEqual(report["divergences"], [])
+        self.assertEqual(report["matched_games"], [game_a, game_c])
+
+    def test_second_batch_skips_games_already_used(self):
+        root = "/data/train/"
+        paths = [
+            root + "pick_and_place_simple-AlarmClock-None-Desk-%d/trial_a/game.tw-pddl" % room
+            for room in (1, 2, 3, 4)
+        ]
+        first = select_probe_games(paths, [])
+        self.assertEqual([item["room"] for item in first], [1, 4])
+        second = select_probe_games(paths, [item["game"] for item in first])
+        self.assertEqual([item["room"] for item in second], [2, 3])
+
+    def test_cheap_first_keeps_order_within_each_group(self):
+        names = ["drawer 2", "desk 1", "cabinet 1", "sidetable 1", "drawer 1", "fridge 1"]
+        self.assertEqual(
+            order_cheap_first(names, "desk"),
+            ["sidetable 1", "drawer 2", "cabinet 1", "drawer 1", "fridge 1", "desk 1"],
+        )
+
+    def test_saved_order_records_recompute_without_a_rerun(self):
+        with open(PROBE) as handle:
+            probe = json.load(handle)
+        summary, _rows = finalize_order_rows(probe["episodes"])
+        self.assertEqual(summary["valid_pairs"], 77)
+        self.assertEqual(summary["total_steps_original"], 1207)
+        self.assertEqual(summary["total_steps_destination_last"], 1077)
+        self.assertEqual(summary["total_steps_saved"], 130)
+        self.assertEqual(summary["destination_last_faster"], 30)
+        self.assertEqual(summary["tied"], 47)
+        self.assertEqual(summary["destination_last_slower"], 0)
+        self.assertEqual(summary["timeouts_original"], 0)
+        self.assertEqual(summary["timeouts_destination_last"], 0)
+        self.assertEqual(summary["search_exhausted_original"], 0)
+        self.assertEqual(summary["search_exhausted_destination_last"], 0)
+        self.assertEqual(summary["sequence_mismatches"], [])
+        self.assertEqual(summary["destination_label_mismatches"], [])
+        self.assertEqual(summary["median_steps_saved"], 0)
+        self.assertEqual(summary["savings_equal_destination_actions"], 30)
+        self.assertEqual(summary["savings_from_something_else"], 0)
+
+        with open(DEV_GATED) as handle:
+            dev = json.load(handle)
+        dev_summary, _dev_rows = finalize_order_rows(dev["episodes"])
+        self.assertEqual(dev_summary["original_containers_by_room"]["307"], [10, 10])
+        self.assertEqual(dev_summary["original_containers_by_room"]["310"], [11, 11, 11])
 
 
 if __name__ == "__main__":

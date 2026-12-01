@@ -3,10 +3,11 @@
     "attempted_pairs": 5,
     "valid_pairs": 5,
     "error_pairs": 0,
-    "skip_unlisted_take": true,
-    "budget": 80,
     "original_found": 5,
     "destination_last_found": 5,
+    "total_steps_original": 77,
+    "total_steps_destination_last": 72,
+    "total_steps_saved": 5,
     "mean_original_steps_to_listing": 15.4,
     "mean_destination_last_steps_to_listing": 14.4,
     "listing_steps_original": [
@@ -23,9 +24,73 @@
       16,
       16
     ],
+    "median_steps_saved": 1,
     "timeouts_original": 0,
     "timeouts_destination_last": 0,
+    "search_exhausted_original": 0,
+    "search_exhausted_destination_last": 0,
+    "destination_last_faster": 5,
+    "tied": 0,
     "destination_last_slower": 0,
+    "savings_equal_destination_actions": 5,
+    "savings_from_something_else": 0,
+    "sequence_matches": 5,
+    "sequence_mismatches": [],
+    "destination_label_mismatches": [
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072303_146844/game.tw-pddl",
+        "label": null,
+        "path": "Desk"
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072329_828593/game.tw-pddl",
+        "label": null,
+        "path": "Desk"
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002100_024659/game.tw-pddl",
+        "label": null,
+        "path": "Desk"
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002122_419694/game.tw-pddl",
+        "label": null,
+        "path": "Desk"
+      },
+      {
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190909_115859_563203/game.tw-pddl",
+        "label": null,
+        "path": "Desk"
+      }
+    ],
+    "largest_savings": [
+      {
+        "object": "AlarmClock",
+        "room": 307,
+        "steps_saved": 1,
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072303_146844/game.tw-pddl"
+      },
+      {
+        "object": "AlarmClock",
+        "room": 307,
+        "steps_saved": 1,
+        "game": "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072329_828593/game.tw-pddl"
+      }
+    ],
+    "largest_two_share": 0.4,
+    "original_containers_by_room": {
+      "307": [
+        10,
+        10
+      ],
+      "310": [
+        11,
+        11,
+        11
+      ]
+    },
+    "skip_unlisted_take": true,
+    "budget": 80,
     "prior_ungated_result": {
       "mean_original": 25.0,
       "mean_destination_last": 23.0,
@@ -49,6 +114,18 @@
       "means": [
         15.4,
         14.4
+      ]
+    },
+    "trace_match": {
+      "errors": [],
+      "missing": [],
+      "divergences": [],
+      "matched_games": [
+        "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072303_146844/game.tw-pddl",
+        "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072329_828593/game.tw-pddl",
+        "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002100_024659/game.tw-pddl",
+        "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190908_002122_419694/game.tw-pddl",
+        "/home/songhaoxuan/embodied-nav/data/alfworld/json_2.1.1/train/pick_and_place_simple-AlarmClock-None-Desk-310/trial_T20190909_115859_563203/game.tw-pddl"
       ]
     },
     "gated_original_matches_old_trace_without_failed_takes": true,
@@ -146,7 +223,18 @@
       ],
       "steps_saved": 1,
       "stopped_original": "pickup",
-      "stopped_destination_last": "pickup"
+      "stopped_destination_last": "pickup",
+      "original_timeout": false,
+      "original_search_exhausted": false,
+      "destination_last_timeout": false,
+      "destination_last_search_exhausted": false,
+      "destination": "Desk",
+      "destination_actions_before_listing": 1,
+      "savings_equal_destination_actions": true,
+      "sequence_matches_after_removing_destination": true,
+      "first_difference": null,
+      "original_discovery_command": "go to sidetable 1",
+      "destination_last_discovery_command": "go to sidetable 1"
     },
     {
       "index": 1,
@@ -239,7 +327,18 @@
       ],
       "steps_saved": 1,
       "stopped_original": "pickup",
-      "stopped_destination_last": "pickup"
+      "stopped_destination_last": "pickup",
+      "original_timeout": false,
+      "original_search_exhausted": false,
+      "destination_last_timeout": false,
+      "destination_last_search_exhausted": false,
+      "destination": "Desk",
+      "destination_actions_before_listing": 1,
+      "savings_equal_destination_actions": true,
+      "sequence_matches_after_removing_destination": true,
+      "first_difference": null,
+      "original_discovery_command": "go to sidetable 1",
+      "destination_last_discovery_command": "go to sidetable 1"
     },
     {
       "index": 2,
@@ -342,7 +441,18 @@
       ],
       "steps_saved": 1,
       "stopped_original": "pickup",
-      "stopped_destination_last": "pickup"
+      "stopped_destination_last": "pickup",
+      "original_timeout": false,
+      "original_search_exhausted": false,
+      "destination_last_timeout": false,
+      "destination_last_search_exhausted": false,
+      "destination": "Desk",
+      "destination_actions_before_listing": 1,
+      "savings_equal_destination_actions": true,
+      "sequence_matches_after_removing_destination": true,
+      "first_difference": null,
+      "original_discovery_command": "go to sidetable 1",
+      "destination_last_discovery_command": "go to sidetable 1"
     },
     {
       "index": 3,
@@ -445,7 +555,18 @@
       ],
       "steps_saved": 1,
       "stopped_original": "pickup",
-      "stopped_destination_last": "pickup"
+      "stopped_destination_last": "pickup",
+      "original_timeout": false,
+      "original_search_exhausted": false,
+      "destination_last_timeout": false,
+      "destination_last_search_exhausted": false,
+      "destination": "Desk",
+      "destination_actions_before_listing": 1,
+      "savings_equal_destination_actions": true,
+      "sequence_matches_after_removing_destination": true,
+      "first_difference": null,
+      "original_discovery_command": "go to sidetable 1",
+      "destination_last_discovery_command": "go to sidetable 1"
     },
     {
       "index": 4,
@@ -548,7 +669,18 @@
       ],
       "steps_saved": 1,
       "stopped_original": "pickup",
-      "stopped_destination_last": "pickup"
+      "stopped_destination_last": "pickup",
+      "original_timeout": false,
+      "original_search_exhausted": false,
+      "destination_last_timeout": false,
+      "destination_last_search_exhausted": false,
+      "destination": "Desk",
+      "destination_actions_before_listing": 1,
+      "savings_equal_destination_actions": true,
+      "sequence_matches_after_removing_destination": true,
+      "first_difference": null,
+      "original_discovery_command": "go to sidetable 1",
+      "destination_last_discovery_command": "go to sidetable 1"
     }
   ]
 }

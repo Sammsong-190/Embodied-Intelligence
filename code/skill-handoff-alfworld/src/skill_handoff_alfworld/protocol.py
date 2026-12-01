@@ -40,6 +40,39 @@ def order_destination_last(names, destination):
     ]
 
 
+# ALFWorld opens these classes before their contents are public
+# (alfworld.gen.constants.OPENABLE_CLASS_LIST). Every other receptacle type
+# is inspected from the arrival sentence. Frozen before the cheap-first
+# comparison and not fit to that comparison's outcomes.
+NEEDS_OPEN_TYPES = frozenset({
+    "box",
+    "cabinet",
+    "drawer",
+    "fridge",
+    "microwave",
+    "safe",
+})
+
+
+def order_cheap_first(names, destination, needs_open=NEEDS_OPEN_TYPES):
+    """Visit one-go receptacles, then openable ones, then the destination.
+
+    Relative order inside each group is unchanged. A destination stays in
+    the last group even when its type is openable.
+    """
+    dest = destination.lower()
+
+    def group(name):
+        word = name.rsplit(" ", 1)[0].lower()
+        if word == dest:
+            return 2
+        if word in needs_open:
+            return 1
+        return 0
+
+    return sorted(names, key=group)
+
+
 def parse_name_list(text):
     body = text.strip()
     if body.lower() in {"nothing", "[]"}:

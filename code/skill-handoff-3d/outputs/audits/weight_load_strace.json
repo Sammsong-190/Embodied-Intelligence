@@ -1,0 +1,6 @@
+{
+  "strace_log": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/weight_load_network.strace",
+  "ipv4_ipv6_connect_attempts": 0,
+  "external_ipv4_ipv6_connect_attempts": 0,
+  "connects": []
+}

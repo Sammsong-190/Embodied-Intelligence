@@ -6,13 +6,18 @@ calvin_env_root: /home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/ca
 calvin_root: /home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/calvin
 calvin_debug_root: /home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset
 root_data_dir: /home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset
-flower_weights: /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9
-florence_weights: /home/songhaoxuan/.cache/huggingface/hub/models--microsoft--Florence-2-large
-vlm_path: microsoft/Florence-2-large
+flower_revision_dir: /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9
+flower_config: /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9/config.yaml
+flower_weights: /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9/model.safetensors
+# Florence-2 model and processor are the same local snapshot. Do not use the
+# hub repo id or the models--microsoft--Florence-2-large cache root.
+florence_weights: /home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594
+florence_processor: /home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594
+vlm_path: /home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594
 # The Calvin-D safetensors are the finetuned policy. Do not load the author's
 # pretraining checkpoint at the path baked into config.yaml.
-load_pretrained: false
-pretrained_model_path: null
+load_pretrained: true
+pretrained_model_path: /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9/model.safetensors
 log_dir: /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs
 replaced_author_paths:
   root_data_dir: /home/hk-project-robolear/ft4740/code/calvin_d_old/dataset/task_D_D

@@ -1,0 +1,31 @@
+{
+  "cuda_available": false,
+  "cuda_visible_devices": "",
+  "flower_model": "FLOWERVLA",
+  "get_env_state": "get_env_state_for_initial_condition",
+  "git": "Git",
+  "locked_mismatches": {},
+  "pyhash_fnv1_32": 419927791,
+  "timm_mlp": "Mlp",
+  "timm_rms_norm": "RmsNorm",
+  "versions": {
+    "cv2": "4.10.0",
+    "einops": "0.8.0",
+    "einops_exts": "imported",
+    "gym": "0.26.2",
+    "hydra": "1.1.1",
+    "lightning": "2.0.8",
+    "numpy": "1.26.4",
+    "omegaconf": "2.1.2",
+    "pillow": "10.4.0",
+    "pybullet": "imported",
+    "pyhash": "imported",
+    "pytorch_lightning": "2.0.8",
+    "safetensors": "0.4.5",
+    "timm": "1.0.9",
+    "torch": "2.2.2+cu121",
+    "torchvision": "0.17.2+cu121",
+    "transformers": "4.46.3",
+    "wandb": "0.17.9"
+  }
+}

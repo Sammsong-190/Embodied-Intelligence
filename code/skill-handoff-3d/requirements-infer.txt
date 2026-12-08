@@ -1,0 +1,24 @@
+# Extra inference and simulation packages for flower_calvin.
+# Install with the locked base stack:
+#   python -m pip install -c constraints-torch.txt -r requirements-infer.txt
+pybullet==3.2.6
+transformers==4.46.3
+hydra-core==1.1.1
+omegaconf==2.1.2
+antlr4-python3-runtime==4.8
+opencv-python-headless==4.10.0.84
+gym==0.26.2
+einops==0.8.0
+einops-exts==0.0.4
+timm==1.0.9
+wandb==0.17.9
+termcolor==2.4.0
+tqdm==4.66.5
+gitpython==3.1.43
+pillow==10.4.0
+regex==2024.9.11
+ftfy==6.2.3
+scipy==1.13.1
+# pyhash 0.9.3 is installed from the vendored tree, not this file.
+# Its setup.py still sets use_2to3, so the wheel is built with setuptools==57.5.0
+# into /home/songhaoxuan/.tmp and then installed with the same constraints.

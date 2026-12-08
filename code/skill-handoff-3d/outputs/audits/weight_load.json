@@ -1,0 +1,892 @@
+{
+  "cuda_available": false,
+  "read_path": "/home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9/model.safetensors",
+  "load_device": "cpu",
+  "from_pretrained_calls": [
+    {
+      "class": "AutoProcessor",
+      "path": "/home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594",
+      "trust_remote_code": true,
+      "local_files_only": true
+    },
+    {
+      "class": "AutoModelForCausalLM",
+      "path": "/home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594",
+      "trust_remote_code": true,
+      "local_files_only": true
+    },
+    {
+      "class": "AutoProcessor",
+      "path": "/home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594",
+      "trust_remote_code": true,
+      "local_files_only": true
+    }
+  ],
+  "n_official_missing_keys": 2,
+  "n_official_unexpected_keys": 2,
+  "official_missing_keys": [
+    "vlm.language_model.final_logits_bias",
+    "vlm.language_model.model.shared.weight"
+  ],
+  "official_unexpected_keys": [
+    "vlm.language_final_logits_bias",
+    "vlm.language_shared.weight"
+  ],
+  "adapter_loaded_keys": [
+    {
+      "checkpoint_key": "vlm.language_final_logits_bias",
+      "model_key": "vlm.language_model.final_logits_bias"
+    },
+    {
+      "checkpoint_key": "vlm.language_shared.weight",
+      "model_key": "vlm.language_model.model.shared.weight"
+    }
+  ],
+  "n_missing_keys": 0,
+  "n_unexpected_keys": 0,
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "key_mapping": {
+    "n_checkpoint_keys": 1036,
+    "n_remapped_keys": 196,
+    "remapped_keys": [
+      {
+        "checkpoint_key": "vlm.language_encoder.embed_positions.weight",
+        "model_key": "vlm.language_model.model.encoder.embed_positions.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.embed_tokens.weight",
+        "model_key": "vlm.language_model.model.encoder.embed_tokens.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layernorm_embedding.bias",
+        "model_key": "vlm.language_model.model.encoder.layernorm_embedding.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layernorm_embedding.weight",
+        "model_key": "vlm.language_model.model.encoder.layernorm_embedding.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.0.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.0.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.0.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.0.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.0.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.0.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.0.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.0.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.1.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.1.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.1.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.1.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.1.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.1.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.1.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.1.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.10.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.10.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.10.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.10.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.10.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.10.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.10.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.10.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.11.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.11.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.11.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.11.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.11.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.11.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.11.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.11.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.2.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.2.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.2.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.2.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.2.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.2.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.2.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.2.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.3.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.3.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.3.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.3.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.3.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.3.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.3.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.3.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.4.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.4.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.4.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.4.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.4.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.4.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.4.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.4.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.5.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.5.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.5.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.5.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.5.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.5.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.5.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.5.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.6.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.6.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.6.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.6.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.6.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.6.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.6.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.6.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.7.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.7.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.7.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.7.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.7.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.7.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.7.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.7.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.8.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.8.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.8.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.8.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.8.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.8.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.8.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.8.self_attn_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.fc1.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.9.fc1.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.fc1.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.9.fc1.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.fc2.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.9.fc2.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.fc2.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.9.fc2.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.final_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.9.final_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.final_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.9.final_layer_norm.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn.k_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn.k_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn.k_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn.k_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn.out_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn.out_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn.out_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn.out_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn.q_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn.q_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn.q_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn.q_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn.v_proj.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn.v_proj.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn.v_proj.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn.v_proj.weight"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn_layer_norm.bias",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn_layer_norm.bias"
+      },
+      {
+        "checkpoint_key": "vlm.language_encoder.layers.9.self_attn_layer_norm.weight",
+        "model_key": "vlm.language_model.model.encoder.layers.9.self_attn_layer_norm.weight"
+      }
+    ],
+    "spot_checks": {
+      "vision_encoder": {
+        "checkpoint_key": "vlm.vision_tower.blocks.0.0.channel_block.channel_attn.fn.proj.weight",
+        "model_key": "vlm.vision_tower.blocks.0.0.channel_block.channel_attn.fn.proj.weight",
+        "shape": [
+          256,
+          256
+        ],
+        "dtype": "float32",
+        "torch_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "flow_model": {
+        "checkpoint_key": "dit.0.adaLN_modulation.1.weight",
+        "model_key": "dit.0.adaLN_modulation.1.weight",
+        "shape": [
+          256,
+          1024
+        ],
+        "dtype": "float32",
+        "torch_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "action_head": {
+        "checkpoint_key": "action_decoders.eef_delta.weight",
+        "model_key": "action_decoders.eef_delta.weight",
+        "shape": [
+          7,
+          1024
+        ],
+        "dtype": "float32",
+        "torch_equal": true,
+        "max_abs_diff": 0.0
+      }
+    }
+  },
+  "spot_keys": {
+    "vision_encoder": "vlm.vision_tower.blocks.0.0.channel_block.channel_attn.fn.proj.weight",
+    "flow_model": "dit.0.adaLN_modulation.1.weight",
+    "action_head": "action_decoders.eef_delta.weight"
+  },
+  "processor_image_shape": [
+    2,
+    3,
+    768,
+    768
+  ],
+  "action_shape": [
+    1,
+    10,
+    7
+  ],
+  "action_finite": true,
+  "spot_checks_passed": true
+}

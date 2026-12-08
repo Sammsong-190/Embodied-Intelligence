@@ -23,6 +23,14 @@ export TEMP=/home/songhaoxuan/.tmp
 export TMP=/home/songhaoxuan/.tmp
 export HF_ENDPOINT=https://hf-mirror.com
 export HF_HUB_ENABLE_HF_TRANSFER=0
+# Weights are already on local disk. These must be set before transformers
+# or huggingface_hub is imported. This file does not stop hold_gpu2.
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_HUB_DISABLE_TELEMETRY=1
+export HF_MODULES_CACHE=/home/songhaoxuan/.cache/huggingface/modules
+export WANDB_MODE=offline
+export WANDB_DIR=/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/wandb
 export PYTHONNOUSERSITE=1
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export CONDA_PLUGINS_AUTO_ACCEPT_TOS=true
@@ -34,6 +42,7 @@ export CALVIN_ROOT="${FLOWER_CALVIN_ROOT}/calvin"
 export SKILL_HANDOFF_3D_ROOT=/home/songhaoxuan/embodied-nav/code/skill-handoff-3d
 export CALVIN_DATA_ROOT=/home/songhaoxuan/embodied-nav/data/calvin
 export CALVIN_DEBUG_ROOT=/home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset
+export PYTHONPATH="${SKILL_HANDOFF_3D_ROOT}/src:${FLOWER_CALVIN_ROOT}:${CALVIN_ENV_ROOT}:${CALVIN_ROOT}${PYTHONPATH:+:${PYTHONPATH}}"
 
 # ~/.condarc still lists the gluster prefixes, and conda merges $CONDARC with it.
 # Conda commands therefore run with HOME pointed at this sandbox so the gluster
@@ -51,7 +60,9 @@ mkdir -p \
   "${SKILL_HANDOFF_3D_ROOT}/logs" \
   "${SKILL_HANDOFF_3D_ROOT}/outputs" \
   "${SKILL3D_CONDA_HOME}/.config" \
-  "${SKILL3D_CONDA_HOME}/.conda"
+  "${SKILL3D_CONDA_HOME}/.conda" \
+  "${HF_MODULES_CACHE}" \
+  "${WANDB_DIR}"
 cp -f "${CONDARC}" "${SKILL3D_CONDA_HOME}/.condarc"
 
 # Drop gluster entries from PATH. Leaving them makes every command lookup stat

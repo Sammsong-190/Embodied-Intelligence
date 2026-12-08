@@ -1,0 +1,661 @@
+{
+  "manifest": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/manifests/gate_dev.json",
+  "manifest_sha256_before": "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1",
+  "manifest_sha256_after_generate": "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1",
+  "manifest_sha256_after": "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1",
+  "manifest_unchanged": true,
+  "n_reference": 24,
+  "robot_obs_equal_count": 24,
+  "scene_obs_equal_count": 24,
+  "all_equal": true,
+  "chains": [
+    {
+      "chain_id": "b7e5eae5fe2656cb8598b96f928bdb1a1f0ffa339282744510eef2053a3e7ecd",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "b80a3a00303827b1a7e7a6cdeb50bd829722669817451f255364ee20be7a5450",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "b80a826bd6d34eb1cd3abc690645a4c51ff9056fd2ef2f537b404f2e4cb9bec5",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "b822cb41f3272ef4a5f49fe79f1c40c0859d8a23f16f0a4dfb7dc9837be6760d",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "b82778ffd4c4170d7834e259e52c1b6aeac1c17f990add0d0a34037c0d18bd20",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "b86ca0085c6b370f71b5e5095aac6920d5062ecf569573aa848674112a13a9ab",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "b8cc7005228bdc9e362a42bd05ad819fe24b45f96a6de0296a7a0954c05ef8f6",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "b9e255633c8620f002d434e80335b1bb26ef2f10c21b451e9f08899491d40eb4",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "ba092aef99e6363d6b201cd49a5095de127de250bc89c6aa3753eaaf0899d71a",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "ba9df196a9bbe1009b873a1163d1839cdea9bc1338e621d5310f6df7ae97ccad",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "baf87b994e1177631d1dd7d2c8612a8f4b39b59e9d57559c880c33719e87eaf2",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bb0d9be2b4eeb163f4624fc0853b335572a415b8d17a3c28055e4cb921d64bb9",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bb1338a185219e7289914966681404bd18eb0207f148e9b2e6f56c80e0128216",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bb35d5dcdf52a6d68ab82d53412e49d41eaceed872eae5d91cf19783572026c5",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bbb2a2743c863b589b706df31336d966470d5865a6ff1be17b7c0c0342bb3ba4",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bbe1d38c2457c1ec451279e95b37d1eafa91965e9094c8d3054f7e10f47f9743",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bbfe299d8e5ee239611700854c45c1aa0f071b4fcf15fb54927ee220fd4dcc78",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bc4c4dd0ddfe1f7e337d4381c3874e6ca087e6d3e63675f59ea7de0a1e96efad",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bc6642ae221e3c760f18b32119155d830476435e27e801b45c176ff725c5f35b",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bca63a7b59fc44b002761d168737ec8f02a041f7d7cc11dfa952bc57adcac72f",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bce5570d35aada586dea09e2efd63a1917334536d17651d88aab400373f18880",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bd8414f9cc10346eddfaaced11a907c3f4f2074585be4b3239b2486694c054b8",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    },
+    {
+      "chain_id": "bdbe861fd9cc4f3de31901be1fd772a9a3d7cd418eb5f96c41aa16f8329f5c5f",
+      "generator_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "rebuilt_key_order": [
+        "led",
+        "lightbulb",
+        "slider",
+        "drawer",
+        "red_block",
+        "blue_block",
+        "pink_block",
+        "grasped"
+      ],
+      "robot_obs_equal": true,
+      "scene_obs_equal": true,
+      "robot_obs_len": 15,
+      "scene_obs_len": 24
+    }
+  ]
+}

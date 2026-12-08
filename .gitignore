@@ -13,3 +13,4 @@ __pycache__/
 # Upstream clones with their own remotes.
 code/VLN-CE/
 code/habitat-lab/
+/third_party/

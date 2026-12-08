@@ -1,0 +1,7 @@
+.conda_home/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+logs/conda_info_strace.log
+logs/calvin_debug_download.log
+logs/calvin_debug_parallel.log

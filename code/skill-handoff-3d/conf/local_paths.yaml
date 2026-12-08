@@ -1,0 +1,22 @@
+# Runtime path overrides for the pinned FLOWER CALVIN checkout.
+# The upstream files keep the author's absolute paths so the recorded git
+# commits stay clean. Scripts in this project load this file instead.
+flower_calvin_root: /home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin
+calvin_env_root: /home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/calvin_env
+calvin_root: /home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/calvin
+calvin_debug_root: /home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset
+root_data_dir: /home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset
+flower_weights: /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9
+florence_weights: /home/songhaoxuan/.cache/huggingface/hub/models--microsoft--Florence-2-large
+vlm_path: microsoft/Florence-2-large
+# The Calvin-D safetensors are the finetuned policy. Do not load the author's
+# pretraining checkpoint at the path baked into config.yaml.
+load_pretrained: false
+pretrained_model_path: null
+log_dir: /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs
+replaced_author_paths:
+  root_data_dir: /home/hk-project-robolear/ft4740/code/calvin_d_old/dataset/task_D_D
+  pretrained_model_path: /home/hk-project-sustainebot/ft4740/code/flower_vla_policy/logs/runs/2025-02-05/10-17-02/360000_model_weights.pt
+  eval_train_folder: /home/hk-project-sustainebot/ft4740/code/flower_vla_calvin/logs/best_checkpoints/calvin_abcd/.hydra/config.yaml
+  eval_checkpoint: /home/hk-project-sustainebot/ft4740/code/flower_vla_calvin/logs/best_checkpoints/calvin_abcd/seed_342/avg_seq_len=4.72.ckpt
+  eval_dataset_path: /home/hk-project-robolear/ft4740/code/calvin_d_old/dataset/task_D_D

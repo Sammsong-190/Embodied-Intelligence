@@ -1,0 +1,13 @@
+START 2026-12-08T07:47:51+00:00
+extracting /home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset.zip bytes 1299150917
+extracted
+DIR calvin_debug_dataset/training
+DIR calvin_debug_dataset/training/.hydra
+DIR calvin_debug_dataset/training/lang_annotations
+DIR calvin_debug_dataset/training/lang_paraphrase-MiniLM-L3-v2
+DIR calvin_debug_dataset/validation
+DIR calvin_debug_dataset/validation/.hydra
+DIR calvin_debug_dataset/validation/lang_annotations
+DIR calvin_debug_dataset/validation/lang_paraphrase-MiniLM-L3-v2
+END 2026-12-08T07:48:01+00:00
+ROOT 714349871104 51179724800

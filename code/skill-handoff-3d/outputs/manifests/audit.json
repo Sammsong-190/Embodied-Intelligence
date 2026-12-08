@@ -1,0 +1,167 @@
+{
+  "cache_info": {
+    "hits": 0,
+    "misses": 1
+  },
+  "cross_split_audit": {
+    "cross_split_chain_ids": [],
+    "cross_split_derived_sample_count": 0,
+    "cross_split_group_count": 0,
+    "cross_split_group_ids": [],
+    "same_chain_derived_cross_split_count": 0,
+    "sequence_signature_cross_split_count_informational": 2
+  },
+  "derived_sample_counts": {
+    "Gate-Dev": 1350,
+    "Locked-Test": 1350,
+    "Train": 6300
+  },
+  "duplicate_group_count": 0,
+  "file_sha256": {
+    "gate_dev.json": "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1",
+    "locked_test.json": "50d91dca7a68ebb7cc637b3ccefb26c227128ee9d54ea82ea6031ec641c784d8",
+    "sequences_1000.json": "4926271e9823db5e5466df255cf9a70922ecd2d425e7cf79723e4ac8206efbc1",
+    "train.json": "2cc4e381f4efd853cdfd9e84f9e394800f599f9b32245bed7cd81fc1ae96055d"
+  },
+  "generator": {
+    "calvin_copy_path": "/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/calvin/calvin_models/calvin_agent/evaluation/multistep_sequences.py",
+    "calvin_copy_sha256": "fbd08f8501b1c96ce564b085881e31a48396e9ab1aebdda1e75570e3387fad29",
+    "difference_from_calvin_copy": "import path of temp_seed only; task logic matches",
+    "module": "flower.evaluation.multistep_sequences",
+    "path": "/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/flower/evaluation/multistep_sequences.py",
+    "sha256": "056b07f60741334299abc16bb4a98b33ac30ac358518585ad89455128b0fbf96",
+    "temp_seed_sha256": "a4138ec1cd66682cac4607a7ee3848bd2950d0f6c4ca9b1b34bc0c67a54caba9",
+    "temp_seed_source": "/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/flower/evaluation/utils.py",
+    "torch_imported": false
+  },
+  "handoffs": {
+    "A_slider_to_lift_slider": {
+      "definition": "move_slider_left/right -> lift_*_block_slider",
+      "generator_rule_allowed_edges": 744,
+      "generator_rule_allowed_pair_types": 6,
+      "observed_adjacent_count": 77,
+      "observed_chain_count": 77,
+      "pairs": [
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 124,
+          "observed_in_1000": 10,
+          "pair": "move_slider_left -> lift_red_block_slider"
+        },
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 124,
+          "observed_in_1000": 13,
+          "pair": "move_slider_left -> lift_blue_block_slider"
+        },
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 124,
+          "observed_in_1000": 9,
+          "pair": "move_slider_left -> lift_pink_block_slider"
+        },
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 124,
+          "observed_in_1000": 17,
+          "pair": "move_slider_right -> lift_red_block_slider"
+        },
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 124,
+          "observed_in_1000": 14,
+          "pair": "move_slider_right -> lift_blue_block_slider"
+        },
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 124,
+          "observed_in_1000": 14,
+          "pair": "move_slider_right -> lift_pink_block_slider"
+        }
+      ]
+    },
+    "B_lift_table_to_place_in_drawer": {
+      "definition": "lift_*_block_table -> place_in_drawer",
+      "generator_rule_allowed_edges": 408,
+      "generator_rule_allowed_pair_types": 3,
+      "observed_adjacent_count": 108,
+      "observed_chain_count": 108,
+      "pairs": [
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 136,
+          "observed_in_1000": 38,
+          "pair": "lift_red_block_table -> place_in_drawer"
+        },
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 136,
+          "observed_in_1000": 43,
+          "pair": "lift_blue_block_table -> place_in_drawer"
+        },
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 136,
+          "observed_in_1000": 27,
+          "pair": "lift_pink_block_table -> place_in_drawer"
+        }
+      ]
+    },
+    "B_lift_table_to_stack_block": {
+      "definition": "lift_*_block_table -> stack_block",
+      "generator_rule_allowed_edges": 336,
+      "generator_rule_allowed_pair_types": 3,
+      "observed_adjacent_count": 131,
+      "observed_chain_count": 131,
+      "pairs": [
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 112,
+          "observed_in_1000": 47,
+          "pair": "lift_red_block_table -> stack_block"
+        },
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 112,
+          "observed_in_1000": 35,
+          "pair": "lift_blue_block_table -> stack_block"
+        },
+        {
+          "generator_rule_allowed": true,
+          "generator_rule_allowed_edges": 112,
+          "observed_in_1000": 49,
+          "pair": "lift_pink_block_table -> stack_block"
+        }
+      ]
+    },
+    "_graph": {
+      "n_initial_states": 192,
+      "n_reachable_states_depth_le_4": 2072,
+      "note": "generator_rule_allowed_edges counts (state, previous task, next task) triples that the generator condition/effect rules accept, starting from the official initial-condition domain and walking at most 3 tasks. observed_adjacent_count counts occurrences among the 4 adjacent slots of each of the 1000 generated chains."
+    }
+  },
+  "max_group_size": 1,
+  "n_groups": 1000,
+  "n_sequences": 1000,
+  "numpy_version": "1.26.4",
+  "python_version": "3.9.23 | packaged by conda-forge | (main, Jun  4 2025, 17:57:12) \n[GCC 13.3.0]",
+  "script2_reference_chain_count": 24,
+  "split_counts": {
+    "Gate-Dev": 150,
+    "Locked-Test": 150,
+    "Train": 700
+  },
+  "split_group_counts": {
+    "Gate-Dev": 150,
+    "Locked-Test": 150,
+    "Train": 700
+  },
+  "split_policy": {
+    "Gate-Dev_chain_quota": 150,
+    "Locked-Test": "remainder",
+    "Train_chain_quota": 700,
+    "group_atomic": true,
+    "group_key": "sha256(canonical initial_condition + sequence)",
+    "order": "group_id lexicographic"
+  }
+}

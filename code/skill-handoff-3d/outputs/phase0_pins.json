@@ -1,0 +1,66 @@
+{
+  "flower_vla_calvin": {
+    "url": "https://github.com/intuitive-robots/flower_vla_calvin.git",
+    "path": "/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin",
+    "commit": "acb32ee85719e51aa94139b184c64b1b29f11d33",
+    "commit_date": "2025-09-22 09:40:08 +0200",
+    "subject": "Update link to pretraining code in README"
+  },
+  "calvin_env": {
+    "url": "https://github.com/mees/calvin_env.git",
+    "path": "/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/calvin_env",
+    "commit": "797142c588c21e76717268b7b430958dbd13bf48",
+    "commit_date": "2022-12-23 11:31:53 +0100",
+    "subject": "fix bug in button during rollouts",
+    "pinned_by": "flower_vla_calvin gitlink",
+    "tacto_commit": "dd53360d9a8c186f0d6439372ec0be0fa5e21731"
+  },
+  "calvin": {
+    "url": "https://github.com/mees/calvin.git",
+    "path": "/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/calvin",
+    "commit": "fa03f01f19c65920e18cf37398a9ce859274af76",
+    "commit_date": "2025-09-08 10:51:51 +0200",
+    "subject": "add FLOWER paper",
+    "note": "Cloned with --no-recurse-submodules. Its calvin_env gitlink is 1431a46bd36bde5903fb6345e68b5ccc30def666 and is not checked out. The simulator pin is flower's calvin_env commit above.",
+    "unused_calvin_env_gitlink": "1431a46bd36bde5903fb6345e68b5ccc30def666"
+  },
+  "libero_gitlink_not_checked_out": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+  "multistep_sequences": {
+    "used": "flower/evaluation/multistep_sequences.py",
+    "sha256": "056b07f60741334299abc16bb4a98b33ac30ac358518585ad89455128b0fbf96",
+    "calvin_copy_sha256": "fbd08f8501b1c96ce564b085881e31a48396e9ab1aebdda1e75570e3387fad29",
+    "difference": "import path of temp_seed only"
+  },
+  "flower_calvin_d": {
+    "repo": "mbreuss/flower_calvin_d",
+    "revision": "64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9",
+    "endpoint": "https://hf-mirror.com"
+  },
+  "florence2": {
+    "repo": "microsoft/Florence-2-large",
+    "revision_seen": "21a599d414c4d928c9032694c424fb94458e3594",
+    "endpoint": "https://hf-mirror.com"
+  },
+  "calvin_debug": {
+    "url": "http://calvin.cs.uni-freiburg.de/dataset/calvin_debug_dataset.zip",
+    "bytes": 1299150917,
+    "sha256": "c66d09147e2c806b244f18ea7d61e388d4dac11f828929779437f728d03e1204"
+  },
+  "conda_env": {
+    "prefix": "/home/songhaoxuan/envs/flower_calvin",
+    "python": "3.9.23",
+    "numpy": "1.26.4",
+    "torch_spec": "2.2.2+cu121",
+    "torchvision_spec": "0.17.2+cu121",
+    "lightning_spec": "2.0.8",
+    "install_status": "python 3.9.23, numpy 1.26.4, torch 2.2.2+cu121, torchvision 0.17.2+cu121, lightning 2.0.8, pytorch-lightning 2.0.8 installed; weights download follows"
+  },
+  "hardcoded_author_paths": {
+    "policy": "Upstream checkouts stay at the pinned commits. Runtime configs in code/skill-handoff-3d/conf override these paths.",
+    "examples": [
+      "conf/eval_calvin.yaml train_folder, checkpoint, log_dir, dataset_path",
+      "conf/model/flower.yaml pretrained_model_path",
+      "mbreuss/flower_calvin_d config.yaml root_data_dir and pretrained_model_path"
+    ]
+  }
+}

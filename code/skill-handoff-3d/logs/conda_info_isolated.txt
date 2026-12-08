@@ -1,0 +1,34 @@
+
+     active environment : None
+       user config file : /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/.conda_home/.condarc
+ populated config files : /opt/miniconda3/.condarc
+                          /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/.conda_home/.condarc
+          conda version : 25.5.1
+    conda-build version : not installed
+         python version : 3.13.2.final.0
+                 solver : libmamba (default)
+       virtual packages : __archspec=1=sapphirerapids
+                          __conda=25.5.1=0
+                          __cuda=12.2=0
+                          __glibc=2.35=0
+                          __linux=5.15.0=0
+                          __unix=0=0
+       base environment : /opt/miniconda3  (read only)
+      conda av data dir : /opt/miniconda3/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-64
+                          https://conda.anaconda.org/conda-forge/noarch
+                          https://repo.anaconda.com/pkgs/main/linux-64
+                          https://repo.anaconda.com/pkgs/main/noarch
+                          https://repo.anaconda.com/pkgs/r/linux-64
+                          https://repo.anaconda.com/pkgs/r/noarch
+          package cache : /home/songhaoxuan/.conda_pkgs
+       envs directories : /home/songhaoxuan/envs
+                          /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/.conda_home/.conda/envs
+                          /opt/miniconda3/envs
+               platform : linux-64
+             user-agent : conda/25.5.1 requests/2.32.3 CPython/3.13.2 Linux/5.15.0-142-generic ubuntu/22.04.5 glibc/2.35 solver/libmamba conda-libmamba-solver/25.4.0 libmambapy/2.0.5 aau/0.7.0 c/. s/. e/.
+                UID:GID : 7010:7010
+             netrc file : None
+           offline mode : False
+

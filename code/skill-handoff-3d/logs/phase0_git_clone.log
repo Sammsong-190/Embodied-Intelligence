@@ -1,0 +1,19 @@
+START 2026-12-08T07:21:41+00:00
+Cloning into 'flower_vla_calvin'...
+FLOWER_HEAD acb32ee85719e51aa94139b184c64b1b29f11d33
+FLOWER_SUBJECT acb32ee85719e51aa94139b184c64b1b29f11d33 2025-09-22 09:40:08 +0200 Update link to pretraining code in README
+Submodule 'calvin_env' (https://github.com/mees/calvin_env.git) registered for path 'calvin_env'
+Cloning into '/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/calvin_env'...
+Submodule path 'calvin_env': checked out '797142c588c21e76717268b7b430958dbd13bf48'
+Submodule 'tacto' (https://github.com/lukashermann/tacto.git) registered for path 'calvin_env/tacto'
+Cloning into '/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin/calvin_env/tacto'...
+Submodule path 'calvin_env/tacto': checked out 'dd53360d9a8c186f0d6439372ec0be0fa5e21731'
+CALVIN_ENV_HEAD 797142c588c21e76717268b7b430958dbd13bf48
+CALVIN_ENV_SUBJECT 797142c588c21e76717268b7b430958dbd13bf48 2022-12-23 11:31:53 +0100 fix bug in button during rollouts
+GITLINK 160000 commit 8f1084e3132a39270c3a13ebe37270a43ece2a01	LIBERO
+160000 commit 797142c588c21e76717268b7b430958dbd13bf48	calvin_env
+Cloning into 'calvin'...
+CALVIN_HEAD fa03f01f19c65920e18cf37398a9ce859274af76
+CALVIN_SUBJECT fa03f01f19c65920e18cf37398a9ce859274af76 2025-09-08 10:51:51 +0200 add FLOWER paper
+CALVIN_ENV_GITLINK_IN_CALVIN 160000 commit 1431a46bd36bde5903fb6345e68b5ccc30def666	calvin_env
+END 2026-12-08T07:22:33+00:00

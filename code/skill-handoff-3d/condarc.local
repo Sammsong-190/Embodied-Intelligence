@@ -1,0 +1,11 @@
+# Isolated conda config for skill-handoff-3d.
+# ~/.condarc points pkgs/envs at /gluster/envs/users/songhaoxuan, which this
+# project must not read or write. Source env_local_gpu2.sh so CONDARC is this file.
+envs_dirs:
+  - /home/songhaoxuan/envs
+pkgs_dirs:
+  - /home/songhaoxuan/.conda_pkgs
+channels:
+  - conda-forge
+channel_priority: strict
+auto_activate_base: false

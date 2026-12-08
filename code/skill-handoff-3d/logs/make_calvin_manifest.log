@@ -1,0 +1,50 @@
+START 2026-12-08T07:28:12+00:00
+CUDA_VISIBLE_DEVICES=
+importing pinned generator
+calling get_sequences(1000) once
+generator returned 1000 chains
+auditing generator-rule handoffs
+{
+  "cross_split_group_count": 0,
+  "duplicate_group_count": 0,
+  "handoff_observed": {
+    "A_slider_to_lift_slider": {
+      "generator_rule_allowed_edges": 744,
+      "generator_rule_allowed_pair_types": 6,
+      "observed_adjacent_count": 77,
+      "observed_chain_count": 77
+    },
+    "B_lift_table_to_place_in_drawer": {
+      "generator_rule_allowed_edges": 408,
+      "generator_rule_allowed_pair_types": 3,
+      "observed_adjacent_count": 108,
+      "observed_chain_count": 108
+    },
+    "B_lift_table_to_stack_block": {
+      "generator_rule_allowed_edges": 336,
+      "generator_rule_allowed_pair_types": 3,
+      "observed_adjacent_count": 131,
+      "observed_chain_count": 131
+    }
+  },
+  "n_groups": 1000,
+  "out_dir": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/manifests",
+  "same_chain_derived_cross_split_count": 0,
+  "sha256": {
+    "audit.json": "329f91ddb1455bc5d0902f29c18ea271259069a2f0102b1c542c94c6e49ef774",
+    "gate_dev.json": "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1",
+    "locked_test.json": "50d91dca7a68ebb7cc637b3ccefb26c227128ee9d54ea82ea6031ec641c784d8",
+    "sequences_1000.json": "4926271e9823db5e5466df255cf9a70922ecd2d425e7cf79723e4ac8206efbc1",
+    "train.json": "2cc4e381f4efd853cdfd9e84f9e394800f599f9b32245bed7cd81fc1ae96055d"
+  },
+  "split_counts": {
+    "Gate-Dev": 150,
+    "Locked-Test": 150,
+    "Train": 700
+  }
+}
+
+END 2026-12-08T07:28:23+00:00
+pid, used_gpu_memory [MiB]
+147654, 20740 MiB
+hold_alive

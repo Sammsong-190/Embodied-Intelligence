@@ -1,0 +1,26 @@
+START 2026-12-08T07:25:52+00:00
+Requirement already satisfied: pip in /home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages (25.2)
+Collecting pip
+  Downloading pip-26.0.1-py3-none-any.whl.metadata (4.7 kB)
+Downloading pip-26.0.1-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 199.9 kB/s  0:00:08
+
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 25.2
+    Uninstalling pip-25.2:
+      Successfully uninstalled pip-25.2
+Successfully installed pip-26.0.1
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Downloading numpy-1.26.4-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 174.5 kB/s  0:01:38
+
+Installing collected packages: numpy
+Successfully installed numpy-1.26.4
+1.26.4
+ROOT 714190872576 51338723328
+OPT_SIZE 838M
+ENVS_OPT 0
+HOLD alive
+END 2026-12-08T07:27:47+00:00

@@ -19,6 +19,7 @@ pillow==10.4.0
 regex==2024.9.11
 ftfy==6.2.3
 scipy==1.13.1
+numpy-quaternion==2023.0.4
 # pyhash 0.9.3 is installed from the vendored tree, not this file.
 # Its setup.py still sets use_2to3, so the wheel is built with setuptools==57.5.0
 # into /home/songhaoxuan/.tmp and then installed with the same constraints.

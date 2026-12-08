@@ -43,10 +43,19 @@ def main() -> None:
     import git
     import safetensors
     import PIL
+    import quaternion
 
     sys.path.insert(0, "/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin")
+    sys.path.insert(0, "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts")
     import flower.models.flower
     import flower.evaluation.utils
+    from calvin_env.envs.play_table_env import PlayTableSimEnv
+    from calvin_env.robot.robot import Robot
+    from flower.wrappers.hulc_wrapper import HulcWrapper
+    import smoke_flower_calvin
+
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
+        raise RuntimeError("enable_offline changed CUDA_VISIBLE_DEVICES")
 
     versions = {
         "numpy": numpy.__version__,
@@ -67,6 +76,7 @@ def main() -> None:
         "wandb": wandb.__version__,
         "safetensors": safetensors.__version__,
         "pillow": PIL.__version__,
+        "numpy_quaternion": getattr(quaternion, "__version__", "imported"),
     }
     mismatches = {
         name: versions[name] for name, expected in REQUIRED.items() if versions[name] != expected
@@ -83,6 +93,10 @@ def main() -> None:
         "flower_model": flower.models.flower.FLOWERVLA.__name__,
         "get_env_state": flower.evaluation.utils.get_env_state_for_initial_condition.__name__,
         "git": git.Git.__name__,
+        "play_table_sim_env": PlayTableSimEnv.__name__,
+        "calvin_robot": Robot.__name__,
+        "hulc_wrapper": HulcWrapper.__name__,
+        "smoke_script": smoke_flower_calvin.__name__,
     }
     out = "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/audits/cpu_imports.json"
     os.makedirs(os.path.dirname(out), exist_ok=True)

@@ -42,6 +42,303 @@
       "model_key": "vlm.language_model.model.shared.weight"
     }
   ],
+  "prompt_embeds_calls": 1,
+  "prompt_embeds_text": "<Flow>",
+  "prompt_embeds_unchanged_after_load": true,
+  "prompt_embeds_sha256": "67ac2581b648ffe7e92b651c8fe5dd62a8a095e279a9bce3b125f1628c227359",
+  "rope_table_count": 36,
+  "rope_tables_equal": true,
+  "rope_tables": [
+    {
+      "key": "dit.0.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.0.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.1.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.1.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.2.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.2.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.3.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.3.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.4.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.4.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.5.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.5.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.6.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.6.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.7.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.7.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.8.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.8.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.9.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.9.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.10.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.10.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.11.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.11.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.12.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.12.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.13.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.13.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.14.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.14.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.15.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.15.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.16.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.16.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.17.self_attn.cos",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    },
+    {
+      "key": "dit.17.self_attn.sin",
+      "shape": [
+        120,
+        32
+      ],
+      "torch_equal": true
+    }
+  ],
+  "shared_weight_is_embed_tokens": true,
   "n_missing_keys": 0,
   "n_unexpected_keys": 0,
   "missing_keys": [],

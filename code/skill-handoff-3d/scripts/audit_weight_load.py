@@ -80,6 +80,14 @@ def main() -> None:
         "official_missing_keys": captured["official_missing_keys"],
         "official_unexpected_keys": captured["official_unexpected_keys"],
         "adapter_loaded_keys": captured["adapter_loaded_keys"],
+        "prompt_embeds_calls": captured["prompt_embeds_calls"],
+        "prompt_embeds_text": captured["prompt_embeds_text"],
+        "prompt_embeds_unchanged_after_load": captured["prompt_embeds_unchanged_after_load"],
+        "prompt_embeds_sha256": captured["prompt_embeds_sha256"],
+        "rope_table_count": captured["rope_table_count"],
+        "rope_tables_equal": captured["rope_tables_equal"],
+        "rope_tables": captured["rope_tables"],
+        "shared_weight_is_embed_tokens": captured["shared_weight_is_embed_tokens"],
         "n_missing_keys": len(captured["missing_keys"]),
         "n_unexpected_keys": len(captured["unexpected_keys"]),
         "missing_keys": captured["missing_keys"],
@@ -112,6 +120,10 @@ def main() -> None:
         "n_official_missing_keys": len(captured["official_missing_keys"]),
         "n_official_unexpected_keys": len(captured["official_unexpected_keys"]),
         "adapter_loaded_keys": captured["adapter_loaded_keys"],
+        "prompt_embeds_unchanged_after_load": captured["prompt_embeds_unchanged_after_load"],
+        "rope_table_count": captured["rope_table_count"],
+        "rope_tables_equal": captured["rope_tables_equal"],
+        "shared_weight_is_embed_tokens": captured["shared_weight_is_embed_tokens"],
         "n_missing_keys": report["n_missing_keys"],
         "n_unexpected_keys": report["n_unexpected_keys"],
         "n_checkpoint_keys": mapping_report["n_checkpoint_keys"],
@@ -122,7 +134,14 @@ def main() -> None:
         "processor_image_shape": report["processor_image_shape"],
     }
     print(json.dumps(summary, indent=2))
-    if failed or not summary["from_pretrained_local_only"] or not report["action_finite"]:
+    if (
+        failed
+        or not summary["from_pretrained_local_only"]
+        or not report["action_finite"]
+        or not captured["rope_tables_equal"]
+        or not captured["prompt_embeds_unchanged_after_load"]
+        or not captured["shared_weight_is_embed_tokens"]
+    ):
         raise SystemExit(1)
 
 

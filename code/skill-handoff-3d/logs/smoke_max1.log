@@ -1,0 +1,80 @@
+2026-12-08T12:18:04+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-08T12:18:04+00:00 verified_holder pid=1527235 start=Mon Dec  7 08:06:21 2026 cmd=python3 /tmp/hold_gpu2_songhaoxuan.py
+2026-12-08T12:18:04+00:00 memory_before_release used_mib=35032
+2026-12-08T12:18:05+00:00 holder_released used_mib=14290 free_mib=34386 background_apps=3961154, 14284;
+2026-12-08T12:18:05+00:00 starting_experiment cuda_visible_devices=2 cmd=/home/songhaoxuan/envs/flower_calvin/bin/python scripts/smoke_flower_calvin.py --max-chains 1
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/lightning_fabric/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+Global seed set to 0
+Global seed set to 0
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+pybullet build time: Nov 28 2023 23:52:03
+argv[0]=
+Loading Florence-2 from /home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594
+Loading pretrained weights from /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9/model.safetensors...
+Loaded safetensors file
+Pretrained weights loaded with the following issues:
+  ⚠️ Missing keys (not found in checkpoint, using default init): 2
+    ['vlm.language_model.final_logits_bias', 'vlm.language_model.model.shared.weight'] ...
+  ⚠️ Unexpected keys (ignored): 2
+    ['vlm.language_final_logits_bias', 'vlm.language_shared.weight'] ...
+subtask_start move_slider_right
+subtask_progress move_slider_right steps=30
+subtask_progress move_slider_right steps=60
+subtask_end move_slider_right steps=76 success=True
+subtask_start rotate_pink_block_right
+subtask_progress rotate_pink_block_right steps=30
+subtask_progress rotate_pink_block_right steps=60
+subtask_progress rotate_pink_block_right steps=90
+subtask_progress rotate_pink_block_right steps=120
+subtask_progress rotate_pink_block_right steps=150
+subtask_progress rotate_pink_block_right steps=180
+subtask_progress rotate_pink_block_right steps=210
+subtask_progress rotate_pink_block_right steps=240
+subtask_progress rotate_pink_block_right steps=270
+subtask_progress rotate_pink_block_right steps=300
+subtask_progress rotate_pink_block_right steps=330
+subtask_progress rotate_pink_block_right steps=360
+subtask_end rotate_pink_block_right steps=360 success=False
+disconnecting id 0 from server
+{
+  "report": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/smoke/smoke_max_chains_1.json",
+  "completed_prefix": 1,
+  "subtasks": [
+    {
+      "name": "move_slider_right",
+      "steps": 76,
+      "success": true
+    },
+    {
+      "name": "rotate_pink_block_right",
+      "steps": 360,
+      "success": false
+    }
+  ],
+  "load_memory": {
+    "max_memory_allocated_mib": 3668.5654296875,
+    "max_memory_reserved_mib": 3726.0,
+    "device_name": "NVIDIA RTX A6000"
+  },
+  "inference_memory": {
+    "max_memory_allocated_mib": 3825.375,
+    "max_memory_reserved_mib": 3986.0
+  },
+  "nvml_self_pid": null,
+  "nvml_free_mib": 30071,
+  "nvml_util_percent": 45,
+  "alignment_action_equal": true,
+  "rope_tables_equal": true
+}
+2026-12-08T12:20:06+00:00 experiment_exit=0
+2026-12-08T12:20:06+00:00 restore_calculation free_mib=34386 restore_mib=20480
+2026-12-08T12:20:07+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-08T12:20:09+00:00 restored_holder pid=missing mib=20480
+EXIT:0

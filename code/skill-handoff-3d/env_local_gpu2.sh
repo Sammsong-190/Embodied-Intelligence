@@ -97,4 +97,5 @@ skill3d_conda() {
 }
 
 # This file never selects a GPU. Script 1 stays on CPU with CUDA hidden.
-# Script 2 must kill tmux session hold_gpu2 and then export CUDA_VISIBLE_DEVICES=2.
+# Script 2 runs in its own tmux session, stops only the verified hold_gpu2
+# python child, exports CUDA_VISIBLE_DEVICES=2, and re-occupies after it exits.

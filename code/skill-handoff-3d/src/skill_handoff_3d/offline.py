@@ -20,7 +20,7 @@ OFFLINE_ENV = {
 
 
 def enable_offline() -> None:
-    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    """Set local-cache switches. Does not read or write CUDA_VISIBLE_DEVICES."""
     for key, value in OFFLINE_ENV.items():
         os.environ[key] = value
     os.makedirs(os.environ["HF_MODULES_CACHE"], exist_ok=True)

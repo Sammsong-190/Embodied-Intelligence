@@ -105,20 +105,66 @@ def load_local_paths() -> dict:
     return paths
 
 
-def build_cpu_flower(paths: dict, calls: List[dict]):
-    if torch.cuda.is_available():
-        raise RuntimeError("CUDA is visible; refusing to build the CPU audit model")
+def _assert_rope_tables(model, weight_path: str) -> List[dict]:
+    """The 18 DiT layers store cos/sin tables. Compare them to the file, do not rebuild them."""
+    checks = []
+    state = model.state_dict()
+    with safe_open(weight_path, framework="pt", device="cpu") as handle:
+        for layer in range(18):
+            for name in ("cos", "sin"):
+                key = f"dit.{layer}.self_attn.{name}"
+                reference = handle.get_tensor(key)
+                loaded = state[key].detach().cpu()
+                equal = torch.equal(loaded, reference)
+                checks.append(
+                    {
+                        "key": key,
+                        "shape": list(reference.shape),
+                        "torch_equal": bool(equal),
+                    }
+                )
+                if not equal:
+                    raise RuntimeError(f"RoPE table {key} does not match the safetensors file")
+    if len(checks) != 36:
+        raise RuntimeError(f"expected 36 RoPE tables, checked {len(checks)}")
+    return checks
 
+
+def _assert_tied_embeddings(model) -> None:
+    shared = model.vlm.language_model.model.shared.weight
+    tokens = model.vlm.language_model.model.encoder.embed_tokens.weight
+    if shared is not tokens:
+        raise RuntimeError("shared.weight is not encoder.embed_tokens.weight")
+
+
+def build_cpu_flower(paths: dict, calls: List[dict]):
+    """Build on CPU. CUDA may be visible; this function does not move the module."""
     import sys
+
+    from pytorch_lightning import seed_everything
 
     sys.path.insert(0, str(FLOWER_ROOT))
     install_torch22_sdpa_shim()
+    seed_everything(0, workers=True)
     from flower.models.flower import FLOWERVLA
 
     captured: Dict[str, Any] = {}
+    prompt_calls = {"n": 0, "text": None}
+    original_create = FLOWERVLA._create_prompt_embed
+
+    def counted_create(self, prompt_text):
+        prompt_calls["n"] += 1
+        prompt_calls["text"] = prompt_text
+        return original_create(self, prompt_text)
+
+    FLOWERVLA._create_prompt_embed = counted_create
     original_load = FLOWERVLA._load_pretrained_weights
 
     def wrapped_load(self, pretrained_model_path: str, mean_resizing: bool = False):
+        if prompt_calls["n"] != 1 or prompt_calls["text"] != "<Flow>":
+            raise RuntimeError(f"prompt embedding was not created before the load: {prompt_calls}")
+        prompt_before = self.prompt_embeds.detach().cpu().clone()
+        prompt_ptr = self.prompt_embeds.data_ptr()
         missing, unexpected = original_load(
             self, pretrained_model_path, mean_resizing=mean_resizing
         )
@@ -147,11 +193,29 @@ def build_cpu_flower(paths: dict, calls: List[dict]):
                     missing.remove(target)
                 if source in unexpected:
                     unexpected.remove(source)
+        if prompt_calls["n"] != 1:
+            raise RuntimeError("prompt_embeds was recreated from the vocabulary after the load")
+        if self.prompt_embeds.data_ptr() != prompt_ptr:
+            raise RuntimeError("prompt_embeds was replaced after the load")
+        if not torch.equal(self.prompt_embeds.detach().cpu(), prompt_before):
+            raise RuntimeError("prompt_embeds changed during the load")
+        _assert_tied_embeddings(self)
+        rope_checks = _assert_rope_tables(self, pretrained_model_path)
         captured["read_path"] = str(pretrained_model_path)
         captured["device"] = str(self.device)
         captured["adapter_loaded_keys"] = adapter_loaded
         captured["missing_keys"] = missing
         captured["unexpected_keys"] = unexpected
+        captured["prompt_embeds_calls"] = prompt_calls["n"]
+        captured["prompt_embeds_text"] = prompt_calls["text"]
+        captured["prompt_embeds_unchanged_after_load"] = True
+        captured["prompt_embeds_sha256"] = __import__("hashlib").sha256(
+            prompt_before.contiguous().numpy().tobytes()
+        ).hexdigest()
+        captured["rope_table_count"] = len(rope_checks)
+        captured["rope_tables_equal"] = all(item["torch_equal"] for item in rope_checks)
+        captured["rope_tables"] = rope_checks
+        captured["shared_weight_is_embed_tokens"] = True
         return missing, unexpected
 
     FLOWERVLA._load_pretrained_weights = wrapped_load
@@ -167,6 +231,7 @@ def build_cpu_flower(paths: dict, calls: List[dict]):
     captured["config_query_seq_len"] = int(kwargs["query_seq_len"])
     captured["checkpoint_query_seq_len"] = int(rope.shape[0])
     kwargs["query_seq_len"] = int(rope.shape[0])
+    seed_everything(0, workers=True)
     model = FLOWERVLA(**kwargs)
     model.eval()
     if "read_path" not in captured:
@@ -175,6 +240,8 @@ def build_cpu_flower(paths: dict, calls: List[dict]):
         raise RuntimeError(f"loaded a different file: {captured['read_path']}")
     if captured["device"] != "cpu":
         raise RuntimeError(f"weights were loaded onto {captured['device']}")
+    if not captured["rope_tables_equal"] or captured["rope_table_count"] != 36:
+        raise RuntimeError("RoPE tables were not an exact 36/36 match")
     return model, captured
 
 

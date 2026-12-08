@@ -1,11 +1,15 @@
 {
+  "calvin_robot": "Robot",
   "cuda_available": false,
   "cuda_visible_devices": "",
   "flower_model": "FLOWERVLA",
   "get_env_state": "get_env_state_for_initial_condition",
   "git": "Git",
+  "hulc_wrapper": "HulcWrapper",
   "locked_mismatches": {},
+  "play_table_sim_env": "PlayTableSimEnv",
   "pyhash_fnv1_32": 419927791,
+  "smoke_script": "smoke_flower_calvin",
   "timm_mlp": "Mlp",
   "timm_rms_norm": "RmsNorm",
   "versions": {
@@ -16,6 +20,7 @@
     "hydra": "1.1.1",
     "lightning": "2.0.8",
     "numpy": "1.26.4",
+    "numpy_quaternion": "2023.0.4",
     "omegaconf": "2.1.2",
     "pillow": "10.4.0",
     "pybullet": "imported",

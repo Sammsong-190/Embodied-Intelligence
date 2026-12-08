@@ -1,0 +1,41 @@
+{
+  "effective_env": {
+    "merged_config": "/home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset/validation/.hydra/merged_config.yaml",
+    "merged_config_sha256": "75c1c15067e4bd543d1b69a654769836f6cbbf55c4e44ae30da255c45609523f",
+    "statistics": "/home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset/validation/statistics.yaml",
+    "statistics_sha256": "3507d5172bd2ccd84b5a9ea73f7cb5ecae26c1144fba23dd58cc066338a3e4bf",
+    "cameras": {
+      "static": {
+        "width": 200,
+        "height": 200
+      },
+      "gripper": {
+        "width": 84,
+        "height": 84
+      }
+    },
+    "use_egl": false,
+    "use_vr": false,
+    "show_gui": false,
+    "use_scene_info": true,
+    "render_device": "cpu_pybullet_direct",
+    "cuda_device": "cpu",
+    "physical_gpu_uuid": null,
+    "physical_gpu_pci": null,
+    "ep_start_end_ids_used": false
+  },
+  "chain_id": "b7e5eae5fe2656cb8598b96f928bdb1a1f0ffa339282744510eef2053a3e7ecd",
+  "cameras": {
+    "rgb_static": [
+      200,
+      200,
+      3
+    ],
+    "rgb_gripper": [
+      84,
+      84,
+      3
+    ]
+  },
+  "cuda_visible_devices": ""
+}

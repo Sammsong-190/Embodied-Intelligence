@@ -1,0 +1,26 @@
+2026-12-08T12:13:20+00:00 refusing to run inside the hold_gpu2 tmux session
+2026-12-08T12:13:20+00:00 skip_restore reason=not_owner
+2026-12-08T12:15:04+00:00 dry_run real_holder pid=1527235 start=Mon Dec  7 08:06:21 2026
+2026-12-08T12:15:04+00:00 dry_run preserved_exit=17
+2026-12-08T12:15:04+00:00 dry_run missing would_restore_mib=20480
+2026-12-08T12:15:04+00:00 skip_restore reason=not_owner
+2026-12-08T12:17:50+00:00 dry_run_marker_2106443 real_holder pid=1527235 start=Mon Dec  7 08:06:21 2026
+2026-12-08T12:17:50+00:00 skip_restore reason=not_owner
+2026-12-08T12:17:50+00:00 dry_run preserved_exit=17
+2026-12-08T12:17:50+00:00 restore_calculation free_mib=30000 restore_mib=20480
+2026-12-08T12:17:50+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-08T12:17:50+00:00 would_restore_mib=20480
+2026-12-08T12:17:50+00:00 dry_run preserved_exit=23
+2026-12-08T12:17:50+00:00 restore_calculation free_mib=1000 restore_mib=0
+2026-12-08T12:17:50+00:00 skip_restore reason=non_positive restore_mib=0
+2026-12-08T12:17:50+00:00 dry_run preserved_exit=9
+2026-12-08T12:17:51+00:00 dry_run holder_unchanged pid=1527235
+2026-12-08T12:18:04+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-08T12:18:04+00:00 verified_holder pid=1527235 start=Mon Dec  7 08:06:21 2026 cmd=python3 /tmp/hold_gpu2_songhaoxuan.py
+2026-12-08T12:18:04+00:00 memory_before_release used_mib=35032
+2026-12-08T12:18:05+00:00 holder_released used_mib=14290 free_mib=34386 background_apps=3961154, 14284;
+2026-12-08T12:18:05+00:00 starting_experiment cuda_visible_devices=2 cmd=/home/songhaoxuan/envs/flower_calvin/bin/python scripts/smoke_flower_calvin.py --max-chains 1
+2026-12-08T12:20:06+00:00 experiment_exit=0
+2026-12-08T12:20:06+00:00 restore_calculation free_mib=34386 restore_mib=20480
+2026-12-08T12:20:07+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-08T12:20:09+00:00 restored_holder pid=missing mib=20480

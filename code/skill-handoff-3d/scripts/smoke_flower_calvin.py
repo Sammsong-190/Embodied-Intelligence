@@ -18,6 +18,7 @@ import time
 from pathlib import Path
 
 from skill_handoff_3d.offline import enable_offline
+from skill_handoff_3d.scene_objects import object_pose, pose_set, target_block
 
 enable_offline()
 
@@ -279,13 +280,6 @@ def save_png(path: Path, image):
     }
 
 
-def target_block(name: str):
-    for color in ("pink", "blue", "red"):
-        if f"{color}_block" in name:
-            return f"{color}_block"
-    return None
-
-
 def task_family(name: str) -> str:
     if name.startswith("rotate_"):
         return "rotate"
@@ -320,32 +314,6 @@ def body_names(env):
             if uid is not None:
                 names[int(uid)] = obj.name
     return names
-
-
-def object_pose(info, block, names):
-    movable = (info or {}).get("scene_info", {}).get("movable_objects", {})
-    obj = movable.get(block)
-    if not obj:
-        return {"name": block, "present": False}
-    bodies = []
-    for point in obj.get("contacts") or []:
-        uid = int(point[2])
-        bodies.append(names.get(uid, str(uid)))
-    return {
-        "name": block,
-        "present": True,
-        "pos": [round(float(value), 5) for value in obj["current_pos"]],
-        "orn_xyzw": [round(float(value), 5) for value in obj["current_orn"]],
-        "n_contacts": len(obj.get("contacts") or []),
-        "contact_bodies": sorted(set(bodies)),
-    }
-
-
-def pose_set(info, names, focus):
-    blocks = ["red_block", "blue_block", "pink_block"]
-    if focus and focus not in blocks:
-        blocks.append(focus)
-    return [object_pose(info, block, names) for block in blocks]
 
 
 def chunk_brief(chunks):

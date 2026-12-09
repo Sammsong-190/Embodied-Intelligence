@@ -14,6 +14,8 @@ sys.path.insert(0, "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts
 from skill_handoff_3d.offline import enable_offline
 
 enable_offline()
+import skill_handoff_3d.scene_objects
+import skill_handoff_3d.snapshot_replay
 import skill_handoff_3d.flower_loader
 import skill_handoff_3d.initial_condition
 import smoke_flower_calvin

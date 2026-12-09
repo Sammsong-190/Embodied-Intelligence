@@ -209,7 +209,8 @@ def build_env():
         "use_vr": bool(cfg.env.use_vr),
         "show_gui": bool(cfg.env.show_gui),
         "use_scene_info": bool(cfg.env.use_scene_info),
-        "render_device": "cpu_pybullet_direct",
+        "render_device": "pybullet_direct_cpu_software",
+        "render_backend": "pybullet_direct_cpu_software",
         "cuda_device": "cuda:0" if os.environ.get("CUDA_VISIBLE_DEVICES") not in ("", None) else "cpu",
         "physical_gpu_uuid": os.environ.get("SKILL3D_GPU_UUID"),
         "physical_gpu_pci": os.environ.get("SKILL3D_GPU_PCI"),
@@ -278,107 +279,333 @@ def save_png(path: Path, image):
     }
 
 
-def rollout_chain(env, tasks, model, chain, annotations, official):
+def target_block(name: str):
+    for color in ("pink", "blue", "red"):
+        if f"{color}_block" in name:
+            return f"{color}_block"
+    return None
+
+
+def task_family(name: str) -> str:
+    if name.startswith("rotate_"):
+        return "rotate"
+    if name.startswith("push_"):
+        return "push"
+    if name.startswith("lift_"):
+        return "lift"
+    if name.startswith("move_slider"):
+        return "slider"
+    if "drawer" in name:
+        return "drawer"
+    if name.startswith("turn_") or "light" in name or name.endswith("_led"):
+        return "light"
+    if "stack" in name:
+        return "stack"
+    if name.startswith("place_"):
+        return "place"
+    return "other"
+
+
+def body_names(env):
+    names = {}
+    robot = getattr(env, "robot", None)
+    if robot is not None and getattr(robot, "robot_uid", None) is not None:
+        names[int(robot.robot_uid)] = "robot"
+    scene = getattr(env, "scene", None)
+    if scene is None:
+        return names
+    for attr in ("movable_objects", "fixed_objects", "doors", "buttons", "switches", "lights"):
+        for obj in getattr(scene, attr, []) or []:
+            uid = getattr(obj, "uid", None)
+            if uid is not None:
+                names[int(uid)] = obj.name
+    return names
+
+
+def object_pose(info, block, names):
+    movable = (info or {}).get("scene_info", {}).get("movable_objects", {})
+    obj = movable.get(block)
+    if not obj:
+        return {"name": block, "present": False}
+    bodies = []
+    for point in obj.get("contacts") or []:
+        uid = int(point[2])
+        bodies.append(names.get(uid, str(uid)))
+    return {
+        "name": block,
+        "present": True,
+        "pos": [round(float(value), 5) for value in obj["current_pos"]],
+        "orn_xyzw": [round(float(value), 5) for value in obj["current_orn"]],
+        "n_contacts": len(obj.get("contacts") or []),
+        "contact_bodies": sorted(set(bodies)),
+    }
+
+
+def pose_set(info, names, focus):
+    blocks = ["red_block", "blue_block", "pink_block"]
+    if focus and focus not in blocks:
+        blocks.append(focus)
+    return [object_pose(info, block, names) for block in blocks]
+
+
+def chunk_brief(chunks):
+    import numpy as np
+
+    if not chunks:
+        return None
+
+    def pack(chunk):
+        return np.round(np.asarray(chunk, dtype=np.float32), 4).tolist()
+
+    return {
+        "n_chunks": len(chunks),
+        "first": pack(chunks[0]),
+        "mid": pack(chunks[len(chunks) // 2]),
+        "last": pack(chunks[-1]),
+    }
+
+
+def action_stats(actions):
+    import numpy as np
+
+    if not actions:
+        return None
+    values = np.stack(actions).astype(np.float32)
+    return {
+        "min": np.round(values.min(axis=0), 4).tolist(),
+        "max": np.round(values.max(axis=0), 4).tolist(),
+        "mean": np.round(values.mean(axis=0), 4).tolist(),
+        "finite": bool(np.isfinite(values).all()),
+    }
+
+
+def gripper_summary(commands):
+    runs = []
+    for value in commands:
+        if not runs or runs[-1]["value"] != value:
+            runs.append({"value": int(value), "count": 1})
+        else:
+            runs[-1]["count"] += 1
+    return {
+        "n": len(commands),
+        "n_open": sum(1 for value in commands if value > 0),
+        "n_close": sum(1 for value in commands if value < 0),
+        "runs": runs,
+    }
+
+
+def time_stats(samples):
+    if not samples:
+        return {"n": 0, "sum": 0.0, "min": None, "max": None, "mean": None}
+    total = float(sum(samples))
+    return {
+        "n": len(samples),
+        "sum": total,
+        "min": min(samples),
+        "max": max(samples),
+        "mean": total / len(samples),
+    }
+
+
+def append_jsonl(path: Path, record: dict) -> None:
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, separators=(",", ":")) + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
+def write_json(path: Path, record: dict) -> None:
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def git_revision() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "-C", "/home/songhaoxuan/embodied-nav", "rev-parse", "HEAD"],
+            text=True,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def rollout_chain(env, tasks, model, chain, annotations, official, chain_index, frame_dir, failure_slots):
     import numpy as np
     import torch
-    from skill_handoff_3d.initial_condition import rebuild_initial_condition
+    from skill_handoff_3d.initial_condition import OFFICIAL_KEY_ORDER, rebuild_initial_condition
     from flower.evaluation.utils import get_env_state_for_initial_condition
 
     condition = rebuild_initial_condition(chain["initial_condition"])
+    if list(condition) != OFFICIAL_KEY_ORDER:
+        raise RuntimeError(f"initial condition order {list(condition)}")
+    import pyhash
+
+    seed = int(pyhash.fnv1_32()(str(condition.values())))
     robot_obs, scene_obs = get_env_state_for_initial_condition(condition)
     env.reset(robot_obs=np.array(robot_obs), scene_obs=np.array(scene_obs))
-    render_times = []
+    names = body_names(env)
     forward_times = []
-    original_camera = env.get_camera_obs
-
-    def timed_camera():
-        started = time.perf_counter()
-        result = original_camera()
-        render_times.append(time.perf_counter() - started)
-        return result
-
-    env.get_camera_obs = timed_camera
+    env_times = []
     started_chain = time.perf_counter()
     subtasks = []
     completed = 0
-    try:
-        with torch.inference_mode():
-            for name in chain["sequence"]:
-                raw = env.get_obs()
-                lang = annotations[name][0]
-                goal = {"lang_text": lang}
-                model.reset()
-                start_info = env.get_info()
-                success = False
-                steps = 0
-                first_chunk_finite = None
-                first_gripper = None
-                input_shape = None
-                print(f"subtask_start {name}", flush=True)
-                for _ in range(EP_LEN):
-                    obs = official_preprocess(
-                        {
-                            "rgb_static": raw["rgb_obs"]["rgb_static"],
-                            "rgb_gripper": raw["rgb_obs"]["rgb_gripper"],
-                        },
-                        official,
-                    )
-                    input_shape = list(obs["rgb_obs"]["rgb_static"].shape)
-                    if steps % 10 == 0:
-                        torch.cuda.synchronize()
-                        t0 = time.perf_counter()
-                        action = model.step(obs, goal)
-                        torch.cuda.synchronize()
-                        forward_times.append(time.perf_counter() - t0)
-                    else:
-                        action = model.step(obs, goal)
-                    values = action.detach().float().cpu().numpy()
-                    if first_chunk_finite is None:
-                        chunk = model.pred_action_seq.detach().float().cpu().numpy()
-                        first_chunk_finite = bool(np.isfinite(chunk).all())
-                        first_gripper = int(discretize_gripper(values)[-1])
-                        if not first_chunk_finite or list(chunk.shape) != [1, 10, 7]:
-                            raise RuntimeError(f"first action chunk invalid: shape={chunk.shape}")
-                    command = discretize_gripper(values)
-                    raw, _reward, _done, current = env.step(command)
-                    steps += 1
-                    if steps % 30 == 0:
-                        print(f"subtask_progress {name} steps={steps}", flush=True)
-                    if len(tasks.get_task_info_for_set(start_info, current, {name})) > 0:
-                        success = True
-                        break
-                print(f"subtask_end {name} steps={steps} success={success}", flush=True)
-                subtasks.append(
-                    {
-                        "name": name,
-                        "lang": lang,
-                        "steps": steps,
-                        "success": success,
-                        "failure": None if success else "timeout_360",
-                        "input_shape": input_shape,
-                        "first_chunk_finite": first_chunk_finite,
-                        "first_gripper_command": first_gripper,
-                    }
+    first_failure = None
+    nan_actions = 0
+    shape_ok = True
+    image_range = {}
+    with torch.inference_mode():
+        for name in chain["sequence"]:
+            raw = env.get_obs()
+            for camera in ("rgb_static", "rgb_gripper"):
+                image = np.asarray(raw["rgb_obs"][camera])
+                slot = image_range.setdefault(
+                    camera,
+                    {"shape": list(image.shape), "dtype": str(image.dtype), "min": int(image.min()), "max": int(image.max())},
                 )
-                if success:
-                    completed += 1
-                else:
+                slot["min"] = min(slot["min"], int(image.min()))
+                slot["max"] = max(slot["max"], int(image.max()))
+            lang = annotations[name][0]
+            goal = {"lang_text": lang}
+            model.reset()
+            start_info = env.get_info()
+            start_frames = {
+                camera: np.array(raw["rgb_obs"][camera], copy=True)
+                for camera in ("rgb_static", "rgb_gripper")
+            }
+            success = False
+            reason = None
+            steps = 0
+            input_shape = None
+            actions = []
+            grippers = []
+            chunks = []
+            finite = True
+            print(f"chain {chain_index} subtask_start {name}", flush=True)
+            for _ in range(EP_LEN):
+                obs = official_preprocess(
+                    {
+                        "rgb_static": raw["rgb_obs"]["rgb_static"],
+                        "rgb_gripper": raw["rgb_obs"]["rgb_gripper"],
+                    },
+                    official,
+                )
+                input_shape = {
+                    camera: list(obs["rgb_obs"][camera].shape)
+                    for camera in ("rgb_static", "rgb_gripper")
+                }
+                if any(shape != [1, 1, 3, 224, 224] for shape in input_shape.values()):
+                    shape_ok = False
+                    reason = "input_shape"
                     break
-    finally:
-        env.get_camera_obs = original_camera
+                if steps % 10 == 0:
+                    torch.cuda.synchronize()
+                    started = time.perf_counter()
+                    action = model.step(obs, goal)
+                    torch.cuda.synchronize()
+                    forward_times.append(time.perf_counter() - started)
+                    chunk = model.pred_action_seq.detach().float().cpu().numpy().reshape(10, 7)
+                    chunks.append(chunk.copy())
+                    if not np.isfinite(chunk).all():
+                        finite = False
+                        nan_actions += 1
+                else:
+                    action = model.step(obs, goal)
+                values = action.detach().float().cpu().numpy().reshape(-1)
+                if values.shape != (7,) or not np.isfinite(values).all():
+                    nan_actions += 1
+                    finite = False
+                    reason = "nan_action"
+                    break
+                actions.append(values.copy())
+                command = discretize_gripper(values)
+                grippers.append(int(command[-1]))
+                started = time.perf_counter()
+                raw, _reward, _done, current = env.step(command)
+                env_times.append(time.perf_counter() - started)
+                steps += 1
+                if steps % 60 == 0:
+                    print(f"chain {chain_index} subtask_progress {name} steps={steps}", flush=True)
+                if len(tasks.get_task_info_for_set(start_info, current, {name})) > 0:
+                    success = True
+                    break
+            if reason is None and not success:
+                reason = "timeout_360"
+            diagnose = name.startswith("rotate_") or not success
+            frames = None
+            if not success and failure_slots[0] < 3 and frame_dir is not None:
+                frame_dir.mkdir(parents=True, exist_ok=True)
+                stem = f"chain{chain_index:02d}_{chain['chain_id'][:8]}_{name}"
+                frames = {
+                    "start_static": save_png(frame_dir / f"{stem}_start_static.png", start_frames["rgb_static"]),
+                    "start_gripper": save_png(frame_dir / f"{stem}_start_gripper.png", start_frames["rgb_gripper"]),
+                }
+                if steps > 0:
+                    frames["end_static"] = save_png(frame_dir / f"{stem}_end_static.png", raw["rgb_obs"]["rgb_static"])
+                    frames["end_gripper"] = save_png(frame_dir / f"{stem}_end_gripper.png", raw["rgb_obs"]["rgb_gripper"])
+                failure_slots[0] += 1
+            end_info = env.get_info()
+            record = {
+                "name": name,
+                "family": task_family(name),
+                "lang": lang,
+                "steps": steps,
+                "success": success,
+                "failure": None if success else reason,
+                "input_shape": input_shape,
+                "input_shape_ok": input_shape == {
+                    "rgb_static": [1, 1, 3, 224, 224],
+                    "rgb_gripper": [1, 1, 3, 224, 224],
+                },
+                "actions_finite": finite and nan_actions == 0,
+                "target_block": target_block(name),
+            }
+            if diagnose:
+                focus = target_block(name)
+                record["action_chunks"] = chunk_brief(chunks)
+                record["action_stats"] = action_stats(actions)
+                record["gripper"] = gripper_summary(grippers)
+                record["object_pose"] = {
+                    "start": pose_set(start_info, names, focus),
+                    "end": pose_set(end_info, names, focus),
+                }
+                if frames is not None:
+                    record["failure_frames"] = frames
+            print(
+                f"chain {chain_index} subtask_end {name} steps={steps} success={success} failure={reason}",
+                flush=True,
+            )
+            subtasks.append(record)
+            if success:
+                completed += 1
+            else:
+                first_failure = {"name": name, "steps": steps, "reason": reason}
+                break
     elapsed = time.perf_counter() - started_chain
     total_steps = sum(item["steps"] for item in subtasks)
     return {
+        "chain_index": chain_index,
         "chain_id": chain["chain_id"],
         "sequence": list(chain["sequence"]),
+        "initial_condition_key_order": list(condition),
+        "seed": seed,
         "completed_prefix": completed,
+        "first_failure": first_failure,
         "subtasks": subtasks,
-        "render_seconds": render_times,
-        "forward_seconds": forward_times,
+        "nan_actions": nan_actions,
+        "input_shape_ok": shape_ok,
+        "crash": False,
+        "image_range": image_range,
+        "channel_order": "RGB",
+        "forward_seconds": time_stats(forward_times),
+        "env_step_seconds": time_stats(env_times),
         "env_steps": total_steps,
         "elapsed_seconds": elapsed,
         "steps_per_second": total_steps / elapsed if elapsed else 0.0,
         "shared_gpu_measurement": True,
+        "render_backend": "pybullet_direct_cpu_software",
+        "cuda_device": "cuda:0",
+        "physical_gpu_pci": "00000000:38:00.0",
     }
 
 
@@ -410,6 +637,143 @@ def cpu_env_check():
     print(json.dumps(report, indent=2))
     if report["cuda_visible_devices"] != "":
         raise SystemExit(1)
+
+
+def build_report(max_chains, chains, meta, effective, alignment, pngs, load_memory, inference_memory, nvml):
+    histogram = {str(index): 0 for index in range(6)}
+    families = {}
+    rows = []
+    diagnostics = []
+    first_success = 0
+    nan_actions = 0
+    shape_errors = 0
+    crashes = 0
+    forward_sum = 0.0
+    forward_n = 0
+    env_sum = 0.0
+    env_n = 0
+    env_steps = 0
+    elapsed = 0.0
+    image_range = {}
+    for chain in chains:
+        prefix = int(chain.get("completed_prefix") or 0)
+        histogram[str(min(prefix, 5))] += 1
+        if chain.get("crash"):
+            crashes += 1
+        else:
+            if chain.get("subtasks") and chain["subtasks"][0]["success"]:
+                first_success += 1
+            nan_actions += int(chain.get("nan_actions") or 0)
+            if not chain.get("input_shape_ok", False):
+                shape_errors += 1
+            forward = chain.get("forward_seconds") or {}
+            env_stat = chain.get("env_step_seconds") or {}
+            forward_sum += float(forward.get("sum") or 0.0)
+            forward_n += int(forward.get("n") or 0)
+            env_sum += float(env_stat.get("sum") or 0.0)
+            env_n += int(env_stat.get("n") or 0)
+            env_steps += int(chain.get("env_steps") or 0)
+            elapsed += float(chain.get("elapsed_seconds") or 0.0)
+            for camera, slot in (chain.get("image_range") or {}).items():
+                current = image_range.setdefault(
+                    camera, {"shape": slot["shape"], "dtype": slot["dtype"], "min": slot["min"], "max": slot["max"]}
+                )
+                current["min"] = min(current["min"], slot["min"])
+                current["max"] = max(current["max"], slot["max"])
+            for sub in chain["subtasks"]:
+                family = families.setdefault(sub["family"], {"attempts": 0, "success": 0, "tasks": {}})
+                family["attempts"] += 1
+                family["success"] += int(bool(sub["success"]))
+                task = family["tasks"].setdefault(sub["name"], {"attempts": 0, "success": 0})
+                task["attempts"] += 1
+                task["success"] += int(bool(sub["success"]))
+                failed_name = (chain.get("first_failure") or {}).get("name")
+                if sub["name"].startswith("rotate_") or failed_name == sub["name"]:
+                    diagnostics.append(
+                        {
+                            "chain_index": chain["chain_index"],
+                            "chain_id": chain["chain_id"],
+                            "name": sub["name"],
+                            "steps": sub["steps"],
+                            "success": sub["success"],
+                            "failure": sub["failure"],
+                            "target_block": sub.get("target_block"),
+                            "action_chunks": sub.get("action_chunks"),
+                            "action_stats": sub.get("action_stats"),
+                            "gripper": sub.get("gripper"),
+                            "object_pose": sub.get("object_pose"),
+                            "failure_frames": sub.get("failure_frames"),
+                        }
+                    )
+        rows.append(
+            {
+                "chain_index": chain.get("chain_index"),
+                "chain_id": chain.get("chain_id"),
+                "sequence": chain.get("sequence"),
+                "seed": chain.get("seed"),
+                "completed_prefix": prefix,
+                "first_failure": chain.get("first_failure"),
+                "nan_actions": chain.get("nan_actions", 0),
+                "input_shape_ok": chain.get("input_shape_ok"),
+                "crash": bool(chain.get("crash")),
+                "env_steps": chain.get("env_steps"),
+                "elapsed_seconds": chain.get("elapsed_seconds"),
+                "forward_seconds": chain.get("forward_seconds"),
+                "env_step_seconds": chain.get("env_step_seconds"),
+            }
+        )
+    for family in families.values():
+        family["success_rate"] = family["success"] / family["attempts"] if family["attempts"] else 0.0
+        for task in family["tasks"].values():
+            task["success_rate"] = task["success"] / task["attempts"] if task["attempts"] else 0.0
+    count = len(chains)
+    prefix_sum = sum(int(chain.get("completed_prefix") or 0) for chain in chains)
+    return {
+        "max_chains": max_chains,
+        "n_records": count,
+        "records_complete": count == max_chains and all(len(chain.get("sequence") or []) == 5 for chain in chains),
+        "first_task_success": first_success,
+        "first_task_success_of": f"{first_success}/{count}",
+        "first_task_threshold": ">=20/24",
+        "completed_prefix_sum": prefix_sum,
+        "completed_prefix_of": f"{prefix_sum}/{count * 5}",
+        "completed_prefix_threshold": ">=72/120",
+        "mean_completed_prefix": prefix_sum / count if count else 0.0,
+        "mean_completed_prefix_threshold": ">=3.0/5",
+        "prefix_histogram": {key: f"{histogram[key]}/{count}" for key in histogram},
+        "prefix_histogram_counts": histogram,
+        "zero_crash": crashes == 0 and count == max_chains,
+        "zero_nan_actions": nan_actions == 0 and crashes == 0,
+        "zero_input_shape_errors": shape_errors == 0 and crashes == 0,
+        "n_crashes": crashes,
+        "nan_actions": nan_actions,
+        "input_shape_errors": shape_errors,
+        "meta": meta,
+        "effective_env": effective,
+        "alignment_action_equal": alignment["action_equal"],
+        "alignment_input_equal": all(item["equal"] for item in alignment["input_diff"].values()),
+        "warmup_frames": pngs,
+        "image_range": image_range,
+        "channel_order": "RGB",
+        "load_memory": load_memory,
+        "inference_memory": inference_memory,
+        "nvml": nvml,
+        "timing": {
+            "forward_seconds_sum": forward_sum,
+            "forward_calls": forward_n,
+            "forward_seconds_mean": forward_sum / forward_n if forward_n else None,
+            "env_step_seconds_sum": env_sum,
+            "env_steps": env_n,
+            "env_step_seconds_mean": env_sum / env_n if env_n else None,
+            "elapsed_seconds": elapsed,
+            "steps_per_second": env_steps / elapsed if elapsed else 0.0,
+            "shared_gpu_measurement": True,
+        },
+        "chains": rows,
+        "diagnostics": diagnostics,
+        "task_families": families,
+        "shared_gpu_measurement": True,
+    }
 
 
 def run_gpu(max_chains: int):
@@ -467,10 +831,12 @@ def run_gpu(max_chains: int):
         robot_obs, scene_obs = get_env_state_for_initial_condition(condition)
         env.reset(robot_obs=np.array(robot_obs), scene_obs=np.array(scene_obs))
         raw = env.get_obs()
-        pngs = {
-            "rgb_static": save_png(OUT_DIR / "chain0_static.png", raw["rgb_obs"]["rgb_static"]),
-            "rgb_gripper": save_png(OUT_DIR / "chain0_gripper.png", raw["rgb_obs"]["rgb_gripper"]),
-        }
+        pngs = None
+        if max_chains == 1:
+            pngs = {
+                "rgb_static": save_png(OUT_DIR / "chain0_static.png", raw["rgb_obs"]["rgb_static"]),
+                "rgb_gripper": save_png(OUT_DIR / "chain0_gripper.png", raw["rgb_obs"]["rgb_gripper"]),
+            }
         warmup_obs = official_preprocess(
             {"rgb_static": raw["rgb_obs"]["rgb_static"], "rgb_gripper": raw["rgb_obs"]["rgb_gripper"]},
             official,
@@ -487,55 +853,131 @@ def run_gpu(max_chains: int):
         torch.cuda.reset_peak_memory_stats()
         # The warmup already stepped the policy, not the simulator. Roll the chain
         # from this same reset state.
-        env.reset(robot_obs=np.array(robot_obs), scene_obs=np.array(scene_obs))
+        if effective["render_backend"] != "pybullet_direct_cpu_software" or effective["use_egl"]:
+            raise RuntimeError(f"render backend is not PyBullet DIRECT: {effective}")
+        weights = Path(paths["pretrained_model_path"])
+        config_path = Path(paths["flower_config"])
+        meta = {
+            "checkpoint_path": str(weights),
+            "checkpoint_sha256": sha256_file(weights),
+            "flower_config": str(config_path),
+            "flower_config_sha256": sha256_file(config_path),
+            "preprocess_config": str(TRANSFORMS),
+            "preprocess_config_sha256": sha256_file(TRANSFORMS),
+            "merged_config_sha256": effective["merged_config_sha256"],
+            "statistics_sha256": effective["statistics_sha256"],
+            "git_revision": git_revision(),
+            "script_sha256": sha256_file(Path(__file__).resolve()),
+            "render_backend": "pybullet_direct_cpu_software",
+            "channel_order": "RGB",
+            "cuda_device": "cuda:0",
+            "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+            "physical_gpu_uuid": identity["uuid"],
+            "physical_gpu_pci": identity["pci_bus_id"],
+            "load_device_before_move": captured["device"],
+            "rope_table_count": captured["rope_table_count"],
+            "rope_tables_equal": captured["rope_tables_equal"],
+            "prompt_embeds_unchanged_after_load": captured["prompt_embeds_unchanged_after_load"],
+            "prompt_embeds_text": captured["prompt_embeds_text"],
+            "shared_weight_is_embed_tokens": captured["shared_weight_is_embed_tokens"],
+            "ep_len": EP_LEN,
+            "action_chunk": 10,
+            "manifest_sha256": sha256_file(MANIFEST),
+            "shared_gpu_measurement": True,
+        }
+        if meta["manifest_sha256"] != "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1":
+            raise RuntimeError(f"gate_dev.json hash changed: {meta['manifest_sha256']}")
+        if max_chains == 24:
+            jsonl_path = OUT_DIR / "ref24_direct_chains.jsonl"
+            summary_path = OUT_DIR / "ref24_direct_summary.json"
+            frame_dir = OUT_DIR / "ref24_frames"
+            jsonl_path.write_text("", encoding="utf-8")
+        else:
+            jsonl_path = None
+            summary_path = OUT_DIR / f"smoke_max_chains_{max_chains}.json"
+            frame_dir = None
         chains = []
-        for record in reference_chains(max_chains):
-            chains.append(rollout_chain(env, tasks, model, record, annotations, official))
+        failure_slots = [0]
+        selected = reference_chains(max_chains)
+        for index, record in enumerate(selected):
+            try:
+                chain_record = rollout_chain(
+                    env, tasks, model, record, annotations, official, index, frame_dir, failure_slots
+                )
+            except Exception as exc:
+                import traceback
+
+                chain_record = {
+                    "chain_index": index,
+                    "chain_id": record["chain_id"],
+                    "sequence": list(record["sequence"]),
+                    "seed": None,
+                    "completed_prefix": 0,
+                    "first_failure": {"name": None, "steps": None, "reason": "crash"},
+                    "subtasks": [],
+                    "nan_actions": 0,
+                    "input_shape_ok": False,
+                    "crash": True,
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "traceback": traceback.format_exc(),
+                    "shared_gpu_measurement": True,
+                    "render_backend": "pybullet_direct_cpu_software",
+                    "cuda_device": "cuda:0",
+                    "physical_gpu_pci": "00000000:38:00.0",
+                }
+                print(f"chain {index} crash {chain_record['error']}", flush=True)
+            chain_record["meta"] = meta
+            chains.append(chain_record)
+            if jsonl_path is not None:
+                append_jsonl(jsonl_path, chain_record)
+                write_json(
+                    summary_path,
+                    build_report(
+                        max_chains,
+                        chains,
+                        meta,
+                        effective,
+                        alignment,
+                        pngs,
+                        load_memory,
+                        None,
+                        None,
+                    ),
+                )
+            print(
+                f"chain_flushed {index + 1}/{max_chains} prefix={chain_record['completed_prefix']}",
+                flush=True,
+            )
         torch.cuda.synchronize()
         inference_memory = {
             "max_memory_allocated_mib": torch.cuda.max_memory_allocated() / (1024 ** 2),
             "max_memory_reserved_mib": torch.cuda.max_memory_reserved() / (1024 ** 2),
         }
+        nvml = nvml_snapshot()
+        report = build_report(
+            max_chains, chains, meta, effective, alignment, pngs, load_memory, inference_memory, nvml
+        )
+        write_json(summary_path, report)
     finally:
         env.close()
-    report = {
-        "max_chains": max_chains,
-        "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
-        "physical_gpu_uuid": os.environ.get("SKILL3D_GPU_UUID"),
-        "physical_gpu_pci": os.environ.get("SKILL3D_GPU_PCI"),
-        "load_device_before_move": captured["device"],
-        "rope_table_count": captured["rope_table_count"],
-        "rope_tables_equal": captured["rope_tables_equal"],
-        "prompt_embeds_unchanged_after_load": captured["prompt_embeds_unchanged_after_load"],
-        "prompt_embeds_text": captured["prompt_embeds_text"],
-        "shared_weight_is_embed_tokens": captured["shared_weight_is_embed_tokens"],
-        "effective_env": effective,
-        "alignment": alignment,
-        "raw_frames": pngs,
-        "load_memory": load_memory,
-        "inference_memory": inference_memory,
-        "nvml": nvml_snapshot(),
-        "chains": chains,
-        "shared_gpu_measurement": True,
-    }
-    path = OUT_DIR / f"smoke_max_chains_{max_chains}.json"
-    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    summary = {
-        "report": str(path),
-        "completed_prefix": chains[0]["completed_prefix"],
-        "subtasks": [
-            {"name": item["name"], "steps": item["steps"], "success": item["success"]}
-            for item in chains[0]["subtasks"]
-        ],
+    printable = {
+        "summary": str(summary_path),
+        "n_records": report["n_records"],
+        "first_task_success": report["first_task_success"],
+        "completed_prefix_sum": report["completed_prefix_sum"],
+        "mean_completed_prefix": report["mean_completed_prefix"],
+        "prefix_histogram": report["prefix_histogram"],
+        "zero_crash": report["zero_crash"],
+        "zero_nan_actions": report["zero_nan_actions"],
+        "zero_input_shape_errors": report["zero_input_shape_errors"],
         "load_memory": load_memory,
         "inference_memory": inference_memory,
         "nvml_self_pid": report["nvml"]["nvml_self_pid"],
+        "nvml_used_mib": report["nvml"]["memory_used_mib"],
         "nvml_free_mib": report["nvml"]["memory_free_mib"],
         "nvml_util_percent": report["nvml"]["utilization_gpu_percent"],
-        "alignment_action_equal": alignment["action_equal"],
-        "rope_tables_equal": captured["rope_tables_equal"],
     }
-    print(json.dumps(summary, indent=2))
+    print(json.dumps(printable, indent=2), flush=True)
 
 
 def main():

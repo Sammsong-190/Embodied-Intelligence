@@ -1,0 +1,11 @@
+{
+  "holder_container_pid": 2108661,
+  "cmdline": "/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480",
+  "cuda_visible_devices": "2",
+  "matched_background_3961154": false,
+  "matched_nvml_1089146": false,
+  "gate_dev_sha256": "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1",
+  "n_reference_chains": 24,
+  "output_jsonl": "outputs/smoke/ref24_direct_chains.jsonl",
+  "output_summary": "outputs/smoke/ref24_direct_summary.json"
+}

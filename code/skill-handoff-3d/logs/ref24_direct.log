@@ -1,0 +1,451 @@
+2026-12-09T01:58:07+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-09T01:58:07+00:00 verified_holder pid=2108661 start=Tue Dec  8 12:20:06 2026 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 
+2026-12-09T01:58:08+00:00 memory_before_release used_mib=20746
+2026-12-09T01:58:09+00:00 holder_released used_mib=0 free_mib=48676 background_apps=
+2026-12-09T01:58:09+00:00 starting_experiment cuda_visible_devices=2 cmd=/home/songhaoxuan/envs/flower_calvin/bin/python -u scripts/smoke_flower_calvin.py --max-chains 24
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/lightning_fabric/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+Global seed set to 0
+Global seed set to 0
+Loading Florence-2 from /home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+Loading pretrained weights from /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9/model.safetensors...
+Loaded safetensors file
+Pretrained weights loaded with the following issues:
+  ⚠️ Missing keys (not found in checkpoint, using default init): 2
+    ['vlm.language_model.final_logits_bias', 'vlm.language_model.model.shared.weight'] ...
+  ⚠️ Unexpected keys (ignored): 2
+    ['vlm.language_final_logits_bias', 'vlm.language_shared.weight'] ...
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+pybullet build time: Nov 28 2023 23:52:03
+argv[0]=
+chain 0 subtask_start move_slider_right
+chain 0 subtask_progress move_slider_right steps=60
+chain 0 subtask_end move_slider_right steps=76 success=True failure=None
+chain 0 subtask_start rotate_pink_block_right
+chain 0 subtask_progress rotate_pink_block_right steps=60
+chain 0 subtask_progress rotate_pink_block_right steps=120
+chain 0 subtask_progress rotate_pink_block_right steps=180
+chain 0 subtask_progress rotate_pink_block_right steps=240
+chain 0 subtask_progress rotate_pink_block_right steps=300
+chain 0 subtask_progress rotate_pink_block_right steps=360
+chain 0 subtask_end rotate_pink_block_right steps=360 success=False failure=timeout_360
+chain_flushed 1/24 prefix=1
+chain 1 subtask_start rotate_red_block_left
+chain 1 subtask_progress rotate_red_block_left steps=60
+chain 1 subtask_progress rotate_red_block_left steps=120
+chain 1 subtask_progress rotate_red_block_left steps=180
+chain 1 subtask_end rotate_red_block_left steps=207 success=True failure=None
+chain 1 subtask_start close_drawer
+chain 1 subtask_progress close_drawer steps=60
+chain 1 subtask_end close_drawer steps=91 success=True failure=None
+chain 1 subtask_start turn_off_led
+chain 1 subtask_progress turn_off_led steps=60
+chain 1 subtask_end turn_off_led steps=70 success=True failure=None
+chain 1 subtask_start lift_pink_block_table
+chain 1 subtask_progress lift_pink_block_table steps=60
+chain 1 subtask_end lift_pink_block_table steps=61 success=True failure=None
+chain 1 subtask_start place_in_slider
+chain 1 subtask_progress place_in_slider steps=60
+chain 1 subtask_progress place_in_slider steps=120
+chain 1 subtask_progress place_in_slider steps=180
+chain 1 subtask_progress place_in_slider steps=240
+chain 1 subtask_progress place_in_slider steps=300
+chain 1 subtask_progress place_in_slider steps=360
+chain 1 subtask_end place_in_slider steps=360 success=False failure=timeout_360
+chain_flushed 2/24 prefix=4
+chain 2 subtask_start move_slider_left
+chain 2 subtask_end move_slider_left steps=54 success=True failure=None
+chain 2 subtask_start rotate_blue_block_left
+chain 2 subtask_progress rotate_blue_block_left steps=60
+chain 2 subtask_end rotate_blue_block_left steps=91 success=True failure=None
+chain 2 subtask_start turn_on_lightbulb
+chain 2 subtask_progress turn_on_lightbulb steps=60
+chain 2 subtask_end turn_on_lightbulb steps=62 success=True failure=None
+chain 2 subtask_start lift_pink_block_table
+chain 2 subtask_progress lift_pink_block_table steps=60
+chain 2 subtask_progress lift_pink_block_table steps=120
+chain 2 subtask_end lift_pink_block_table steps=127 success=True failure=None
+chain 2 subtask_start stack_block
+chain 2 subtask_progress stack_block steps=60
+chain 2 subtask_progress stack_block steps=120
+chain 2 subtask_progress stack_block steps=180
+chain 2 subtask_end stack_block steps=224 success=True failure=None
+chain_flushed 3/24 prefix=5
+chain 3 subtask_start push_blue_block_left
+chain 3 subtask_progress push_blue_block_left steps=60
+chain 3 subtask_end push_blue_block_left steps=69 success=True failure=None
+chain 3 subtask_start close_drawer
+chain 3 subtask_progress close_drawer steps=60
+chain 3 subtask_end close_drawer steps=103 success=True failure=None
+chain 3 subtask_start turn_off_lightbulb
+chain 3 subtask_progress turn_off_lightbulb steps=60
+chain 3 subtask_end turn_off_lightbulb steps=84 success=True failure=None
+chain 3 subtask_start lift_blue_block_table
+chain 3 subtask_progress lift_blue_block_table steps=60
+chain 3 subtask_end lift_blue_block_table steps=91 success=True failure=None
+chain 3 subtask_start place_in_slider
+chain 3 subtask_progress place_in_slider steps=60
+chain 3 subtask_progress place_in_slider steps=120
+chain 3 subtask_progress place_in_slider steps=180
+chain 3 subtask_progress place_in_slider steps=240
+chain 3 subtask_progress place_in_slider steps=300
+chain 3 subtask_progress place_in_slider steps=360
+chain 3 subtask_end place_in_slider steps=360 success=False failure=timeout_360
+chain_flushed 4/24 prefix=4
+chain 4 subtask_start push_blue_block_right
+chain 4 subtask_progress push_blue_block_right steps=60
+chain 4 subtask_end push_blue_block_right steps=64 success=True failure=None
+chain 4 subtask_start open_drawer
+chain 4 subtask_end open_drawer steps=58 success=True failure=None
+chain 4 subtask_start lift_blue_block_table
+chain 4 subtask_progress lift_blue_block_table steps=60
+chain 4 subtask_end lift_blue_block_table steps=84 success=True failure=None
+chain 4 subtask_start stack_block
+chain 4 subtask_end stack_block steps=29 success=True failure=None
+chain 4 subtask_start turn_on_led
+chain 4 subtask_end turn_on_led steps=53 success=True failure=None
+chain_flushed 5/24 prefix=5
+chain 5 subtask_start lift_pink_block_slider
+chain 5 subtask_end lift_pink_block_slider steps=54 success=True failure=None
+chain 5 subtask_start place_in_slider
+chain 5 subtask_end place_in_slider steps=10 success=True failure=None
+chain 5 subtask_start move_slider_right
+chain 5 subtask_progress move_slider_right steps=60
+chain 5 subtask_end move_slider_right steps=75 success=True failure=None
+chain 5 subtask_start rotate_blue_block_right
+chain 5 subtask_progress rotate_blue_block_right steps=60
+chain 5 subtask_progress rotate_blue_block_right steps=120
+chain 5 subtask_end rotate_blue_block_right steps=170 success=True failure=None
+chain 5 subtask_start turn_off_lightbulb
+chain 5 subtask_progress turn_off_lightbulb steps=60
+chain 5 subtask_end turn_off_lightbulb steps=60 success=True failure=None
+chain_flushed 6/24 prefix=5
+chain 6 subtask_start move_slider_right
+chain 6 subtask_end move_slider_right steps=57 success=True failure=None
+chain 6 subtask_start lift_red_block_table
+chain 6 subtask_progress lift_red_block_table steps=60
+chain 6 subtask_end lift_red_block_table steps=62 success=True failure=None
+chain 6 subtask_start place_in_drawer
+chain 6 subtask_end place_in_drawer steps=36 success=True failure=None
+chain 6 subtask_start close_drawer
+chain 6 subtask_progress close_drawer steps=60
+chain 6 subtask_end close_drawer steps=69 success=True failure=None
+chain 6 subtask_start turn_off_lightbulb
+chain 6 subtask_progress turn_off_lightbulb steps=60
+chain 6 subtask_end turn_off_lightbulb steps=74 success=True failure=None
+chain_flushed 7/24 prefix=5
+chain 7 subtask_start move_slider_right
+chain 7 subtask_progress move_slider_right steps=60
+chain 7 subtask_end move_slider_right steps=68 success=True failure=None
+chain 7 subtask_start lift_red_block_slider
+chain 7 subtask_progress lift_red_block_slider steps=60
+chain 7 subtask_end lift_red_block_slider steps=103 success=True failure=None
+chain 7 subtask_start place_in_drawer
+chain 7 subtask_end place_in_drawer steps=57 success=True failure=None
+chain 7 subtask_start close_drawer
+chain 7 subtask_progress close_drawer steps=60
+chain 7 subtask_end close_drawer steps=64 success=True failure=None
+chain 7 subtask_start push_blue_block_right
+chain 7 subtask_progress push_blue_block_right steps=60
+chain 7 subtask_progress push_blue_block_right steps=120
+chain 7 subtask_end push_blue_block_right steps=120 success=True failure=None
+chain_flushed 8/24 prefix=5
+chain 8 subtask_start turn_on_led
+chain 8 subtask_end turn_on_led steps=47 success=True failure=None
+chain 8 subtask_start rotate_blue_block_left
+chain 8 subtask_progress rotate_blue_block_left steps=60
+chain 8 subtask_progress rotate_blue_block_left steps=120
+chain 8 subtask_progress rotate_blue_block_left steps=180
+chain 8 subtask_progress rotate_blue_block_left steps=240
+chain 8 subtask_progress rotate_blue_block_left steps=300
+chain 8 subtask_progress rotate_blue_block_left steps=360
+chain 8 subtask_end rotate_blue_block_left steps=360 success=False failure=timeout_360
+chain_flushed 9/24 prefix=1
+chain 9 subtask_start turn_off_led
+chain 9 subtask_end turn_off_led steps=34 success=True failure=None
+chain 9 subtask_start rotate_red_block_right
+chain 9 subtask_progress rotate_red_block_right steps=60
+chain 9 subtask_progress rotate_red_block_right steps=120
+chain 9 subtask_end rotate_red_block_right steps=126 success=True failure=None
+chain 9 subtask_start lift_blue_block_slider
+chain 9 subtask_progress lift_blue_block_slider steps=60
+chain 9 subtask_end lift_blue_block_slider steps=69 success=True failure=None
+chain 9 subtask_start place_in_slider
+chain 9 subtask_end place_in_slider steps=10 success=True failure=None
+chain 9 subtask_start lift_pink_block_table
+chain 9 subtask_progress lift_pink_block_table steps=60
+chain 9 subtask_progress lift_pink_block_table steps=120
+chain 9 subtask_progress lift_pink_block_table steps=180
+chain 9 subtask_progress lift_pink_block_table steps=240
+chain 9 subtask_progress lift_pink_block_table steps=300
+chain 9 subtask_end lift_pink_block_table steps=335 success=True failure=None
+chain_flushed 10/24 prefix=5
+chain 10 subtask_start open_drawer
+chain 10 subtask_progress open_drawer steps=60
+chain 10 subtask_end open_drawer steps=63 success=True failure=None
+chain 10 subtask_start lift_red_block_slider
+chain 10 subtask_progress lift_red_block_slider steps=60
+chain 10 subtask_end lift_red_block_slider steps=82 success=True failure=None
+chain 10 subtask_start place_in_drawer
+chain 10 subtask_end place_in_drawer steps=49 success=True failure=None
+chain 10 subtask_start move_slider_right
+chain 10 subtask_progress move_slider_right steps=60
+chain 10 subtask_end move_slider_right steps=81 success=True failure=None
+chain 10 subtask_start rotate_blue_block_right
+chain 10 subtask_progress rotate_blue_block_right steps=60
+chain 10 subtask_progress rotate_blue_block_right steps=120
+chain 10 subtask_progress rotate_blue_block_right steps=180
+chain 10 subtask_end rotate_blue_block_right steps=206 success=True failure=None
+chain_flushed 11/24 prefix=5
+chain 11 subtask_start turn_off_led
+chain 11 subtask_end turn_off_led steps=38 success=True failure=None
+chain 11 subtask_start push_pink_block_right
+chain 11 subtask_progress push_pink_block_right steps=60
+chain 11 subtask_end push_pink_block_right steps=111 success=True failure=None
+chain 11 subtask_start open_drawer
+chain 11 subtask_progress open_drawer steps=60
+chain 11 subtask_end open_drawer steps=67 success=True failure=None
+chain 11 subtask_start move_slider_right
+chain 11 subtask_progress move_slider_right steps=60
+chain 11 subtask_end move_slider_right steps=95 success=True failure=None
+chain 11 subtask_start lift_pink_block_table
+chain 11 subtask_progress lift_pink_block_table steps=60
+chain 11 subtask_end lift_pink_block_table steps=68 success=True failure=None
+chain_flushed 12/24 prefix=5
+chain 12 subtask_start rotate_pink_block_right
+chain 12 subtask_progress rotate_pink_block_right steps=60
+chain 12 subtask_progress rotate_pink_block_right steps=120
+chain 12 subtask_progress rotate_pink_block_right steps=180
+chain 12 subtask_progress rotate_pink_block_right steps=240
+chain 12 subtask_progress rotate_pink_block_right steps=300
+chain 12 subtask_progress rotate_pink_block_right steps=360
+chain 12 subtask_end rotate_pink_block_right steps=360 success=False failure=timeout_360
+chain_flushed 13/24 prefix=0
+chain 13 subtask_start move_slider_right
+chain 13 subtask_progress move_slider_right steps=60
+chain 13 subtask_end move_slider_right steps=74 success=True failure=None
+chain 13 subtask_start push_red_block_right
+chain 13 subtask_progress push_red_block_right steps=60
+chain 13 subtask_end push_red_block_right steps=81 success=True failure=None
+chain 13 subtask_start lift_red_block_table
+chain 13 subtask_progress lift_red_block_table steps=60
+chain 13 subtask_end lift_red_block_table steps=60 success=True failure=None
+chain 13 subtask_start place_in_slider
+chain 13 subtask_progress place_in_slider steps=60
+chain 13 subtask_progress place_in_slider steps=120
+chain 13 subtask_progress place_in_slider steps=180
+chain 13 subtask_progress place_in_slider steps=240
+chain 13 subtask_progress place_in_slider steps=300
+chain 13 subtask_progress place_in_slider steps=360
+chain 13 subtask_end place_in_slider steps=360 success=False failure=timeout_360
+chain_flushed 14/24 prefix=3
+chain 14 subtask_start push_red_block_left
+chain 14 subtask_progress push_red_block_left steps=60
+chain 14 subtask_end push_red_block_left steps=71 success=True failure=None
+chain 14 subtask_start lift_blue_block_table
+chain 14 subtask_progress lift_blue_block_table steps=60
+chain 14 subtask_end lift_blue_block_table steps=62 success=True failure=None
+chain 14 subtask_start stack_block
+chain 14 subtask_end stack_block steps=23 success=True failure=None
+chain 14 subtask_start unstack_block
+chain 14 subtask_end unstack_block steps=42 success=True failure=None
+chain 14 subtask_start turn_off_lightbulb
+chain 14 subtask_progress turn_off_lightbulb steps=60
+chain 14 subtask_end turn_off_lightbulb steps=72 success=True failure=None
+chain_flushed 15/24 prefix=5
+chain 15 subtask_start push_pink_block_left
+chain 15 subtask_progress push_pink_block_left steps=60
+chain 15 subtask_progress push_pink_block_left steps=120
+chain 15 subtask_end push_pink_block_left steps=133 success=True failure=None
+chain 15 subtask_start lift_blue_block_table
+chain 15 subtask_end lift_blue_block_table steps=56 success=True failure=None
+chain 15 subtask_start stack_block
+chain 15 subtask_end stack_block steps=50 success=True failure=None
+chain 15 subtask_start move_slider_left
+chain 15 subtask_progress move_slider_left steps=60
+chain 15 subtask_end move_slider_left steps=79 success=True failure=None
+chain 15 subtask_start lift_red_block_slider
+chain 15 subtask_progress lift_red_block_slider steps=60
+chain 15 subtask_progress lift_red_block_slider steps=120
+chain 15 subtask_progress lift_red_block_slider steps=180
+chain 15 subtask_progress lift_red_block_slider steps=240
+chain 15 subtask_progress lift_red_block_slider steps=300
+chain 15 subtask_progress lift_red_block_slider steps=360
+chain 15 subtask_end lift_red_block_slider steps=360 success=False failure=timeout_360
+chain_flushed 16/24 prefix=4
+chain 16 subtask_start push_blue_block_left
+chain 16 subtask_progress push_blue_block_left steps=60
+chain 16 subtask_progress push_blue_block_left steps=120
+chain 16 subtask_end push_blue_block_left steps=153 success=True failure=None
+chain 16 subtask_start move_slider_right
+chain 16 subtask_progress move_slider_right steps=60
+chain 16 subtask_end move_slider_right steps=85 success=True failure=None
+chain 16 subtask_start open_drawer
+chain 16 subtask_progress open_drawer steps=60
+chain 16 subtask_end open_drawer steps=84 success=True failure=None
+chain 16 subtask_start lift_pink_block_slider
+chain 16 subtask_progress lift_pink_block_slider steps=60
+chain 16 subtask_end lift_pink_block_slider steps=103 success=True failure=None
+chain 16 subtask_start place_in_drawer
+chain 16 subtask_end place_in_drawer steps=49 success=True failure=None
+chain_flushed 17/24 prefix=5
+chain 17 subtask_start close_drawer
+chain 17 subtask_progress close_drawer steps=60
+chain 17 subtask_end close_drawer steps=69 success=True failure=None
+chain 17 subtask_start push_blue_block_right
+chain 17 subtask_progress push_blue_block_right steps=60
+chain 17 subtask_progress push_blue_block_right steps=120
+chain 17 subtask_end push_blue_block_right steps=152 success=True failure=None
+chain 17 subtask_start lift_red_block_slider
+chain 17 subtask_progress lift_red_block_slider steps=60
+chain 17 subtask_end lift_red_block_slider steps=91 success=True failure=None
+chain 17 subtask_start place_in_slider
+chain 17 subtask_end place_in_slider steps=10 success=True failure=None
+chain 17 subtask_start lift_blue_block_table
+chain 17 subtask_progress lift_blue_block_table steps=60
+chain 17 subtask_end lift_blue_block_table steps=90 success=True failure=None
+chain_flushed 18/24 prefix=5
+chain 18 subtask_start move_slider_right
+chain 18 subtask_progress move_slider_right steps=60
+chain 18 subtask_end move_slider_right steps=67 success=True failure=None
+chain 18 subtask_start turn_off_lightbulb
+chain 18 subtask_progress turn_off_lightbulb steps=60
+chain 18 subtask_end turn_off_lightbulb steps=67 success=True failure=None
+chain 18 subtask_start close_drawer
+chain 18 subtask_progress close_drawer steps=60
+chain 18 subtask_end close_drawer steps=89 success=True failure=None
+chain 18 subtask_start rotate_blue_block_right
+chain 18 subtask_progress rotate_blue_block_right steps=60
+chain 18 subtask_end rotate_blue_block_right steps=115 success=True failure=None
+chain 18 subtask_start lift_blue_block_table
+chain 18 subtask_progress lift_blue_block_table steps=60
+chain 18 subtask_end lift_blue_block_table steps=70 success=True failure=None
+chain_flushed 19/24 prefix=5
+chain 19 subtask_start rotate_blue_block_right
+chain 19 subtask_progress rotate_blue_block_right steps=60
+chain 19 subtask_end rotate_blue_block_right steps=105 success=True failure=None
+chain 19 subtask_start lift_blue_block_table
+chain 19 subtask_progress lift_blue_block_table steps=60
+chain 19 subtask_end lift_blue_block_table steps=65 success=True failure=None
+chain 19 subtask_start place_in_slider
+chain 19 subtask_progress place_in_slider steps=60
+chain 19 subtask_progress place_in_slider steps=120
+chain 19 subtask_progress place_in_slider steps=180
+chain 19 subtask_progress place_in_slider steps=240
+chain 19 subtask_progress place_in_slider steps=300
+chain 19 subtask_progress place_in_slider steps=360
+chain 19 subtask_end place_in_slider steps=360 success=False failure=timeout_360
+chain_flushed 20/24 prefix=2
+chain 20 subtask_start rotate_blue_block_left
+chain 20 subtask_progress rotate_blue_block_left steps=60
+chain 20 subtask_end rotate_blue_block_left steps=91 success=True failure=None
+chain 20 subtask_start move_slider_left
+chain 20 subtask_progress move_slider_left steps=60
+chain 20 subtask_end move_slider_left steps=68 success=True failure=None
+chain 20 subtask_start lift_blue_block_table
+chain 20 subtask_progress lift_blue_block_table steps=60
+chain 20 subtask_end lift_blue_block_table steps=67 success=True failure=None
+chain 20 subtask_start place_in_slider
+chain 20 subtask_progress place_in_slider steps=60
+chain 20 subtask_progress place_in_slider steps=120
+chain 20 subtask_progress place_in_slider steps=180
+chain 20 subtask_progress place_in_slider steps=240
+chain 20 subtask_progress place_in_slider steps=300
+chain 20 subtask_progress place_in_slider steps=360
+chain 20 subtask_end place_in_slider steps=360 success=False failure=timeout_360
+chain_flushed 21/24 prefix=3
+chain 21 subtask_start move_slider_right
+chain 21 subtask_progress move_slider_right steps=60
+chain 21 subtask_end move_slider_right steps=69 success=True failure=None
+chain 21 subtask_start push_red_block_left
+chain 21 subtask_progress push_red_block_left steps=60
+chain 21 subtask_end push_red_block_left steps=101 success=True failure=None
+chain 21 subtask_start turn_off_lightbulb
+chain 21 subtask_progress turn_off_lightbulb steps=60
+chain 21 subtask_end turn_off_lightbulb steps=61 success=True failure=None
+chain 21 subtask_start lift_blue_block_slider
+chain 21 subtask_progress lift_blue_block_slider steps=60
+chain 21 subtask_end lift_blue_block_slider steps=111 success=True failure=None
+chain 21 subtask_start stack_block
+chain 21 subtask_end stack_block steps=49 success=True failure=None
+chain_flushed 22/24 prefix=5
+chain 22 subtask_start turn_on_lightbulb
+chain 22 subtask_end turn_on_lightbulb steps=48 success=True failure=None
+chain 22 subtask_start push_blue_block_right
+chain 22 subtask_progress push_blue_block_right steps=60
+chain 22 subtask_end push_blue_block_right steps=90 success=True failure=None
+chain 22 subtask_start move_slider_right
+chain 22 subtask_progress move_slider_right steps=60
+chain 22 subtask_end move_slider_right steps=77 success=True failure=None
+chain 22 subtask_start open_drawer
+chain 22 subtask_progress open_drawer steps=60
+chain 22 subtask_end open_drawer steps=69 success=True failure=None
+chain 22 subtask_start lift_blue_block_table
+chain 22 subtask_progress lift_blue_block_table steps=60
+chain 22 subtask_end lift_blue_block_table steps=75 success=True failure=None
+chain_flushed 23/24 prefix=5
+chain 23 subtask_start turn_off_led
+chain 23 subtask_end turn_off_led steps=34 success=True failure=None
+chain 23 subtask_start close_drawer
+chain 23 subtask_progress close_drawer steps=60
+chain 23 subtask_end close_drawer steps=79 success=True failure=None
+chain 23 subtask_start rotate_pink_block_left
+chain 23 subtask_progress rotate_pink_block_left steps=60
+chain 23 subtask_progress rotate_pink_block_left steps=120
+chain 23 subtask_progress rotate_pink_block_left steps=180
+chain 23 subtask_progress rotate_pink_block_left steps=240
+chain 23 subtask_end rotate_pink_block_left steps=284 success=True failure=None
+chain 23 subtask_start move_slider_left
+chain 23 subtask_progress move_slider_left steps=60
+chain 23 subtask_end move_slider_left steps=77 success=True failure=None
+chain 23 subtask_start lift_pink_block_table
+chain 23 subtask_progress lift_pink_block_table steps=60
+chain 23 subtask_progress lift_pink_block_table steps=120
+chain 23 subtask_progress lift_pink_block_table steps=180
+chain 23 subtask_end lift_pink_block_table steps=184 success=True failure=None
+chain_flushed 24/24 prefix=5
+disconnecting id 0 from server
+{
+  "summary": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/smoke/ref24_direct_summary.json",
+  "n_records": 24,
+  "first_task_success": 23,
+  "completed_prefix_sum": 97,
+  "mean_completed_prefix": 4.041666666666667,
+  "prefix_histogram": {
+    "0": "1/24",
+    "1": "2/24",
+    "2": "1/24",
+    "3": "2/24",
+    "4": "3/24",
+    "5": "15/24"
+  },
+  "zero_crash": true,
+  "zero_nan_actions": true,
+  "zero_input_shape_errors": true,
+  "load_memory": {
+    "max_memory_allocated_mib": 3668.5654296875,
+    "max_memory_reserved_mib": 3726.0,
+    "device_name": "NVIDIA RTX A6000"
+  },
+  "inference_memory": {
+    "max_memory_allocated_mib": 3825.375,
+    "max_memory_reserved_mib": 3986.0
+  },
+  "nvml_self_pid": null,
+  "nvml_used_mib": 4318,
+  "nvml_free_mib": 44358,
+  "nvml_util_percent": 0
+}
+disconnecting id 0 from server
+2026-12-09T02:37:27+00:00 experiment_exit=0
+2026-12-09T02:37:27+00:00 restore_calculation free_mib=48676 restore_mib=20480
+2026-12-09T02:37:27+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-09T02:37:27+00:00 restored_holder pid=2782250 mib=20480 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 
+2026-12-09T02:37:27+00:00 restore_verify exit=0 holder_pid=2782250 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480  gpu=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230,00000000:38:00.0,24,48652,0 apps=3924363, 20740;
+EXIT:0

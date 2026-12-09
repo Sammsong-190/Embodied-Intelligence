@@ -133,7 +133,23 @@ restore_holder() {
     fi
     sleep 1
   done
-  log "restored_holder pid=${restored:-missing} mib=${mib}"
+  local cmdline="missing"
+  if [[ -n "${restored}" && -r "/proc/${restored}/cmdline" ]]; then
+    cmdline=$(tr '\0' ' ' < "/proc/${restored}/cmdline")
+  fi
+  log "restored_holder pid=${restored:-missing} mib=${mib} cmdline=${cmdline}"
+}
+
+log_restore_evidence() {
+  local status="$1"
+  local pid="" cmdline="missing" gpu="" apps=""
+  pid=$(our_holder_pid || true)
+  if [[ -n "${pid}" && -r "/proc/${pid}/cmdline" ]]; then
+    cmdline=$(tr '\0' ' ' < "/proc/${pid}/cmdline")
+  fi
+  gpu=$(gpu_csv | tr -d ' ' || true)
+  apps=$(nvidia-smi --id=2 --query-compute-apps=pid,used_memory --format=csv,noheader,nounits | tr '\n' ';' || true)
+  log "restore_verify exit=${status} holder_pid=${pid:-missing} cmdline=${cmdline} gpu=${gpu} apps=${apps}"
 }
 
 finish() {
@@ -148,6 +164,7 @@ finish() {
     EXPERIMENT_PID=""
   fi
   restore_holder || true
+  log_restore_evidence "${status}"
   exit "${status}"
 }
 
@@ -169,8 +186,8 @@ takeover_holder() {
   HOLDER_PID=$(our_holder_pid)
   HOLDER_START=$(ps -o lstart= -p "${HOLDER_PID}" | sed 's/^ *//')
   local cmd
-  cmd=$(ps -o cmd= -p "${HOLDER_PID}")
-  log "verified_holder pid=${HOLDER_PID} start=${HOLDER_START} cmd=${cmd}"
+  cmd=$(tr '\0' ' ' < "/proc/${HOLDER_PID}/cmdline")
+  log "verified_holder pid=${HOLDER_PID} start=${HOLDER_START} cmdline=${cmd}"
   local before used
   before=$(gpu_csv | awk -F',' '{gsub(/ /,"",$3); print $3}')
   log "memory_before_release used_mib=${before}"

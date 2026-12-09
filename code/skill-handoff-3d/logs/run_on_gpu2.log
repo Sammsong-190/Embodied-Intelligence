@@ -24,3 +24,13 @@
 2026-12-08T12:20:06+00:00 restore_calculation free_mib=34386 restore_mib=20480
 2026-12-08T12:20:07+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
 2026-12-08T12:20:09+00:00 restored_holder pid=missing mib=20480
+2026-12-09T01:58:07+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-09T01:58:07+00:00 verified_holder pid=2108661 start=Tue Dec  8 12:20:06 2026 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 
+2026-12-09T01:58:08+00:00 memory_before_release used_mib=20746
+2026-12-09T01:58:09+00:00 holder_released used_mib=0 free_mib=48676 background_apps=
+2026-12-09T01:58:09+00:00 starting_experiment cuda_visible_devices=2 cmd=/home/songhaoxuan/envs/flower_calvin/bin/python -u scripts/smoke_flower_calvin.py --max-chains 24
+2026-12-09T02:37:27+00:00 experiment_exit=0
+2026-12-09T02:37:27+00:00 restore_calculation free_mib=48676 restore_mib=20480
+2026-12-09T02:37:27+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-09T02:37:27+00:00 restored_holder pid=2782250 mib=20480 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 
+2026-12-09T02:37:27+00:00 restore_verify exit=0 holder_pid=2782250 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480  gpu=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230,00000000:38:00.0,24,48652,0 apps=3924363, 20740;

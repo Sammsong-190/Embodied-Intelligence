@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Three-way restore check for 12 Train snapshots.
+"""Three-way clean-client replay for 12 Train snapshots.
 
-Phase A replays the recorded actions. Phase B restores the policy cache and
-RNG, then calls model.step again. Both restores run in the same PyBullet
-client that recorded the original trajectory. CPU precheck does not take a GPU.
+Each of clean_orig, clean_restore_1, and clean_restore_2 is a new PyBullet
+client. It replays the action prefix from the chain's initial condition, then
+either repeats the recorded future actions or restores the policy and RNG and
+calls model.step. The scan client is only a recorder. CPU precheck does not
+take a GPU.
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ import copy
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -32,22 +35,27 @@ from skill_handoff_3d.scene_objects import (
     target_block,
 )
 from skill_handoff_3d.snapshot_replay import (
-    capture_world,
-    closed_pair,
-    fixed_pair,
-    install_link_cache_refresh,
+    actions_hash,
+    capture_controller,
+    close_client,
     install_motor_recorder,
     measure_world,
     oracle_success,
+    restore_controller,
+    run_closed_trio,
+    run_fixed_trio,
 )
 
 ROOT = Path("/home/songhaoxuan/embodied-nav/code/skill-handoff-3d")
 REPO = Path("/home/songhaoxuan/embodied-nav")
 MANIFESTS = ROOT / "outputs" / "manifests"
 AUDITS = ROOT / "outputs" / "audits"
-JSONL_PATH = AUDITS / "branch_replay_12.jsonl"
-SUMMARY_PATH = AUDITS / "branch_replay_summary.json"
+JSONL_PATH = AUDITS / "branch_replay_clean_12.jsonl"
+SUMMARY_PATH = AUDITS / "branch_replay_clean_summary.json"
+SNAP_DIR = AUDITS / "replay_snapshots_12"
 CPU_PATH = AUDITS / "branch_replay_cpu_precheck.json"
+MIN_FUTURE = 10
+MIN_PROBE = 12
 EP_LEN = 360
 GATE_DEV_SHA = "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1"
 SLOTS = (
@@ -246,159 +254,59 @@ def reset_to(env, robot_obs, scene_obs):
 
 def cpu_meta(category):
     return {
-        "lang_text": None,
-        "rollout_step_counter": None,
+        "lang_text": "cpu-precheck",
+        "rollout_step_counter": 0,
         "start_info_sha256": "cpu-precheck",
         "category": category,
-        "oracle_at_t0": False,
-        "model_input": None,
     }
+
+
+class Script:
+    """Record every relative command a scripted discovery rollout sends."""
+
+    def __init__(self, env):
+        self.env = env
+        self.actions = []
+
+    def move(self, delta, gripper):
+        action, raw, info = step_delta(self.env, delta, gripper)
+        self.actions.append(np.array(action, dtype=np.float64, copy=True))
+        return raw, info
+
+    def seek(self, target, gripper, max_steps, tolerance):
+        target = np.asarray(target, dtype=np.float64)
+        for _ in range(max_steps):
+            if float(np.linalg.norm(target - _tcp(self.env))) <= tolerance:
+                return True
+            delta = target - np.asarray(self.env.robot.target_pos, dtype=np.float64)
+            if float(np.linalg.norm(delta)) < 0.004:
+                self.move(np.zeros(3), gripper)
+            else:
+                self.move(delta, gripper)
+        return float(np.linalg.norm(target - _tcp(self.env))) <= tolerance
+
+
+def _place_red(env, orientation):
+    block = next(obj for obj in env.scene.movable_objects if obj.name == "block_red")
+    position = [0.12, -0.10, 0.48]
+    p.resetBasePositionAndOrientation(block.uid, position, orientation, physicsClientId=env.cid)
+    p.resetBaseVelocity(block.uid, [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], physicsClientId=env.cid)
+    return block
+
+
+def _max_field(result, name):
+    return max(result["restore_1"][name], result["restore_2"][name])
+
+
+def _assert_disconnected(cids):
+    for cid in cids:
+        if p.isConnected(int(cid)):
+            raise RuntimeError(f"physics client {cid} is still connected")
 
 
 def make_step(env, command, raw, meta, continuous=None, oracle=False, counter_before=None):
-    return {
-        "command": np.array(command, dtype=np.float64, copy=True),
-        "continuous": None if continuous is None else np.array(continuous, dtype=np.float64, copy=True),
-        "oracle_success": bool(oracle),
-        "counter_before": counter_before,
-        "measurement": measure_world(env, images=raw["rgb_obs"], meta=meta),
-    }
-
-
-def _brief_replay(result):
-    trajectory = result["trajectory"]
-    return {
-        "passed": result["passed"],
-        "first_divergence_step": result["first_divergence_step"],
-        "steps": result["steps"],
-        "t0_joint_pos": result["t0_continuous"]["joint_pos"],
-        "t0_joint_vel": result["t0_continuous"]["joint_vel"],
-        "t0_ee_pos": result["t0_continuous"]["ee_pos"],
-        "t0_ee_orn": result["t0_continuous"]["ee_orn"],
-        "t0_block_pos": result["t0_continuous"]["block_pos"],
-        "t0_block_orn": result["t0_continuous"]["block_orn"],
-        "t0_block_lin": result["t0_continuous"]["block_lin"],
-        "t0_block_ang": result["t0_continuous"]["block_ang"],
-        "t0_reasons": result["t0_discrete"]["reasons"],
-        "joint_pos": trajectory["joint_pos"],
-        "ee_pos": trajectory["ee_pos"],
-        "ee_orn": trajectory["ee_orn"],
-        "block_pos": trajectory["block_pos"],
-        "block_orn": trajectory["block_orn"],
-        "rgb_mae": result["rgb"]["mae"],
-        "rgb_p99": result["rgb"]["p99"],
-        "rgb_frac_gt2": result["rgb"]["frac_gt2"],
-        "rgb_equal": result["rgb"].get("equal"),
-        "action_max_abs": result.get("action_max_abs"),
-        "action_mean_abs": result.get("action_mean_abs"),
-        "gripper_equal": result.get("gripper_equal"),
-        "oracle_equal": result.get("oracle_equal"),
-        "original_first_success_step": result.get("original_first_success_step"),
-        "replay_first_success_step": result.get("replay_first_success_step"),
-    }
-
-
-def _brief_pair(pair):
-    return {
-        "passed": pair["passed"],
-        "restore_1": _brief_replay(pair["restore_1"]),
-        "restore_2": _brief_replay(pair["restore_2"]),
-    }
-
-
-def run_free_motion(env):
-    meta = cpu_meta("free_translate")
-    initial_blocks, initial_env = contact_sets(env)
-    initial_blocks = set(initial_blocks)
-    initial_env = set(initial_env)
-    snapshot = capture_world(env, meta=meta, images=env.get_obs()["rgb_obs"])
-    directions = (
-        np.array([0.02, 0.0, 0.0]),
-        np.array([-0.02, 0.0, 0.0]),
-        np.array([0.0, 0.02, 0.0]),
-        np.array([0.0, -0.02, 0.0]),
-    )
-    trace = []
-    chosen = None
-    try:
-        for direction in directions:
-            snapshot.restore(env)
-            trace = []
-            clean = True
-            for _ in range(10):
-                action, raw, _info = step_delta(env, direction, 1)
-                blocks, scene_parts = contact_sets(env)
-                new_blocks = [item for item in blocks if item not in initial_blocks]
-                new_scene = [item for item in scene_parts if item not in initial_env]
-                if new_blocks or new_scene:
-                    clean = False
-                    break
-                trace.append(make_step(env, action, raw, meta))
-            if clean and len(trace) == 10:
-                chosen = direction.tolist()
-                break
-        if chosen is None:
-            raise RuntimeError(
-                f"no contact-free scripted direction from tcp={_tcp(env).tolist()} "
-                f"initial_contacts blocks={len(initial_blocks)} env={len(initial_env)}"
-            )
-        pair = fixed_pair(env, snapshot, trace)
-    finally:
-        snapshot.release(env)
-    if not pair["passed"]:
-        raise RuntimeError(f"free-motion replay failed: {sanitize(_brief_pair(pair))}")
-    return {"direction": chosen, "steps": len(trace), "replay": _brief_pair(pair), "passed": True}
-
-
-def run_contact(env, robot_obs, scene_obs):
-    reset_to(env, robot_obs, scene_obs)
-    block = next(obj for obj in env.scene.movable_objects if obj.name == "block_red")
-    position, _orn = p.getBasePositionAndOrientation(block.uid, physicsClientId=env.cid)
-    position = np.array(position, dtype=np.float64)
-    hover = position + np.array([0.0, 0.0, 0.08])
-    # The sampled block can sit on the far slider, where this arm pose cannot
-    # lower the hand. Put the red block on the near table, then move onto it.
-    place = np.array([0.12, -0.10, 0.48])
-    orientation = p.getBasePositionAndOrientation(block.uid, physicsClientId=env.cid)[1]
-    p.resetBasePositionAndOrientation(block.uid, place, orientation, physicsClientId=env.cid)
-    p.resetBaseVelocity(block.uid, [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], physicsClientId=env.cid)
-    position = place
-    print(f"contact_target block_red={position.tolist()} tcp={_tcp(env).tolist()}", flush=True)
-    above = np.array([position[0], position[1], 0.58])
-    seek(env, above, gripper=1, max_steps=80, tolerance=0.025)
-    touched = False
-    scene_hit = []
-    for lower in range(16):
-        goal = np.array([position[0], position[1], float(above[2]) - 0.01 * (lower + 1)])
-        for _ in range(10):
-            blocks, scene_hit = contact_sets(env)
-            if any(item == int(block.uid) for item in blocks):
-                touched = True
-                break
-            step_delta(env, goal - np.asarray(env.robot.target_pos, dtype=np.float64), 1)
-            if float(np.linalg.norm(_tcp(env) - goal)) < 0.02:
-                break
-        if touched:
-            break
-    if not touched:
-        raise RuntimeError(
-            f"scripted motion never touched block_red at {position.tolist()}; "
-            f"tcp={_tcp(env).tolist()} target={np.asarray(env.robot.target_pos).tolist()} "
-            f"other_contacts={scene_hit}"
-        )
-    meta = cpu_meta("contact_block")
-    snapshot = capture_world(env, meta=meta, images=env.get_obs()["rgb_obs"])
-    trace = []
-    try:
-        for _ in range(8):
-            action, raw, _info = step_delta(env, np.array([0.01, 0.0, 0.0]), 1)
-            trace.append(make_step(env, action, raw, meta))
-        pair = fixed_pair(env, snapshot, trace)
-    finally:
-        snapshot.release(env)
-    if not pair["passed"]:
-        raise RuntimeError(f"contact replay failed: {sanitize(_brief_pair(pair))}")
-    return {"steps": len(trace), "replay": _brief_pair(pair), "passed": True}
+    del env, command, raw, meta, continuous, oracle, counter_before
+    raise RuntimeError("same-client step capture is not the clean-client protocol")
 
 
 def _link_position(env, obj):
@@ -406,146 +314,210 @@ def _link_position(env, obj):
     return np.array(state[0], dtype=np.float64)
 
 
-def _axis_world(env, obj):
-    info = p.getJointInfo(obj.uid, obj.joint_index, physicsClientId=env.cid)
-    axis = np.array(info[13], dtype=np.float64)
-    parent = int(info[16])
-    if parent < 0:
-        orientation = p.getBasePositionAndOrientation(obj.uid, physicsClientId=env.cid)[1]
-    else:
-        orientation = p.getLinkState(obj.uid, parent, physicsClientId=env.cid)[1]
-    world = _rotate(orientation, axis)
-    norm = float(np.linalg.norm(world))
-    if norm < 1e-8:
-        return np.array([0.0, 0.0, -1.0])
-    return world / norm
-
-
-def _press_score(obj, before, after):
-    delta = float(after - before)
-    if obj.initial_state > obj.trigger_threshold:
-        return -delta
-    return delta
-
-
-def choose_press_direction(env, obj, robot_obs, scene_obs):
-    """Approach from the offset that reaches the part without hitting the table."""
-    del robot_obs, scene_obs
-    position = _link_position(env, obj)
-    if obj.name == "base__button":
-        offset = np.array([0.0, 0.06, 0.06])
-    elif obj.name == "base__switch":
-        offset = np.array([0.0, -0.06, 0.06])
-    else:
-        raise RuntimeError(f"no scripted approach for {obj.name}")
-    start = position + offset
-    start[2] = max(float(start[2]), float(position[2]) + 0.04)
-    print(f"press_setup {obj.name} link={position.tolist()} start={start.tolist()}", flush=True)
-    if not seek(env, start, gripper=-1, max_steps=50, tolerance=0.03):
-        raise RuntimeError(f"could not approach {obj.name}; tcp={_tcp(env).tolist()} start={start.tolist()}")
-    direction = position - start
-    direction = direction / max(float(np.linalg.norm(direction)), 1e-8)
-    return direction, -1, position, [{"offset": offset.tolist(), "start": start.tolist()}]
-
-
-def run_flip(env, robot_obs, scene_obs, kind):
-    reset_to(env, robot_obs, scene_obs)
-    if kind == "button":
-        obj = next(item for item in env.scene.buttons if item.name == "base__button")
-        pre_name, post_name = "button_pre", "button_post"
-    else:
-        obj = next(item for item in env.scene.switches if item.name == "base__switch")
-        pre_name, post_name = "switch_pre", "switch_post"
-    light = obj.light
-    direction, gripper, position, probes = choose_press_direction(env, obj, robot_obs, scene_obs)
-    pre = None
-    post = None
-    pre_trace = []
-    post_trace = []
-    rolling = None
-    try:
-        for _ in range(60):
-            if rolling is not None:
-                rolling.release(env)
-            rolling = capture_world(
-                env,
-                meta=cpu_meta(pre_name),
-                images=env.get_obs()["rgb_obs"],
-            )
-            before_logical = int(obj.state.value)
-            before_light = int(light.state.value)
-            action, raw, _info = step_delta(
-                env, _link_position(env, obj) - np.asarray(env.robot.target_pos, dtype=np.float64), gripper
-            )
-            flipped = int(obj.state.value) != before_logical or int(light.state.value) != before_light
-            record = make_step(env, action, raw, cpu_meta(pre_name))
-            if not flipped:
-                continue
-            pre = rolling
-            rolling = None
-            pre_trace.append(record)
-            post = capture_world(env, meta=cpu_meta(post_name), images=raw["rgb_obs"])
-            for _extra in range(8):
-                action, raw, _info = step_delta(
-                    env, _link_position(env, obj) - np.asarray(env.robot.target_pos, dtype=np.float64), gripper
-                )
-                record = make_step(env, action, raw, cpu_meta(pre_name))
-                pre_trace.append(record)
-                post_trace.append(make_step(env, action, raw, cpu_meta(post_name)))
-            break
-        else:
-            raise RuntimeError(
-                f"{obj.name} did not flip; joint={obj.get_state()} logical={obj.state} "
-                f"light={light.state} tcp={_tcp(env).tolist()}"
-            )
-        if kind == "button":
-            pre_prev = pre.measurement["logic"]["buttons"][obj.name]["prev_is_pressed"]
-            post_prev = post.measurement["logic"]["buttons"][obj.name]["prev_is_pressed"]
-            if pre_prev == post_prev:
-                raise RuntimeError(f"prev_is_pressed stayed {pre_prev} across the button trigger")
-        pre_rgba = pre.measurement["logic"]["lights"][light.name]["rgba"]
-        post_rgba = post.measurement["logic"]["lights"][light.name]["rgba"]
-        if pre_rgba == post_rgba:
-            raise RuntimeError(f"{light.name} visual color did not change")
-        expected = list(light.color_on if post.measurement["logic"]["lights"][light.name]["logical"] == 1 else light.color_off)
-        if max(abs(float(a) - float(b)) for a, b in zip(post_rgba, expected)) > 1e-5:
-            raise RuntimeError(f"{light.name} rgba {post_rgba} != logical color {expected}")
-        pre_pair = fixed_pair(env, pre, pre_trace)
-        post_pair = fixed_pair(env, post, post_trace)
-    finally:
-        if rolling is not None:
-            rolling.release(env)
-        if pre is not None:
-            pre.release(env)
-        if post is not None:
-            post.release(env)
-    if not pre_pair["passed"] or not post_pair["passed"]:
-        raise RuntimeError(
-            f"{kind} replay failed pre={sanitize(_brief_pair(pre_pair))} post={sanitize(_brief_pair(post_pair))}"
-        )
+def _named_contacts(env):
+    blocks, scene_parts = contact_sets(env)
+    names = {}
+    for obj in env.scene.movable_objects:
+        names[int(obj.uid)] = obj.name
+    for collection in (env.scene.buttons, env.scene.switches, env.scene.lights, env.scene.doors):
+        for obj in collection:
+            names[int(obj.uid)] = obj.name
     return {
-        "passed": True,
-        "gripper": gripper,
-        "probes": probes,
-        "pre_steps": len(pre_trace),
-        "post_steps": len(post_trace),
-        "pre_logical": pre_pair["restore_1"]["t0_discrete"]["equal"],
-        "pre": _brief_pair(pre_pair),
-        "post": _brief_pair(post_pair),
+        "block_uids": [int(item) for item in blocks],
+        "block_names": [names.get(int(item), str(int(item))) for item in blocks],
+        "scene_uids": [int(item) for item in scene_parts],
+        "scene_names": [names.get(int(item), str(int(item))) for item in scene_parts],
     }
+
+
+def _factory():
+    from smoke_flower_calvin import build_env
+
+    def factory():
+        return build_env()
+
+    return factory
+
+
+def _discover_contact(robot_obs, scene_obs):
+    from smoke_flower_calvin import build_env
+
+    env, _effective, _tasks = build_env()
+    cid = int(env.cid)
+    try:
+        reset_to(env, robot_obs, scene_obs)
+        block = next(obj for obj in env.scene.movable_objects if obj.name == "block_red")
+        orientation = [float(value) for value in p.getBasePositionAndOrientation(block.uid, physicsClientId=env.cid)[1]]
+        block = _place_red(env, orientation)
+        script = Script(env)
+        above = np.array([0.12, -0.10, 0.58])
+        if not script.seek(above, gripper=1, max_steps=80, tolerance=0.025):
+            raise RuntimeError(f"could not hover over block_red; tcp={_tcp(env).tolist()}")
+        touched = False
+        before = _named_contacts(env)
+        for lower in range(20):
+            if int(block.uid) in contact_sets(env)[0]:
+                touched = True
+                break
+            goal = np.array([0.12, -0.10, 0.58 - 0.01 * (lower + 1)])
+            for _ in range(8):
+                if int(block.uid) in contact_sets(env)[0]:
+                    touched = True
+                    break
+                before = _named_contacts(env)
+                script.move(goal - np.asarray(env.robot.target_pos, dtype=np.float64), 1)
+                if int(block.uid) in contact_sets(env)[0]:
+                    touched = True
+                    break
+                if float(np.linalg.norm(_tcp(env) - goal)) < 0.02:
+                    break
+            if touched:
+                break
+        if not touched:
+            raise RuntimeError(f"scripted motion never touched block_red; tcp={_tcp(env).tolist()}")
+        after = _named_contacts(env)
+        if "block_red" not in after["block_names"]:
+            raise RuntimeError(f"contact set does not name block_red: {after}")
+        prefix_len = len(script.actions)
+        for _ in range(MIN_FUTURE):
+            script.move(np.array([0.01, 0.0, 0.0]), 1)
+        return {
+            "orientation": orientation,
+            "prefix": script.actions[:prefix_len],
+            "future": script.actions[prefix_len:],
+            "contacts_before": before,
+            "contacts_after": after,
+            "cid": cid,
+        }
+    finally:
+        close_client(env)
+
+
+def _discover_flip(robot_obs, scene_obs, kind):
+    from smoke_flower_calvin import build_env
+
+    env, _effective, _tasks = build_env()
+    cid = int(env.cid)
+    try:
+        reset_to(env, robot_obs, scene_obs)
+        if kind == "button":
+            obj = next(item for item in env.scene.buttons if item.name == "base__button")
+            offset = np.array([0.0, 0.06, 0.06])
+        else:
+            obj = next(item for item in env.scene.switches if item.name == "base__switch")
+            offset = np.array([0.0, -0.06, 0.06])
+        light = obj.light
+        position = _link_position(env, obj)
+        start = position + offset
+        start[2] = max(float(start[2]), float(position[2]) + 0.04)
+        script = Script(env)
+        if not script.seek(start, gripper=-1, max_steps=50, tolerance=0.03):
+            raise RuntimeError(f"could not approach {obj.name}; tcp={_tcp(env).tolist()}")
+        pre_logic = None
+        post_logic = None
+        for _ in range(60):
+            pre_logic = measure_world(env, images=env.get_obs()["rgb_obs"], meta=cpu_meta(kind))["logic"]
+            script.move(_link_position(env, obj) - np.asarray(env.robot.target_pos, dtype=np.float64), -1)
+            post_logic = measure_world(env, images=env.get_obs()["rgb_obs"], meta=cpu_meta(kind))["logic"]
+            logical_before = pre_logic["buttons" if kind == "button" else "switches"][obj.name]["logical"]
+            logical_after = post_logic["buttons" if kind == "button" else "switches"][obj.name]["logical"]
+            light_before = pre_logic["lights"][light.name]["logical"]
+            light_after = post_logic["lights"][light.name]["logical"]
+            if logical_before != logical_after or light_before != light_after:
+                break
+        else:
+            raise RuntimeError(f"{obj.name} did not flip; tcp={_tcp(env).tolist()} joint={obj.get_state()}")
+        if kind == "button" and pre_logic["buttons"][obj.name]["prev_is_pressed"] == post_logic["buttons"][obj.name]["prev_is_pressed"]:
+            raise RuntimeError("prev_is_pressed did not change across the button trigger")
+        if pre_logic["lights"][light.name]["rgba"] == post_logic["lights"][light.name]["rgba"]:
+            raise RuntimeError(f"{light.name} visual color did not change")
+        prefix_len = len(script.actions)
+        for _ in range(MIN_PROBE):
+            script.move(np.array([0.004, 0.0, 0.0]), -1)
+        return {
+            "prefix": script.actions[:prefix_len],
+            "future": script.actions[prefix_len:],
+            "pre_logic": pre_logic,
+            "post_logic": post_logic,
+            "cid": cid,
+            "approach": start.tolist(),
+        }
+    finally:
+        close_client(env)
+
+
+def _cpu_case(name, robot_obs, scene_obs, prefix, future, setup, probe):
+    if len(future) < (MIN_PROBE if probe else MIN_FUTURE):
+        raise RuntimeError(f"{name} future length {len(future)} is below the required probe")
+    meta = cpu_meta(name)
+    bundle = {
+        "category": name,
+        "robot_obs": np.asarray(robot_obs, dtype=np.float64).tolist(),
+        "scene_obs": np.asarray(scene_obs, dtype=np.float64).tolist(),
+        "prefix_actions": [np.asarray(item, dtype=np.float64).tolist() for item in prefix],
+        "future_actions": [np.asarray(item, dtype=np.float64).tolist() for item in future],
+        "post_event_probe": bool(probe),
+        "post_event_probe_steps": len(future) if probe else 0,
+    }
+    bundle["prefix_actions_hash"] = actions_hash(bundle["prefix_actions"])
+    path = SNAP_DIR / f"cpu_{name}.json"
+    write_json(path, bundle)
+    loaded = json.loads(path.read_text(encoding="utf-8"))
+    if loaded["prefix_actions_hash"] != bundle["prefix_actions_hash"]:
+        raise RuntimeError(f"{name} prefix hash changed when read back from disk")
+    fixed = run_fixed_trio(
+        _factory(),
+        loaded["robot_obs"],
+        loaded["scene_obs"],
+        loaded["prefix_actions"],
+        loaded["future_actions"],
+        meta,
+        setup=setup,
+    )
+    _assert_disconnected(fixed["cids"])
+    report = {
+        "passed": bool(fixed["passed"] and fixed["prefix_passed"]),
+        "prefix_passed": fixed["prefix_passed"],
+        "future_steps": len(loaded["future_actions"]),
+        "post_event_probe_steps": bundle["post_event_probe_steps"],
+        "prefix_actions_hash": loaded["prefix_actions_hash"],
+        "snapshot_state_hash": fixed["snapshot_state_hash"],
+        "motor_cmd_hash": fixed["motor_cmd_hash"],
+        "env_config_hash": fixed["env_config_hash"],
+        "cids": fixed["cids"],
+        "cids_released": True,
+        "prefix_joint_pos": _max_field(fixed, "t0_joint_pos"),
+        "prefix_ee_pos": _max_field(fixed, "t0_ee_pos"),
+        "prefix_block_pos": _max_field(fixed, "t0_block_pos"),
+        "fixed_joint_pos": _max_field(fixed, "joint_pos"),
+        "fixed_ee_pos": _max_field(fixed, "ee_pos"),
+        "fixed_ee_orn": _max_field(fixed, "ee_orn"),
+        "fixed_block_pos": _max_field(fixed, "block_pos"),
+        "fixed_block_orn": _max_field(fixed, "block_orn"),
+        "rgb_mae": max(fixed["restore_1"]["rgb_mae"], fixed["restore_2"]["rgb_mae"]),
+        "rgb_p99": max(fixed["restore_1"]["rgb_p99"], fixed["restore_2"]["rgb_p99"]),
+        "rgb_frac_gt2": max(fixed["restore_1"]["rgb_frac_gt2"], fixed["restore_2"]["rgb_frac_gt2"]),
+        "reasons": {
+            "restore_1": fixed["restore_1"]["t0_reasons"],
+            "restore_2": fixed["restore_2"]["t0_reasons"],
+        },
+    }
+    if not report["passed"]:
+        raise RuntimeError(f"{name} clean-client replay failed: {sanitize(report)}")
+    return report
 
 
 def run_cpu_precheck():
     os.environ["CUDA_VISIBLE_DEVICES"] = ""
     started = time.perf_counter()
-    report = {"names": self_test_names(), "cuda_import": cuda_import_unchanged()}
+    report = {"names": self_test_names(), "cuda_import": cuda_import_unchanged(), "protocol": "clean_client_prefix"}
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise RuntimeError("CPU precheck changed CUDA_VISIBLE_DEVICES")
     install_motor_recorder()
     from smoke_flower_calvin import build_env
 
     env, effective, _tasks = build_env()
-    install_link_cache_refresh(env)
+    initial_cid = int(env.cid)
     try:
         if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
             raise RuntimeError("building the environment changed CUDA_VISIBLE_DEVICES")
@@ -559,18 +531,31 @@ def run_cpu_precheck():
         initial = env.get_obs()
         robot_obs = np.array(initial["robot_obs"], copy=True)
         scene_obs = np.array(initial["scene_obs"], copy=True)
-        report["free_motion"] = run_free_motion(env)
-        print("cpu_precheck free_motion passed", flush=True)
-        report["contact"] = run_contact(env, robot_obs, scene_obs)
-        print("cpu_precheck contact passed", flush=True)
-        report["button"] = run_flip(env, robot_obs, scene_obs, "button")
-        print("cpu_precheck button passed", flush=True)
-        report["switch"] = run_flip(env, robot_obs, scene_obs, "switch")
-        print("cpu_precheck switch passed", flush=True)
         report["render_backend"] = effective["render_backend"]
-        report["passed"] = True
     finally:
-        env.close()
+        close_client(env)
+    _assert_disconnected([initial_cid])
+    discovered = _discover_contact(robot_obs, scene_obs)
+    _assert_disconnected([discovered["cid"]])
+    orientation = discovered["orientation"]
+
+    def place(clean):
+        _place_red(clean, orientation)
+
+    report["contact"] = _cpu_case(
+        "contact", robot_obs, scene_obs, discovered["prefix"], discovered["future"], place, probe=False,
+    )
+    report["contact"]["contacts_before"] = discovered["contacts_before"]
+    report["contact"]["contacts_after"] = discovered["contacts_after"]
+    print("cpu_precheck contact passed", flush=True)
+    for kind in ("button", "switch"):
+        flip = _discover_flip(robot_obs, scene_obs, kind)
+        _assert_disconnected([flip["cid"]])
+        report[kind] = _cpu_case(kind, robot_obs, scene_obs, flip["prefix"], flip["future"], None, probe=True)
+        report[kind]["pre_logical"] = flip["pre_logic"]
+        report[kind]["post_logical"] = flip["post_logic"]
+        print(f"cpu_precheck {kind} passed", flush=True)
+    report["passed"] = True
     report["elapsed_seconds"] = time.perf_counter() - started
     write_json(CPU_PATH, report)
     print(json.dumps({"cpu_precheck": str(CPU_PATH), "passed": True}, indent=2), flush=True)
@@ -595,19 +580,35 @@ def _block_speed(env):
     return speed
 
 
+def _lift_block_task(task: str) -> bool:
+    return re.fullmatch(r"lift_(red|blue|pink)_block_.+", task) is not None
+
+
+def _block_positions(env):
+    info = env.get_info()
+    positions = {}
+    for name in SCENE_BLOCKS:
+        obj = require_movable(info, name)
+        positions[name] = (int(obj["uid"]), np.array(obj["current_pos"], dtype=np.float64))
+    return positions
+
+
 class Motion:
-    def __init__(self, env):
+    def __init__(self, env, task):
         self.env = env
+        self.task = task
         self.tcp = []
         self.grip = []
         self.distance = []
         self.new_block = []
         self.new_env = []
+        self.block_pos = []
         self.seen_block = False
         self.seen_env = False
         self.block_streak = 0
         self.saw_closed_block = False
         self.opened_recently = 0
+        self.carry_evidence = None
         self.update(initial=True)
 
     def update(self, initial=False):
@@ -624,6 +625,7 @@ class Motion:
         self.grip.append(grip)
         self.new_block.append(bool(new_blocks))
         self.new_env.append(bool(new_scene))
+        self.block_pos.append(_block_positions(env))
         self.distance.append(_nearest_block_distance(env, tcp))
         if new_blocks:
             self.block_streak += 1
@@ -676,9 +678,34 @@ class Motion:
             moved = float(np.linalg.norm(delta))
             if "grasp_stable" not in taken and speed < 0.02 and moved < 0.01:
                 found.append("grasp_stable")
-            if "grasp_carry" not in taken and moved > 0.02:
+            if "grasp_carry" not in taken and self._carrying(delta):
                 found.append("grasp_carry")
         return found
+
+    def _carrying(self, delta):
+        """Closed gripper, a real block contact, and that block moving with the hand."""
+        if not _lift_block_task(self.task) or float(np.linalg.norm(delta)) <= 0.02:
+            return False
+        if len(self.block_pos) <= 5:
+            return False
+        blocks, _scene = contact_sets(self.env)
+        current = self.block_pos[-1]
+        past = self.block_pos[-6]
+        for name, (uid, pos) in current.items():
+            if uid not in blocks:
+                continue
+            disp = pos - past[name][1]
+            if float(np.linalg.norm(disp)) > 0.01 and float(np.dot(disp, delta)) > 0.0:
+                self.carry_evidence = {
+                    "task": self.task,
+                    "gripper": -1,
+                    "block_name": name,
+                    "block_contact": True,
+                    "block_displacement_m": [float(value) for value in disp],
+                    "tcp_displacement_m": [float(value) for value in delta],
+                }
+                return True
+        return False
 
 
 def _logic_view(env):
@@ -701,20 +728,22 @@ def _trigger_changed(before, after):
     return False
 
 
-def _chunks_spanned(trace):
-    if not trace:
+def _chunks_spanned(counters):
+    if not counters:
         return 0
-    chunks = 0 if trace[0]["counter_before"] % 10 == 0 else 1
-    for step in trace:
-        if step["counter_before"] % 10 == 0:
+    chunks = 0 if int(counters[0]) % 10 == 0 else 1
+    for value in counters:
+        if int(value) % 10 == 0:
             chunks += 1
     return chunks
 
 
 def _failure_phase(fixed, closed):
+    if fixed is None or not fixed.get("prefix_passed", False):
+        return "物理不可复现"
     if not fixed["passed"]:
         return "fixed_action"
-    if not closed["passed"]:
+    if closed is None or not closed["passed"]:
         return "closed_loop"
     return None
 
@@ -754,71 +783,6 @@ def _train_chains(banned):
     return selected
 
 
-def _event_view(snapshot):
-    logic = snapshot.measurement["logic"]
-    return {
-        "buttons": logic["buttons"],
-        "switches": logic["switches"],
-        "lights": logic["lights"],
-        "gripper": logic["gripper"],
-        "counter": snapshot.measurement.get("counter"),
-        "lang_text": snapshot.measurement.get("lang_text"),
-    }
-
-
-def _take(env, model, raw, base_meta, preprocess, tasks, start_info, task, category, step_index, history):
-    frames = {
-        "rgb_static": raw["rgb_obs"]["rgb_static"],
-        "rgb_gripper": raw["rgb_obs"]["rgb_gripper"],
-    }
-    meta = {key: value for key, value in base_meta.items() if key != "annotations"}
-    meta.update(
-        {
-            "category": category,
-            "rollout_step_counter": int(model.rollout_step_counter),
-            "oracle_at_t0": oracle_success(tasks, start_info, env.get_info(), task),
-            "model_input": _clone_input(preprocess(frames)),
-            "history_actions": [list(map(float, item)) for item in history],
-            "remaining_steps": EP_LEN - step_index,
-            "task": task,
-            "step": step_index,
-        }
-    )
-    return capture_world(env, model=model, meta=meta, images=raw["rgb_obs"])
-
-
-def _replay_record(category, chain, task, step_index, snapshot, trace, fixed, closed):
-    return {
-        "category": category,
-        "chain_id": chain["chain_id"],
-        "manifest_index": chain.get("manifest_index"),
-        "task": task,
-        "step": step_index,
-        "future_steps": len(trace),
-        "chunks_spanned": _chunks_spanned(trace),
-        "config_hash": snapshot.meta.get("config_hash"),
-        "event": _event_view(snapshot),
-        "fixed_action": _brief_pair(fixed),
-        "closed_loop": _brief_pair(closed),
-        "rgb_mae": max(fixed["restore_1"]["rgb"]["mae"], fixed["restore_2"]["rgb"]["mae"], closed["restore_1"]["rgb"]["mae"], closed["restore_2"]["rgb"]["mae"]),
-        "rgb_p99": max(fixed["restore_1"]["rgb"]["p99"], fixed["restore_2"]["rgb"]["p99"], closed["restore_1"]["rgb"]["p99"], closed["restore_2"]["rgb"]["p99"]),
-        "rgb_frac_gt2": max(
-            fixed["restore_1"]["rgb"]["frac_gt2"],
-            fixed["restore_2"]["rgb"]["frac_gt2"],
-            closed["restore_1"]["rgb"]["frac_gt2"],
-            closed["restore_2"]["rgb"]["frac_gt2"],
-        ),
-        "first_divergence_step": _earliest(
-            fixed["restore_1"]["first_divergence_step"],
-            fixed["restore_2"]["first_divergence_step"],
-            closed["restore_1"]["first_divergence_step"],
-            closed["restore_2"]["first_divergence_step"],
-        ),
-        "failure_phase": _failure_phase(fixed, closed),
-        "passed": bool(fixed["passed"] and closed["passed"]),
-    }
-
-
 def _earliest(*steps):
     values = [step for step in steps if step is not None]
     if not values:
@@ -826,73 +790,342 @@ def _earliest(*steps):
     return min(values)
 
 
+def _minimum_future(category):
+    if category in ("button_post", "switch_post"):
+        return MIN_PROBE
+    return MIN_FUTURE
+
+
+def _capture_boundary(env, model, chain, task, step_index, chain_actions, base_meta, start_info, tasks, contacts_before, contacts_after, motion, category, images):
+    policy, rng = capture_controller(model, env)
+    logic = measure_world(env, images=images, model=model, meta=base_meta)["logic"]
+    return {
+        "category": category,
+        "chain_id": chain["chain_id"],
+        "manifest_index": chain.get("manifest_index"),
+        "task": task,
+        "step": int(step_index),
+        "prefix_len": len(chain_actions),
+        "policy": policy,
+        "rng": rng,
+        "lang_text": base_meta["lang_text"],
+        "start_info": start_info,
+        "start_info_sha256": base_meta["start_info_sha256"],
+        "rollout_step_counter": int(model.rollout_step_counter),
+        "oracle_at_t0": oracle_success(tasks, start_info, env.get_info(), task),
+        "contacts_before": contacts_before,
+        "contacts_after": contacts_after,
+        "carry": copy.deepcopy(motion.carry_evidence) if category == "grasp_carry" else None,
+        "post_event_probe": category in ("button_post", "switch_post"),
+        "logic": logic,
+    }
+
+
+def _accept_boundary(category, step_index, provisional, filled, used_keys, chunk_anchors, chain, task, **kwargs):
+    if category in filled or category in provisional:
+        return False
+    key = (chain["chain_id"], task, int(step_index))
+    if key in used_keys:
+        return False
+    if category == "free_translate" and (chain["chain_id"], task, int(step_index) // 10) in chunk_anchors:
+        return False
+    if category == "grasp_carry" and not _lift_block_task(task):
+        return False
+    provisional[category] = _capture_boundary(category=category, step_index=step_index, chain=chain, task=task, **kwargs)
+    used_keys.add(key)
+    if category == "chunk_mid":
+        chunk_anchors.add((chain["chain_id"], task, int(step_index) // 10))
+    print(f"snapshot_marked {category} task={task} step={step_index}", flush=True)
+    return True
+
+
+def _commit_prepared(category, step_index, prepared, provisional, filled, used_keys, chunk_anchors, chain, task):
+    """Keep a boundary captured before env.step, without sampling the policy again."""
+    if category in filled or category in provisional or prepared is None:
+        return False
+    key = (chain["chain_id"], task, int(step_index))
+    if key in used_keys:
+        return False
+    provisional[category] = prepared
+    used_keys.add(key)
+    print(f"snapshot_marked {category} task={task} step={step_index}", flush=True)
+    return True
+
+
+def _materialize(item, chain_actions, chain_counters, robot_obs, scene_obs):
+    prefix = list(chain_actions[: item["prefix_len"]])
+    future = list(chain_actions[item["prefix_len"] :])
+    counters = list(chain_counters[item["prefix_len"] :])
+    if len(future) < _minimum_future(item["category"]):
+        raise RuntimeError(f"{item['category']} future {len(future)} is shorter than required")
+    bundle = {
+        "category": item["category"],
+        "chain_id": item["chain_id"],
+        "manifest_index": item["manifest_index"],
+        "task": item["task"],
+        "step": item["step"],
+        "robot_obs": [float(value) for value in np.asarray(robot_obs).reshape(-1)],
+        "scene_obs": [float(value) for value in np.asarray(scene_obs).reshape(-1)],
+        "prefix_actions": prefix,
+        "future_actions": future,
+        "future_counters": [int(value) for value in counters],
+        "policy": item["policy"],
+        "rng": item["rng"],
+        "lang_text": item["lang_text"],
+        "start_info": item["start_info"],
+        "start_info_sha256": item["start_info_sha256"],
+        "rollout_step_counter": item["rollout_step_counter"],
+        "oracle_at_t0": item["oracle_at_t0"],
+        "contacts_before": item["contacts_before"],
+        "contacts_after": item["contacts_after"],
+        "carry": item["carry"],
+        "logic": item["logic"],
+        "post_event_probe": item["post_event_probe"],
+        "post_event_probe_steps": len(future) if item["post_event_probe"] else 0,
+    }
+    bundle["prefix_actions_hash"] = actions_hash(bundle["prefix_actions"])
+    path = SNAP_DIR / f"{item['category']}.json"
+    write_json(path, bundle)
+    loaded = json.loads(path.read_text(encoding="utf-8"))
+    if actions_hash(loaded["prefix_actions"]) != bundle["prefix_actions_hash"]:
+        raise RuntimeError(f"{item['category']} prefix hash changed when read back from disk")
+    if loaded["prefix_actions_hash"] != bundle["prefix_actions_hash"]:
+        raise RuntimeError(f"{item['category']} stored prefix hash does not match")
+    return loaded
+
+
+def _phase_view(phase):
+    if phase is None:
+        return None
+    return {
+        "passed": phase["passed"],
+        "prefix_passed": phase["prefix_passed"],
+        "restore_1": phase["restore_1"],
+        "restore_2": phase["restore_2"],
+        "snapshot_state_hash": phase["snapshot_state_hash"],
+        "motor_cmd_hash": phase["motor_cmd_hash"],
+        "env_config_hash": phase["env_config_hash"],
+        "cids": phase["cids"],
+    }
+
+
+def _max_phase(phase, key):
+    if phase is None:
+        return None
+    return max(phase["restore_1"][key], phase["restore_2"][key])
+
+
+def _make_record(loaded, fixed, closed):
+    phase = _failure_phase(fixed, closed)
+    return {
+        "category": loaded["category"],
+        "chain_id": loaded["chain_id"],
+        "manifest_index": loaded.get("manifest_index"),
+        "task": loaded["task"],
+        "step": loaded["step"],
+        "future_steps": len(loaded["future_actions"]),
+        "chunks_spanned": _chunks_spanned(loaded["future_counters"]),
+        "post_event_probe": bool(loaded["post_event_probe"]),
+        "post_event_probe_steps": int(loaded["post_event_probe_steps"]),
+        "grasp_carry": loaded.get("carry"),
+        "logic": loaded.get("logic"),
+        "contacts_before": loaded.get("contacts_before"),
+        "contacts_after": loaded.get("contacts_after"),
+        "prefix_actions_hash": loaded["prefix_actions_hash"],
+        "snapshot_state_hash": None if fixed is None else fixed["snapshot_state_hash"],
+        "motor_cmd_hash": None if fixed is None else fixed["motor_cmd_hash"],
+        "env_config_hash": None if fixed is None else fixed["env_config_hash"],
+        "fixed_action": _phase_view(fixed),
+        "closed_loop": _phase_view(closed),
+        "prefix_joint_pos": _max_phase(fixed, "t0_joint_pos"),
+        "prefix_ee_pos": _max_phase(fixed, "t0_ee_pos"),
+        "prefix_ee_orn": _max_phase(fixed, "t0_ee_orn"),
+        "prefix_block_pos": _max_phase(fixed, "t0_block_pos"),
+        "prefix_block_orn": _max_phase(fixed, "t0_block_orn"),
+        "fixed_joint_pos": _max_phase(fixed, "joint_pos"),
+        "fixed_ee_pos": _max_phase(fixed, "ee_pos"),
+        "fixed_ee_orn": _max_phase(fixed, "ee_orn"),
+        "fixed_block_pos": _max_phase(fixed, "block_pos"),
+        "fixed_block_orn": _max_phase(fixed, "block_orn"),
+        "closed_action_max_abs": _max_phase(closed, "action_max_abs"),
+        "closed_action_mean_abs": _max_phase(closed, "action_mean_abs"),
+        "rgb_mae": max(
+            value
+            for value in (
+                _max_phase(fixed, "rgb_mae"),
+                _max_phase(closed, "rgb_mae"),
+            )
+            if value is not None
+        ) if fixed is not None else None,
+        "rgb_p99": max(
+            value
+            for value in (
+                _max_phase(fixed, "rgb_p99"),
+                _max_phase(closed, "rgb_p99"),
+            )
+            if value is not None
+        ) if fixed is not None else None,
+        "rgb_frac_gt2": max(
+            value
+            for value in (
+                _max_phase(fixed, "rgb_frac_gt2"),
+                _max_phase(closed, "rgb_frac_gt2"),
+            )
+            if value is not None
+        ) if fixed is not None else None,
+        "gripper_equal": None if closed is None else bool(closed["restore_1"]["gripper_equal"] and closed["restore_2"]["gripper_equal"]),
+        "oracle_equal": None if closed is None else bool(closed["restore_1"]["oracle_equal"] and closed["restore_2"]["oracle_equal"]),
+        "first_divergence_step": _earliest(
+            None if fixed is None else fixed["restore_1"]["first_divergence_step"],
+            None if fixed is None else fixed["restore_2"]["first_divergence_step"],
+            None if closed is None else closed["restore_1"]["first_divergence_step"],
+            None if closed is None else closed["restore_2"]["first_divergence_step"],
+        ),
+        "failure_phase": phase,
+        "physically_irreproducible": phase == "物理不可复现",
+        "passed": phase is None,
+    }
+
+
+def _constraint_ok(record):
+    if record.get("post_event_probe") and int(record.get("post_event_probe_steps") or 0) < MIN_PROBE:
+        return False
+    if record.get("category") == "grasp_carry":
+        evidence = record.get("grasp_carry") or {}
+        if not _lift_block_task(record.get("task", "")) or evidence.get("gripper") != -1 or not evidence.get("block_contact"):
+            return False
+    if record.get("category") in ("contact_block", "contact_env"):
+        if not record.get("contacts_before") or not record.get("contacts_after"):
+            return False
+    if int(record.get("future_steps") or 0) < MIN_FUTURE:
+        return False
+    return True
+
+
 def _summary(records, extra):
-    by_slot = {record["category"]: record for record in records}
+    by_slot = {}
+    for record in records:
+        by_slot[record["category"]] = record
+    keys = [
+        (record.get("chain_id"), record.get("task"), record.get("step"))
+        for record in records
+        if record.get("chain_id") is not None
+    ]
     rows = []
     for slot in SLOTS:
         record = by_slot.get(slot)
         if record is None:
             rows.append({"category": slot, "passed": False, "missing": True})
             continue
-        if "fixed_action" not in record:
-            rows.append(
-                {
-                    "category": slot,
-                    "chain_id": record.get("chain_id"),
-                    "task": record.get("task"),
-                    "step": record.get("step"),
-                    "passed": False,
-                    "failure_phase": record.get("failure_phase"),
-                    "error": record.get("error"),
-                }
-            )
-            continue
         rows.append(
             {
                 "category": slot,
-                "chain_id": record["chain_id"],
-                "task": record["task"],
-                "step": record["step"],
-                "chunks_spanned": record["chunks_spanned"],
-                "future_steps": record["future_steps"],
-                "fixed_joint_pos": max(
-                    record["fixed_action"]["restore_1"]["joint_pos"],
-                    record["fixed_action"]["restore_2"]["joint_pos"],
-                ),
-                "fixed_ee_pos": max(
-                    record["fixed_action"]["restore_1"]["ee_pos"],
-                    record["fixed_action"]["restore_2"]["ee_pos"],
-                ),
-                "fixed_block_pos": max(
-                    record["fixed_action"]["restore_1"]["block_pos"],
-                    record["fixed_action"]["restore_2"]["block_pos"],
-                ),
-                "closed_action_max_abs": max(
-                    record["closed_loop"]["restore_1"]["action_max_abs"],
-                    record["closed_loop"]["restore_2"]["action_max_abs"],
-                ),
-                "closed_action_mean_abs": max(
-                    record["closed_loop"]["restore_1"]["action_mean_abs"],
-                    record["closed_loop"]["restore_2"]["action_mean_abs"],
-                ),
-                "rgb_mae": record["rgb_mae"],
-                "rgb_p99": record["rgb_p99"],
-                "rgb_frac_gt2": record["rgb_frac_gt2"],
-                "first_divergence_step": record["first_divergence_step"],
-                "failure_phase": record["failure_phase"],
-                "passed": record["passed"],
+                "chain_id": record.get("chain_id"),
+                "task": record.get("task"),
+                "step": record.get("step"),
+                "chunks_spanned": record.get("chunks_spanned"),
+                "future_steps": record.get("future_steps"),
+                "post_event_probe_steps": record.get("post_event_probe_steps"),
+                "grasp_carry": record.get("grasp_carry"),
+                "logic": record.get("logic"),
+                "contacts_before": record.get("contacts_before"),
+                "contacts_after": record.get("contacts_after"),
+                "prefix_joint_pos": record.get("prefix_joint_pos"),
+                "prefix_ee_pos": record.get("prefix_ee_pos"),
+                "prefix_ee_orn": record.get("prefix_ee_orn"),
+                "prefix_block_pos": record.get("prefix_block_pos"),
+                "prefix_block_orn": record.get("prefix_block_orn"),
+                "fixed_joint_pos": record.get("fixed_joint_pos"),
+                "fixed_ee_pos": record.get("fixed_ee_pos"),
+                "fixed_ee_orn": record.get("fixed_ee_orn"),
+                "fixed_block_pos": record.get("fixed_block_pos"),
+                "fixed_block_orn": record.get("fixed_block_orn"),
+                "closed_action_max_abs": record.get("closed_action_max_abs"),
+                "closed_action_mean_abs": record.get("closed_action_mean_abs"),
+                "rgb_mae": record.get("rgb_mae"),
+                "rgb_p99": record.get("rgb_p99"),
+                "rgb_frac_gt2": record.get("rgb_frac_gt2"),
+                "gripper_equal": record.get("gripper_equal"),
+                "oracle_equal": record.get("oracle_equal"),
+                "prefix_actions_hash": record.get("prefix_actions_hash"),
+                "snapshot_state_hash": record.get("snapshot_state_hash"),
+                "motor_cmd_hash": record.get("motor_cmd_hash"),
+                "env_config_hash": record.get("env_config_hash"),
+                "first_divergence_step": record.get("first_divergence_step"),
+                "failure_phase": record.get("failure_phase"),
+                "physically_irreproducible": record.get("physically_irreproducible"),
+                "passed": bool(record.get("passed")) and _constraint_ok(record),
             }
         )
+    translate = by_slot.get("free_translate")
+    chunk = by_slot.get("chunk_mid")
+    same_chunk = False
+    if translate and chunk and translate.get("chain_id") == chunk.get("chain_id") and translate.get("task") == chunk.get("task"):
+        if int(translate.get("step", -1)) // 10 == int(chunk.get("step", -2)) // 10:
+            same_chunk = True
     payload = {
-        "passed": len(records) == len(SLOTS) and all(record["passed"] for record in records),
+        "passed": (
+            len(by_slot) == len(SLOTS)
+            and len(keys) == len(set(keys))
+            and not same_chunk
+            and all(row["passed"] for row in rows)
+        ),
         "n_snapshots": len(records),
+        "keys_unique": len(keys) == len(set(keys)),
+        "free_translate_same_chunk_as_chunk_mid": same_chunk,
         "missing_slots": [slot for slot in SLOTS if slot not in by_slot],
         "rows": rows,
         "deterministic_warnings": list(DETERMINISTIC_WARNINGS),
+        "protocol": "clean_client_prefix",
     }
     payload.update(extra)
     return payload
 
+
+def _replay_loaded(loaded, model, preprocess, factory, scan_env):
+    meta = {
+        "lang_text": loaded["lang_text"],
+        "rollout_step_counter": loaded["rollout_step_counter"],
+        "start_info_sha256": loaded["start_info_sha256"],
+    }
+    saved_policy, saved_rng = capture_controller(model, scan_env)
+    fixed = None
+    closed = None
+    try:
+        fixed = run_fixed_trio(
+            factory,
+            loaded["robot_obs"],
+            loaded["scene_obs"],
+            loaded["prefix_actions"],
+            loaded["future_actions"],
+            meta,
+            task_name=loaded["task"],
+            start_info=loaded["start_info"],
+        )
+        _assert_disconnected(fixed["cids"])
+        if not fixed["prefix_passed"]:
+            print(f"snapshot_unreproducible {loaded['category']}", flush=True)
+            return _make_record(loaded, fixed, None)
+        closed = run_closed_trio(
+            factory,
+            loaded["robot_obs"],
+            loaded["scene_obs"],
+            loaded["prefix_actions"],
+            loaded["future_actions"],
+            meta,
+            model,
+            preprocess,
+            loaded["policy"],
+            loaded["rng"],
+            loaded["task"],
+            loaded["start_info"],
+        )
+        _assert_disconnected(closed["cids"])
+        if loaded["post_event_probe"] and int(closed["steps"]) < MIN_PROBE:
+            raise RuntimeError(f"{loaded['category']} closed loop ran {closed['steps']} steps")
+        return _make_record(loaded, fixed, closed)
+    finally:
+        restore_controller(model, scan_env, saved_policy, saved_rng)
 
 def _enable_deterministic():
     import warnings
@@ -918,64 +1151,104 @@ def _enable_deterministic():
     warnings.showwarning = _show
 
 
-def _run_subtask(env, tasks, model, preprocess, chain, task, base_meta, filled, records, extra):
+def _run_subtask(
+    env,
+    tasks,
+    model,
+    preprocess,
+    chain,
+    task,
+    base_meta,
+    filled,
+    records,
+    extra,
+    robot_obs,
+    scene_obs,
+    chain_actions,
+    chain_counters,
+    used_keys,
+    chunk_anchors,
+    factory,
+):
     import torch
     from smoke_flower_calvin import discretize_gripper
 
     model.reset()
     raw = env.get_obs()
-    start_info = copy.deepcopy(env.get_info())
+    start_info = sanitize(copy.deepcopy(env.get_info()))
     base_meta = dict(base_meta)
     base_meta["lang_text"] = base_meta["annotations"][task][0]
     base_meta["start_info_sha256"] = canonical_hash(start_info)
     base_meta["chain_id"] = chain["chain_id"]
-    motion = Motion(env)
-    done = set(filled)
-    committed = []
-    steps = []
-    history = []
-    pending = []
+    motion = Motion(env, task)
+    provisional = {}
     want_button = False
     want_switch = False
-    success = False
-    try:
-        for step_index in range(EP_LEN):
-            if want_button and "button_post" not in done:
-                snap = _take(
-                    env, model, raw, base_meta, preprocess, tasks, start_info, task,
-                    "button_post", step_index, history,
-                )
-                committed.append(("button_post", snap, len(steps), step_index))
-                done.add("button_post")
+    oracle_hit = False
+    step_index = 0
+    contacts_prev = _named_contacts(env)
+    capture_args = {
+        "env": env,
+        "model": model,
+        "chain_actions": chain_actions,
+        "base_meta": base_meta,
+        "start_info": start_info,
+        "tasks": tasks,
+        "motion": motion,
+    }
+    while step_index < EP_LEN:
+            contacts_now = _named_contacts(env)
+            boundary_kwargs = {
+                "provisional": provisional,
+                "filled": filled,
+                "used_keys": used_keys,
+                "chunk_anchors": chunk_anchors,
+                "chain": chain,
+                "task": task,
+                "contacts_before": contacts_prev,
+                "contacts_after": contacts_now,
+                "images": raw["rgb_obs"],
+                **capture_args,
+            }
+            if want_button:
+                _accept_boundary("button_post", step_index, **boundary_kwargs)
                 want_button = False
-            if want_switch and "switch_post" not in done:
-                snap = _take(
-                    env, model, raw, base_meta, preprocess, tasks, start_info, task,
-                    "switch_post", step_index, history,
-                )
-                committed.append(("switch_post", snap, len(steps), step_index))
-                done.add("switch_post")
+            if want_switch:
+                _accept_boundary("switch_post", step_index, **boundary_kwargs)
                 want_switch = False
-            for category in motion.categories(model, done):
-                snap = _take(
-                    env, model, raw, base_meta, preprocess, tasks, start_info, task,
-                    category, step_index, history,
-                )
-                committed.append((category, snap, len(steps), step_index))
-                done.add(category)
-                print(f"snapshot_marked {category} task={task} step={step_index}", flush=True)
+            for category in motion.categories(model, set(filled) | set(provisional)):
+                _accept_boundary(category, step_index, **boundary_kwargs)
             rolling_button = None
             rolling_switch = None
-            if "button_pre" not in done and "led" in task and "lightbulb" not in task:
-                rolling_button = _take(
-                    env, model, raw, base_meta, preprocess, tasks, start_info, task,
-                    "button_pre", step_index, history,
+            if "button_pre" not in filled and "button_pre" not in provisional and "led" in task and "lightbulb" not in task:
+                rolling_button = _capture_boundary(
+                    category="button_pre",
+                    step_index=step_index,
+                    chain=chain,
+                    task=task,
+                    contacts_before=contacts_prev,
+                    contacts_after=contacts_now,
+                    images=raw["rgb_obs"],
+                    **capture_args,
                 )
-            if "switch_pre" not in done and "lightbulb" in task:
-                rolling_switch = _take(
-                    env, model, raw, base_meta, preprocess, tasks, start_info, task,
-                    "switch_pre", step_index, history,
+            if "switch_pre" not in filled and "switch_pre" not in provisional and "lightbulb" in task:
+                rolling_switch = _capture_boundary(
+                    category="switch_pre",
+                    step_index=step_index,
+                    chain=chain,
+                    task=task,
+                    contacts_before=contacts_prev,
+                    contacts_after=contacts_now,
+                    images=raw["rgb_obs"],
+                    **capture_args,
                 )
+            pending = [
+                item
+                for item in provisional.values()
+                if len(chain_actions) - item["prefix_len"] < _minimum_future(item["category"])
+            ]
+            if oracle_hit and not pending:
+                break
             frames = {
                 "rgb_static": raw["rgb_obs"]["rgb_static"],
                 "rgb_gripper": raw["rgb_obs"]["rgb_gripper"],
@@ -988,87 +1261,59 @@ def _run_subtask(env, tasks, model, preprocess, chain, task, base_meta, filled, 
             values = action.detach().float().cpu().numpy().reshape(-1)
             command = discretize_gripper(values)
             raw, _reward, _done, info = env.step(command)
-            oracle = oracle_success(tasks, start_info, info, task)
-            record = make_step(
-                env, command, raw, base_meta, continuous=values, oracle=oracle, counter_before=counter_before,
-            )
-            steps.append(record)
-            history.append(np.array(command, dtype=np.float64, copy=True))
+            chain_actions.append([float(value) for value in np.asarray(command).reshape(-1)])
+            chain_counters.append(counter_before)
+            if oracle_success(tasks, start_info, info, task):
+                oracle_hit = True
             motion.update()
             buttons_after, switches_after = _logic_view(env)
-            if rolling_button is not None:
-                if _trigger_changed(buttons_before, buttons_after) and "button_pre" not in done:
-                    committed.append(("button_pre", rolling_button, len(steps) - 1, step_index))
-                    done.add("button_pre")
-                    want_button = "button_post" not in done
-                    print(f"snapshot_marked button_pre task={task} step={step_index}", flush=True)
-                else:
-                    rolling_button.release(env)
-            if rolling_switch is not None:
-                if _trigger_changed(switches_before, switches_after) and "switch_pre" not in done:
-                    committed.append(("switch_pre", rolling_switch, len(steps) - 1, step_index))
-                    done.add("switch_pre")
-                    want_switch = "switch_post" not in done
-                    print(f"snapshot_marked switch_pre task={task} step={step_index}", flush=True)
-                else:
-                    rolling_switch.release(env)
-            if step_index % 30 == 29:
-                print(f"subtask_progress {task} steps={step_index + 1} slots={sorted(done)}", flush=True)
-            if oracle:
-                success = True
-                if want_button and "button_post" not in done:
-                    snap = _take(
-                        env, model, raw, base_meta, preprocess, tasks, start_info, task,
-                        "button_post", step_index + 1, history,
-                    )
-                    committed.append(("button_post", snap, len(steps), step_index + 1))
-                    done.add("button_post")
-                if want_switch and "switch_post" not in done:
-                    snap = _take(
-                        env, model, raw, base_meta, preprocess, tasks, start_info, task,
-                        "switch_post", step_index + 1, history,
-                    )
-                    committed.append(("switch_post", snap, len(steps), step_index + 1))
-                    done.add("switch_post")
-                break
-        for category, snap, start, step_index in committed:
-            trace = steps[start:]
-            try:
-                fixed = fixed_pair(env, snap, trace, model=model)
-                closed = closed_pair(
-                    env, snap, trace, model, preprocess, tasks, start_info, task,
-                )
-                row = _replay_record(category, chain, task, step_index, snap, trace, fixed, closed)
-            except Exception as exc:
-                import traceback
-
-                row = {
-                    "category": category,
-                    "chain_id": chain["chain_id"],
-                    "task": task,
-                    "step": step_index,
-                    "passed": False,
-                    "failure_phase": "replay_exception",
-                    "error": f"{type(exc).__name__}: {exc}",
-                    "traceback": traceback.format_exc(),
-                }
-            append_jsonl(JSONL_PATH, row)
-            records.append(row)
-            filled[category] = row
-            write_json(SUMMARY_PATH, _summary(records, extra))
-            snap.release(env)
-            pending.append(snap)
+            if rolling_button is not None and _trigger_changed(buttons_before, buttons_after):
+                if _commit_prepared(
+                    "button_pre", step_index, rolling_button, provisional, filled, used_keys, chunk_anchors, chain, task,
+                ):
+                    want_button = "button_post" not in filled and "button_post" not in provisional
+            if rolling_switch is not None and _trigger_changed(switches_before, switches_after):
+                if _commit_prepared(
+                    "switch_pre", step_index, rolling_switch, provisional, filled, used_keys, chunk_anchors, chain, task,
+                ):
+                    want_switch = "switch_post" not in filled and "switch_post" not in provisional
+            contacts_prev = contacts_now
+            step_index += 1
+    for category, item in list(provisional.items()):
+        if category in filled:
+            continue
+        if len(chain_actions) - item["prefix_len"] < _minimum_future(category):
             print(
-                f"snapshot_flushed {category} passed={row['passed']} "
-                f"phase={row.get('failure_phase')} slots={len(filled)}/{len(SLOTS)}",
+                f"snapshot_discarded {category} future={len(chain_actions) - item['prefix_len']}",
                 flush=True,
             )
-    finally:
-        for category, snap, _start, _step in committed:
-            if not snap.released:
-                snap.release(env)
-    return success
+            continue
+        try:
+            loaded = _materialize(item, chain_actions, chain_counters, robot_obs, scene_obs)
+            row = _replay_loaded(loaded, model, preprocess, factory, env)
+        except Exception as exc:
+            import traceback
 
+            row = {
+                "category": category,
+                "chain_id": chain["chain_id"],
+                "task": task,
+                "step": item["step"],
+                "passed": False,
+                "failure_phase": "replay_exception",
+                "error": f"{type(exc).__name__}: {exc}",
+                "traceback": traceback.format_exc(),
+            }
+        append_jsonl(JSONL_PATH, row)
+        records.append(row)
+        filled[category] = row
+        write_json(SUMMARY_PATH, _summary(records, extra))
+        print(
+            f"snapshot_flushed {category} passed={row['passed']} "
+            f"phase={row.get('failure_phase')} slots={len(filled)}/{len(SLOTS)}",
+            flush=True,
+        )
+    return oracle_hit
 
 def run_gpu():
     import torch
@@ -1102,7 +1347,6 @@ def run_gpu():
         raise RuntimeError(f"unexpected GPU pci {identity['pci_bus_id']}")
     install_motor_recorder()
     env, effective, tasks = build_env()
-    install_link_cache_refresh(env)
     if effective["render_backend"] != "pybullet_direct_cpu_software" or effective["use_egl"]:
         raise RuntimeError(f"render backend is not PyBullet DIRECT: {effective}")
     paths = load_local_paths()
@@ -1162,6 +1406,12 @@ def run_gpu():
     JSONL_PATH.write_text("", encoding="utf-8")
     records = []
     filled = {}
+    used_keys = set()
+    chunk_anchors = set()
+
+    def factory():
+        return build_env()
+
     started = time.perf_counter()
     scanned = 0
     peak_used = identity.get("memory_used_mib")
@@ -1174,9 +1424,13 @@ def run_gpu():
             if list(condition) != OFFICIAL_KEY_ORDER:
                 raise RuntimeError(f"initial condition order {list(condition)}")
             robot_obs, scene_obs = get_env_state_for_initial_condition(condition)
-            env.reset(robot_obs=np.array(robot_obs), scene_obs=np.array(scene_obs))
+            robot_obs = np.array(robot_obs, dtype=np.float64, copy=True)
+            scene_obs = np.array(scene_obs, dtype=np.float64, copy=True)
+            env.reset(robot_obs=np.array(robot_obs, copy=True), scene_obs=np.array(scene_obs, copy=True))
             for button in env.scene.buttons:
                 button.prev_is_pressed = bool(button._is_pressed)
+            chain_actions = []
+            chain_counters = []
             print(f"chain_start {chain_index} {chain['chain_id'][:12]} {chain['sequence']}", flush=True)
             for task in chain["sequence"]:
                 if len(filled) == len(SLOTS):
@@ -1184,6 +1438,7 @@ def run_gpu():
                 print(f"subtask_start {task} filled={sorted(filled)}", flush=True)
                 success = _run_subtask(
                     env, tasks, model, preprocess, chain, task, base_meta, filled, records, extra,
+                    robot_obs, scene_obs, chain_actions, chain_counters, used_keys, chunk_anchors, factory,
                 )
                 print(f"subtask_end {task} success={success}", flush=True)
                 if not success:
@@ -1201,7 +1456,7 @@ def run_gpu():
         summary = _summary(records, extra)
         write_json(SUMMARY_PATH, summary)
     finally:
-        env.close()
+        close_client(env)
     print(json.dumps({"summary": str(SUMMARY_PATH), "passed": summary["passed"], "n": summary["n_snapshots"]}, indent=2), flush=True)
     if not summary["passed"]:
         raise SystemExit(1)

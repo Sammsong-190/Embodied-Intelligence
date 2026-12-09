@@ -1,18 +1,18 @@
-"""Full-state snapshots inside one PyBullet client.
+"""Clean-client prefix replay.
 
-Bullet ``saveState`` / ``restoreState`` restore the physics world only. Python
-controller fields, button and light logic, visual colors, policy caches, and
-RNG streams are copied alongside that state id and written back after
-``restoreState``. ``reset_from_storage`` is not used: it calls
-``stepSimulation``. Every state id is removed with ``removeState`` after the
-replays that needed it have finished.
+Each compared rollout is a new PyBullet client. It is reset from the chain's
+initial robot and scene observations, then advanced with the recorded action
+prefix. ``saveState`` is not used to score contact or grasp branches: it does
+not restore the solver warm-start. ``reset_from_storage`` is not used either.
 """
 
 from __future__ import annotations
 
 import copy
+import hashlib
+import json
 import random
-from typing import Any, Dict, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 import numpy as np
 import pybullet as p
@@ -256,10 +256,10 @@ def _logic_snapshot(env):
 def measure_world(env, images=None, model=None, meta=None) -> Dict[str, Any]:
     """Read poses, velocities, joints, lights, and cameras without stepping.
 
-    The gripper image is taken after ``refresh_robot_link_cache`` so it matches
-    the pose ``restoreState`` brings back.
+    The read does not refresh forward kinematics. A refresh rewrites the link
+    cache the next physics step would see, so the three clean clients would no
+    longer be executing the same world they just replayed.
     """
-    refresh_robot_link_cache(env)
     if images is None:
         images, _depth = env.get_camera_obs()
     rgb = {
@@ -290,7 +290,7 @@ def measure_world(env, images=None, model=None, meta=None) -> Dict[str, Any]:
     link = p.getLinkState(
         robot.robot_uid,
         robot.tcp_link_id,
-        computeForwardKinematics=1,
+        computeForwardKinematics=0,
         physicsClientId=cid,
     )
     info = env.get_info()
@@ -894,3 +894,554 @@ def closed_pair(env, snapshot, trace, model, preprocess, tasks, start_info, task
         "restore_2": restore_2,
         "passed": bool(restore_1["passed"] and restore_2["passed"]),
     }
+
+
+def close_client(env) -> int:
+    """Disconnect one client and refuse to leave its id connected.
+
+    Disconnect through the environment's BulletClient. That wrapper clears its
+    stored id when ``disconnect`` is looked up, so a later destructor cannot
+    disconnect a new client that reused the same id.
+    """
+    cid = int(env.cid)
+    owns = bool(getattr(env, "ownsPhysicsClient", True))
+    env.ownsPhysicsClient = False
+    if owns and p.isConnected(cid):
+        try:
+            env.p.disconnect(physicsClientId=cid)
+        except Exception:
+            try:
+                p.disconnect(physicsClientId=cid)
+            except Exception:
+                pass
+        if hasattr(env.p, "_client"):
+            env.p._client = -1
+    try:
+        env.close()
+    except Exception:
+        pass
+    if p.isConnected(cid):
+        raise RuntimeError(f"physics client {cid} is still connected")
+    return cid
+
+
+def prepare_chain_start(env, robot_obs, scene_obs) -> None:
+    env.reset(
+        robot_obs=np.array(robot_obs, dtype=np.float64, copy=True),
+        scene_obs=np.array(scene_obs, dtype=np.float64, copy=True),
+    )
+    for button in env.scene.buttons:
+        button.prev_is_pressed = bool(button._is_pressed)
+
+
+def replay_actions(env, actions):
+    last = None
+    for action in actions:
+        last, _reward, _done, _info = env.step(np.asarray(action, dtype=np.float64))
+    return last
+
+
+def actions_hash(actions) -> str:
+    """Hash the decimal form that JSON stores, so a disk round-trip matches."""
+    array = np.asarray(json.loads(json.dumps(np.asarray(list(actions), dtype=np.float64).tolist())), dtype=np.float64)
+    return hashlib.sha256(array.tobytes()).hexdigest()
+
+
+def _json_hash(payload) -> str:
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
+def measurement_hash(measurement) -> str:
+    slim = {
+        "joint_pos": measurement["joint_pos"],
+        "joint_vel": measurement["joint_vel"],
+        "ee_pos": measurement["ee_pos"],
+        "ee_orn": measurement["ee_orn"],
+        "blocks": measurement["blocks"],
+        "logic": measurement["logic"],
+        "bodies": [
+            {key: body[key] for key in ("uid", "pos", "orn", "lin", "ang")}
+            for body in measurement["bodies"]
+        ],
+        "engine": measurement["engine"],
+    }
+    return _json_hash(slim)
+
+
+def motor_cmd_hash(env) -> str:
+    """Hash motor targets. The client id is not part of the command."""
+    commands = _motor_commands_for(env)
+    payload = []
+    for key in sorted(commands, key=lambda item: (item[1], item[2])):
+        command = commands[key]
+        kwargs = {
+            name: value
+            for name, value in command["kwargs"].items()
+            if name != "physicsClientId"
+        }
+        payload.append(
+            {
+                "body": int(key[1]),
+                "joint": int(key[2]),
+                "args": command["args"],
+                "kwargs": kwargs,
+            }
+        )
+    return _json_hash(payload)
+
+
+def env_config_hash(effective) -> str:
+    return _json_hash(effective)
+
+
+def _encode_np(state):
+    if state is None:
+        return None
+    kind, payload = state
+    if kind == "generator":
+        return {"kind": "generator", "state": _freeze(payload)}
+    name, keys, pos, has_gauss, cached = payload
+    return {
+        "kind": "legacy",
+        "name": str(name),
+        "keys": [int(item) for item in np.asarray(keys).reshape(-1).tolist()],
+        "pos": int(pos),
+        "has_gauss": int(has_gauss),
+        "cached": float(cached),
+    }
+
+
+def _decode_np(encoded):
+    if encoded is None:
+        return None
+    if encoded["kind"] == "generator":
+        return ("generator", copy.deepcopy(encoded["state"]))
+    keys = np.array(encoded["keys"], dtype=np.uint32)
+    return (
+        "legacy",
+        (encoded["name"], keys, int(encoded["pos"]), int(encoded["has_gauss"]), float(encoded["cached"])),
+    )
+
+
+def _encode_python_rng(state):
+    version, inner, gauss = state
+    return [int(version), [int(item) for item in inner], None if gauss is None else float(gauss)]
+
+
+def _decode_python_rng(encoded):
+    version, inner, gauss = encoded
+    return (int(version), tuple(int(item) for item in inner), None if gauss is None else float(gauss))
+
+
+def capture_controller(model, env):
+    """Copy the policy cache and every RNG as plain lists."""
+    import torch
+
+    sequence = None
+    if model is not None and model.pred_action_seq is not None:
+        sequence = model.pred_action_seq.detach().float().cpu().numpy().tolist()
+    generators = []
+    seen = set()
+    if model is not None:
+        for module in model.modules():
+            for key, value in vars(module).items():
+                if isinstance(value, torch.Generator) and id(value) not in seen:
+                    seen.add(id(value))
+                    generators.append(
+                        {
+                            "key": str(key),
+                            "state": value.get_state().detach().cpu().numpy().astype(np.int64).reshape(-1).tolist(),
+                        }
+                    )
+    cuda = None
+    if torch.cuda.is_available():
+        cuda = [
+            state.detach().cpu().numpy().astype(np.int64).reshape(-1).tolist()
+            for state in torch.cuda.get_rng_state_all()
+        ]
+    policy = {
+        "pred_action_seq": sequence,
+        "rollout_step_counter": 0 if model is None else int(model.rollout_step_counter),
+        "generators": generators,
+    }
+    rng = {
+        "python": _encode_python_rng(random.getstate()),
+        "numpy": _encode_np(_read_np_state(np.random)),
+        "torch": torch.get_rng_state().detach().cpu().numpy().astype(np.int64).reshape(-1).tolist(),
+        "cuda": cuda,
+        "env": _encode_np(_read_np_state(env.np_random)),
+        "scene": _encode_np(_read_np_state(env.scene.np_random)),
+    }
+    return policy, rng
+
+
+def restore_controller(model, env, policy, rng) -> None:
+    """Restore one independent copy of the policy cache and RNG."""
+    import torch
+
+    if model is not None and policy is not None:
+        model.eval()
+        sequence = policy.get("pred_action_seq")
+        if sequence is None:
+            model.pred_action_seq = None
+        else:
+            model.pred_action_seq = torch.tensor(sequence, dtype=torch.float32, device=model.device)
+        model.rollout_step_counter = int(policy["rollout_step_counter"])
+        expected = list(policy.get("generators") or [])
+        index = 0
+        seen = set()
+        for module in model.modules():
+            for key, value in vars(module).items():
+                if isinstance(value, torch.Generator) and id(value) not in seen:
+                    seen.add(id(value))
+                    if index >= len(expected) or expected[index]["key"] != key:
+                        raise RuntimeError("torch.Generator layout does not match the snapshot")
+                    value.set_state(torch.tensor(expected[index]["state"], dtype=torch.uint8))
+                    index += 1
+        if index != len(expected):
+            raise RuntimeError(f"restored {index} generators, snapshot has {len(expected)}")
+    random.setstate(_decode_python_rng(copy.deepcopy(rng["python"])))
+    _set_np_state(np.random, _decode_np(rng["numpy"]))
+    _set_np_state(env.np_random, _decode_np(rng["env"]))
+    if env.scene.np_random is not env.np_random:
+        _set_np_state(env.scene.np_random, _decode_np(rng["scene"]))
+    torch.set_rng_state(torch.tensor(rng["torch"], dtype=torch.uint8))
+    if rng.get("cuda") is not None and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all([torch.tensor(item, dtype=torch.uint8) for item in rng["cuda"]])
+
+
+def _rgb_pair(current, reference):
+    rows = []
+    for camera in ("rgb_static", "rgb_gripper"):
+        rows.append(rgb_metrics(current["rgb"][camera], reference["rgb"][camera]))
+    return rows
+
+
+def prefix_gate(current, reference) -> Dict[str, Any]:
+    discrete = _logic_errors(current, reference, include_policy=True)
+    continuous = _continuous_errors(current, reference, "t0")
+    return {
+        "passed": bool(discrete["equal"] and continuous["passed"]),
+        "discrete": discrete,
+        "continuous": continuous,
+        "rgb": _worst_rgb(_rgb_pair(current, reference)),
+    }
+
+
+def _step_gate(current, reference) -> Dict[str, Any]:
+    discrete = _logic_errors(current, reference, include_policy=False)
+    continuous = _continuous_errors(current, reference, "traj")
+    rgb = _worst_rgb(_rgb_pair(current, reference))
+    return {
+        "passed": bool(discrete["equal"] and continuous["passed"] and rgb["passed"]),
+        "discrete": discrete,
+        "continuous": continuous,
+        "rgb": rgb,
+    }
+
+
+def _action_errors(candidate_steps, reference_steps):
+    per_step = []
+    elements = []
+    grippers = []
+    for candidate, reference in zip(candidate_steps, reference_steps):
+        left = np.asarray(candidate["continuous"], dtype=np.float64).reshape(-1)
+        right = np.asarray(reference["continuous"], dtype=np.float64).reshape(-1)
+        if left.shape != right.shape or left.shape != (7,):
+            per_step.append(float("inf"))
+            elements.append(float("inf"))
+        else:
+            delta = np.abs(left[:6] - right[:6])
+            per_step.append(float(np.max(delta)) if delta.size else 0.0)
+            elements.extend(float(item) for item in delta.tolist())
+        grippers.append(int(np.asarray(candidate["command"]).reshape(-1)[-1]) == int(np.asarray(reference["command"]).reshape(-1)[-1]))
+    max_error = float(np.max(per_step)) if per_step else 0.0
+    mean_error = float(np.mean(elements)) if elements else 0.0
+    return {
+        "max_abs": max_error,
+        "mean_abs": mean_error,
+        "passed": bool(max_error <= ACTION_MAX and mean_error <= ACTION_MEAN and all(grippers)),
+        "gripper_equal": bool(all(grippers)) if grippers else True,
+    }
+
+
+def _oracle_agreement(candidate_steps, reference_steps, candidate_t0, reference_t0):
+    left = [bool(step["oracle"]) for step in candidate_steps]
+    right = [bool(step["oracle"]) for step in reference_steps]
+    left_first = _first_true(left)
+    right_first = _first_true(right)
+    return {
+        "equal": bool(left == right and bool(candidate_t0) == bool(reference_t0) and left_first == right_first),
+        "candidate_first": left_first,
+        "reference_first": right_first,
+        "candidate_t0": bool(candidate_t0),
+        "reference_t0": bool(reference_t0),
+    }
+
+
+def _brief_from_compare(prefix, steps_passed, first, worst, rgb, actions, oracle) -> Dict[str, Any]:
+    continuous = prefix["continuous"]
+    return {
+        "passed": bool(prefix["passed"] and steps_passed and (actions is None or actions["passed"]) and (oracle is None or oracle["equal"])),
+        "prefix_passed": bool(prefix["passed"]),
+        "first_divergence_step": first,
+        "steps": len(worst.get("_count", [])) if False else None,
+        "t0_joint_pos": continuous["joint_pos"],
+        "t0_joint_vel": continuous["joint_vel"],
+        "t0_ee_pos": continuous["ee_pos"],
+        "t0_ee_orn": continuous["ee_orn"],
+        "t0_block_pos": continuous["block_pos"],
+        "t0_block_orn": continuous["block_orn"],
+        "t0_block_lin": continuous["block_lin"],
+        "t0_block_ang": continuous["block_ang"],
+        "t0_reasons": prefix["discrete"]["reasons"],
+        "joint_pos": worst["joint_pos"],
+        "ee_pos": worst["ee_pos"],
+        "ee_orn": worst["ee_orn"],
+        "block_pos": worst["block_pos"],
+        "block_orn": worst["block_orn"],
+        "rgb_mae": rgb["mae"],
+        "rgb_p99": rgb["p99"],
+        "rgb_frac_gt2": rgb["frac_gt2"],
+        "rgb_equal": rgb.get("equal"),
+        "action_max_abs": None if actions is None else actions["max_abs"],
+        "action_mean_abs": None if actions is None else actions["mean_abs"],
+        "gripper_equal": True if actions is None else actions["gripper_equal"],
+        "oracle_equal": None if oracle is None else oracle["equal"],
+        "original_first_success_step": None if oracle is None else oracle["reference_first"],
+        "replay_first_success_step": None if oracle is None else oracle["candidate_first"],
+    }
+
+
+def compare_clients(reference, candidate, phase: str) -> Dict[str, Any]:
+    """Compare one clean client with the clean original client."""
+    prefix = prefix_gate(candidate["snap"], reference["snap"])
+    rgb_rows = list(_rgb_pair(candidate["snap"], reference["snap"]))
+    worst = {key: value for key, value in prefix["continuous"].items() if key != "passed"}
+    worst["passed"] = True
+    first = None if prefix["passed"] else -1
+    if prefix["passed"] and not _worst_rgb(rgb_rows)["passed"]:
+        first = -1
+    step_count = min(len(candidate["steps"]), len(reference["steps"]))
+    length_ok = len(candidate["steps"]) == len(reference["steps"])
+    logic_ok = True
+    for index in range(step_count):
+        gate = _step_gate(candidate["steps"][index]["measurement"], reference["steps"][index]["measurement"])
+        _accumulate(worst, gate["continuous"])
+        rgb_rows.extend(_rgb_pair(candidate["steps"][index]["measurement"], reference["steps"][index]["measurement"]))
+        if not gate["discrete"]["equal"]:
+            logic_ok = False
+        if first is None and not gate["passed"]:
+            first = index
+    if not length_ok and first is None:
+        first = step_count
+    actions = None
+    oracle = None
+    if phase == "closed" and prefix["passed"]:
+        actions = _action_errors(candidate["steps"], reference["steps"])
+        oracle = _oracle_agreement(
+            candidate["steps"],
+            reference["steps"],
+            candidate["oracle_t0"],
+            reference["oracle_t0"],
+        )
+        if first is None and not actions["passed"]:
+            first = 0
+        if first is None and not oracle["equal"]:
+            first = 0 if oracle["candidate_first"] is None else oracle["candidate_first"]
+    rgb = _worst_rgb(rgb_rows)
+    steps_passed = bool(length_ok and worst["passed"] and logic_ok and rgb["passed"] and first != -1)
+    if phase == "fixed":
+        passed_steps = bool(prefix["passed"] and steps_passed)
+    else:
+        passed_steps = bool(prefix["passed"] and steps_passed and actions is not None and actions["passed"] and oracle is not None and oracle["equal"])
+    brief = _brief_from_compare(prefix, passed_steps, first, worst, rgb, actions, oracle)
+    brief["steps"] = step_count
+    brief["passed"] = passed_steps
+    brief["motor_hash_equal"] = candidate["motor_hash"] == reference["motor_hash"]
+    brief["env_config_hash_equal"] = candidate["env_config_hash"] == reference["env_config_hash"]
+    if not brief["motor_hash_equal"] or not brief["env_config_hash_equal"]:
+        brief["passed"] = False
+        brief["prefix_passed"] = False
+        if brief["first_divergence_step"] is None:
+            brief["first_divergence_step"] = -1
+    return brief
+
+
+def _drop_images(rollout) -> None:
+    rollout["snap"].pop("rgb", None)
+    for step in rollout["steps"]:
+        step["measurement"].pop("rgb", None)
+
+
+def _open_clean(factory, robot_obs, scene_obs, prefix, setup):
+    env, effective, tasks = factory()
+    cid = int(env.cid)
+    try:
+        prepare_chain_start(env, robot_obs, scene_obs)
+        if setup is not None:
+            setup(env)
+        last = replay_actions(env, prefix)
+        if last is None:
+            last = env.get_obs()
+        return env, effective, tasks, cid, last
+    except Exception:
+        close_client(env)
+        raise
+
+
+def _roll_fixed(factory, robot_obs, scene_obs, prefix, future, meta, setup, tasks_for_oracle, task_name, start_info):
+    env, effective, tasks, cid, last = _open_clean(factory, robot_obs, scene_obs, prefix, setup)
+    try:
+        snap = measure_world(env, images=last["rgb_obs"], meta=meta)
+        motor_hash = motor_cmd_hash(env)
+        oracle_t0 = False
+        if tasks_for_oracle is not None and task_name is not None:
+            oracle_t0 = oracle_success(tasks, start_info, env.get_info(), task_name)
+        steps = []
+        for action in future:
+            raw, _reward, _done, info = env.step(np.asarray(action, dtype=np.float64))
+            command = np.asarray(action, dtype=np.float64).reshape(-1).copy()
+            steps.append(
+                {
+                    "command": command,
+                    "continuous": command.copy(),
+                    "oracle": False if task_name is None else oracle_success(tasks, start_info, info, task_name),
+                    "measurement": measure_world(env, images=raw["rgb_obs"], meta=meta),
+                }
+            )
+        return {
+            "snap": snap,
+            "steps": steps,
+            "motor_hash": motor_hash,
+            "env_config_hash": env_config_hash(effective),
+            "state_hash": measurement_hash(snap),
+            "oracle_t0": oracle_t0,
+            "cid": cid,
+        }
+    finally:
+        close_client(env)
+        if p.isConnected(cid):
+            raise RuntimeError(f"fixed client {cid} leaked")
+
+
+def _roll_closed(factory, robot_obs, scene_obs, prefix, future, meta, setup, model, preprocess, policy, rng, task_name, start_info):
+    import torch
+
+    env, effective, tasks, cid, last = _open_clean(factory, robot_obs, scene_obs, prefix, setup)
+    try:
+        snap = measure_world(env, images=last["rgb_obs"], meta=meta)
+        motor_hash = motor_cmd_hash(env)
+        state_hash = measurement_hash(snap)
+        oracle_t0 = oracle_success(tasks, start_info, env.get_info(), task_name)
+        restore_controller(model, env, copy.deepcopy(policy), copy.deepcopy(rng))
+        if int(model.rollout_step_counter) != int(meta.get("rollout_step_counter") or 0):
+            raise RuntimeError("restored rollout_step_counter does not match the snapshot")
+        raw = last
+        goal = {"lang_text": meta.get("lang_text")}
+        steps = []
+        with torch.inference_mode():
+            for _action in future:
+                obs = preprocess(
+                    {
+                        "rgb_static": raw["rgb_obs"]["rgb_static"],
+                        "rgb_gripper": raw["rgb_obs"]["rgb_gripper"],
+                    }
+                )
+                predicted = model.step(obs, goal)
+                values = predicted.detach().float().cpu().numpy().reshape(-1)
+                command = _discretize(values)
+                raw, _reward, _done, info = env.step(command)
+                steps.append(
+                    {
+                        "command": command,
+                        "continuous": np.asarray(values, dtype=np.float64).copy(),
+                        "oracle": oracle_success(tasks, start_info, info, task_name),
+                        "measurement": measure_world(env, images=raw["rgb_obs"], model=model, meta=meta),
+                    }
+                )
+        return {
+            "snap": snap,
+            "steps": steps,
+            "motor_hash": motor_hash,
+            "env_config_hash": env_config_hash(effective),
+            "state_hash": state_hash,
+            "oracle_t0": oracle_t0,
+            "cid": cid,
+        }
+    finally:
+        close_client(env)
+        if p.isConnected(cid):
+            raise RuntimeError(f"closed client {cid} leaked")
+
+
+def _trio(roll) -> Dict[str, Any]:
+    clients = [roll() for _name in ("clean_orig", "clean_restore_1", "clean_restore_2")]
+    try:
+        restore_1 = compare_clients(clients[0], clients[1], "fixed")
+        restore_2 = compare_clients(clients[0], clients[2], "fixed")
+        return {
+            "clients": clients,
+            "restore_1": restore_1,
+            "restore_2": restore_2,
+            "passed": bool(restore_1["passed"] and restore_2["passed"]),
+            "prefix_passed": bool(restore_1["prefix_passed"] and restore_2["prefix_passed"]),
+            "cids": [int(item["cid"]) for item in clients],
+            "env_config_hash": [item["env_config_hash"] for item in clients],
+            "motor_cmd_hash": [item["motor_hash"] for item in clients],
+            "snapshot_state_hash": [item["state_hash"] for item in clients],
+        }
+    finally:
+        for item in clients:
+            _drop_images(item)
+
+
+def run_fixed_trio(factory, robot_obs, scene_obs, prefix, future, meta, setup=None, task_name=None, start_info=None):
+    def roll():
+        return _roll_fixed(
+            factory, robot_obs, scene_obs, prefix, future, meta, setup, task_name is not None, task_name, start_info
+        )
+
+    result = _trio(roll)
+    result["phase"] = "fixed"
+    return result
+
+
+def run_closed_trio(factory, robot_obs, scene_obs, prefix, future, meta, model, preprocess, policy, rng, task_name, start_info, setup=None):
+    def roll():
+        return _roll_closed(
+            factory,
+            robot_obs,
+            scene_obs,
+            prefix,
+            future,
+            meta,
+            setup,
+            model,
+            preprocess,
+            policy,
+            rng,
+            task_name,
+            start_info,
+        )
+
+    clients = [roll() for _name in ("clean_orig", "clean_restore_1", "clean_restore_2")]
+    try:
+        restore_1 = compare_clients(clients[0], clients[1], "closed")
+        restore_2 = compare_clients(clients[0], clients[2], "closed")
+        return {
+            "phase": "closed",
+            "restore_1": restore_1,
+            "restore_2": restore_2,
+            "passed": bool(restore_1["passed"] and restore_2["passed"]),
+            "prefix_passed": bool(restore_1["prefix_passed"] and restore_2["prefix_passed"]),
+            "cids": [int(item["cid"]) for item in clients],
+            "env_config_hash": [item["env_config_hash"] for item in clients],
+            "motor_cmd_hash": [item["motor_hash"] for item in clients],
+            "snapshot_state_hash": [item["state_hash"] for item in clients],
+            "steps": len(clients[0]["steps"]),
+        }
+    finally:
+        for item in clients:
+            _drop_images(item)

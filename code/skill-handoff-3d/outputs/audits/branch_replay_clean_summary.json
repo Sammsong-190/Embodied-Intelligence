@@ -1,0 +1,1302 @@
+{
+  "passed": true,
+  "n_snapshots": 12,
+  "keys_unique": true,
+  "free_translate_same_chunk_as_chunk_mid": false,
+  "missing_slots": [],
+  "rows": [
+    {
+      "category": "free_approach",
+      "chain_id": "3895e492aa628cc8e37ca9bbca7e26d7781d28ac9463f77a945d911fb867b908",
+      "task": "turn_off_led",
+      "step": 14,
+      "chunks_spanned": 4,
+      "future_steps": 32,
+      "post_event_probe_steps": 0,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 1,
+            "prev_is_pressed": false,
+            "joint": 0.0,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.088,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": 1
+      },
+      "contacts_before": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "contacts_after": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 0.0,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "5d6eca6a8802fc0075bd9d81363586410a15170e32fae19db41297e6ed342053",
+      "snapshot_state_hash": [
+        "5ead613ea720b79918be08abf18cdd1e0cc634da22b2b57ce3ca0638436747a6",
+        "5ead613ea720b79918be08abf18cdd1e0cc634da22b2b57ce3ca0638436747a6",
+        "5ead613ea720b79918be08abf18cdd1e0cc634da22b2b57ce3ca0638436747a6"
+      ],
+      "motor_cmd_hash": [
+        "dac687d3a1b3792dbdc25451b7606d3abe3074d7afff7cbc9a8196a7bc377ad0",
+        "dac687d3a1b3792dbdc25451b7606d3abe3074d7afff7cbc9a8196a7bc377ad0",
+        "dac687d3a1b3792dbdc25451b7606d3abe3074d7afff7cbc9a8196a7bc377ad0"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "free_translate",
+      "chain_id": "3895e492aa628cc8e37ca9bbca7e26d7781d28ac9463f77a945d911fb867b908",
+      "task": "turn_off_led",
+      "step": 10,
+      "chunks_spanned": 4,
+      "future_steps": 36,
+      "post_event_probe_steps": 0,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 1,
+            "prev_is_pressed": false,
+            "joint": 0.0,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.088,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": 1
+      },
+      "contacts_before": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "contacts_after": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 0.0,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "0e36e1275a573cb2f8bc3114f90c049d53ab611624285fa47e6d389ae0c6f123",
+      "snapshot_state_hash": [
+        "76c6e48cf6d62ae8ead7183b69cf7a2b3a58320338431cf7952d33636eb9c66e",
+        "76c6e48cf6d62ae8ead7183b69cf7a2b3a58320338431cf7952d33636eb9c66e",
+        "76c6e48cf6d62ae8ead7183b69cf7a2b3a58320338431cf7952d33636eb9c66e"
+      ],
+      "motor_cmd_hash": [
+        "86312dfe69e706fcb5ff6128c417cc6798f25ae995f89daf0579a45965308304",
+        "86312dfe69e706fcb5ff6128c417cc6798f25ae995f89daf0579a45965308304",
+        "86312dfe69e706fcb5ff6128c417cc6798f25ae995f89daf0579a45965308304"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "free_post_release",
+      "chain_id": "0941837299a98432e3ea0c8263eadbd31d9b2813acca88b804d09f8745134969",
+      "task": "push_pink_block_left",
+      "step": 109,
+      "chunks_spanned": 26,
+      "future_steps": 251,
+      "post_event_probe_steps": 0,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 0,
+            "prev_is_pressed": false,
+            "joint": 0.0,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 0,
+            "joint": 2.3505503099486175e-17,
+            "pressed": false
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": 1
+      },
+      "contacts_before": {
+        "block_uids": [
+          4
+        ],
+        "block_names": [
+          "block_pink"
+        ],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "contacts_after": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 2.9802322387695312e-08,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 2.9802322387695312e-08,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "2a4b7720e9e55cd50a65a117607264af88f2604d68c6e46f06bc32716be2f422",
+      "snapshot_state_hash": [
+        "8f56211d6fd14531a23d8d0bcf9b28a635604da60ccb25201e5dc42bc2324db2",
+        "8f56211d6fd14531a23d8d0bcf9b28a635604da60ccb25201e5dc42bc2324db2",
+        "8f56211d6fd14531a23d8d0bcf9b28a635604da60ccb25201e5dc42bc2324db2"
+      ],
+      "motor_cmd_hash": [
+        "1b9a69fa83252f8f2e6917fcc7bb2ab4daba82adbe1120102c78797b1fc6ec72",
+        "1b9a69fa83252f8f2e6917fcc7bb2ab4daba82adbe1120102c78797b1fc6ec72",
+        "1b9a69fa83252f8f2e6917fcc7bb2ab4daba82adbe1120102c78797b1fc6ec72"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "contact_block",
+      "chain_id": "3895e492aa628cc8e37ca9bbca7e26d7781d28ac9463f77a945d911fb867b908",
+      "task": "push_into_drawer",
+      "step": 73,
+      "chunks_spanned": 2,
+      "future_steps": 16,
+      "post_event_probe_steps": 0,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 0,
+            "prev_is_pressed": false,
+            "joint": 1.1630777744856482e-19,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.088,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": -1
+      },
+      "contacts_before": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "contacts_after": {
+        "block_uids": [
+          3
+        ],
+        "block_names": [
+          "block_blue"
+        ],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 0.0,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "95c1e508560560ebba6cebb08c1b220d3f8de067ad6dbd29c00a50e4feebf325",
+      "snapshot_state_hash": [
+        "35a0825699baf9512c66d69852a7300b1d19b29cbd5afb25f9be180bd3fdbc14",
+        "35a0825699baf9512c66d69852a7300b1d19b29cbd5afb25f9be180bd3fdbc14",
+        "35a0825699baf9512c66d69852a7300b1d19b29cbd5afb25f9be180bd3fdbc14"
+      ],
+      "motor_cmd_hash": [
+        "bfa43feed434954c59a3b0f374e22804c7322cde99135aa1f796aec8837d4106",
+        "bfa43feed434954c59a3b0f374e22804c7322cde99135aa1f796aec8837d4106",
+        "bfa43feed434954c59a3b0f374e22804c7322cde99135aa1f796aec8837d4106"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "contact_env",
+      "chain_id": "3895e492aa628cc8e37ca9bbca7e26d7781d28ac9463f77a945d911fb867b908",
+      "task": "turn_off_led",
+      "step": 36,
+      "chunks_spanned": 2,
+      "future_steps": 10,
+      "post_event_probe_steps": 0,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 1,
+            "prev_is_pressed": false,
+            "joint": 0.005278575891806755,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.088,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": -1
+      },
+      "contacts_before": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "contacts_after": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 0.0,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "a8f0e10e00b3d3054ef9280e6f7ff1239875d121c10d1525cf3720f4c57704b8",
+      "snapshot_state_hash": [
+        "6f39868073f29da7effe4f80b7bdc30e9213edbd544db7248b5256789c927e20",
+        "6f39868073f29da7effe4f80b7bdc30e9213edbd544db7248b5256789c927e20",
+        "6f39868073f29da7effe4f80b7bdc30e9213edbd544db7248b5256789c927e20"
+      ],
+      "motor_cmd_hash": [
+        "59e3d3f265c820d88ebe6c2b243fc0038a7b6758b9c70f49077eec67e9b02a0a",
+        "59e3d3f265c820d88ebe6c2b243fc0038a7b6758b9c70f49077eec67e9b02a0a",
+        "59e3d3f265c820d88ebe6c2b243fc0038a7b6758b9c70f49077eec67e9b02a0a"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "grasp_stable",
+      "chain_id": "98ad8dede09ada2d26d837018626926c2001a277a6d4b9a18629d5a23569bfdd",
+      "task": "rotate_blue_block_left",
+      "step": 81,
+      "chunks_spanned": 3,
+      "future_steps": 20,
+      "post_event_probe_steps": 0,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 0,
+            "prev_is_pressed": false,
+            "joint": 0.0,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.088,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": -1
+      },
+      "contacts_before": {
+        "block_uids": [
+          3
+        ],
+        "block_names": [
+          "block_blue"
+        ],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "contacts_after": {
+        "block_uids": [
+          3
+        ],
+        "block_names": [
+          "block_blue"
+        ],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 4.2146848510894035e-08,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "be427641f894948956fba3d4dcc63a0a5dac9b65f2a8fe935e3b58e091caca6f",
+      "snapshot_state_hash": [
+        "5b87e1166016d3144e547cbfd49e47c2e8d6eec57c2a78eeafb1bcd8c868caff",
+        "5b87e1166016d3144e547cbfd49e47c2e8d6eec57c2a78eeafb1bcd8c868caff",
+        "5b87e1166016d3144e547cbfd49e47c2e8d6eec57c2a78eeafb1bcd8c868caff"
+      ],
+      "motor_cmd_hash": [
+        "8e84799192fdc7d19805f1845ba255c8872a8317f6832ce8516ca7f0ebeaac4a",
+        "8e84799192fdc7d19805f1845ba255c8872a8317f6832ce8516ca7f0ebeaac4a",
+        "8e84799192fdc7d19805f1845ba255c8872a8317f6832ce8516ca7f0ebeaac4a"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "grasp_carry",
+      "chain_id": "3895e492aa628cc8e37ca9bbca7e26d7781d28ac9463f77a945d911fb867b908",
+      "task": "lift_blue_block_drawer",
+      "step": 37,
+      "chunks_spanned": 2,
+      "future_steps": 10,
+      "post_event_probe_steps": 0,
+      "grasp_carry": {
+        "task": "lift_blue_block_drawer",
+        "gripper": -1,
+        "block_name": "block_blue",
+        "block_contact": true,
+        "block_displacement_m": [
+          -0.0008627106790077277,
+          0.0030607256041537134,
+          0.020448339598630683
+        ],
+        "tcp_displacement_m": [
+          -0.002328132059928628,
+          0.002968916643261932,
+          0.019692063543524263
+        ]
+      },
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 0,
+            "prev_is_pressed": false,
+            "joint": 1.1630777744856482e-19,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.088,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": -1
+      },
+      "contacts_before": {
+        "block_uids": [
+          3
+        ],
+        "block_names": [
+          "block_blue"
+        ],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "contacts_after": {
+        "block_uids": [
+          3
+        ],
+        "block_names": [
+          "block_blue"
+        ],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 0.0,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "6646831eb6112fe9ccc1374f64c0d6b049da403640d625806509a4ef6c3b289c",
+      "snapshot_state_hash": [
+        "ff5c285ba124850b8e1d40718f6628fd6eed39dacbae404dc55884b6d498e87e",
+        "ff5c285ba124850b8e1d40718f6628fd6eed39dacbae404dc55884b6d498e87e",
+        "ff5c285ba124850b8e1d40718f6628fd6eed39dacbae404dc55884b6d498e87e"
+      ],
+      "motor_cmd_hash": [
+        "07e8e71735c363a9563525ad1b6586138618003b9184e94f14e3450255a05d5d",
+        "07e8e71735c363a9563525ad1b6586138618003b9184e94f14e3450255a05d5d",
+        "07e8e71735c363a9563525ad1b6586138618003b9184e94f14e3450255a05d5d"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "chunk_mid",
+      "chain_id": "3895e492aa628cc8e37ca9bbca7e26d7781d28ac9463f77a945d911fb867b908",
+      "task": "turn_off_led",
+      "step": 5,
+      "chunks_spanned": 5,
+      "future_steps": 41,
+      "post_event_probe_steps": 0,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 1,
+            "prev_is_pressed": false,
+            "joint": 0.0,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.088,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": 1
+      },
+      "contacts_before": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "contacts_after": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 0.0,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "e7d425a98aabc4b7eb925c86ca829c3896fa3b1fa5eb5055f5db7e39106605b5",
+      "snapshot_state_hash": [
+        "ae74064cc57253e757fc49ce17a8e2ee50c49250a450951c5f6641df72185d8f",
+        "ae74064cc57253e757fc49ce17a8e2ee50c49250a450951c5f6641df72185d8f",
+        "ae74064cc57253e757fc49ce17a8e2ee50c49250a450951c5f6641df72185d8f"
+      ],
+      "motor_cmd_hash": [
+        "26d5236e9d7f09d2dfa0881072f57eb6d38300c6a3da6ad03501d27491202359",
+        "26d5236e9d7f09d2dfa0881072f57eb6d38300c6a3da6ad03501d27491202359",
+        "26d5236e9d7f09d2dfa0881072f57eb6d38300c6a3da6ad03501d27491202359"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "button_pre",
+      "chain_id": "7e3f783732c394cb844e1411e491fe3871ca6b737cd8a91119d9c790ca7aecee",
+      "task": "turn_off_led",
+      "step": 48,
+      "chunks_spanned": 3,
+      "future_steps": 13,
+      "post_event_probe_steps": 0,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 1,
+            "prev_is_pressed": false,
+            "joint": 0.004716437024792798,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.088,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": -1
+      },
+      "contacts_before": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [],
+        "scene_names": []
+      },
+      "contacts_after": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 4.2146848510894035e-08,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "5218ae3b747d4eacaed080861204e8b1cafe67cf5b0fd61406dfc4078aab9a97",
+      "snapshot_state_hash": [
+        "8230dbea0656353fca3d2b2892be44680db923e4b9985d48540626cf35f5c469",
+        "8230dbea0656353fca3d2b2892be44680db923e4b9985d48540626cf35f5c469",
+        "8230dbea0656353fca3d2b2892be44680db923e4b9985d48540626cf35f5c469"
+      ],
+      "motor_cmd_hash": [
+        "82ade841665bebf0dcc7e72c8384d6badee4a5a279acfcfdbce0e1e02338dbeb",
+        "82ade841665bebf0dcc7e72c8384d6badee4a5a279acfcfdbce0e1e02338dbeb",
+        "82ade841665bebf0dcc7e72c8384d6badee4a5a279acfcfdbce0e1e02338dbeb"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "button_post",
+      "chain_id": "7e3f783732c394cb844e1411e491fe3871ca6b737cd8a91119d9c790ca7aecee",
+      "task": "turn_off_led",
+      "step": 49,
+      "chunks_spanned": 3,
+      "future_steps": 12,
+      "post_event_probe_steps": 12,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 0,
+            "prev_is_pressed": true,
+            "joint": 0.010468978718373054,
+            "pressed": true
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.088,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": -1
+      },
+      "contacts_before": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "contacts_after": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 4.2146848510894035e-08,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "417e8cd322bcbf664f7591215b540953086316a352a705558d9d222020e90f73",
+      "snapshot_state_hash": [
+        "4bfb74c9f21c88573f55e1427b6cba49031356cbdb349dec860ff9733c29c65b",
+        "4bfb74c9f21c88573f55e1427b6cba49031356cbdb349dec860ff9733c29c65b",
+        "4bfb74c9f21c88573f55e1427b6cba49031356cbdb349dec860ff9733c29c65b"
+      ],
+      "motor_cmd_hash": [
+        "2dc8f1ab00c429f2ead366cea73d35be15af28cdf81be81e3e3f0dc41c120de5",
+        "2dc8f1ab00c429f2ead366cea73d35be15af28cdf81be81e3e3f0dc41c120de5",
+        "2dc8f1ab00c429f2ead366cea73d35be15af28cdf81be81e3e3f0dc41c120de5"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "switch_pre",
+      "chain_id": "98ad8dede09ada2d26d837018626926c2001a277a6d4b9a18629d5a23569bfdd",
+      "task": "turn_off_lightbulb",
+      "step": 63,
+      "chunks_spanned": 2,
+      "future_steps": 13,
+      "post_event_probe_steps": 0,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 0,
+            "prev_is_pressed": false,
+            "joint": 0.0,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 1,
+            "joint": 0.04484880585671717,
+            "pressed": true
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": -1
+      },
+      "contacts_before": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "contacts_after": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 2.9802322387695312e-08,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "07fee0aa4691554509c0e8b45045861cca67e3fde25879c38fb1990882577101",
+      "snapshot_state_hash": [
+        "bcb2606d489052120bf74327d3bf87a8adb4d9261e73375b94634380e5be9de5",
+        "bcb2606d489052120bf74327d3bf87a8adb4d9261e73375b94634380e5be9de5",
+        "bcb2606d489052120bf74327d3bf87a8adb4d9261e73375b94634380e5be9de5"
+      ],
+      "motor_cmd_hash": [
+        "b3afd9428eda7339db0aadefbeb4a4d90ec6933d9132664fe9d236b157be8c18",
+        "b3afd9428eda7339db0aadefbeb4a4d90ec6933d9132664fe9d236b157be8c18",
+        "b3afd9428eda7339db0aadefbeb4a4d90ec6933d9132664fe9d236b157be8c18"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    },
+    {
+      "category": "switch_post",
+      "chain_id": "98ad8dede09ada2d26d837018626926c2001a277a6d4b9a18629d5a23569bfdd",
+      "task": "turn_off_lightbulb",
+      "step": 64,
+      "chunks_spanned": 2,
+      "future_steps": 12,
+      "post_event_probe_steps": 12,
+      "grasp_carry": null,
+      "logic": {
+        "buttons": {
+          "base__button": {
+            "logical": 0,
+            "prev_is_pressed": false,
+            "joint": 0.0,
+            "pressed": false
+          }
+        },
+        "switches": {
+          "base__switch": {
+            "logical": 0,
+            "joint": 0.03801169852945965,
+            "pressed": false
+          }
+        },
+        "lights": {
+          "lightbulb": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "gripper": -1
+      },
+      "contacts_before": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "contacts_after": {
+        "block_uids": [],
+        "block_names": [],
+        "scene_uids": [
+          5
+        ],
+        "scene_names": [
+          "base__drawer"
+        ]
+      },
+      "prefix_joint_pos": 0.0,
+      "prefix_ee_pos": 0.0,
+      "prefix_ee_orn": 0.0,
+      "prefix_block_pos": 0.0,
+      "prefix_block_orn": 0.0,
+      "fixed_joint_pos": 0.0,
+      "fixed_ee_pos": 0.0,
+      "fixed_ee_orn": 0.0,
+      "fixed_block_pos": 0.0,
+      "fixed_block_orn": 2.9802322387695312e-08,
+      "closed_action_max_abs": 0.0,
+      "closed_action_mean_abs": 0.0,
+      "rgb_mae": 0.0,
+      "rgb_p99": 0.0,
+      "rgb_frac_gt2": 0.0,
+      "gripper_equal": true,
+      "oracle_equal": true,
+      "prefix_actions_hash": "9fb0106f6c302d1154a6bd6876e01b30495ffc36947abc11c121fe1b8fb7511b",
+      "snapshot_state_hash": [
+        "e4d6e177cb9c83e7f60c53fe9fac60ac8c9b1d4fe453d3e1a46c05641e3485dc",
+        "e4d6e177cb9c83e7f60c53fe9fac60ac8c9b1d4fe453d3e1a46c05641e3485dc",
+        "e4d6e177cb9c83e7f60c53fe9fac60ac8c9b1d4fe453d3e1a46c05641e3485dc"
+      ],
+      "motor_cmd_hash": [
+        "11c4f33b97699c19095f211315f6941cd254174e42bd5b0cab4ec0c3447fa07c",
+        "11c4f33b97699c19095f211315f6941cd254174e42bd5b0cab4ec0c3447fa07c",
+        "11c4f33b97699c19095f211315f6941cd254174e42bd5b0cab4ec0c3447fa07c"
+      ],
+      "env_config_hash": [
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea",
+        "c07d046a976c5dbe745e8042f419690fe8e6eb7c88feb5d0c5d6a8783eedfeea"
+      ],
+      "first_divergence_step": null,
+      "failure_phase": null,
+      "physically_irreproducible": false,
+      "passed": true
+    }
+  ],
+  "deterministic_warnings": [],
+  "protocol": "clean_client_prefix",
+  "git_revision": "0eaa347d7dcd9361618a7ba3d0af1cd7ac9ae013",
+  "git_dirty": true,
+  "git_status": "M code/skill-handoff-3d/logs/hold_gpu2.log\n M code/skill-handoff-3d/logs/run_on_gpu2.log\n M code/skill-handoff-3d/outputs/audits/branch_replay_cpu_precheck.json\n M code/skill-handoff-3d/scripts/audit_branch_replay.py\n M code/skill-handoff-3d/src/skill_handoff_3d/snapshot_replay.py\n?? code/skill-handoff-3d/logs/branch_replay.log\n?? code/skill-handoff-3d/logs/dry_run_console.txt\n?? code/skill-handoff-3d/logs/gpu2.lock\n?? code/skill-handoff-3d/logs/phase0_weights_download.log\n?? code/skill-handoff-3d/outputs/audits/branch_replay_clean_12.jsonl\n?? code/skill-handoff-3d/outputs/audits/branch_replay_clean_summary.json\n?? code/skill-handoff-3d/outputs/audits/replay_snapshots_12/",
+  "config_hash": "03ac9c32c5d01e4af2ab51510167668ec011432f149fa9e82209a6ea0e90ca90",
+  "config_parts": [
+    "2cc4e381f4efd853cdfd9e84f9e394800f599f9b32245bed7cd81fc1ae96055d",
+    "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1",
+    "50d91dca7a68ebb7cc637b3ccefb26c227128ee9d54ea82ea6031ec641c784d8",
+    "75c1c15067e4bd543d1b69a654769836f6cbbf55c4e44ae30da255c45609523f",
+    "557cbb923c120c3b51b424640175d964df9f4459e9dd61904b645d633a92294c",
+    "4e5302cd0e5808f74aaeb9d3c2a14ea75a3e8d1875fee8ce974dad133356bfdb",
+    "d9fa18d6085db186853acfee4f12de3cd1711c42757f8ed73ee4465025e830ae",
+    "99b210f621befc47cdd89b0ef81cd4472d9f9c056b1727483a374c3313f3be76",
+    "d9887f165d368add4f78879f66831322ab45800bb482080012996e650ee1a1b7",
+    "pybullet=202010061",
+    "torch=2.2.2+cu121",
+    "numpy=1.26.4",
+    "0eaa347d7dcd9361618a7ba3d0af1cd7ac9ae013"
+  ],
+  "render_backend": "pybullet_direct_cpu_software",
+  "cuda_visible_devices": "2",
+  "cublas_workspace_config": ":4096:8",
+  "physical_gpu_uuid": "GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230",
+  "physical_gpu_pci": "00000000:38:00.0",
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "elapsed_seconds": 2511.7344241067767,
+  "chains_scanned": 9,
+  "peak_nvml_used_mib": 4364,
+  "torch_max_memory_allocated_mib": 3849.25,
+  "torch_max_memory_reserved_mib": 3984.0,
+  "nvml_end": {
+    "uuid": "GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230",
+    "pci_bus_id": "00000000:38:00.0",
+    "memory_used_mib": 4364,
+    "memory_free_mib": 44312,
+    "utilization_gpu_percent": 0,
+    "apps": [
+      {
+        "pid": 3050660,
+        "used_memory_mib": 4358
+      }
+    ],
+    "container_pid": 3158435,
+    "nvml_self_pid": null,
+    "shared_gpu_measurement": true,
+    "experiment_nvml_memory_mib": null
+  }
+}

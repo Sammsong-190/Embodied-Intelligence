@@ -266,16 +266,32 @@ def start_marker(obs, task, index) -> dict:
     return {"task": task, "subtask_idx": index, "sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(), "state": payload}
 
 
+def _state_logic(current, reference):
+    """Physics-side logic. Bulb RGBA is a renderer output, not a contact or joint."""
+    reasons = []
+    rgba = {}
+    for item in _logic_reasons(current, reference):
+        if item.endswith(" rgba"):
+            name = item.split()[1]
+            saved = reference["logic"]["lights"][name]
+            live = current["logic"]["lights"][name]
+            rgba[name] = {"reference": saved.get("rgba"), "candidate": live.get("rgba")}
+        else:
+            reasons.append(item)
+    return reasons, rgba
+
+
 def physics_gate(reference_entry, candidate_entry, reference_steps, candidate_steps) -> dict:
     reasons = []
     t0 = _continuous(candidate_entry, reference_entry, "t0")
-    logic0 = _logic_reasons(candidate_entry, reference_entry)
+    logic0, rgba0 = _state_logic(candidate_entry, reference_entry)
     if not t0["passed"]:
         reasons.append("t0")
     if logic0:
         reasons.append("t0_logic")
     maximum = {key: float(value) for key, value in t0.items() if key != "passed"}
     first = None
+    rgba_steps = 1 if rgba0 else 0
     if len(reference_steps) != len(candidate_steps):
         reasons.append("length")
     count = min(len(reference_steps), len(candidate_steps))
@@ -291,7 +307,9 @@ def physics_gate(reference_entry, candidate_entry, reference_steps, candidate_st
             if key == "passed":
                 continue
             maximum[key] = max(float(maximum.get(key, 0.0)), float(value))
-        logic = _logic_reasons(live, ref)
+        logic, rgba = _state_logic(live, ref)
+        if rgba:
+            rgba_steps += 1
         if not traj["passed"] or logic:
             if first is None:
                 first = {
@@ -316,6 +334,8 @@ def physics_gate(reference_entry, candidate_entry, reference_steps, candidate_st
         "max": maximum,
         "first": first,
         "t0_logic": logic0,
+        "rgba_note": rgba0,
+        "rgba_mismatch_steps": rgba_steps,
         "first_success": {"reference": ref_success, "candidate": live_success},
         "n_steps": len(candidate_steps),
     }
@@ -711,10 +731,11 @@ def prefix_events(events, target_index: int) -> list:
 
 def same_entry(reference, candidate) -> dict:
     traj = _continuous(candidate, reference, "traj")
-    logic = _logic_reasons(candidate, reference)
+    logic, rgba = _state_logic(candidate, reference)
     return {
         "same_entry": bool(traj["passed"] and not logic),
         "logic": logic,
+        "rgba_note": rgba,
         "joint_pos": traj["joint_pos"],
         "ee_pos": traj["ee_pos"],
         "ee_orn": traj["ee_orn"],

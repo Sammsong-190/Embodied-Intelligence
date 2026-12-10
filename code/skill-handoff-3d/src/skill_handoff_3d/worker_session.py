@@ -73,13 +73,14 @@ def _attach_images(header: dict) -> dict:
 class WorkerSession:
     _active = None
 
-    def __init__(self, backend: str = "pybullet_direct", mesa: bool = False):
+    def __init__(self, backend: str = "pybullet_direct", mesa: bool = False, extra_env=None):
         if backend not in ("pybullet_direct", "mesa_surfaceless_egl"):
             raise RuntimeError(f"unknown backend {backend}")
         if WorkerSession._active is not None:
             raise RuntimeError("a play-table worker is already running in this process")
         WorkerSession._active = self
         self.backend = backend
+        self.extra_env = {str(key): str(value) for key, value in (extra_env or {}).items()}
         self.proc = None
         self.stderr_path = None
         self.boot = None
@@ -104,6 +105,7 @@ class WorkerSession:
             env["LIBGL_ALWAYS_SOFTWARE"] = "1"
             env["PYOPENGL_PLATFORM"] = "egl"
             env["GALLIUM_DRIVER"] = "llvmpipe"
+        env.update(self.extra_env)
         log_dir = ROOT / "logs"
         log_dir.mkdir(parents=True, exist_ok=True)
         self.stderr_path = log_dir / f"bullet_worker_{self.backend}_{os.getpid()}_{time.time_ns()}.log"
@@ -139,8 +141,8 @@ class WorkerSession:
     def begin_task(self, task: str) -> dict:
         return self.request({"op": "begin_task", "task": task})
 
-    def observe(self, include_images: bool = True) -> dict:
-        return self.request({"op": "observe", "include_images": include_images})
+    def observe(self, include_images: bool = True, timeout: float = 180) -> dict:
+        return self.request({"op": "observe", "include_images": include_images}, timeout=timeout)
 
     def rng(self) -> dict:
         return self.request({"op": "rng"})
@@ -148,19 +150,20 @@ class WorkerSession:
     def restore_rng(self, env_rng, scene_rng) -> dict:
         return self.request({"op": "restore_rng", "env": env_rng, "scene": scene_rng})
 
-    def step(self, action, include_images: bool = True) -> dict:
+    def step(self, action, include_images: bool = True, timeout: float = 180) -> dict:
         command = env_command(action)
         bits = command_bits(command)
-        header = self.request({"op": "step", "bits": bits, "include_images": include_images})
+        header = self.request({"op": "step", "bits": bits, "include_images": include_images}, timeout=timeout)
         if header["command"]["dtype"] != "float32" or header["command"]["bits"] != bits:
             raise RuntimeError("worker did not step the float32 command")
         if header["command"]["sha256"] != command_sha256(command):
             raise RuntimeError("worker command hash does not match the float32 entry")
         return header
 
-    def step_bits(self, bits, include_images: bool = True) -> dict:
+    def step_bits(self, bits, include_images: bool = True, timeout: float = 180) -> dict:
         header = self.request(
-            {"op": "step", "bits": [int(item) for item in bits], "include_images": include_images}
+            {"op": "step", "bits": [int(item) for item in bits], "include_images": include_images},
+            timeout=timeout,
         )
         if header["command"]["dtype"] != "float32" or header["command"]["bits"] != [int(item) for item in bits]:
             raise RuntimeError("replay changed the float32 command bits")

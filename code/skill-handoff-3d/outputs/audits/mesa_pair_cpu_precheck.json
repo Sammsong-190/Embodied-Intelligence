@@ -1,0 +1,256 @@
+{
+  "passed": true,
+  "holders_before": [
+    440848,
+    440851
+  ],
+  "gpu2_before": {
+    "used_mib": 20746,
+    "free_mib": 27930
+  },
+  "script3_rerun": false,
+  "import_test": {
+    "exit": 0,
+    "stdout": "cuda_visible_devices=99 unchanged\nsmoke smoke_flower_calvin\n",
+    "stderr": "pybullet build time: Nov 28 2023 23:52:03\n/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.\n  warnings.warn(\n"
+  },
+  "chain0": {
+    "chain_id": "b7e5eae5fe2656cb8598b96f928bdb1a1f0ffa339282744510eef2053a3e7ecd",
+    "sequence": [
+      "move_slider_right",
+      "rotate_pink_block_right",
+      "lift_red_block_table",
+      "stack_block",
+      "open_drawer"
+    ]
+  },
+  "direct_worker": {
+    "pid": 800592,
+    "exit": 0,
+    "cid": 0,
+    "backend": "pybullet_direct",
+    "plugins": [],
+    "gl": {
+      "GL_VENDOR": null,
+      "GL_RENDERER": null,
+      "GL_VERSION": null
+    },
+    "image_path": {
+      "effective": "ER_TINY_RENDERER",
+      "enum": 65536,
+      "calls": 4
+    },
+    "image_path_obs": {
+      "effective": "ER_TINY_RENDERER",
+      "enum": 65536,
+      "calls": 8
+    }
+  },
+  "mesa_worker": {
+    "pid": 800744,
+    "exit": 0,
+    "cid": 0,
+    "backend": "mesa_surfaceless_egl",
+    "plugins": [
+      {
+        "args": [
+          "/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/eglRenderer.cpython-39-x86_64-linux-gnu.so",
+          "_eglRendererPlugin"
+        ],
+        "return": 4
+      }
+    ],
+    "gl": {
+      "GL_VENDOR": "Mesa",
+      "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+      "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+    },
+    "image_path": {
+      "effective": "ER_BULLET_HARDWARE_OPENGL",
+      "enum": 131072,
+      "calls": 4
+    },
+    "image_path_obs": {
+      "effective": "ER_BULLET_HARDWARE_OPENGL",
+      "enum": 131072,
+      "calls": 8
+    },
+    "lp_num_threads": null
+  },
+  "table_link_rows": {
+    "direct": [
+      {
+        "body_uid": 5,
+        "body_name": "table",
+        "link_index": 3,
+        "link_name": "drawer_link",
+        "joint_name": "base__drawer"
+      },
+      {
+        "body_uid": 5,
+        "body_name": "table",
+        "link_index": 6,
+        "link_name": "plank_link",
+        "joint_name": "base__plank"
+      }
+    ],
+    "mesa": [
+      {
+        "body_uid": 5,
+        "body_name": "table",
+        "link_index": 3,
+        "link_name": "drawer_link",
+        "joint_name": "base__drawer"
+      },
+      {
+        "body_uid": 5,
+        "body_name": "table",
+        "link_index": 6,
+        "link_name": "plank_link",
+        "joint_name": "base__plank"
+      }
+    ]
+  },
+  "link_reasons": {
+    "direct": [],
+    "mesa": []
+  },
+  "one_shot": {
+    "rgb_static": {
+      "empty": false,
+      "shape": [
+        200,
+        200,
+        3
+      ],
+      "mae": [
+        23.36535,
+        20.4659,
+        18.15575
+      ],
+      "mae_mean": 20.662333333333333,
+      "p99": [
+        97.01000000000204,
+        116.0,
+        126.01000000000204
+      ],
+      "frac_gt2": [
+        0.96305,
+        0.9392,
+        0.93095
+      ],
+      "frac_gt2_max": 0.98625,
+      "obvious": true,
+      "sensible": true,
+      "std": [
+        69.68539243545425,
+        65.78790528960756
+      ]
+    },
+    "rgb_gripper": {
+      "empty": false,
+      "shape": [
+        84,
+        84,
+        3
+      ],
+      "mae": [
+        18.912556689342402,
+        17.80668934240363,
+        17.936791383219955
+      ],
+      "mae_mean": 18.218679138321995,
+      "p99": [
+        113.44999999999982,
+        127.0,
+        153.44999999999982
+      ],
+      "frac_gt2": [
+        0.939625850340136,
+        0.8989512471655329,
+        0.9077380952380952
+      ],
+      "frac_gt2_max": 0.9586167800453514,
+      "obvious": true,
+      "sensible": true,
+      "std": [
+        69.60074640675774,
+        68.84817740996942
+      ]
+    }
+  },
+  "renderers": {
+    "direct": "ER_TINY_RENDERER",
+    "mesa": "ER_BULLET_HARDWARE_OPENGL"
+  },
+  "timings": [
+    {
+      "name": "default",
+      "LP_NUM_THREADS": null,
+      "elapsed_seconds": 7.920308463275433,
+      "seconds_per_step": 0.2640102821091811,
+      "renderer": "ER_BULLET_HARDWARE_OPENGL",
+      "gl": {
+        "GL_VENDOR": "Mesa",
+        "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+      },
+      "exit": 0,
+      "pid": 801106,
+      "lp_num_threads_seen": null
+    },
+    {
+      "name": "4",
+      "LP_NUM_THREADS": "4",
+      "elapsed_seconds": 6.957117721438408,
+      "seconds_per_step": 0.23190392404794694,
+      "renderer": "ER_BULLET_HARDWARE_OPENGL",
+      "gl": {
+        "GL_VENDOR": "Mesa",
+        "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+      },
+      "exit": 0,
+      "pid": 801565,
+      "lp_num_threads_seen": "4"
+    },
+    {
+      "name": "8",
+      "LP_NUM_THREADS": "8",
+      "elapsed_seconds": 6.464264087378979,
+      "seconds_per_step": 0.21547546957929928,
+      "renderer": "ER_BULLET_HARDWARE_OPENGL",
+      "gl": {
+        "GL_VENDOR": "Mesa",
+        "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+      },
+      "exit": 0,
+      "pid": 801930,
+      "lp_num_threads_seen": "8"
+    }
+  ],
+  "determinism": [
+    {
+      "name": "8",
+      "pixel_equal": true,
+      "second_elapsed_seconds": 6.600874833762646
+    }
+  ],
+  "locked": {
+    "name": "8",
+    "LP_NUM_THREADS": "8",
+    "elapsed_seconds": 6.464264087378979,
+    "seconds_per_step": 0.21547546957929928,
+    "pixel_equal": true
+  },
+  "holders_after": [
+    440848,
+    440851
+  ],
+  "gpu2_after": {
+    "used_mib": 20746,
+    "free_mib": 27930
+  },
+  "reasons": []
+}

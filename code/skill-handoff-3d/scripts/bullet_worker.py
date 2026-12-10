@@ -42,6 +42,8 @@ import pybullet as p
 
 PLUGIN_LOG = []
 _LOAD_PLUGIN = p.loadPlugin
+RENDERER = {"effective": None, "enum": None, "calls": 0}
+_GET_CAMERA_IMAGE = p.getCameraImage
 
 
 def _load_plugin(*args, **kwargs):
@@ -54,7 +56,31 @@ def _load_plugin(*args, **kwargs):
     return value
 
 
+def _camera_image(*args, **kwargs):
+    """Record the renderer and, on Mesa, refuse the silent TinyRenderer default."""
+    renderer = kwargs.get("renderer")
+    hardware = int(p.ER_BULLET_HARDWARE_OPENGL)
+    tiny = int(p.ER_TINY_RENDERER)
+    if renderer is None and BACKEND == "mesa_surfaceless_egl":
+        kwargs["renderer"] = hardware
+        renderer = hardware
+    if renderer is None:
+        effective, enum = "ER_TINY_RENDERER", tiny
+    elif int(renderer) == hardware:
+        effective, enum = "ER_BULLET_HARDWARE_OPENGL", hardware
+    elif int(renderer) == tiny:
+        effective, enum = "ER_TINY_RENDERER", tiny
+    else:
+        enum = int(renderer)
+        effective = f"renderer_{enum}"
+    RENDERER["effective"] = effective
+    RENDERER["enum"] = enum
+    RENDERER["calls"] = int(RENDERER["calls"]) + 1
+    return _GET_CAMERA_IMAGE(*args, **kwargs)
+
+
 p.loadPlugin = _load_plugin
+p.getCameraImage = _camera_image
 
 from skill_handoff_3d.env_action import command_from_bits, command_sha256, env_command, pack_f64
 from skill_handoff_3d.rng_codec import apply_np_random, pack_np_random
@@ -143,19 +169,16 @@ def _link_maps(cid):
 
 
 def _overlay_scene_names(env, body_names):
-    groups = (
-        env.scene.fixed_objects,
-        env.scene.movable_objects,
-        env.scene.doors,
-        env.scene.buttons,
-        env.scene.switches,
-        env.scene.lights,
-    )
-    for group in groups:
-        for obj in group:
-            uid = getattr(obj, "uid", None)
-            if uid is not None:
-                body_names[int(uid)] = obj.name
+    """Keep the fixed table's name. Buttons, switches and lights share its UID."""
+    table_uids = {int(obj.uid) for obj in env.scene.fixed_objects}
+    for obj in env.scene.fixed_objects:
+        body_names[int(obj.uid)] = obj.name
+    for obj in env.scene.movable_objects:
+        body_names[int(obj.uid)] = obj.name
+    for obj in env.scene.doors:
+        uid = getattr(obj, "uid", None)
+        if uid is not None and int(uid) not in table_uids:
+            body_names[int(uid)] = obj.name
     body_names[int(env.robot.robot_uid)] = "robot"
 
 
@@ -164,21 +187,104 @@ def _pair(body_names, link_names, joint_names, uid, link):
     link = int(link)
     return {
         "body_name": body_names.get(uid, f"body{uid}"),
+        "body_uid": uid,
+        "link_index": link,
         "link_name": link_names.get((uid, link), f"link{link}"),
         "joint_name": joint_names.get((uid, link), ""),
     }
+
+
+def _row_key(row):
+    return (
+        row.get("body_name"),
+        row.get("body_uid"),
+        row.get("link_index"),
+        row.get("link_name"),
+        row.get("joint_name") or "",
+        row.get("other_body"),
+        row.get("other_body_uid"),
+        row.get("other_link_index"),
+        row.get("other_link"),
+        row.get("other_joint") or "",
+        row.get("robot_link_index"),
+        row.get("robot_link_name") or "",
+    )
 
 
 def _unique(rows):
     found = []
     seen = set()
     for row in rows:
-        key = (row["body_name"], row["link_name"], row.get("joint_name") or "", row.get("other_body"), row.get("other_link"), row.get("other_joint") or "")
+        key = _row_key(row)
         if key in seen:
             continue
         seen.add(key)
         found.append(row)
-    found.sort(key=lambda item: (item["body_name"], item["link_name"], item.get("joint_name") or "", item.get("other_body") or "", item.get("other_link") or ""))
+    found.sort(key=_row_key)
+    return found
+
+
+def _logical_parts(env, body_names, link_names, joint_names):
+    """Names of lights and switches that must not replace the table body name."""
+    rows = []
+    specs = (
+        ("button", env.scene.buttons, "joint_index"),
+        ("switch", env.scene.switches, "joint_index"),
+        ("light", env.scene.lights, "link_id"),
+    )
+    for kind, group, index_attr in specs:
+        for obj in group:
+            uid = int(obj.uid)
+            link = int(getattr(obj, index_attr))
+            rows.append(
+                {
+                    "kind": kind,
+                    "name": obj.name,
+                    "body_uid": uid,
+                    "body_name": body_names.get(uid, f"body{uid}"),
+                    "link_index": link,
+                    "link_name": link_names.get((uid, link), getattr(obj, "link", None)),
+                    "joint_name": joint_names.get((uid, link), ""),
+                }
+            )
+    rows.sort(key=lambda item: (item["kind"], item["name"]))
+    return rows
+
+
+def _link_identity(body_names, link_names, joint_names):
+    rows = []
+    for (uid, link), link_name in link_names.items():
+        if int(link) < 0:
+            continue
+        rows.append(
+            {
+                "body_uid": int(uid),
+                "body_name": body_names.get(uid),
+                "link_index": int(link),
+                "link_name": link_name,
+                "joint_name": joint_names.get((uid, link), ""),
+            }
+        )
+    rows.sort(key=lambda item: (item["body_name"] or "", item["link_name"], item["link_index"]))
+    return rows
+
+
+def _table_links(env, body_names, link_names, joint_names):
+    wanted = {"plank_link", "drawer_link"}
+    found = {}
+    for (uid, link), link_name in link_names.items():
+        if link_name not in wanted or int(link) < 0:
+            continue
+        state = p.getLinkState(int(uid), int(link), computeForwardKinematics=0, physicsClientId=env.cid)
+        found[link_name] = {
+            "body_name": body_names.get(uid),
+            "body_uid": int(uid),
+            "link_index": int(link),
+            "link_name": link_name,
+            "joint_name": joint_names.get((uid, link), ""),
+            "pos": [float(value) for value in state[0]],
+            "orn": [float(value) for value in state[1]],
+        }
     return found
 
 
@@ -192,12 +298,18 @@ def _robot_contacts(env, body_names, link_names, joint_names):
         body_a = int(point[1])
         body_b = int(point[2])
         if body_a == robot and body_b != robot:
-            other, link = body_b, int(point[4])
+            other, link, robot_link = body_b, int(point[4]), int(point[3])
         elif body_b == robot and body_a != robot:
-            other, link = body_a, int(point[3])
+            other, link, robot_link = body_a, int(point[3]), int(point[4])
         else:
             continue
-        rows.append(_pair(body_names, link_names, joint_names, other, link))
+        pair = _pair(body_names, link_names, joint_names, other, link)
+        finger = _pair(body_names, link_names, joint_names, robot, robot_link)
+        pair["robot_body_name"] = finger["body_name"]
+        pair["robot_link_index"] = finger["link_index"]
+        pair["robot_link_name"] = finger["link_name"]
+        pair["robot_joint_name"] = finger["joint_name"]
+        rows.append(pair)
     return _unique(rows)
 
 
@@ -217,9 +329,13 @@ def _support_contacts(env, body_names, link_names, joint_names):
             rows.append(
                 {
                     "body_name": obj.name,
+                    "body_uid": self_pair["body_uid"],
+                    "link_index": self_pair["link_index"],
                     "link_name": self_pair["link_name"],
                     "joint_name": self_pair["joint_name"],
                     "other_body": other_pair["body_name"],
+                    "other_body_uid": other_pair["body_uid"],
+                    "other_link_index": other_pair["link_index"],
                     "other_link": other_pair["link_name"],
                     "other_joint": other_pair["joint_name"],
                 }
@@ -394,6 +510,9 @@ def _header(state, include_images: bool, rgb_obs=None, command=None):
         "logic": _logic(env),
         "contacts": _robot_contacts(env, body_names, link_names, joint_names),
         "support_contacts": _support_contacts(env, body_names, link_names, joint_names),
+        "table_links": _table_links(env, body_names, link_names, joint_names),
+        "logical_parts": _logical_parts(env, body_names, link_names, joint_names),
+        "image_path": {"effective": RENDERER["effective"], "enum": RENDERER["enum"], "calls": RENDERER["calls"]},
         "oracle": _oracle(state),
         "task": state["task"],
         "command": command_record,
@@ -431,6 +550,8 @@ def _boot(state):
     obs = env.get_obs()
     gl_strings = _gl_strings()
     header, payload = _header(state, True, rgb_obs=obs["rgb_obs"])
+    names, links, joints = _link_maps(env.cid)
+    _overlay_scene_names(env, names)
     state_obs = env.get_state_obs()
     sample = env_command(np.array([0.2, -0.1, 0.0, 0.0, 0.0, 0.0, 0.4], dtype=np.float64))
     if sample.dtype != np.float32 or sample.tobytes() != env_command(sample).tobytes():
@@ -454,6 +575,8 @@ def _boot(state):
             "warm_starting_factor": (header["physics"].get("engine") or {}).get("warmStartingFactor"),
             "robot_b64": pack_f64(state_obs["robot_obs"]),
             "scene_b64": pack_f64(state_obs["scene_obs"]),
+            "link_identity": _link_identity(names, links, joints),
+            "lp_num_threads": os.environ.get("LP_NUM_THREADS"),
         }
     )
     return header, payload

@@ -111,11 +111,17 @@ def _pair_rgb(current, reference) -> List[Dict[str, Any]]:
 def _contact_key(item: Dict[str, Any]):
     return (
         item.get("body_name"),
+        item.get("body_uid"),
+        item.get("link_index"),
         item.get("link_name"),
         item.get("joint_name") or "",
         item.get("other_body"),
+        item.get("other_body_uid"),
+        item.get("other_link_index"),
         item.get("other_link"),
         item.get("other_joint") or "",
+        item.get("robot_link_index"),
+        item.get("robot_link_name") or "",
     )
 
 

@@ -1,0 +1,6627 @@
+{
+  "chain_index": 17,
+  "chain_id": "bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f",
+  "seed": 1,
+  "sequence": [
+    "close_drawer",
+    "push_blue_block_right",
+    "lift_red_block_slider",
+    "place_in_slider",
+    "lift_blue_block_table"
+  ],
+  "targets_declared": [
+    {
+      "family": "place",
+      "task": "place_in_slider",
+      "index": 3,
+      "predecessor": "lift_red_block_slider",
+      "role": "success_control",
+      "stratum": "lift_red_block_slider"
+    }
+  ],
+  "completed_prefix_direct": 5,
+  "direct_tasks": [
+    {
+      "name": "close_drawer",
+      "index": 0,
+      "success": true,
+      "reason": null,
+      "n_steps": 63,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|0",
+          "material_sha256": "4474525776cf0e2aa66d9f3270159dda0cfb419f9e35f4076ece985a89c9453e",
+          "torch_seed": 2142745305,
+          "cpu_rng_sha256": "761de47a4d88a02cc7c71a928eff4f92b253bc4735e4a3c2e3046ddcf8211c5d",
+          "cuda_rng_sha256": "e9caa517b1b33c9fa4e69486e4f884876f9f192086b1cb410456d7bcf6fab2c7",
+          "subtask_idx": 0,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|1",
+          "material_sha256": "f4c618f6c2b82059da213c0af8a3e730a4a019d82d8d7fcdce5759e766a2b296",
+          "torch_seed": 742675018,
+          "cpu_rng_sha256": "5d44a1aed6e8f2fc7fee16b978021326722a2e050714464b2e322b8e56c754b8",
+          "cuda_rng_sha256": "fa3c900c3c2014fd6a0f2b2f9803fda0848b7da8feb914ebf48561bebaf0e463",
+          "subtask_idx": 0,
+          "chunk_idx": 1
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|2",
+          "material_sha256": "de6bebd8a3551b0da59286879de1621c14238453d9bbd9e8eab09b6e8accd3aa",
+          "torch_seed": 1613558465,
+          "cpu_rng_sha256": "c4819f7d7cf723c6c88ed1833815e5d1e7e3954696cb5ba49ed8e2a1e8ff2661",
+          "cuda_rng_sha256": "5d00348999016d0b4b8068e28bae5bab88f35103667d86a192b690539b7d5dcf",
+          "subtask_idx": 0,
+          "chunk_idx": 2
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|3",
+          "material_sha256": "d9234f3f473ee6ffa8edd7e84a6ef1396fc7dddfadd9cf55b085b62bcf963844",
+          "torch_seed": 2038793600,
+          "cpu_rng_sha256": "db64d5a787aaf561b420f5465156cdaa42460b2aa55309bcc4882a1b2fd81495",
+          "cuda_rng_sha256": "99be17ce7a332dbb47d1d54a9d30650c7b6c8b7a2f9179abf0f324b9778efc26",
+          "subtask_idx": 0,
+          "chunk_idx": 3
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|4",
+          "material_sha256": "80b923124966e2c4e27336cf4656cf293d59a3eb21402d7f9b602b053ea12e3c",
+          "torch_seed": 1255745770,
+          "cpu_rng_sha256": "065338228aea988421b0b037d991e64fb0b59c1fd61222376e4a3b3c80a752b9",
+          "cuda_rng_sha256": "5ad6fe55337330c6be7ebc43fbf162374d9048457a8f82b52fec089d5b578695",
+          "subtask_idx": 0,
+          "chunk_idx": 4
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|5",
+          "material_sha256": "d3bd73276dc68159e89902c6c3289930af6052ac7089dca2b88016ed2f68bbac",
+          "torch_seed": 356607915,
+          "cpu_rng_sha256": "3b75e67e9c06a12141fa7b9d1db850e7d4a8719a6d92df384b1190e91eef0519",
+          "cuda_rng_sha256": "35e21a9457b911ab58a376404054b147b6d3c3ab91aaf7287bb61a313795bdc4",
+          "subtask_idx": 0,
+          "chunk_idx": 5
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|6",
+          "material_sha256": "d7aaf61c3d68fa315511215a45b9bb14646395c01d1b6d229f11d1241e538166",
+          "torch_seed": 1824450156,
+          "cpu_rng_sha256": "c181cc9bc509ed842e65b7cacd5ea828a35db77d23abca274528a484e69ed83f",
+          "cuda_rng_sha256": "91e67e386feaf20f45462f73b1ab74f32e58fd80491bf88c354da53c1ed1604f",
+          "subtask_idx": 0,
+          "chunk_idx": 6
+        }
+      ],
+      "first_success_step": 62
+    },
+    {
+      "name": "push_blue_block_right",
+      "index": 1,
+      "success": true,
+      "reason": null,
+      "n_steps": 192,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|0",
+          "material_sha256": "8cd6ab137543600f30accc63f03d95315f130021cf2b558bd1825f0022f2f1e3",
+          "torch_seed": 250656312,
+          "cpu_rng_sha256": "269b746516dae24bcb8d9401e652d4c1dd2ae9a3187bdcf97eae8b438127698b",
+          "cuda_rng_sha256": "0f4c1d497a9bd3aecef96db04c46691320774c7bb69162a495c98c336fd35be7",
+          "subtask_idx": 1,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|1",
+          "material_sha256": "768e7178fc56a5102486a979aaa8b045c7225420eda0189eb3fa1916b339b4b2",
+          "torch_seed": 1769179139,
+          "cpu_rng_sha256": "681aa23a4b14a97439f4621909487652dc1ca4bd91b0a220aa13128bef859fe0",
+          "cuda_rng_sha256": "6108bf42756944d9aac75b85e5f3d333c4f33b102ea88685fe355ddadc747fa5",
+          "subtask_idx": 1,
+          "chunk_idx": 1
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|2",
+          "material_sha256": "51572a5f902ba450b3c69fc97f7d40402884b522de192cf91b5662e7d7423e9e",
+          "torch_seed": 853145872,
+          "cpu_rng_sha256": "29e5618293e95bece67e91fc814e1943291f6c1bdc9f84e7768354f247ba57ff",
+          "cuda_rng_sha256": "e5778627cce7f8d73fcf374dcddacb8a899d9fac5d1a8be18811c6b1b86c3bee",
+          "subtask_idx": 1,
+          "chunk_idx": 2
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|3",
+          "material_sha256": "71f2803f9795bad51524d665b1abb98c34356d15d939895d8b83a5c368d30674",
+          "torch_seed": 2071640917,
+          "cpu_rng_sha256": "e832777216482a8ed244bed91f02e0d258b377e3c997ca45756979c9cb99d7ab",
+          "cuda_rng_sha256": "ea4c7ce2f78c4e60323145ff7b1a8ebcace7edcdb26d6a69d3cabca8a1652787",
+          "subtask_idx": 1,
+          "chunk_idx": 3
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|4",
+          "material_sha256": "17510402dada1808c4cc4e16e64c5bb42db59d7d5687cff635285108fa9bcba5",
+          "torch_seed": 159129614,
+          "cpu_rng_sha256": "e4ff8d640240231f261237655a0f2a2e65900689816bce2ee63b3b5defd6faaa",
+          "cuda_rng_sha256": "5065311180bed7e533793a988f7866b8273e11e93d8b92f789b509de6f41850e",
+          "subtask_idx": 1,
+          "chunk_idx": 4
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|5",
+          "material_sha256": "5536bf676b83880638d8d90986fa1de3d929867a4f405cb5b98935619af20bee",
+          "torch_seed": 368117462,
+          "cpu_rng_sha256": "f319da3735e29ca6ccdfc033bc3001f4869bf862ab50e426826c3028db486144",
+          "cuda_rng_sha256": "d247d6302ec2d9c4e4911bb8ed7644b868755d315c1a7612a1d252b2f896b652",
+          "subtask_idx": 1,
+          "chunk_idx": 5
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|6",
+          "material_sha256": "656e9a025375c508721f621c5c5d7355b0fd9d481450c801d028033c9772d2e0",
+          "torch_seed": 508754190,
+          "cpu_rng_sha256": "70036404e254ef85d07f6fd67110addc84fd45ecef7dfae825b82c90ea8e79fd",
+          "cuda_rng_sha256": "91e0ca485e12fe8abfa1846efa7dce943b812bcdae99973a241410e865eb2f36",
+          "subtask_idx": 1,
+          "chunk_idx": 6
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|7",
+          "material_sha256": "4ee95eee2f779539db1699804c2fbaeface0f763707d1324a31b686a873ac3a4",
+          "torch_seed": 1296716566,
+          "cpu_rng_sha256": "2136682a46236e666337622e455a8cdefacc704d38021da932b68d461cf8d8bc",
+          "cuda_rng_sha256": "514058c62b6bfbad011b3e5ebf18d2757ee4a9755bdfe558027f4532248504cc",
+          "subtask_idx": 1,
+          "chunk_idx": 7
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|8",
+          "material_sha256": "2b4e33d609ee3bd53cdca8e4695f394b19525e8050b6d4c0e63272eb5566ce79",
+          "torch_seed": 1619698561,
+          "cpu_rng_sha256": "341a94d5131e43fb2fca68bdbcf6af4816ac2519ed8719ad4e20da19672316ce",
+          "cuda_rng_sha256": "e66cfc4cd9ed9be72349b1c173599db944560d531b423df1db258b8aa790aca5",
+          "subtask_idx": 1,
+          "chunk_idx": 8
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|9",
+          "material_sha256": "03b2a2954ecb7468bfb49ac2d83af47c78aa61e32fd7954d28010e8beccf32b1",
+          "torch_seed": 1446033810,
+          "cpu_rng_sha256": "ba8c1922a46b81e3c0dc69e8e3dd629e19e11d6cd631f4ef4d14266eeb11972b",
+          "cuda_rng_sha256": "f0de29c9747a161000abce52c44bc416d27f5548aa6cd6b41e434f544378de53",
+          "subtask_idx": 1,
+          "chunk_idx": 9
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|10",
+          "material_sha256": "90ae3488c5cb6a81c75c1f504cea4d09e525e735e5de89b1b9f45cc86c5e04e6",
+          "torch_seed": 1730663316,
+          "cpu_rng_sha256": "c9e3646f471284c314d1a1a0e30b6b1b058da7256d899733bdaf3eea9abdbb08",
+          "cuda_rng_sha256": "f151e6cc1398ed7de2351902f7ead6be683354273ecc9f7f1f1ac0c2257c6b8f",
+          "subtask_idx": 1,
+          "chunk_idx": 10
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|11",
+          "material_sha256": "c76b589a4c4c5fe2578fdaac22cfc21378c93dd9b6881a50834a5207954069b8",
+          "torch_seed": 1529024793,
+          "cpu_rng_sha256": "b31e25fd6ab1b67086d5ea5db18954d78ef37ecea2baedbfdad7600966af3e44",
+          "cuda_rng_sha256": "401a187d30c879081ef69103d279e7719bb1d483ab057aba13ffdc5106b38062",
+          "subtask_idx": 1,
+          "chunk_idx": 11
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|12",
+          "material_sha256": "0912facadd97b853aa98c233c9bbd6151ce338d530426057ec7490600b608401",
+          "torch_seed": 1874701800,
+          "cpu_rng_sha256": "84e5a4c6c01c59ad544cdd3225e74feea7b373f1619437a112daa8ea088948c1",
+          "cuda_rng_sha256": "d0f50002a52d7cc956025deaadba7d446a3c6168e26a46ef2a64d8dc880c7e7b",
+          "subtask_idx": 1,
+          "chunk_idx": 12
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|13",
+          "material_sha256": "e6611372f3c77ea1522314f8d12cc0a453114283dd770c2ab97aa34e5fa91b71",
+          "torch_seed": 1082762634,
+          "cpu_rng_sha256": "ec06d2988dbaf493d11e1d778401605026c484feb1cf331f3385afc1c678b6f4",
+          "cuda_rng_sha256": "7aeac32968fccdeb24384c93c131e58700e562bda23440db4dfb13f5674cb22d",
+          "subtask_idx": 1,
+          "chunk_idx": 13
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|14",
+          "material_sha256": "6e7cd1d75b990f5b4c6aea201aae2bb7a9541a4bd04424b1390c8b9e5aafb683",
+          "torch_seed": 949138187,
+          "cpu_rng_sha256": "89cd62b1d33a683cd1b0794f1cb669891d352379b55e3ff95217d9928f7b3812",
+          "cuda_rng_sha256": "651b4b946178fa1c38fa28741546ce95df8c4774672d9f5d003d14d47cda1b1d",
+          "subtask_idx": 1,
+          "chunk_idx": 14
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|15",
+          "material_sha256": "9bfd17c73a0a50d63360cec1ec3bd47654d0d7b31067253edf769ebbe92cf4e6",
+          "torch_seed": 1912897638,
+          "cpu_rng_sha256": "ba3df5e48ca6dd3aa6212aa062cf9264b924c06452499891ed3e9e3a059d82a8",
+          "cuda_rng_sha256": "26325ff7182a06fb170717b5dcf0d2a8f92bc34a590783916b7932752c84e87b",
+          "subtask_idx": 1,
+          "chunk_idx": 15
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|16",
+          "material_sha256": "3c69a9e4eb5d0f71c310ba2ab73832ab632cf705f71e57f829308bf582a5221b",
+          "torch_seed": 1680892731,
+          "cpu_rng_sha256": "a4f74af4393f9a075abd4e74f7d53e3dbbe9766829b828f737bccf7101fd1b63",
+          "cuda_rng_sha256": "85866a56eb5aa71ebefeb6feb06dfad156ec171a41e4dad466d519bfd206aa62",
+          "subtask_idx": 1,
+          "chunk_idx": 16
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|17",
+          "material_sha256": "34819f207bf17afbf93a86a90a7438f9b8850c52610b19c94f21747492480dfc",
+          "torch_seed": 1693759804,
+          "cpu_rng_sha256": "459e86f806cbeff5d56c8b78242cd0d62e5317cd250d087c7283b331b49dbc57",
+          "cuda_rng_sha256": "2116338c6e35a6f18e4900f9ed68d116a961bba8c8878869d27f8ad112789217",
+          "subtask_idx": 1,
+          "chunk_idx": 17
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|18",
+          "material_sha256": "b88de1d55bc053688c701ed065206d7b2d4d037737ebb72cb20d104215898b61",
+          "torch_seed": 1289492245,
+          "cpu_rng_sha256": "44e9784a049bf6ccc7d90e59db54502ca90f869dd2f70a6de6147348fd9fd8d7",
+          "cuda_rng_sha256": "bde2ecb28a584e256677636f6442b30c94a3ba11b69c45454eae17ef192fb8f4",
+          "subtask_idx": 1,
+          "chunk_idx": 18
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|19",
+          "material_sha256": "09269a6c66ed9948c7cc9e8bd649782331a140f06d3298b5a097224c41d19964",
+          "torch_seed": 2033896992,
+          "cpu_rng_sha256": "fff357c79d897e4d6be906e0f2b0d864680880037e77381d4fed426ecf374f7a",
+          "cuda_rng_sha256": "31b30965f7357411a058b4c56ff0a6d3d0ae408f05b519d47c85965545c81f02",
+          "subtask_idx": 1,
+          "chunk_idx": 19
+        }
+      ],
+      "first_success_step": 191
+    },
+    {
+      "name": "lift_red_block_slider",
+      "index": 2,
+      "success": true,
+      "reason": null,
+      "n_steps": 95,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|0",
+          "material_sha256": "a5543d87cfbf74018185463b4e1a4a5e6ba05cc5a14e90175e8bbbef03854e5f",
+          "torch_seed": 443019027,
+          "cpu_rng_sha256": "27a48fad08877b9504e6f46e1dd3d7b1b4401d82597fe2d0a32980ea2c7e250f",
+          "cuda_rng_sha256": "84ce185d9384126ff1dd27659db977ef70d38145565ba7970a64250fd8bdad2e",
+          "subtask_idx": 2,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|1",
+          "material_sha256": "0602971c8f5a678ac43fbd07aa58c610c1d57cde2d7daa03a553941d5ade5920",
+          "torch_seed": 459249091,
+          "cpu_rng_sha256": "caf83bcbce16030a87f22f4abf5f455dbf021de230421308874f918c99ada1a9",
+          "cuda_rng_sha256": "f60484e807a1a3e4e2d0dee764552e62e80efce4e907a82aa5086174944c3d40",
+          "subtask_idx": 2,
+          "chunk_idx": 1
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|2",
+          "material_sha256": "6dc3159774c9915aa0ab50d7b0cf47d964d4b43ef0a27675cc244d7bd3675880",
+          "torch_seed": 1347402890,
+          "cpu_rng_sha256": "2749a73037d5330999863e7db4a382b57d9ae82f52df86ec86771ec87df673bc",
+          "cuda_rng_sha256": "90c9b451d35cef772ece1b2a7f6f84aa565821b99d45f320cdd7635ed21f7c83",
+          "subtask_idx": 2,
+          "chunk_idx": 2
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|3",
+          "material_sha256": "3bb45bd8f9498e50be3cb5fefffa95c6e1a1af3ccfa0a1999ea116ff5d580224",
+          "torch_seed": 1890731522,
+          "cpu_rng_sha256": "d18cd0d3a0398aa2b0e981d1f8a8fbfab8defca1584947fcc829b9dba08b2d42",
+          "cuda_rng_sha256": "3a5fe1b8552cd6407d76017acd7497672cef37b7a4f36f03c20c9ddd90bc2cfe",
+          "subtask_idx": 2,
+          "chunk_idx": 3
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|4",
+          "material_sha256": "11b217887299337f74192ce974d24ef91b6f25c15a4ef11aaa9f0a4d01a322b7",
+          "torch_seed": 368927376,
+          "cpu_rng_sha256": "b6b1e001fa7ec06f191101238c31d194e2395bf9cd74af8c2271fcb0c2246b75",
+          "cuda_rng_sha256": "a4b76bed849ae99689ccf2c191a4b45bfa981f63678547beb108bbff324430b7",
+          "subtask_idx": 2,
+          "chunk_idx": 4
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|5",
+          "material_sha256": "525beb21f84a47ce280fbc3fef17ae51f84257cf32ace11db56b821cdd15a9ce",
+          "torch_seed": 486678035,
+          "cpu_rng_sha256": "f7517b2fcecdfeec977f94edbe8bd79aad35b8a1cef7e1089e5ae0f9877c5e12",
+          "cuda_rng_sha256": "b37c02c62134d82d7d69ba5de9a6ed0f421c75c41db9a85233e3c18c2d74b038",
+          "subtask_idx": 2,
+          "chunk_idx": 5
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|6",
+          "material_sha256": "ce1fc89515dcfd2102bf95eaba143c013047e9874c9fc8ff7bf3971b39ea23bf",
+          "torch_seed": 840732238,
+          "cpu_rng_sha256": "5eaa0488b8fa4f4cca8425bc53e1d7dc490af030eeae622a83f25e933508c9be",
+          "cuda_rng_sha256": "7849a3a88c8d433360f23ec237d0717a2acbf2f32c2287fea5ed0783dab1115e",
+          "subtask_idx": 2,
+          "chunk_idx": 6
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|7",
+          "material_sha256": "73a5f5205fa9324daebe92ab4f4fcb86da47fc3c0de51178ab2069adc2c04585",
+          "torch_seed": 1190468751,
+          "cpu_rng_sha256": "bc2351403f72beec44bf9b46f7fe9347d7795ab8d5fe57ac2fc238eb22af29b2",
+          "cuda_rng_sha256": "b5cc306ffad4353fe95f0bd69ad7f0a8d254a436e0781e8cf64c67ba8cdd981c",
+          "subtask_idx": 2,
+          "chunk_idx": 7
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|8",
+          "material_sha256": "5e64cc38b7be9f5a7a7b4eececba90d4c422bb93729065f491bd53435a9e0d8d",
+          "torch_seed": 1955084236,
+          "cpu_rng_sha256": "7d9cf0066c9df112ed4886c96f79d9b0c4d83d5f17e43fdd9cbd60da480a32b8",
+          "cuda_rng_sha256": "75ed0d3d575d3f0490367249532234343f9216f0cbb2755209206b733bde3a60",
+          "subtask_idx": 2,
+          "chunk_idx": 8
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|9",
+          "material_sha256": "bcc32925aa95c2896f0b4b01be13e4fa9d6440adbff20a1809ab9735e0c1b9ef",
+          "torch_seed": 605820119,
+          "cpu_rng_sha256": "ecab948c8bdc3dda748b7d7f1e4704d6776035984dd15a9a91db2343bf087c0f",
+          "cuda_rng_sha256": "0b1b9aa7c0349bd4e035c6c40119c643f94ab26a2d10992559215182604d6f04",
+          "subtask_idx": 2,
+          "chunk_idx": 9
+        }
+      ],
+      "first_success_step": 94
+    },
+    {
+      "name": "place_in_slider",
+      "index": 3,
+      "success": true,
+      "reason": null,
+      "n_steps": 16,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|3|0",
+          "material_sha256": "c2440e2ec89cc14c96d4e14f4215c8f47c748d1de57ab1842420023993092e18",
+          "torch_seed": 1294261676,
+          "cpu_rng_sha256": "3baac1a5f9aa90881f45447541b6675f193d2a15a92e8b405a74d61c8338282e",
+          "cuda_rng_sha256": "1c0130006a00d835044bcb441c73aefb61dd8320477534e61a865e5ae823a290",
+          "subtask_idx": 3,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|3|1",
+          "material_sha256": "a38bb1f23e6c45f1d8a894db908169d2981042e1d90e24f282c0f3fcd37c7b24",
+          "torch_seed": 92514776,
+          "cpu_rng_sha256": "161737390e37a0985ac67bd8c72f3a51393fc1c41f11931519e4f3afacfc1ed2",
+          "cuda_rng_sha256": "b214e9dd3d6d3ea24e1efcf527850ed8e6e6179abbb71046f51b2adb05a04a89",
+          "subtask_idx": 3,
+          "chunk_idx": 1
+        }
+      ],
+      "first_success_step": 15
+    },
+    {
+      "name": "lift_blue_block_table",
+      "index": 4,
+      "success": true,
+      "reason": null,
+      "n_steps": 92,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|0",
+          "material_sha256": "e89ab15cea3b311f39693a9597fa2ac5a65d8bce734a8dcd05055be8bb2f1e5e",
+          "torch_seed": 997233628,
+          "cpu_rng_sha256": "53aee4a37a4493b99afb1dc514cd316de7bb6741715198d7a4e3fed49c3daa0d",
+          "cuda_rng_sha256": "e629368dcc1a553b2642c5c004ebcc6a6dc65979ba96435448d17d2aacdd0ab3",
+          "subtask_idx": 4,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|1",
+          "material_sha256": "280c1eee78394c05be69af27261449d449e8db90f57f0b937b665327c477a46e",
+          "torch_seed": 1213303266,
+          "cpu_rng_sha256": "6a57c594bb928aa87262cfde79f1b344f997a2458187febef59becdd78680b9f",
+          "cuda_rng_sha256": "80a4941cd6a36970020e17fef84acbc9b57aff324656c0d2a7001ec40d7324bf",
+          "subtask_idx": 4,
+          "chunk_idx": 1
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|2",
+          "material_sha256": "1d8b676922cef0810548f652081a4f54eea93eaee8f7753be48cf7d987413580",
+          "torch_seed": 1575337811,
+          "cpu_rng_sha256": "b02d4fea950a8a39e6815d193982fb2275ccfbd3510d1236018542b52c0638c4",
+          "cuda_rng_sha256": "402de8d71ba7472d825b34bf44113da8564277ebc304e56649193d1f2124c54c",
+          "subtask_idx": 4,
+          "chunk_idx": 2
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|3",
+          "material_sha256": "b074dffc2b3525b2388efac5d25826b3b706f4bec61bbeafe70fb7c0a116ccf3",
+          "torch_seed": 203351469,
+          "cpu_rng_sha256": "7dea5eef01144d91d8bbe642064dcd4505b2027f5876cbf3c1fa1464f2247763",
+          "cuda_rng_sha256": "5c545fe7dc2432ef0437f0d973b7978ffa4885b1c1e5b6f261aa8b897db41fbd",
+          "subtask_idx": 4,
+          "chunk_idx": 3
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|4",
+          "material_sha256": "7be82346c1967a947cb47b51e0611621509439231f5742309a0033df6f709d56",
+          "torch_seed": 963035427,
+          "cpu_rng_sha256": "1a854423eefa536718153954c1809205163a9611bf3899cdc954dd2325e371ba",
+          "cuda_rng_sha256": "8cd62373f9e0a8dc4d3432bf474b443e217e883091329eb69c81bde5bd767b5e",
+          "subtask_idx": 4,
+          "chunk_idx": 4
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|5",
+          "material_sha256": "eab56a896307c5ee1db503d521b60479e729d2698f7eced48eed5b567368c48c",
+          "torch_seed": 947034884,
+          "cpu_rng_sha256": "d9371fefca5b65fe7f95dc8c42394b39ee456771b07fa95e98be719702560447",
+          "cuda_rng_sha256": "4fe82159c19ee8325d98812bcea05338a87b25afd787c0eecb90725806e470b7",
+          "subtask_idx": 4,
+          "chunk_idx": 5
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|6",
+          "material_sha256": "eb665419eaaa965b8dfa77f12fad28347b35cc154ad048f3cab578ee1cdf456f",
+          "torch_seed": 1098333842,
+          "cpu_rng_sha256": "69d2f8b55bf35e5865b03f2098bf961c8970a649920299bc20d47ef1e62b923b",
+          "cuda_rng_sha256": "ba9f0ec150bf62aa90678c9e6779909e9a071b46373ad2cf3a003ad4f766abe2",
+          "subtask_idx": 4,
+          "chunk_idx": 6
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|7",
+          "material_sha256": "fd97134a3d253588fc792fb00cfcbd69bca07cf843b3673c28b1106e1ebff62b",
+          "torch_seed": 944987168,
+          "cpu_rng_sha256": "006c9c172d87f34f6116b2ba5425b82d5c039d171d4615eb5c5106e9efc494f1",
+          "cuda_rng_sha256": "e86ad9629b2f2fc850c88d5d48c8309adaae948d0d684109e0e7e878fc0f91f5",
+          "subtask_idx": 4,
+          "chunk_idx": 7
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|8",
+          "material_sha256": "51905eefa5e553680ce70c4ccd48ddf4dad77a43c436b6d430b34b44579d00f6",
+          "torch_seed": 1225134408,
+          "cpu_rng_sha256": "85f126303274d4c7199dbf0f4f8617df6e7bf3e0b041003e7c5a7c8d60d8208b",
+          "cuda_rng_sha256": "00ac5809821a029cd8f550a79994c3b02e5c22e72e92f372a9c5db54892649d0",
+          "subtask_idx": 4,
+          "chunk_idx": 8
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|9",
+          "material_sha256": "ddc61b3c4672308262de02e1e7a2eaf89832f432dcc2f09997e421706a3bad0f",
+          "torch_seed": 33449726,
+          "cpu_rng_sha256": "4687da88f38e248d551639c2147bccec5277ccfbd4e825c00ba434870acc856f",
+          "cuda_rng_sha256": "862cd81d4cfde98209534ee8a7b95b235ebe1ff3707fcaadd151bc9b2ebb7470",
+          "subtask_idx": 4,
+          "chunk_idx": 9
+        }
+      ],
+      "first_success_step": 91
+    }
+  ],
+  "tape_sha256": "1e6b4d9a84ce7d2281ef2ce3f90fad35e38fcd38d8f9c4d90c6e9134bae78425",
+  "tape_n": 458,
+  "command_bits": [
+    [
+      1056433116,
+      3205019720,
+      3190867028,
+      3164987528,
+      1044648818,
+      1034071049,
+      1065353216
+    ],
+    [
+      1057530512,
+      3204200401,
+      3192060106,
+      3181492250,
+      1042227664,
+      1030643656,
+      1065353216
+    ],
+    [
+      1056862393,
+      3204246626,
+      3193354142,
+      3159503584,
+      1045103352,
+      1025513654,
+      1065353216
+    ],
+    [
+      1054732086,
+      3204257046,
+      3193073670,
+      3179671675,
+      1041885518,
+      1045923996,
+      1065353216
+    ],
+    [
+      1054625727,
+      3204578719,
+      3193894284,
+      3131484928,
+      1044765090,
+      1046185272,
+      1065353216
+    ],
+    [
+      1053987260,
+      3203899522,
+      3195133896,
+      3181994602,
+      1045136556,
+      1044285246,
+      1065353216
+    ],
+    [
+      1053428282,
+      3204167561,
+      3195943913,
+      1031493112,
+      1042963368,
+      1041263058,
+      1065353216
+    ],
+    [
+      1053042710,
+      3204278072,
+      3197638810,
+      1042162241,
+      1049621101,
+      1035398960,
+      1065353216
+    ],
+    [
+      1053326317,
+      3203759648,
+      3199048552,
+      1042725356,
+      1051357926,
+      1020168464,
+      1065353216
+    ],
+    [
+      1050804004,
+      3202147756,
+      3198901821,
+      1037041384,
+      1048782311,
+      1042172812,
+      1065353216
+    ],
+    [
+      1049430194,
+      3205232923,
+      3192130746,
+      3175345338,
+      1040327285,
+      3181892732,
+      1065353216
+    ],
+    [
+      1050782399,
+      3205438214,
+      3192322678,
+      3181892634,
+      1041822229,
+      3187376075,
+      1065353216
+    ],
+    [
+      1050819884,
+      3204486558,
+      3191812660,
+      3180108323,
+      1037660120,
+      3185943176,
+      1065353216
+    ],
+    [
+      1047281120,
+      3202131302,
+      3191014507,
+      3161790816,
+      1032521784,
+      3180802725,
+      1065353216
+    ],
+    [
+      1046433926,
+      3203397979,
+      3192473638,
+      1012601168,
+      1039746976,
+      3171252136,
+      1065353216
+    ],
+    [
+      1045166577,
+      3201994119,
+      3190574816,
+      3183246772,
+      1031909376,
+      1034376356,
+      1065353216
+    ],
+    [
+      1043339486,
+      3200046388,
+      3192253516,
+      3180208965,
+      1038362392,
+      1027765860,
+      1065353216
+    ],
+    [
+      1042764092,
+      3199601671,
+      3192665820,
+      3174796438,
+      1041037748,
+      1025845022,
+      1065353216
+    ],
+    [
+      1043326561,
+      3199328377,
+      3194557521,
+      3150955808,
+      1044512548,
+      1015287556,
+      1065353216
+    ],
+    [
+      1042132130,
+      3198341384,
+      3196134075,
+      3180305922,
+      1041215277,
+      1038585132,
+      1065353216
+    ],
+    [
+      1040497420,
+      3199083348,
+      3196200974,
+      1028556132,
+      1038849968,
+      1014018440,
+      1065353216
+    ],
+    [
+      1040858066,
+      3198208428,
+      3197257936,
+      1017881041,
+      1040826690,
+      1023874316,
+      1065353216
+    ],
+    [
+      1034248324,
+      3195032544,
+      3197516192,
+      1009362820,
+      1041033586,
+      1021102584,
+      1065353216
+    ],
+    [
+      1031792120,
+      3193777613,
+      3198089726,
+      1023525872,
+      1042544762,
+      1015474866,
+      1065353216
+    ],
+    [
+      1028723228,
+      3191279896,
+      3197504292,
+      3169627176,
+      1037243211,
+      1026938718,
+      1065353216
+    ],
+    [
+      1015915904,
+      3187882094,
+      3198533108,
+      3178505052,
+      1032997556,
+      1005970944,
+      1065353216
+    ],
+    [
+      1007910432,
+      3182102304,
+      3198270083,
+      1031986188,
+      3154822208,
+      3183327536,
+      1065353216
+    ],
+    [
+      1012730944,
+      3174731742,
+      3199461976,
+      3166875338,
+      3182298991,
+      3184842025,
+      3212836864
+    ],
+    [
+      983694464,
+      3169996376,
+      3199245607,
+      1031985016,
+      3169737800,
+      3180767216,
+      1065353216
+    ],
+    [
+      3158996512,
+      3151799088,
+      3200236533,
+      3156084528,
+      3149783520,
+      3173596974,
+      1065353216
+    ],
+    [
+      1028364304,
+      3169091024,
+      3199162072,
+      3184940018,
+      3186520122,
+      3146910272,
+      3212836864
+    ],
+    [
+      1035562288,
+      3183476244,
+      3198925175,
+      3185358092,
+      1000386944,
+      3190668640,
+      3212836864
+    ],
+    [
+      1031529352,
+      3160957216,
+      3198855899,
+      3174497048,
+      3178771504,
+      3189103601,
+      3212836864
+    ],
+    [
+      1024401578,
+      1028121144,
+      3198105220,
+      3175891824,
+      3180095952,
+      3183122776,
+      3212836864
+    ],
+    [
+      1017311160,
+      1035808980,
+      3196150962,
+      3163786736,
+      3187895835,
+      3187762708,
+      3212836864
+    ],
+    [
+      1020334464,
+      1041222564,
+      3195613610,
+      3179614848,
+      3189309662,
+      3185956553,
+      3212836864
+    ],
+    [
+      1001694976,
+      1042017942,
+      3192757520,
+      3169530608,
+      3189247572,
+      3182362987,
+      3212836864
+    ],
+    [
+      991492952,
+      1042254832,
+      3191567324,
+      3173423792,
+      3186848220,
+      3183824788,
+      3212836864
+    ],
+    [
+      3156653312,
+      1045609792,
+      3189237876,
+      3178383052,
+      3191166330,
+      3183133192,
+      3212836864
+    ],
+    [
+      3163628072,
+      1047647359,
+      3187813864,
+      3178317054,
+      3190547424,
+      3178726992,
+      3212836864
+    ],
+    [
+      3168342504,
+      1046613472,
+      3190799747,
+      3183454032,
+      3196629756,
+      3184818278,
+      3212836864
+    ],
+    [
+      3163834640,
+      1046205316,
+      3188423717,
+      3179134846,
+      3190219842,
+      3182941258,
+      3212836864
+    ],
+    [
+      3170441144,
+      1049328466,
+      3181424978,
+      3169676972,
+      3190178960,
+      3184585520,
+      3212836864
+    ],
+    [
+      3173423440,
+      1050587019,
+      3174453742,
+      3174358000,
+      3191288022,
+      3180024227,
+      3212836864
+    ],
+    [
+      3168883296,
+      1050168314,
+      3171798600,
+      3171787686,
+      3190572322,
+      3181471764,
+      3212836864
+    ],
+    [
+      3171643128,
+      1050657406,
+      3154356000,
+      3167104976,
+      3191321072,
+      3177580356,
+      3212836864
+    ],
+    [
+      3172229902,
+      1050465655,
+      3150752304,
+      3173194928,
+      3189733816,
+      3166527168,
+      3212836864
+    ],
+    [
+      3174365524,
+      1050981710,
+      1003996608,
+      3172376896,
+      3189139047,
+      3147197184,
+      3212836864
+    ],
+    [
+      3177993720,
+      1050284129,
+      1004218048,
+      3166159700,
+      3187230960,
+      1008083234,
+      3212836864
+    ],
+    [
+      3177475084,
+      1051925180,
+      1019554696,
+      3164636938,
+      3188278066,
+      1014836772,
+      3212836864
+    ],
+    [
+      3168452224,
+      1049438806,
+      3170895124,
+      3165654616,
+      3183372924,
+      3171243656,
+      3212836864
+    ],
+    [
+      3171516588,
+      1049649094,
+      3159137376,
+      3169241640,
+      3181944951,
+      975890048,
+      3212836864
+    ],
+    [
+      3167767060,
+      1049646910,
+      3157832308,
+      3155829248,
+      3179540952,
+      3173143536,
+      3212836864
+    ],
+    [
+      3167924796,
+      1051203360,
+      1012457712,
+      3161472076,
+      3182001938,
+      3165585968,
+      3212836864
+    ],
+    [
+      3164899042,
+      1051562751,
+      1023296464,
+      3167159288,
+      3184089130,
+      3165605080,
+      3212836864
+    ],
+    [
+      3159143712,
+      1051355704,
+      1025401872,
+      3168261696,
+      3184280964,
+      3168070628,
+      3212836864
+    ],
+    [
+      1000084352,
+      1051700550,
+      1028233602,
+      3154893600,
+      3185907142,
+      3180726864,
+      3212836864
+    ],
+    [
+      3155723392,
+      1051351758,
+      1025505172,
+      3169434177,
+      3183701644,
+      3167628416,
+      3212836864
+    ],
+    [
+      3130676208,
+      1051374055,
+      1024789604,
+      3159582912,
+      3182140112,
+      3176642608,
+      3212836864
+    ],
+    [
+      3162205792,
+      1051655790,
+      1027189140,
+      3164795756,
+      3182135918,
+      3169844135,
+      3212836864
+    ],
+    [
+      3167812816,
+      1051486461,
+      1016087592,
+      1015759392,
+      3184556232,
+      3175330248,
+      3212836864
+    ],
+    [
+      3170592686,
+      1050442572,
+      1020083484,
+      3156302464,
+      3181486421,
+      1018304656,
+      3212836864
+    ],
+    [
+      3175029896,
+      1051833297,
+      1027853936,
+      3164051320,
+      3181766804,
+      1029603740,
+      3212836864
+    ],
+    [
+      3165429856,
+      1051078399,
+      1031293936,
+      3156655872,
+      3185100944,
+      3172872904,
+      3212836864
+    ],
+    [
+      3164412868,
+      1050927615,
+      1030822975,
+      3161315280,
+      3179536496,
+      3158336312,
+      3212836864
+    ],
+    [
+      3168493280,
+      1051674323,
+      1033873520,
+      3180265096,
+      3165216480,
+      1014540880,
+      3212836864
+    ],
+    [
+      993478048,
+      1051756868,
+      1035823936,
+      3172114828,
+      3178758712,
+      3167794992,
+      3212836864
+    ],
+    [
+      1024995920,
+      1051703289,
+      1036979191,
+      3162005376,
+      3177405203,
+      3176968448,
+      3212836864
+    ],
+    [
+      1018107200,
+      1052107408,
+      1039348896,
+      1002166688,
+      3180701056,
+      3182334924,
+      3212836864
+    ],
+    [
+      3149116416,
+      1051760267,
+      1042711198,
+      1021518024,
+      3181918549,
+      3187616492,
+      3212836864
+    ],
+    [
+      3166112256,
+      1050849726,
+      1042892066,
+      1009009056,
+      3177485744,
+      3179326326,
+      3212836864
+    ],
+    [
+      3169837920,
+      1046287944,
+      1045772278,
+      1028755588,
+      3176107512,
+      1010086592,
+      3212836864
+    ],
+    [
+      3172939092,
+      1042196274,
+      1050552169,
+      1027912900,
+      3146202208,
+      1030423241,
+      3212836864
+    ],
+    [
+      3168671400,
+      1048713387,
+      1039759299,
+      1017823988,
+      3168368152,
+      1003851648,
+      3212836864
+    ],
+    [
+      3161871776,
+      1046801766,
+      1040785203,
+      1016742214,
+      3163302240,
+      1005857984,
+      3212836864
+    ],
+    [
+      3171503840,
+      1043650453,
+      1044071326,
+      1022455056,
+      3168554128,
+      3167407920,
+      3212836864
+    ],
+    [
+      3175987988,
+      1038028984,
+      1048769949,
+      1025969012,
+      3168780056,
+      1016775716,
+      3212836864
+    ],
+    [
+      3179651790,
+      3174495070,
+      1056051923,
+      1037659016,
+      3174525188,
+      1042465402,
+      1065353216
+    ],
+    [
+      3181429304,
+      3186425556,
+      1057168324,
+      1038112963,
+      1021188212,
+      1043581839,
+      1065353216
+    ],
+    [
+      3176241764,
+      3191717466,
+      1056506004,
+      1039765442,
+      1026355448,
+      1037125884,
+      1065353216
+    ],
+    [
+      3173435579,
+      3192537558,
+      1056286768,
+      1041461777,
+      1029299540,
+      1019043600,
+      1065353216
+    ],
+    [
+      3175249760,
+      3190841970,
+      1056228934,
+      1036801766,
+      3137909760,
+      1021034772,
+      1065353216
+    ],
+    [
+      3179257064,
+      3192632458,
+      1057569432,
+      1039200186,
+      1028550056,
+      3179028376,
+      1065353216
+    ],
+    [
+      3176715176,
+      3174288080,
+      1057392783,
+      1034203798,
+      3179664732,
+      3150984024,
+      1065353216
+    ],
+    [
+      3182851232,
+      3184887194,
+      1055627392,
+      1034097931,
+      1027713432,
+      3139095712,
+      1065353216
+    ],
+    [
+      3177620002,
+      3182644158,
+      1054219314,
+      1035956545,
+      1032225336,
+      3185801156,
+      1065353216
+    ],
+    [
+      1002546176,
+      1015501792,
+      1053256994,
+      1038028422,
+      1023526990,
+      3191172608,
+      1065353216
+    ],
+    [
+      1009454600,
+      1033173328,
+      1053073293,
+      1033883668,
+      3156042056,
+      3190247629,
+      1065353216
+    ],
+    [
+      3161945376,
+      1038074108,
+      1053999566,
+      1030923018,
+      3179418834,
+      3188060795,
+      1065353216
+    ],
+    [
+      1007670160,
+      1042880903,
+      1053466040,
+      1026203288,
+      3179834352,
+      3180810800,
+      1065353216
+    ],
+    [
+      3172049528,
+      1048044658,
+      1052956479,
+      1007993360,
+      3185271539,
+      993269888,
+      1065353216
+    ],
+    [
+      1025606979,
+      1049171222,
+      1051242614,
+      3169571072,
+      3188216507,
+      3177334560,
+      1065353216
+    ],
+    [
+      1033169208,
+      1047378108,
+      1048030924,
+      3153497856,
+      3183087727,
+      3180399212,
+      1065353216
+    ],
+    [
+      1040993008,
+      1049043931,
+      1055318846,
+      3170429040,
+      3190530800,
+      3156278272,
+      1065353216
+    ],
+    [
+      1042478400,
+      1048378358,
+      1053500236,
+      3172060351,
+      3183154036,
+      3191970256,
+      1065353216
+    ],
+    [
+      1042221031,
+      1050104253,
+      1053884337,
+      999079744,
+      3190974204,
+      3189533734,
+      1065353216
+    ],
+    [
+      1043571360,
+      1049597232,
+      1051330570,
+      3140597824,
+      3191750800,
+      3189516586,
+      1065353216
+    ],
+    [
+      1044248840,
+      1050690564,
+      1047488682,
+      3178344919,
+      3189469432,
+      3186799968,
+      1065353216
+    ],
+    [
+      1042484502,
+      1050374454,
+      1045293690,
+      3176112038,
+      3188387244,
+      3180410200,
+      1065353216
+    ],
+    [
+      1041608276,
+      1050415347,
+      1042499576,
+      1009355552,
+      3183907780,
+      1001520640,
+      1065353216
+    ],
+    [
+      1041022986,
+      1048966400,
+      1033901554,
+      3166622488,
+      3165870528,
+      3137778688,
+      1065353216
+    ],
+    [
+      1037185448,
+      1047208161,
+      3173389736,
+      3157525032,
+      1025354600,
+      1029044856,
+      1065353216
+    ],
+    [
+      1041221175,
+      1046124643,
+      3182838932,
+      3140634048,
+      1031296924,
+      1025239616,
+      1065353216
+    ],
+    [
+      1046649568,
+      1038708845,
+      3181733601,
+      3163985516,
+      1031627378,
+      3188508968,
+      1065353216
+    ],
+    [
+      1041122003,
+      1039005948,
+      3189807298,
+      1023669216,
+      1040390210,
+      3181071056,
+      1065353216
+    ],
+    [
+      1042654452,
+      1042890740,
+      3192438097,
+      1015061567,
+      1039762986,
+      3179056112,
+      1065353216
+    ],
+    [
+      1040620468,
+      1042422836,
+      3196828784,
+      3143891968,
+      1045065324,
+      3173737800,
+      1065353216
+    ],
+    [
+      1043599695,
+      1041213422,
+      3196754730,
+      3171166060,
+      1044646114,
+      3173583752,
+      1065353216
+    ],
+    [
+      1040866311,
+      1039969048,
+      3197447540,
+      1028121320,
+      1043112646,
+      3173577158,
+      1065353216
+    ],
+    [
+      1040419458,
+      1041717602,
+      3197135223,
+      3167725648,
+      1040541079,
+      3098098816,
+      1065353216
+    ],
+    [
+      1041981692,
+      1041536454,
+      3197369346,
+      3179091240,
+      1041836126,
+      997908640,
+      1065353216
+    ],
+    [
+      1041108023,
+      1040999292,
+      3198028417,
+      3171103932,
+      1043107954,
+      3167811408,
+      1065353216
+    ],
+    [
+      1041253586,
+      1037885906,
+      3197056922,
+      3181875096,
+      1036378548,
+      3174154880,
+      1065353216
+    ],
+    [
+      3188677534,
+      1015972744,
+      1043601680,
+      1040594796,
+      3183314645,
+      1027964951,
+      1065353216
+    ],
+    [
+      3189033762,
+      991312128,
+      1023159592,
+      1038884359,
+      3154420304,
+      1023286893,
+      1065353216
+    ],
+    [
+      3188195208,
+      1016938054,
+      3176282430,
+      1042426482,
+      1016871392,
+      1011517168,
+      1065353216
+    ],
+    [
+      3193163898,
+      1009732176,
+      3188182634,
+      1050399042,
+      1039825644,
+      1024175144,
+      1065353216
+    ],
+    [
+      3190451674,
+      1021662304,
+      3189951432,
+      1040774005,
+      1032065482,
+      1034247441,
+      3212836864
+    ],
+    [
+      3189981909,
+      1032185130,
+      3193142960,
+      1031998272,
+      1033714494,
+      1034491155,
+      1065353216
+    ],
+    [
+      3193448578,
+      1033568071,
+      3193766390,
+      1026903820,
+      1036767076,
+      1042968418,
+      1065353216
+    ],
+    [
+      3191400928,
+      1032884888,
+      3193585178,
+      3132059776,
+      1035333448,
+      1041751756,
+      1065353216
+    ],
+    [
+      3185196302,
+      1033383614,
+      3193029808,
+      3180042456,
+      1009160976,
+      1040487590,
+      3212836864
+    ],
+    [
+      3179620949,
+      1034441487,
+      3194462120,
+      3191288330,
+      1027513888,
+      1039935007,
+      3212836864
+    ],
+    [
+      968248320,
+      1033466396,
+      3195761928,
+      3176092596,
+      1024204484,
+      3169120132,
+      3212836864
+    ],
+    [
+      1011019840,
+      1028129380,
+      3196623466,
+      3174820636,
+      1036346692,
+      1023379232,
+      3212836864
+    ],
+    [
+      3166442656,
+      1024579020,
+      3194504612,
+      1024689736,
+      1035350942,
+      1022130900,
+      3212836864
+    ],
+    [
+      1004995296,
+      1023246560,
+      3196657328,
+      3173226338,
+      1037185759,
+      1031389344,
+      3212836864
+    ],
+    [
+      1015813307,
+      1024413110,
+      3196544842,
+      3163775408,
+      1036366772,
+      1026872606,
+      3212836864
+    ],
+    [
+      1015160268,
+      1021916496,
+      3196480621,
+      1011447680,
+      1035285592,
+      1028196016,
+      3212836864
+    ],
+    [
+      3172578184,
+      1021069648,
+      3195064350,
+      1018539584,
+      1036036946,
+      1037705712,
+      3212836864
+    ],
+    [
+      1021366184,
+      1020428640,
+      3195673338,
+      3156377304,
+      1036433577,
+      1038669328,
+      3212836864
+    ],
+    [
+      1014050784,
+      1019778316,
+      3195229893,
+      3162796432,
+      1037250168,
+      1034541776,
+      3212836864
+    ],
+    [
+      3168102944,
+      3103064064,
+      3194236896,
+      1031127520,
+      1040333930,
+      1037018613,
+      3212836864
+    ],
+    [
+      1046258050,
+      3152982592,
+      3179743454,
+      3180274438,
+      991587264,
+      3179751156,
+      3212836864
+    ],
+    [
+      1044291664,
+      1007482528,
+      3171992912,
+      3172662336,
+      1008147840,
+      3157674624,
+      3212836864
+    ],
+    [
+      1047402733,
+      3143728000,
+      3165779952,
+      3182577404,
+      3145540800,
+      1028382144,
+      3212836864
+    ],
+    [
+      1046877548,
+      1002614080,
+      992261600,
+      3179511368,
+      978116352,
+      991932544,
+      3212836864
+    ],
+    [
+      1048643470,
+      992718656,
+      1004679632,
+      3180334924,
+      3154484288,
+      3146978468,
+      3212836864
+    ],
+    [
+      1046010512,
+      1000312512,
+      1023657952,
+      3179578354,
+      3163188280,
+      1024239624,
+      3212836864
+    ],
+    [
+      1049338014,
+      1000922656,
+      1016563664,
+      3182695252,
+      3154039608,
+      996632864,
+      3212836864
+    ],
+    [
+      1050396027,
+      3155973248,
+      1005131776,
+      3181869005,
+      1008461536,
+      3176819672,
+      3212836864
+    ],
+    [
+      1048771074,
+      3155459458,
+      1023032448,
+      3177046586,
+      3166514880,
+      3178913518,
+      3212836864
+    ],
+    [
+      1049493629,
+      3140453632,
+      1025952952,
+      3180495283,
+      3170884512,
+      3179884208,
+      3212836864
+    ],
+    [
+      1040417167,
+      1003795949,
+      1021728440,
+      1019630688,
+      3162547720,
+      972339712,
+      3212836864
+    ],
+    [
+      1041277146,
+      1008924536,
+      980960256,
+      1023478736,
+      3168635200,
+      3150131072,
+      3212836864
+    ],
+    [
+      1041701847,
+      1003904525,
+      1023025104,
+      989894464,
+      3167612748,
+      993619526,
+      3212836864
+    ],
+    [
+      1042745057,
+      1005562416,
+      1020045176,
+      3149556204,
+      3161918374,
+      1003287456,
+      3212836864
+    ],
+    [
+      1043054964,
+      986913280,
+      1008770688,
+      3163537540,
+      989988416,
+      1025634464,
+      3212836864
+    ],
+    [
+      1042765554,
+      3141847680,
+      999550912,
+      3163416736,
+      1014849600,
+      1020616944,
+      3212836864
+    ],
+    [
+      1043621192,
+      3149359552,
+      1006422272,
+      3160851872,
+      993226496,
+      3146508736,
+      3212836864
+    ],
+    [
+      1040629524,
+      984854944,
+      1021709968,
+      1001953463,
+      3126752768,
+      1007883680,
+      3212836864
+    ],
+    [
+      1041919910,
+      989781888,
+      1015995684,
+      3152556064,
+      985026080,
+      993199296,
+      3212836864
+    ],
+    [
+      1040880908,
+      3138585024,
+      1022849008,
+      1008650240,
+      3129806336,
+      3112765696,
+      3212836864
+    ],
+    [
+      1044704029,
+      1000850752,
+      1005773408,
+      3162558240,
+      3171664000,
+      3182726668,
+      3212836864
+    ],
+    [
+      1042191188,
+      1008964664,
+      1016995054,
+      1014199776,
+      3174958624,
+      3181115655,
+      3212836864
+    ],
+    [
+      1038434030,
+      1010845312,
+      1027256196,
+      1027041668,
+      3177008760,
+      3178180748,
+      3212836864
+    ],
+    [
+      1041575806,
+      1008797032,
+      1019400560,
+      975752704,
+      3173358228,
+      3179086576,
+      3212836864
+    ],
+    [
+      1041606690,
+      1004169360,
+      1012722368,
+      3137620608,
+      3169167078,
+      3180994232,
+      3212836864
+    ],
+    [
+      1041424502,
+      3148583232,
+      1005404080,
+      3154855624,
+      3148158208,
+      3174761568,
+      3212836864
+    ],
+    [
+      1032169256,
+      1001469568,
+      1027730832,
+      1033157800,
+      3171312912,
+      3170102752,
+      3212836864
+    ],
+    [
+      1030321992,
+      1007265104,
+      1024486716,
+      1029307472,
+      3166964256,
+      3170459424,
+      3212836864
+    ],
+    [
+      996490112,
+      1016468408,
+      1026811488,
+      1033881140,
+      3166432792,
+      1024696640,
+      3212836864
+    ],
+    [
+      3171808860,
+      1017537328,
+      1032273401,
+      1037826897,
+      3173303452,
+      1012919328,
+      3212836864
+    ],
+    [
+      1040664228,
+      3146362496,
+      3163979824,
+      3162865454,
+      979979264,
+      3155250205,
+      3212836864
+    ],
+    [
+      1017636128,
+      3141350496,
+      1032324414,
+      1035567620,
+      3177407936,
+      3149301184,
+      3212836864
+    ],
+    [
+      1015764276,
+      3151463808,
+      1028606088,
+      1036840160,
+      3173657278,
+      3171596624,
+      3212836864
+    ],
+    [
+      3179439064,
+      1002875872,
+      1041552294,
+      1041266500,
+      3180450756,
+      1026112783,
+      3212836864
+    ],
+    [
+      3176407264,
+      997365440,
+      1045306240,
+      1040591532,
+      3184725186,
+      1032514880,
+      3212836864
+    ],
+    [
+      3178737600,
+      1012053904,
+      1042827508,
+      1035919722,
+      3180928552,
+      1034974769,
+      3212836864
+    ],
+    [
+      3161568896,
+      3129936384,
+      1036086982,
+      1027885918,
+      3171496740,
+      1033878856,
+      3212836864
+    ],
+    [
+      3189903675,
+      3164867488,
+      1047593369,
+      1041182052,
+      3184844050,
+      1040264990,
+      1065353216
+    ],
+    [
+      3172288624,
+      984763712,
+      1042173286,
+      1034222558,
+      3179585870,
+      1035026421,
+      3212836864
+    ],
+    [
+      3167980032,
+      3137119872,
+      1041523460,
+      1033027871,
+      3180017666,
+      1033809593,
+      3212836864
+    ],
+    [
+      3170621360,
+      3150153856,
+      3189621265,
+      1023331512,
+      1018049524,
+      3186320108,
+      3212836864
+    ],
+    [
+      3172894658,
+      1025046400,
+      3185876536,
+      3154155392,
+      3135463424,
+      1002159552,
+      3212836864
+    ],
+    [
+      3174769844,
+      1024249392,
+      3186283872,
+      3165162952,
+      1008340576,
+      3163359180,
+      3212836864
+    ],
+    [
+      3179058864,
+      1019379560,
+      3188268745,
+      999747040,
+      1027738480,
+      3171549912,
+      3212836864
+    ],
+    [
+      3173692592,
+      1016734768,
+      3184054978,
+      1021804240,
+      1015880136,
+      3167353056,
+      3212836864
+    ],
+    [
+      3170773200,
+      1022560840,
+      3183029264,
+      1009306140,
+      1010599824,
+      3170615968,
+      3212836864
+    ],
+    [
+      1004456368,
+      1020827340,
+      3186613052,
+      3165398168,
+      1021769500,
+      3174779924,
+      3212836864
+    ],
+    [
+      939728896,
+      1019140024,
+      3184395316,
+      3166614648,
+      1023066944,
+      1015062896,
+      3212836864
+    ],
+    [
+      1019333048,
+      1017851688,
+      3184411610,
+      3169951048,
+      1028945020,
+      991531744,
+      3212836864
+    ],
+    [
+      1005616048,
+      1019432231,
+      3180062872,
+      1009384576,
+      1023065072,
+      3137750016,
+      3212836864
+    ],
+    [
+      1034082503,
+      1018237168,
+      3180937348,
+      3179618500,
+      1023245360,
+      1033928172,
+      3212836864
+    ],
+    [
+      1034376505,
+      1017219688,
+      3186123372,
+      3184493530,
+      1033281558,
+      1035859992,
+      3212836864
+    ],
+    [
+      1035405328,
+      1012460384,
+      3180218928,
+      3179647280,
+      1020011984,
+      1018481568,
+      3212836864
+    ],
+    [
+      1036597824,
+      1008715360,
+      3180075548,
+      3177375544,
+      3137511936,
+      3169557024,
+      3212836864
+    ],
+    [
+      1017686336,
+      1011624552,
+      3162613228,
+      1029936432,
+      3140734186,
+      3170177564,
+      3212836864
+    ],
+    [
+      1021200581,
+      1016666696,
+      1002690768,
+      1022601214,
+      3162223040,
+      3148217740,
+      3212836864
+    ],
+    [
+      3159666292,
+      1017852768,
+      1032246208,
+      1033754616,
+      3175415064,
+      1023425814,
+      3212836864
+    ],
+    [
+      1032614773,
+      3119656960,
+      3106295808,
+      1003863328,
+      3146399320,
+      3156944320,
+      3212836864
+    ],
+    [
+      1024444480,
+      1015627584,
+      1015326256,
+      3141618688,
+      3159148800,
+      1019875724,
+      3212836864
+    ],
+    [
+      1031015154,
+      979710976,
+      3156573392,
+      3172085400,
+      1017885936,
+      1022911621,
+      3212836864
+    ],
+    [
+      1037460378,
+      1000015232,
+      1007520909,
+      1003643064,
+      3142093952,
+      1021263476,
+      3212836864
+    ],
+    [
+      1038834614,
+      3138923712,
+      3142965248,
+      3160055288,
+      1019518816,
+      1031969504,
+      3212836864
+    ],
+    [
+      1035347639,
+      3145147520,
+      977773440,
+      994520882,
+      1018387216,
+      1027372672,
+      3212836864
+    ],
+    [
+      1034234216,
+      3143743168,
+      1007759496,
+      1018459472,
+      1001320128,
+      1017614112,
+      3212836864
+    ],
+    [
+      1026181556,
+      3143544448,
+      1029474440,
+      1032349076,
+      3164099056,
+      1004490496,
+      3212836864
+    ],
+    [
+      1032389126,
+      928342016,
+      1027890116,
+      1026235389,
+      3166732168,
+      987024000,
+      3212836864
+    ],
+    [
+      1037523086,
+      3143874496,
+      1013302272,
+      3154203056,
+      3153326400,
+      1001101424,
+      3212836864
+    ],
+    [
+      1034997132,
+      3146561344,
+      1020926848,
+      1019394616,
+      3163192208,
+      3163263020,
+      3212836864
+    ],
+    [
+      1036437922,
+      3150976704,
+      1018382560,
+      990058240,
+      3157665120,
+      3144005440,
+      3212836864
+    ],
+    [
+      1038360776,
+      3155339472,
+      1019137676,
+      3152958464,
+      3157164970,
+      3163669216,
+      3212836864
+    ],
+    [
+      1029407440,
+      3148388896,
+      1022294828,
+      1024358010,
+      3169643918,
+      3155349088,
+      3212836864
+    ],
+    [
+      3157175952,
+      998938464,
+      1030058550,
+      1034922768,
+      3175273784,
+      3161963008,
+      3212836864
+    ],
+    [
+      1026667952,
+      996564608,
+      1008489152,
+      1024872340,
+      3169263248,
+      3168988127,
+      3212836864
+    ],
+    [
+      3165113940,
+      3157801664,
+      1031820100,
+      1039069696,
+      3173083126,
+      3173812152,
+      3212836864
+    ],
+    [
+      3179867752,
+      1009272256,
+      1036219065,
+      1040729503,
+      3182039627,
+      3155973272,
+      3212836864
+    ],
+    [
+      3182043806,
+      1006462336,
+      1040827433,
+      1041035309,
+      3182965987,
+      1002587072,
+      3212836864
+    ],
+    [
+      3184863922,
+      1004812305,
+      1040921208,
+      1042737510,
+      3183386232,
+      3128328704,
+      3212836864
+    ],
+    [
+      3182766940,
+      1013891862,
+      1036622472,
+      1035087408,
+      3182838864,
+      1021119848,
+      3212836864
+    ],
+    [
+      3190746765,
+      3150609920,
+      1048560952,
+      1040436317,
+      3190558658,
+      1034042648,
+      1065353216
+    ],
+    [
+      3188901262,
+      1015413220,
+      1041613816,
+      1041462388,
+      3186432724,
+      1030072736,
+      3212836864
+    ],
+    [
+      3196597267,
+      1023495150,
+      1035588079,
+      1045702068,
+      3185438287,
+      1047599550,
+      3212836864
+    ],
+    [
+      3196703805,
+      1026817716,
+      3156808032,
+      1042573352,
+      3179922416,
+      1044517186,
+      3212836864
+    ],
+    [
+      3194732013,
+      1018528704,
+      3181362626,
+      1033481842,
+      3165185970,
+      1037777172,
+      3212836864
+    ],
+    [
+      3198156142,
+      1021393776,
+      1024323892,
+      1044046327,
+      1015148808,
+      1040060092,
+      1065353216
+    ],
+    [
+      3197146974,
+      1021256576,
+      1026547184,
+      1044546963,
+      3157847808,
+      1031571912,
+      1065353216
+    ],
+    [
+      3192939974,
+      1029207062,
+      3184587068,
+      1029615482,
+      3149259200,
+      1027425408,
+      3212836864
+    ],
+    [
+      3189295425,
+      1028635592,
+      3183952152,
+      3171425670,
+      3165888224,
+      1028211704,
+      3212836864
+    ],
+    [
+      3191193864,
+      1027221572,
+      3185592824,
+      3184045964,
+      3146308896,
+      1034779931,
+      3212836864
+    ],
+    [
+      3187583246,
+      1020196318,
+      3189233634,
+      3184260574,
+      1029348776,
+      1027846316,
+      3212836864
+    ],
+    [
+      3176224341,
+      1016170240,
+      3189955564,
+      3189505448,
+      1035345216,
+      1025867186,
+      3212836864
+    ],
+    [
+      1025276060,
+      1006996768,
+      3190085837,
+      3181115976,
+      963244032,
+      3173337450,
+      3212836864
+    ],
+    [
+      1032838438,
+      3151816488,
+      3191183074,
+      3179388516,
+      1028197386,
+      3174811486,
+      3212836864
+    ],
+    [
+      1035531218,
+      3162767040,
+      3190716761,
+      3180154350,
+      1033912996,
+      3174534592,
+      3212836864
+    ],
+    [
+      1037926860,
+      3168296576,
+      3190206160,
+      3180372150,
+      1035580176,
+      3184035712,
+      3212836864
+    ],
+    [
+      1041173067,
+      3170511100,
+      3186971788,
+      3180980574,
+      1021010368,
+      3186237184,
+      3212836864
+    ],
+    [
+      1045176602,
+      3171509420,
+      3185079596,
+      3184304734,
+      1023460692,
+      3188848264,
+      3212836864
+    ],
+    [
+      1043789458,
+      3172402518,
+      3181624374,
+      3183964253,
+      1020544872,
+      3185983833,
+      3212836864
+    ],
+    [
+      1048012968,
+      3179377800,
+      3179483882,
+      3187589928,
+      1019590328,
+      3189868004,
+      3212836864
+    ],
+    [
+      1046612735,
+      3175858580,
+      3173972736,
+      3185707785,
+      999742912,
+      3189792756,
+      3212836864
+    ],
+    [
+      1044974119,
+      3176102448,
+      3173743965,
+      3184013162,
+      1003919776,
+      3187943095,
+      3212836864
+    ],
+    [
+      1043800040,
+      984277312,
+      3187701523,
+      3185278512,
+      1022178136,
+      3177038832,
+      3212836864
+    ],
+    [
+      1041546738,
+      3162303808,
+      3183104066,
+      3182231390,
+      1029659944,
+      3112996864,
+      3212836864
+    ],
+    [
+      1041154100,
+      3165255128,
+      3174815090,
+      3184049324,
+      1024003282,
+      1017979638,
+      3212836864
+    ],
+    [
+      1041408814,
+      3162411584,
+      3165931536,
+      3184868602,
+      1022943894,
+      1023069636,
+      3212836864
+    ],
+    [
+      1037255896,
+      3154281112,
+      3129670400,
+      3180464909,
+      1018463224,
+      1032436812,
+      3212836864
+    ],
+    [
+      1042275060,
+      3156522528,
+      1012054448,
+      3181087106,
+      3146334080,
+      1025262401,
+      3212836864
+    ],
+    [
+      1041154921,
+      1015188992,
+      1025715000,
+      3179971594,
+      3170881968,
+      1026790208,
+      3212836864
+    ],
+    [
+      1043184013,
+      1003706944,
+      1027081575,
+      3183835412,
+      3170758524,
+      1022469168,
+      3212836864
+    ],
+    [
+      1042688947,
+      996392384,
+      1025893584,
+      3178864508,
+      3162062184,
+      3144232448,
+      3212836864
+    ],
+    [
+      1043091816,
+      3158351680,
+      1027313080,
+      3181817336,
+      969052160,
+      3146220352,
+      3212836864
+    ],
+    [
+      1034738972,
+      3119097856,
+      1024746220,
+      1030006856,
+      3164597736,
+      1019116856,
+      3212836864
+    ],
+    [
+      1033798436,
+      3157906720,
+      1023958248,
+      1031071936,
+      3149404700,
+      1032830916,
+      3212836864
+    ],
+    [
+      1036948406,
+      3163066472,
+      1025618484,
+      1025342579,
+      3155473296,
+      1026880568,
+      3212836864
+    ],
+    [
+      1023119392,
+      3159555590,
+      1031209814,
+      1034130498,
+      3171428576,
+      1016019744,
+      3212836864
+    ],
+    [
+      3164805088,
+      3147734208,
+      1038802560,
+      1040032856,
+      3180198006,
+      1024169144,
+      3212836864
+    ],
+    [
+      3172454488,
+      3122487040,
+      1041636300,
+      1039477528,
+      3181945087,
+      1032451934,
+      3212836864
+    ],
+    [
+      1028440613,
+      3165886296,
+      1032122042,
+      1016590368,
+      3165069728,
+      1027706128,
+      3212836864
+    ],
+    [
+      1036012684,
+      3171893634,
+      1017728712,
+      1016822034,
+      999099904,
+      3177988992,
+      3212836864
+    ],
+    [
+      1026285912,
+      3156894392,
+      1019541176,
+      1028779856,
+      3163671264,
+      3147108096,
+      3212836864
+    ],
+    [
+      3166582288,
+      3146912064,
+      1040176456,
+      1040296641,
+      3180459446,
+      1014758816,
+      3212836864
+    ],
+    [
+      1037758901,
+      1006534528,
+      1017933984,
+      1015507440,
+      3133298688,
+      1026472432,
+      3212836864
+    ],
+    [
+      1037408872,
+      1014756660,
+      970874368,
+      938049536,
+      1003707808,
+      1031788888,
+      3212836864
+    ],
+    [
+      3194403536,
+      1034004260,
+      1049394038,
+      1037378526,
+      3188987287,
+      1040348339,
+      1065353216
+    ],
+    [
+      3197755172,
+      1037718420,
+      1051070633,
+      1043402214,
+      3192506400,
+      1037748152,
+      1065353216
+    ],
+    [
+      3196626010,
+      1037954210,
+      1050312778,
+      1040436884,
+      3190740276,
+      1037260824,
+      1065353216
+    ],
+    [
+      3197434704,
+      1037541516,
+      1049489226,
+      1041058514,
+      3189115392,
+      1037042786,
+      1065353216
+    ],
+    [
+      3198298116,
+      1039646624,
+      1049373131,
+      1042242796,
+      3189433237,
+      1036671903,
+      1065353216
+    ],
+    [
+      3199902165,
+      1040944267,
+      1050786046,
+      1042881020,
+      3191277545,
+      1040202928,
+      1065353216
+    ],
+    [
+      3199584522,
+      1040080534,
+      1051630467,
+      1042528296,
+      3192479171,
+      1037743128,
+      1065353216
+    ],
+    [
+      3199809650,
+      1040782706,
+      1050592518,
+      1040303074,
+      3191302896,
+      1034611924,
+      1065353216
+    ],
+    [
+      3199631894,
+      1039666252,
+      1049484918,
+      1037807054,
+      3189850745,
+      1034649699,
+      1065353216
+    ],
+    [
+      3202511808,
+      1041152302,
+      1051610391,
+      1035173046,
+      3191754490,
+      1040714295,
+      1065353216
+    ],
+    [
+      3206385794,
+      3175292960,
+      3150765248,
+      1032004172,
+      1033377555,
+      1052213181,
+      1065353216
+    ],
+    [
+      3205197262,
+      3183950740,
+      3183570748,
+      1039649840,
+      1041408787,
+      1042871316,
+      1065353216
+    ],
+    [
+      3206738047,
+      3181519471,
+      3177997869,
+      1038082594,
+      1034574600,
+      1049198318,
+      1065353216
+    ],
+    [
+      3206019273,
+      3180911644,
+      3179573810,
+      1041492828,
+      1037993608,
+      1048563122,
+      1065353216
+    ],
+    [
+      3206447416,
+      3180487332,
+      3178812970,
+      1040233486,
+      1038519089,
+      1044017332,
+      1065353216
+    ],
+    [
+      3207537639,
+      1000751104,
+      3179713564,
+      1044518307,
+      1040502706,
+      1044220414,
+      1065353216
+    ],
+    [
+      3207503452,
+      1033648024,
+      3156484016,
+      1042065224,
+      1025420896,
+      1046571324,
+      1065353216
+    ],
+    [
+      3207130404,
+      1042037144,
+      3155933120,
+      1038994356,
+      1018880500,
+      1043451274,
+      1065353216
+    ],
+    [
+      3206762986,
+      1041940124,
+      1006945078,
+      1040869952,
+      1018104656,
+      1042233358,
+      1065353216
+    ],
+    [
+      3207230213,
+      1045073324,
+      1026105660,
+      1039125500,
+      3173438808,
+      1045195690,
+      1065353216
+    ],
+    [
+      3207260296,
+      3190393478,
+      3184375550,
+      1040250057,
+      1041510274,
+      1051308866,
+      1065353216
+    ],
+    [
+      3206239522,
+      3181632820,
+      3178718613,
+      1042649092,
+      1037252632,
+      1050151355,
+      1065353216
+    ],
+    [
+      3208976116,
+      3179636178,
+      3181136104,
+      1044461500,
+      1040364006,
+      1056306534,
+      1065353216
+    ],
+    [
+      3206259885,
+      3172186792,
+      3161640072,
+      1031559376,
+      1029402778,
+      1051938646,
+      1065353216
+    ],
+    [
+      3206428060,
+      3154348128,
+      3151906048,
+      1032981880,
+      1026819584,
+      1049846853,
+      1065353216
+    ],
+    [
+      3207616580,
+      1010678840,
+      1025541048,
+      1035968496,
+      3159766592,
+      1053254395,
+      1065353216
+    ],
+    [
+      3207669022,
+      1018424784,
+      1031059222,
+      1040417043,
+      3150526784,
+      1047547954,
+      1065353216
+    ],
+    [
+      3208465850,
+      1015428032,
+      1037402204,
+      1040815400,
+      3157670512,
+      1044445534,
+      1065353216
+    ],
+    [
+      3208234340,
+      1034423213,
+      1037431221,
+      1034137490,
+      3173578408,
+      1038466796,
+      1065353216
+    ],
+    [
+      3207972248,
+      1039318716,
+      1039768970,
+      1033794112,
+      3178961968,
+      1041124398,
+      1065353216
+    ],
+    [
+      3207380387,
+      3169303190,
+      1010082816,
+      1035812274,
+      1028737560,
+      1051201532,
+      1065353216
+    ],
+    [
+      3207636096,
+      998382240,
+      1013982707,
+      3156597408,
+      1010756752,
+      1052722338,
+      1065353216
+    ],
+    [
+      3206201278,
+      1023437408,
+      1017311904,
+      1035008456,
+      1022216752,
+      1048176712,
+      1065353216
+    ],
+    [
+      3206871829,
+      1041309832,
+      1029251712,
+      1010977872,
+      3161980576,
+      1043468566,
+      1065353216
+    ],
+    [
+      3206331824,
+      1042565767,
+      1025756496,
+      3175857958,
+      3155246320,
+      1042019322,
+      1065353216
+    ],
+    [
+      3206746544,
+      1043783868,
+      3137213952,
+      1010403968,
+      1009244546,
+      1043514399,
+      1065353216
+    ],
+    [
+      3205693052,
+      1044127145,
+      1026747912,
+      3157484678,
+      3164697844,
+      1027558632,
+      1065353216
+    ],
+    [
+      3205819272,
+      1048611908,
+      954404864,
+      3187883080,
+      3158729216,
+      1011944040,
+      1065353216
+    ],
+    [
+      3205082743,
+      1048235368,
+      1005240672,
+      3186841014,
+      1010916576,
+      3164158874,
+      1065353216
+    ],
+    [
+      3204915563,
+      1048834882,
+      3120467936,
+      3193832146,
+      1019086832,
+      3184255488,
+      1065353216
+    ],
+    [
+      3197656160,
+      1044205675,
+      1035020298,
+      1001435056,
+      3184115448,
+      1035567832,
+      1065353216
+    ],
+    [
+      3198675260,
+      1048772567,
+      1032691222,
+      3146571808,
+      3187358383,
+      1026718712,
+      1065353216
+    ],
+    [
+      3198827525,
+      1050553996,
+      1019878990,
+      3165895784,
+      3185253644,
+      1025759528,
+      1065353216
+    ],
+    [
+      3197402602,
+      1050166258,
+      3158157424,
+      3155544176,
+      3175717520,
+      1025959420,
+      1065353216
+    ],
+    [
+      3196113798,
+      1049702503,
+      999782400,
+      3178777688,
+      3183420932,
+      1033410324,
+      1065353216
+    ],
+    [
+      3198423945,
+      1051182624,
+      3173789840,
+      3192050834,
+      3190143063,
+      1034542168,
+      1065353216
+    ],
+    [
+      3197136413,
+      1050125152,
+      3178498037,
+      3181889752,
+      3178604296,
+      1023921786,
+      1065353216
+    ],
+    [
+      3197426010,
+      1051032546,
+      3182166240,
+      3182148276,
+      3182021914,
+      1000807200,
+      1065353216
+    ],
+    [
+      3196296532,
+      1050988687,
+      3180907968,
+      3188722955,
+      3188296844,
+      1001619424,
+      1065353216
+    ],
+    [
+      3194118898,
+      1052505790,
+      3188071106,
+      3181416618,
+      3172100664,
+      3188510980,
+      1065353216
+    ],
+    [
+      3191626156,
+      1046339412,
+      3181041188,
+      3188023633,
+      3192068338,
+      1040537940,
+      1065353216
+    ],
+    [
+      3192724713,
+      1046047245,
+      3182944300,
+      3196032774,
+      3192388285,
+      1038536976,
+      1065353216
+    ],
+    [
+      3190167331,
+      1043453806,
+      3182504252,
+      3185586332,
+      3184515340,
+      1035142804,
+      1065353216
+    ],
+    [
+      3189517179,
+      1044501156,
+      3184390888,
+      3192229410,
+      3188415392,
+      1032167384,
+      1065353216
+    ],
+    [
+      3189195630,
+      1045156510,
+      3188130590,
+      3193114660,
+      3179363724,
+      1032248760,
+      1065353216
+    ],
+    [
+      3187053207,
+      1045754761,
+      3188070006,
+      3190151364,
+      3153289408,
+      3136385792,
+      1065353216
+    ],
+    [
+      3185030834,
+      1045834636,
+      3189968815,
+      3192668547,
+      1023656944,
+      3146532360,
+      1065353216
+    ],
+    [
+      3184162208,
+      1045316929,
+      3190645694,
+      3190769520,
+      1025864926,
+      993826944,
+      1065353216
+    ],
+    [
+      3183378843,
+      1044368937,
+      3189724185,
+      3189975498,
+      1020196020,
+      1012251872,
+      1065353216
+    ],
+    [
+      3180024014,
+      1044109114,
+      3188460534,
+      3186111936,
+      1021715461,
+      3176598944,
+      1065353216
+    ],
+    [
+      3173871818,
+      1036152778,
+      3174566192,
+      1006719616,
+      3196062152,
+      3182361052,
+      1065353216
+    ],
+    [
+      3175096586,
+      1032958252,
+      3161082432,
+      993740416,
+      3191356190,
+      3160881728,
+      1065353216
+    ],
+    [
+      3172451988,
+      1035573840,
+      3180625314,
+      3185004276,
+      3183808200,
+      3164536128,
+      1065353216
+    ],
+    [
+      3178777516,
+      1038055905,
+      3184156199,
+      3181838590,
+      3172708000,
+      3157592224,
+      1065353216
+    ],
+    [
+      3177510295,
+      1039465319,
+      3185803464,
+      3187921324,
+      3180409736,
+      3146949328,
+      1065353216
+    ],
+    [
+      3176018920,
+      1038881435,
+      3185396340,
+      3187161383,
+      3177104130,
+      3162584034,
+      1065353216
+    ],
+    [
+      3175702392,
+      1040310275,
+      3187626098,
+      3191412080,
+      3170640400,
+      3172567824,
+      1065353216
+    ],
+    [
+      3176147056,
+      1037555004,
+      3184201176,
+      3189219297,
+      3148349600,
+      3166211516,
+      1065353216
+    ],
+    [
+      3174234414,
+      1035378004,
+      3185121896,
+      3187902927,
+      1024796404,
+      3162080544,
+      1065353216
+    ],
+    [
+      3154247168,
+      1038577260,
+      3188162750,
+      3186337774,
+      1033329258,
+      3179661628,
+      1065353216
+    ],
+    [
+      3176345736,
+      1038378255,
+      3186156382,
+      3178397354,
+      1028088672,
+      3140646528,
+      1065353216
+    ],
+    [
+      3175358464,
+      1036042712,
+      3184385929,
+      3180914114,
+      1017712040,
+      1011983584,
+      1065353216
+    ],
+    [
+      3166278155,
+      1033578646,
+      3182145462,
+      3177300292,
+      997442112,
+      3155892416,
+      1065353216
+    ],
+    [
+      3171568012,
+      1035179716,
+      3183404671,
+      3169618688,
+      1002754960,
+      3160855128,
+      1065353216
+    ],
+    [
+      3165807712,
+      1032509376,
+      3183369699,
+      3172444189,
+      1017053376,
+      3156626896,
+      1065353216
+    ],
+    [
+      3156436732,
+      1035556922,
+      3184179708,
+      3170194068,
+      1021898555,
+      3173023632,
+      1065353216
+    ],
+    [
+      993904064,
+      1031142208,
+      3179316878,
+      3154783904,
+      3168498432,
+      1009763414,
+      3212836864
+    ],
+    [
+      3145164864,
+      1035471948,
+      3182381472,
+      3171576454,
+      3150320537,
+      3177051678,
+      1065353216
+    ],
+    [
+      1019940128,
+      1029100936,
+      3181360059,
+      3179280400,
+      3142400800,
+      3174122465,
+      1065353216
+    ],
+    [
+      1026766544,
+      1028309428,
+      3172528536,
+      3175242080,
+      3170952892,
+      3181317324,
+      1065353216
+    ],
+    [
+      3157478528,
+      1039465884,
+      3183069908,
+      3182553282,
+      3151013552,
+      3180366696,
+      1065353216
+    ],
+    [
+      3154557832,
+      1038797575,
+      3183812960,
+      3183012658,
+      1015620680,
+      3183419444,
+      1065353216
+    ],
+    [
+      1010463744,
+      1036693780,
+      3179789164,
+      3188010467,
+      3173831952,
+      3171935489,
+      3212836864
+    ],
+    [
+      1031734186,
+      1032793303,
+      1006053056,
+      3189583383,
+      3196608022,
+      3180810228,
+      3212836864
+    ],
+    [
+      1035498448,
+      1015989627,
+      1033392334,
+      3185541992,
+      3198653488,
+      3183303475,
+      3212836864
+    ],
+    [
+      1036180246,
+      3175421600,
+      1039498704,
+      1023678160,
+      3193078032,
+      3183489620,
+      3212836864
+    ],
+    [
+      1032367504,
+      3181167610,
+      1040336696,
+      1030809896,
+      3188211254,
+      3171430552,
+      3212836864
+    ],
+    [
+      1039335668,
+      3186029334,
+      1042837104,
+      1034115600,
+      3186666644,
+      3181645920,
+      3212836864
+    ],
+    [
+      1039807682,
+      3188418664,
+      1042166394,
+      1023558776,
+      3184442657,
+      3179515701,
+      3212836864
+    ],
+    [
+      1040150032,
+      3192517333,
+      1044075998,
+      1026872502,
+      3179921596,
+      3168813248,
+      3212836864
+    ],
+    [
+      1032322262,
+      3180672895,
+      1035766880,
+      1029727040,
+      3175416432,
+      3158489664,
+      3212836864
+    ],
+    [
+      1038946049,
+      3191501926,
+      1044025260,
+      1029807952,
+      3176444700,
+      1006606944,
+      3212836864
+    ],
+    [
+      1040601393,
+      3192540664,
+      1044552357,
+      1021222128,
+      3173047864,
+      3145301360,
+      3212836864
+    ],
+    [
+      1040247694,
+      3196001258,
+      1048404074,
+      1032764530,
+      3163092968,
+      3159614848,
+      3212836864
+    ],
+    [
+      1040800540,
+      3194823657,
+      1045085902,
+      1026852804,
+      1008142112,
+      3171056450,
+      3212836864
+    ],
+    [
+      3181637800,
+      1046120826,
+      3189664810,
+      3183425324,
+      1032118627,
+      3174300824,
+      3212836864
+    ],
+    [
+      3176490490,
+      1042777287,
+      3186143736,
+      3172131260,
+      1029186980,
+      3183406536,
+      3212836864
+    ],
+    [
+      3174193734,
+      1042041760,
+      3185250765,
+      3167914760,
+      1030957834,
+      3185297277,
+      3212836864
+    ],
+    [
+      3170920596,
+      1040817213,
+      3184040508,
+      3179013212,
+      1024665166,
+      3183370444,
+      3212836864
+    ],
+    [
+      3140144768,
+      1038306006,
+      3184220954,
+      3178005292,
+      1031239528,
+      3184575978,
+      3212836864
+    ],
+    [
+      3153053824,
+      1036767686,
+      3183924981,
+      3188057544,
+      1024401964,
+      3185751548,
+      3212836864
+    ],
+    [
+      3153678656,
+      1035176099,
+      3185289412,
+      3180074928,
+      1035961392,
+      3184542044,
+      3212836864
+    ],
+    [
+      3165027468,
+      1033019279,
+      3180595552,
+      3172401760,
+      1031305164,
+      3179626220,
+      3212836864
+    ],
+    [
+      3168625728,
+      1032896202,
+      3179819686,
+      3174909224,
+      1026361582,
+      3177512784,
+      3212836864
+    ],
+    [
+      995724416,
+      1025539633,
+      3176468187,
+      3162472788,
+      1031410444,
+      3180636276,
+      3212836864
+    ],
+    [
+      3174796784,
+      1043924137,
+      3189310680,
+      3178085269,
+      1034464259,
+      3178242696,
+      3212836864
+    ],
+    [
+      3180221458,
+      1041968790,
+      3186713408,
+      3181245331,
+      1028986447,
+      3149089152,
+      3212836864
+    ],
+    [
+      3168234673,
+      1041843099,
+      3187643812,
+      3164413368,
+      1037498984,
+      3180671684,
+      3212836864
+    ],
+    [
+      3169275957,
+      1040305918,
+      3183512092,
+      1005897152,
+      1033504862,
+      3180315770,
+      3212836864
+    ],
+    [
+      3155808704,
+      1038976445,
+      3183806424,
+      3165173903,
+      1030880508,
+      3180425799,
+      3212836864
+    ],
+    [
+      1020903976,
+      1020170573,
+      3147811696,
+      1037923584,
+      1034066407,
+      3190302302,
+      1065353216
+    ],
+    [
+      3161651716,
+      3187717119,
+      1040197304,
+      1039029782,
+      3179445466,
+      1040016964,
+      1065353216
+    ],
+    [
+      1025643780,
+      3191805798,
+      1042596726,
+      1039870837,
+      3180709540,
+      1037349577,
+      1065353216
+    ],
+    [
+      1033581156,
+      3196266786,
+      1043084440,
+      1040161587,
+      3179357729,
+      1038280643,
+      1065353216
+    ],
+    [
+      1040996591,
+      3197840630,
+      1045470086,
+      1035362736,
+      3182721170,
+      1033050728,
+      1065353216
+    ],
+    [
+      1044430701,
+      3198562275,
+      1049044119,
+      1004684224,
+      3188673966,
+      1035350952,
+      1065353216
+    ],
+    [
+      1045716807,
+      3198522702,
+      1049389446,
+      1026723008,
+      3189455856,
+      1032856321,
+      1065353216
+    ],
+    [
+      1051669726,
+      3201860238,
+      1050886203,
+      1048485164,
+      3187524508,
+      3176647944,
+      1065353216
+    ],
+    [
+      1050198901,
+      3200015380,
+      1048629490,
+      1027546592,
+      3187986248,
+      3173284440,
+      1065353216
+    ],
+    [
+      1052769652,
+      3200960248,
+      1045260468,
+      1037999420,
+      3174049992,
+      3188901946,
+      1065353216
+    ],
+    [
+      1053388998,
+      3200452200,
+      1043970558,
+      1021978480,
+      3154574016,
+      3181146924,
+      1065353216
+    ],
+    [
+      1052038730,
+      3204084048,
+      1048484316,
+      1024675812,
+      3179619536,
+      1033866944,
+      1065353216
+    ],
+    [
+      1052890388,
+      3203843184,
+      1046721075,
+      1018307286,
+      3170417180,
+      1028107678,
+      1065353216
+    ],
+    [
+      1054213861,
+      3204762984,
+      1045262170,
+      1018768176,
+      998059776,
+      1034077188,
+      1065353216
+    ],
+    [
+      1055541132,
+      3203225650,
+      1042518226,
+      3169120400,
+      1007720096,
+      1020937635,
+      1065353216
+    ],
+    [
+      1056635998,
+      3203203302,
+      1040749735,
+      3164275352,
+      1024760292,
+      1011424888,
+      1065353216
+    ],
+    [
+      1056239392,
+      3201667681,
+      1039496080,
+      3177711328,
+      1018572320,
+      1020777248,
+      1065353216
+    ],
+    [
+      1056192344,
+      3200146092,
+      1033989680,
+      3175057672,
+      1031022132,
+      1018590320,
+      1065353216
+    ],
+    [
+      1058056436,
+      3199553466,
+      1029102208,
+      3168644040,
+      1035503300,
+      3182696492,
+      1065353216
+    ],
+    [
+      1057940518,
+      3197803349,
+      1024019336,
+      3180326358,
+      1031645768,
+      3182790314,
+      1065353216
+    ],
+    [
+      1059511790,
+      3197761292,
+      1008961184,
+      3186025444,
+      1032569771,
+      3191181764,
+      1065353216
+    ],
+    [
+      1056333631,
+      3199253978,
+      1017996976,
+      1000586752,
+      1040882118,
+      3195348388,
+      1065353216
+    ],
+    [
+      1057406057,
+      3196830199,
+      1018728658,
+      3182840964,
+      1034997748,
+      3194275044,
+      1065353216
+    ],
+    [
+      1057481367,
+      3196253313,
+      3157108824,
+      3174145096,
+      1040140620,
+      3195955808,
+      1065353216
+    ],
+    [
+      1058397284,
+      3196741019,
+      3155314976,
+      3182975392,
+      1040481892,
+      3195866566,
+      1065353216
+    ],
+    [
+      1058959659,
+      3196083595,
+      996166336,
+      3184223406,
+      1039899464,
+      3197020919,
+      1065353216
+    ],
+    [
+      1059385481,
+      3195979590,
+      3121409616,
+      3183998558,
+      1039195594,
+      3198364081,
+      1065353216
+    ],
+    [
+      1058923815,
+      3194387236,
+      3149612416,
+      3183834055,
+      1037251152,
+      3196987887,
+      1065353216
+    ],
+    [
+      1060152601,
+      3194172132,
+      3159168480,
+      3187879078,
+      1038837732,
+      3196457976,
+      1065353216
+    ],
+    [
+      1059580107,
+      3190603572,
+      3164996048,
+      3188384720,
+      1034287796,
+      3195710552,
+      1065353216
+    ],
+    [
+      1059826185,
+      3189773369,
+      1023477776,
+      3190629574,
+      1025249704,
+      3197177795,
+      1065353216
+    ],
+    [
+      1056194705,
+      3189258448,
+      3165576816,
+      3174085148,
+      1034492816,
+      3195812904,
+      1065353216
+    ],
+    [
+      1058167187,
+      3186347790,
+      3166885860,
+      3178455000,
+      1032484080,
+      3198188261,
+      1065353216
+    ],
+    [
+      1058519997,
+      3182301164,
+      3154265840,
+      3175201208,
+      1027813660,
+      3198663210,
+      1065353216
+    ],
+    [
+      1059159993,
+      3172456384,
+      3162936952,
+      3180533733,
+      1029197204,
+      3198321216,
+      1065353216
+    ],
+    [
+      1059359912,
+      3168567553,
+      3171002128,
+      3180624446,
+      1033108006,
+      3198448793,
+      1065353216
+    ],
+    [
+      1060845392,
+      1007343040,
+      3176647920,
+      3187406528,
+      1036039300,
+      3199087820,
+      1065353216
+    ],
+    [
+      1059970857,
+      1014769616,
+      3177156270,
+      3184797128,
+      1034098390,
+      3197073673,
+      1065353216
+    ],
+    [
+      1060060486,
+      1021574408,
+      3174985920,
+      3186842778,
+      1032288368,
+      3195532954,
+      1065353216
+    ],
+    [
+      1059500284,
+      1016203128,
+      3177925124,
+      3186699722,
+      1034112240,
+      3193659976,
+      1065353216
+    ],
+    [
+      1058926738,
+      1020288780,
+      3178269696,
+      3180553780,
+      1034055389,
+      3193725891,
+      1065353216
+    ],
+    [
+      1050967943,
+      3158674784,
+      1041273520,
+      3180769327,
+      3177224148,
+      1025856848,
+      1065353216
+    ],
+    [
+      1050931436,
+      3169168576,
+      1038029794,
+      3179337651,
+      3160073840,
+      1018886184,
+      1065353216
+    ],
+    [
+      1050385613,
+      3166415216,
+      1041658077,
+      1022085568,
+      3172458764,
+      3182048034,
+      1065353216
+    ],
+    [
+      1052229537,
+      3169333264,
+      1042238033,
+      3172266568,
+      3182967896,
+      3180853832,
+      1065353216
+    ],
+    [
+      1052803925,
+      3163535168,
+      1040991237,
+      3180228858,
+      3182656172,
+      3183659088,
+      1065353216
+    ],
+    [
+      1054221652,
+      3173562866,
+      1037998941,
+      3171524424,
+      3177987404,
+      3191884874,
+      1065353216
+    ],
+    [
+      1057101036,
+      3182262652,
+      1034567370,
+      3174814965,
+      3175154608,
+      3199523343,
+      1065353216
+    ],
+    [
+      1057227970,
+      3182784347,
+      1032587390,
+      1001345536,
+      3180630976,
+      3203415730,
+      1065353216
+    ],
+    [
+      1057417304,
+      3180821800,
+      1024211075,
+      3180123596,
+      3178237318,
+      3202695930,
+      1065353216
+    ],
+    [
+      1058128836,
+      3181477824,
+      3164475848,
+      3189164842,
+      3137354496,
+      3203509208,
+      1065353216
+    ],
+    [
+      1053618849,
+      3190854255,
+      3183530874,
+      3175800140,
+      1031844696,
+      3208055845,
+      1065353216
+    ],
+    [
+      1055283900,
+      3187723220,
+      3188611816,
+      3187990138,
+      1033867038,
+      3206734138,
+      1065353216
+    ],
+    [
+      1054561418,
+      3186506356,
+      3190240966,
+      1027932208,
+      1037694462,
+      3210467273,
+      1065353216
+    ],
+    [
+      1052436720,
+      3184768012,
+      3192436842,
+      1025288129,
+      1041827167,
+      3209456598,
+      1065353216
+    ],
+    [
+      1051793564,
+      3179673584,
+      3192381192,
+      3164154212,
+      1041064132,
+      3207823634,
+      1065353216
+    ],
+    [
+      1051507878,
+      3177863688,
+      3188827750,
+      1031661508,
+      1030637800,
+      3209344290,
+      1065353216
+    ],
+    [
+      1050940571,
+      3180084592,
+      3190792344,
+      1023912056,
+      1037645914,
+      3208904528,
+      1065353216
+    ],
+    [
+      1050261440,
+      3179406010,
+      3189672046,
+      3167908888,
+      1032474048,
+      3206596929,
+      1065353216
+    ],
+    [
+      1048673451,
+      3181145718,
+      3186346304,
+      1031510912,
+      1006785088,
+      3207097870,
+      1065353216
+    ],
+    [
+      1048079630,
+      3179455840,
+      3188556635,
+      3165937336,
+      1035537100,
+      3206369196,
+      1065353216
+    ],
+    [
+      1042849650,
+      3167917858,
+      3191148897,
+      3180984228,
+      1030549472,
+      3197530208,
+      1065353216
+    ],
+    [
+      1041987242,
+      3161473098,
+      3191403812,
+      3174037568,
+      1032040843,
+      3194419662,
+      1065353216
+    ],
+    [
+      1041691537,
+      3143189888,
+      3192664702,
+      3175633919,
+      1031984150,
+      3196377539,
+      1065353216
+    ],
+    [
+      1041097036,
+      3142333800,
+      3195361050,
+      3166492976,
+      1036134129,
+      3197140039,
+      1065353216
+    ],
+    [
+      1040150588,
+      984989952,
+      3194266691,
+      3164668156,
+      1034923140,
+      3196354747,
+      1065353216
+    ],
+    [
+      1037757510,
+      1013516480,
+      3194404372,
+      3175421576,
+      1030638100,
+      3193200567,
+      1065353216
+    ],
+    [
+      1035034932,
+      1018693712,
+      3195105064,
+      3178134736,
+      1032954041,
+      3190999094,
+      1065353216
+    ],
+    [
+      1033918796,
+      1016964188,
+      3193385996,
+      3179299644,
+      1030417078,
+      3190950926,
+      1065353216
+    ],
+    [
+      1032415136,
+      1024030760,
+      3193215885,
+      3180909714,
+      1027289388,
+      3187854193,
+      1065353216
+    ],
+    [
+      1029139260,
+      1027212698,
+      3192721641,
+      3178739868,
+      1027751330,
+      3183338100,
+      1065353216
+    ],
+    [
+      1019662784,
+      1015594448,
+      3190769177,
+      3179975258,
+      1036156554,
+      3182243476,
+      1065353216
+    ],
+    [
+      1018766224,
+      992288640,
+      3191596576,
+      3162189824,
+      1034397194,
+      3178805686,
+      1065353216
+    ],
+    [
+      1022762298,
+      1008997856,
+      3190606496,
+      3163552768,
+      1035944006,
+      3181396124,
+      1065353216
+    ],
+    [
+      1013645600,
+      1020817776,
+      3189266147,
+      3178894628,
+      1030563841,
+      1006358016,
+      1065353216
+    ],
+    [
+      1009605800,
+      1018776240,
+      3186260236,
+      3171043068,
+      1031609248,
+      983056000,
+      1065353216
+    ],
+    [
+      3136245932,
+      1024006120,
+      3188008910,
+      3174866754,
+      1033502928,
+      1027173120,
+      1065353216
+    ],
+    [
+      3171358476,
+      1030556876,
+      3188148612,
+      3171430128,
+      1025987336,
+      1040389720,
+      1065353216
+    ],
+    [
+      3131060736,
+      1027854306,
+      3182866422,
+      3175266864,
+      1016215624,
+      1033702898,
+      1065353216
+    ],
+    [
+      1001428048,
+      1022276528,
+      3174158032,
+      3171328312,
+      3169718672,
+      1027728392,
+      1065353216
+    ],
+    [
+      3163639282,
+      1026555937,
+      3168237776,
+      3188496034,
+      3182053173,
+      1035708385,
+      3212836864
+    ],
+    [
+      3190855500,
+      1024870676,
+      1039461003,
+      1035091282,
+      3176804000,
+      1034121571,
+      3212836864
+    ],
+    [
+      3194367900,
+      1028321104,
+      1039411344,
+      1033499744,
+      3159098304,
+      1043279970,
+      3212836864
+    ],
+    [
+      3198059776,
+      1035373853,
+      1046941662,
+      1034349688,
+      3183044704,
+      1053219261,
+      3212836864
+    ],
+    [
+      3197146266,
+      1038971820,
+      1048096208,
+      1027626128,
+      3186578031,
+      1054950901,
+      3212836864
+    ],
+    [
+      3197621842,
+      1036211404,
+      1050023363,
+      3177928960,
+      3184729422,
+      1056514202,
+      3212836864
+    ],
+    [
+      3197916993,
+      1029718768,
+      1050433996,
+      1010912156,
+      3189089504,
+      1053801372,
+      3212836864
+    ],
+    [
+      3201646317,
+      1034564148,
+      1050458616,
+      1029915108,
+      3187687650,
+      1054990483,
+      3212836864
+    ],
+    [
+      3204672500,
+      1038194848,
+      1051398546,
+      1037000998,
+      3192010000,
+      1057287274,
+      3212836864
+    ],
+    [
+      3206512161,
+      1033081542,
+      1049429270,
+      1046742738,
+      3182867552,
+      1053604451,
+      3212836864
+    ],
+    [
+      3205638832,
+      1033669870,
+      1047921078,
+      1043050860,
+      3182130514,
+      1052312030,
+      3212836864
+    ],
+    [
+      3201332276,
+      1028782052,
+      1046124018,
+      1038963478,
+      3175890616,
+      1050327955,
+      3212836864
+    ],
+    [
+      3206173602,
+      1024514320,
+      1048886993,
+      1042410766,
+      3174369144,
+      1056424883,
+      3212836864
+    ]
+  ],
+  "boundaries": [
+    {
+      "task": "close_drawer",
+      "subtask_idx": 0,
+      "sha256": "33f8339dea8976732799fc0e225199ae825f7601f6a81d149db002f3ec52d328",
+      "state": {
+        "task": "close_drawer",
+        "subtask_idx": 0,
+        "blocks": {
+          "block_red": {
+            "pos": [
+              -0.24085770391578953,
+              0.09238869450905852,
+              0.4608681316070215
+            ],
+            "orn": [
+              0.00016048990231518968,
+              -0.0018761684614161944,
+              0.7818333163440094,
+              0.6234846587442417
+            ],
+            "lin": [
+              -0.0014500597894899383,
+              -0.0037858058259551794,
+              -0.029250574314837234
+            ],
+            "ang": [
+              0.7521204489117437,
+              -0.5012584921364134,
+              4.791144801890719e-05
+            ]
+          },
+          "block_blue": {
+            "pos": [
+              0.2299793911483167,
+              -0.12003269002078175,
+              0.45997169330234594
+            ],
+            "orn": [
+              0.0005270606125309799,
+              -0.0008740772627295146,
+              0.5849540709206404,
+              0.81106577606839
+            ],
+            "lin": [
+              -0.0038450044039928574,
+              -0.00901200498762129,
+              -0.004396007436976684
+            ],
+            "ang": [
+              0.45061271281958754,
+              -0.19230157720736063,
+              5.3728001352994036e-05
+            ]
+          },
+          "block_pink": {
+            "pos": [
+              0.07034824869487459,
+              0.09238762516712881,
+              0.4608715729375965
+            ],
+            "orn": [
+              0.0015259838644569458,
+              -0.00021814770462194147,
+              0.7239075580073758,
+              0.6898952610683902
+            ],
+            "lin": [
+              0.0015877667699018784,
+              -0.004042447889087196,
+              -0.02842465497683165
+            ],
+            "ang": [
+              0.5811298358142452,
+              0.45800493887449967,
+              -0.0012921667272415534
+            ]
+          }
+        },
+        "logic": {
+          "buttons": {
+            "base__button": {
+              "logical": 0,
+              "prev_is_pressed": false,
+              "joint": 0.0,
+              "pos": [
+                -0.11999999999999995,
+                -0.12000000000000016,
+                0.4719999999999998
+              ]
+            }
+          },
+          "switches": {
+            "base__switch": {
+              "logical": 0,
+              "joint": 2.8912057932946785e-20,
+              "pos": [
+                0.30000000000000016,
+                0.03015178304446192,
+                0.521896106243348
+              ]
+            }
+          },
+          "lights": {
+            "lightbulb": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "led": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "gripper": 1
+        },
+        "table_links": {
+          "drawer_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 3,
+            "link_name": "drawer_link",
+            "joint_name": "base__drawer",
+            "pos": [
+              0.18000000000000008,
+              -0.299084323397154,
+              0.34655844341684944
+            ],
+            "orn": [
+              0.7071067811865488,
+              -0.0,
+              -0.0,
+              0.7071067811865462
+            ]
+          },
+          "plank_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 6,
+            "link_name": "plank_link",
+            "joint_name": "base__plank",
+            "pos": [
+              -0.09999999999999996,
+              0.08999996326794901,
+              0.4299999999999326
+            ],
+            "orn": [
+              0.7071080798594738,
+              -0.0,
+              -0.0,
+              0.7071054825112362
+            ]
+          }
+        },
+        "contacts": [],
+        "support_contacts": [
+          {
+            "body_name": "block_blue",
+            "body_uid": 3,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": -1,
+            "other_link": "base_link",
+            "other_joint": ""
+          },
+          {
+            "body_name": "block_pink",
+            "body_uid": 4,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": 6,
+            "other_link": "plank_link",
+            "other_joint": "base__plank"
+          },
+          {
+            "body_name": "block_red",
+            "body_uid": 2,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": 6,
+            "other_link": "plank_link",
+            "other_joint": "base__plank"
+          }
+        ]
+      }
+    },
+    {
+      "task": "push_blue_block_right",
+      "subtask_idx": 1,
+      "sha256": "d25b4b54c585ebe50b6eac9fb88dd977a187890c0a06ad38c9aa308fe6a027f9",
+      "state": {
+        "task": "push_blue_block_right",
+        "subtask_idx": 1,
+        "blocks": {
+          "block_red": {
+            "pos": [
+              -0.24082286778226103,
+              0.09244332122015196,
+              0.4609888270134115
+            ],
+            "orn": [
+              2.255422050060982e-05,
+              3.090874907122237e-05,
+              0.7819148032112087,
+              0.6233853054533234
+            ],
+            "lin": [
+              -4.71414406722604e-06,
+              -4.471951296390497e-06,
+              5.598424501762622e-12
+            ],
+            "ang": [
+              -1.9942245663905192e-10,
+              -1.473029970755823e-09,
+              0.0001415598939795334
+            ]
+          },
+          "block_blue": {
+            "pos": [
+              0.22999252946199036,
+              -0.11999513780953018,
+              0.45999000830204373
+            ],
+            "orn": [
+              1.7677045198436435e-08,
+              -9.295208861624522e-09,
+              0.5849677299407183,
+              0.811056567033399
+            ],
+            "lin": [
+              -6.5702091632731005e-09,
+              -2.5788494871599048e-09,
+              -7.790457529077699e-09
+            ],
+            "ang": [
+              1.8396536917217393e-07,
+              4.163969698852623e-07,
+              -6.549209059521079e-08
+            ]
+          },
+          "block_pink": {
+            "pos": [
+              0.0703073526857713,
+              0.0924400534266722,
+              0.460990007772485
+            ],
+            "orn": [
+              1.2926052832785783e-06,
+              -1.3414360279854673e-06,
+              0.7239572727146231,
+              0.6898448139111685
+            ],
+            "lin": [
+              -8.544206814347904e-09,
+              4.231066918811603e-09,
+              -7.348715032329256e-09
+            ],
+            "ang": [
+              2.0660547682931868e-08,
+              -3.9111110281121424e-07,
+              4.0580786192837053e-07
+            ]
+          }
+        },
+        "logic": {
+          "buttons": {
+            "base__button": {
+              "logical": 0,
+              "prev_is_pressed": false,
+              "joint": 0.0,
+              "pos": [
+                -0.11999999999999995,
+                -0.12000000000000016,
+                0.4719999999999998
+              ]
+            }
+          },
+          "switches": {
+            "base__switch": {
+              "logical": 0,
+              "joint": 7.31475065703552e-18,
+              "pos": [
+                0.30000000000000016,
+                0.03015178304446192,
+                0.521896106243348
+              ]
+            }
+          },
+          "lights": {
+            "lightbulb": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "led": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "gripper": -1
+        },
+        "table_links": {
+          "drawer_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 3,
+            "link_name": "drawer_link",
+            "joint_name": "base__drawer",
+            "pos": [
+              0.18000000000000008,
+              -0.1778444695418469,
+              0.3465584434168498
+            ],
+            "orn": [
+              0.7071067811865488,
+              -0.0,
+              -0.0,
+              0.7071067811865462
+            ]
+          },
+          "plank_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 6,
+            "link_name": "plank_link",
+            "joint_name": "base__plank",
+            "pos": [
+              -0.09999999999999996,
+              0.08999996326794901,
+              0.4299999999999326
+            ],
+            "orn": [
+              0.7071080798594738,
+              -0.0,
+              -0.0,
+              0.7071054825112362
+            ]
+          }
+        },
+        "contacts": [
+          {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 3,
+            "link_name": "drawer_link",
+            "joint_name": "base__drawer",
+            "robot_body_name": "robot",
+            "robot_link_index": 11,
+            "robot_link_name": "panda_rightfinger",
+            "robot_joint_name": "panda_finger_joint2"
+          }
+        ],
+        "support_contacts": [
+          {
+            "body_name": "block_blue",
+            "body_uid": 3,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": -1,
+            "other_link": "base_link",
+            "other_joint": ""
+          },
+          {
+            "body_name": "block_pink",
+            "body_uid": 4,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": 6,
+            "other_link": "plank_link",
+            "other_joint": "base__plank"
+          },
+          {
+            "body_name": "block_red",
+            "body_uid": 2,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": 6,
+            "other_link": "plank_link",
+            "other_joint": "base__plank"
+          }
+        ]
+      }
+    },
+    {
+      "task": "lift_red_block_slider",
+      "subtask_idx": 2,
+      "sha256": "a62e71101fca1472b91fdcc58a5497c3c16a0983f78e1690ef146599cf4768d2",
+      "state": {
+        "task": "lift_red_block_slider",
+        "subtask_idx": 2,
+        "blocks": {
+          "block_red": {
+            "pos": [
+              -0.24085300307554794,
+              0.09241469329323317,
+              0.4609888270512338
+            ],
+            "orn": [
+              2.2536081103566865e-05,
+              3.091649665210279e-05,
+              0.7821973672383623,
+              0.6230307193242318
+            ],
+            "lin": [
+              -4.703133443924264e-06,
+              -4.47426840164519e-06,
+              6.224645798802442e-12
+            ],
+            "ang": [
+              -1.971555444887048e-10,
+              -1.5061878779188756e-09,
+              0.00014181637588430327
+            ]
+          },
+          "block_blue": {
+            "pos": [
+              0.33053049733620915,
+              -0.13507133651370692,
+              0.4597647963252246
+            ],
+            "orn": [
+              0.000866841804517262,
+              -0.0038438610448152913,
+              0.4470141445526881,
+              0.8945182099249755
+            ],
+            "lin": [
+              0.015109634204128995,
+              -0.010751833702064954,
+              0.0049806845672193956
+            ],
+            "ang": [
+              0.12316286717282685,
+              0.16113048667905774,
+              0.03426841147449011
+            ]
+          },
+          "block_pink": {
+            "pos": [
+              0.07030623013316645,
+              0.0924409422401469,
+              0.4609900092630864
+            ],
+            "orn": [
+              1.2669709510117023e-06,
+              -1.3295589454289201e-06,
+              0.7239604771639038,
+              0.6898414509880078
+            ],
+            "lin": [
+              -2.6005387431498055e-16,
+              -3.035791895363491e-16,
+              1.457167719820518e-15
+            ],
+            "ang": [
+              1.5298859728852258e-14,
+              -1.2856958237439776e-14,
+              2.5872182329070276e-17
+            ]
+          }
+        },
+        "logic": {
+          "buttons": {
+            "base__button": {
+              "logical": 0,
+              "prev_is_pressed": false,
+              "joint": 0.0,
+              "pos": [
+                -0.11999999999999995,
+                -0.12000000000000016,
+                0.4719999999999998
+              ]
+            }
+          },
+          "switches": {
+            "base__switch": {
+              "logical": 0,
+              "joint": 2.9519211149539214e-17,
+              "pos": [
+                0.30000000000000016,
+                0.03015178304446192,
+                0.5218961062433481
+              ]
+            }
+          },
+          "lights": {
+            "lightbulb": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "led": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "gripper": -1
+        },
+        "table_links": {
+          "drawer_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 3,
+            "link_name": "drawer_link",
+            "joint_name": "base__drawer",
+            "pos": [
+              0.18000000000000008,
+              -0.0968612099954651,
+              0.3465584434168502
+            ],
+            "orn": [
+              0.7071067811865488,
+              -0.0,
+              -0.0,
+              0.7071067811865462
+            ]
+          },
+          "plank_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 6,
+            "link_name": "plank_link",
+            "joint_name": "base__plank",
+            "pos": [
+              -0.09999999999999996,
+              0.08999996326794901,
+              0.4299999999999326
+            ],
+            "orn": [
+              0.7071080798594738,
+              -0.0,
+              -0.0,
+              0.7071054825112362
+            ]
+          }
+        },
+        "contacts": [
+          {
+            "body_name": "block_blue",
+            "body_uid": 3,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "robot_body_name": "robot",
+            "robot_link_index": 9,
+            "robot_link_name": "panda_leftfinger",
+            "robot_joint_name": "panda_finger_joint1"
+          }
+        ],
+        "support_contacts": [
+          {
+            "body_name": "block_blue",
+            "body_uid": 3,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "robot",
+            "other_body_uid": 0,
+            "other_link_index": 9,
+            "other_link": "panda_leftfinger",
+            "other_joint": "panda_finger_joint1"
+          },
+          {
+            "body_name": "block_blue",
+            "body_uid": 3,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": -1,
+            "other_link": "base_link",
+            "other_joint": ""
+          },
+          {
+            "body_name": "block_pink",
+            "body_uid": 4,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": 6,
+            "other_link": "plank_link",
+            "other_joint": "base__plank"
+          },
+          {
+            "body_name": "block_red",
+            "body_uid": 2,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": 6,
+            "other_link": "plank_link",
+            "other_joint": "base__plank"
+          }
+        ]
+      }
+    },
+    {
+      "task": "place_in_slider",
+      "subtask_idx": 3,
+      "sha256": "58b1e1a170714d34e785cb1292b8f581995894eab7a1ceb72cf3c92e517f0866",
+      "state": {
+        "task": "place_in_slider",
+        "subtask_idx": 3,
+        "blocks": {
+          "block_red": {
+            "pos": [
+              -0.2139748910402576,
+              0.07472029047698359,
+              0.4910476857981824
+            ],
+            "orn": [
+              0.02420665138768704,
+              -0.013073423354317625,
+              0.7953874685504936,
+              0.6054765879067758
+            ],
+            "lin": [
+              0.051930430473646774,
+              -0.08962691109053102,
+              0.08208989051478797
+            ],
+            "ang": [
+              -0.004422239491332969,
+              0.04454471711929886,
+              -0.010857357236494959
+            ]
+          },
+          "block_blue": {
+            "pos": [
+              0.34058396540450414,
+              -0.13774062816242771,
+              0.45998785584186835
+            ],
+            "orn": [
+              5.230472338441603e-05,
+              1.9860468490874207e-05,
+              0.38501125029047595,
+              0.9229118777107282
+            ],
+            "lin": [
+              -0.00019814197813307327,
+              -0.0001427690730230678,
+              -0.00017931292262442916
+            ],
+            "ang": [
+              0.007138770902025393,
+              -0.009907761243388897,
+              -3.753520942321835e-07
+            ]
+          },
+          "block_pink": {
+            "pos": [
+              0.07030633171752218,
+              0.09244088702966963,
+              0.46099000926288325
+            ],
+            "orn": [
+              1.2669704151672253e-06,
+              -1.3295594687401127e-06,
+              0.7239607628756494,
+              0.6898411511450551
+            ],
+            "lin": [
+              -1.3803098010327486e-14,
+              7.570872326959342e-15,
+              5.419276138951545e-15
+            ],
+            "ang": [
+              -3.7843229228880806e-13,
+              -6.900185529126805e-13,
+              2.171874434245664e-17
+            ]
+          }
+        },
+        "logic": {
+          "buttons": {
+            "base__button": {
+              "logical": 0,
+              "prev_is_pressed": false,
+              "joint": 0.0,
+              "pos": [
+                -0.11999999999999995,
+                -0.12000000000000016,
+                0.4719999999999998
+              ]
+            }
+          },
+          "switches": {
+            "base__switch": {
+              "logical": 0,
+              "joint": 4.050579316405837e-17,
+              "pos": [
+                0.30000000000000016,
+                0.03015178304446192,
+                0.5218961062433481
+              ]
+            }
+          },
+          "lights": {
+            "lightbulb": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "led": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "gripper": -1
+        },
+        "table_links": {
+          "drawer_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 3,
+            "link_name": "drawer_link",
+            "joint_name": "base__drawer",
+            "pos": [
+              0.18000000000000008,
+              -0.0968612099954651,
+              0.3465584434168502
+            ],
+            "orn": [
+              0.7071067811865488,
+              -0.0,
+              -0.0,
+              0.7071067811865462
+            ]
+          },
+          "plank_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 6,
+            "link_name": "plank_link",
+            "joint_name": "base__plank",
+            "pos": [
+              -0.09999999999999996,
+              0.08999996326794901,
+              0.4299999999999326
+            ],
+            "orn": [
+              0.7071080798594738,
+              -0.0,
+              -0.0,
+              0.7071054825112362
+            ]
+          }
+        },
+        "contacts": [
+          {
+            "body_name": "block_red",
+            "body_uid": 2,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "robot_body_name": "robot",
+            "robot_link_index": 10,
+            "robot_link_name": "finger_left_tip",
+            "robot_joint_name": "joint_finger_tip_left"
+          },
+          {
+            "body_name": "block_red",
+            "body_uid": 2,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "robot_body_name": "robot",
+            "robot_link_index": 12,
+            "robot_link_name": "finger_right_tip",
+            "robot_joint_name": "joint_finger_tip_right"
+          }
+        ],
+        "support_contacts": [
+          {
+            "body_name": "block_blue",
+            "body_uid": 3,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": -1,
+            "other_link": "base_link",
+            "other_joint": ""
+          },
+          {
+            "body_name": "block_pink",
+            "body_uid": 4,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": 6,
+            "other_link": "plank_link",
+            "other_joint": "base__plank"
+          },
+          {
+            "body_name": "block_red",
+            "body_uid": 2,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "robot",
+            "other_body_uid": 0,
+            "other_link_index": 10,
+            "other_link": "finger_left_tip",
+            "other_joint": "joint_finger_tip_left"
+          },
+          {
+            "body_name": "block_red",
+            "body_uid": 2,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "robot",
+            "other_body_uid": 0,
+            "other_link_index": 12,
+            "other_link": "finger_right_tip",
+            "other_joint": "joint_finger_tip_right"
+          }
+        ]
+      }
+    },
+    {
+      "task": "lift_blue_block_table",
+      "subtask_idx": 4,
+      "sha256": "fed1719d2535a4524dc4755977b9a7b2efdc9de6505ec3dd88acc0971770c791",
+      "state": {
+        "task": "lift_blue_block_table",
+        "subtask_idx": 4,
+        "blocks": {
+          "block_red": {
+            "pos": [
+              -0.21908016711021797,
+              0.10483972119542335,
+              0.460380535512445
+            ],
+            "orn": [
+              0.012326934919729365,
+              0.012881452027743013,
+              0.775276280468225,
+              0.6313705756625784
+            ],
+            "lin": [
+              0.049680095222704584,
+              -0.011718335198191973,
+              0.010030516166151054
+            ],
+            "ang": [
+              1.8537066055893336,
+              3.223067054554801,
+              -0.5106567782296487
+            ]
+          },
+          "block_blue": {
+            "pos": [
+              0.3405879367440236,
+              -0.13774095000712339,
+              0.4599872937023971
+            ],
+            "orn": [
+              0.00010147583325082043,
+              0.00011350629117225613,
+              0.3850079858479503,
+              0.9229132286690237
+            ],
+            "lin": [
+              0.0008953592571223661,
+              1.89314313694126e-05,
+              1.3691578491382972e-05
+            ],
+            "ang": [
+              -0.0009473369179489322,
+              0.04493817541361962,
+              -0.00012414635503597282
+            ]
+          },
+          "block_pink": {
+            "pos": [
+              0.07030633171865293,
+              0.09244088702889018,
+              0.46099000926247036
+            ],
+            "orn": [
+              1.266986639585646e-06,
+              -1.3295584332546152e-06,
+              0.7239607628771958,
+              0.6898411511434323
+            ],
+            "lin": [
+              -1.038182066028168e-11,
+              8.752029631001653e-12,
+              8.605595402944033e-12
+            ],
+            "ang": [
+              -4.3760292481286695e-10,
+              -5.190908672082313e-10,
+              -1.8767558803011407e-15
+            ]
+          }
+        },
+        "logic": {
+          "buttons": {
+            "base__button": {
+              "logical": 0,
+              "prev_is_pressed": false,
+              "joint": 0.0,
+              "pos": [
+                -0.11999999999999995,
+                -0.12000000000000016,
+                0.4719999999999998
+              ]
+            }
+          },
+          "switches": {
+            "base__switch": {
+              "logical": 0,
+              "joint": 4.235616487176686e-17,
+              "pos": [
+                0.30000000000000016,
+                0.03015178304446192,
+                0.5218961062433481
+              ]
+            }
+          },
+          "lights": {
+            "lightbulb": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "led": {
+              "logical": 0,
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "gripper": 1
+        },
+        "table_links": {
+          "drawer_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 3,
+            "link_name": "drawer_link",
+            "joint_name": "base__drawer",
+            "pos": [
+              0.18000000000000008,
+              -0.0968612099954651,
+              0.3465584434168502
+            ],
+            "orn": [
+              0.7071067811865488,
+              -0.0,
+              -0.0,
+              0.7071067811865462
+            ]
+          },
+          "plank_link": {
+            "body_name": "table",
+            "body_uid": 5,
+            "link_index": 6,
+            "link_name": "plank_link",
+            "joint_name": "base__plank",
+            "pos": [
+              -0.09999999999999996,
+              0.08999996326794901,
+              0.4299999999999326
+            ],
+            "orn": [
+              0.7071080798594738,
+              -0.0,
+              -0.0,
+              0.7071054825112362
+            ]
+          }
+        },
+        "contacts": [],
+        "support_contacts": [
+          {
+            "body_name": "block_blue",
+            "body_uid": 3,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": -1,
+            "other_link": "base_link",
+            "other_joint": ""
+          },
+          {
+            "body_name": "block_pink",
+            "body_uid": 4,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": 6,
+            "other_link": "plank_link",
+            "other_joint": "base__plank"
+          },
+          {
+            "body_name": "block_red",
+            "body_uid": 2,
+            "link_index": -1,
+            "link_name": "base_link",
+            "joint_name": "",
+            "other_body": "table",
+            "other_body_uid": 5,
+            "other_link_index": 6,
+            "other_link": "plank_link",
+            "other_joint": "base__plank"
+          }
+        ]
+      }
+    }
+  ],
+  "workers": {
+    "direct_natural": {
+      "pid": 1182489,
+      "cid": 0,
+      "backend": "pybullet_direct",
+      "plugins": [],
+      "gl": {
+        "GL_VENDOR": null,
+        "GL_RENDERER": null,
+        "GL_VERSION": null
+      },
+      "image_path": {
+        "effective": "ER_TINY_RENDERER",
+        "enum": 65536,
+        "calls": 4
+      },
+      "lp_num_threads": null,
+      "other_clients": [],
+      "cuda_visible_devices": "",
+      "exit": 0
+    },
+    "mesa_natural": {
+      "pid": 1187938,
+      "cid": 0,
+      "backend": "mesa_surfaceless_egl",
+      "plugins": [
+        {
+          "args": [
+            "/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/eglRenderer.cpython-39-x86_64-linux-gnu.so",
+            "_eglRendererPlugin"
+          ],
+          "return": 4
+        }
+      ],
+      "gl": {
+        "GL_VENDOR": "Mesa",
+        "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+      },
+      "image_path": {
+        "effective": "ER_BULLET_HARDWARE_OPENGL",
+        "enum": 131072,
+        "calls": 4
+      },
+      "lp_num_threads": "8",
+      "other_clients": [],
+      "cuda_visible_devices": "",
+      "exit": 0
+    }
+  },
+  "historical": {
+    "completed_prefix": 5,
+    "first_failure": null,
+    "historical_seed": 289323229,
+    "note": "24-chain DIRECT reference, listed separately from this paired seed"
+  },
+  "fixed_direct": {
+    "passed": null,
+    "skipped": "seed_review"
+  },
+  "fixed_mesa": {
+    "passed": null,
+    "skipped": "seed_review"
+  },
+  "rgb": null,
+  "mesa_tasks": [
+    {
+      "name": "close_drawer",
+      "index": 0,
+      "success": true,
+      "reason": null,
+      "n_steps": 61,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|0",
+          "material_sha256": "4474525776cf0e2aa66d9f3270159dda0cfb419f9e35f4076ece985a89c9453e",
+          "torch_seed": 2142745305,
+          "cpu_rng_sha256": "761de47a4d88a02cc7c71a928eff4f92b253bc4735e4a3c2e3046ddcf8211c5d",
+          "cuda_rng_sha256": "e9caa517b1b33c9fa4e69486e4f884876f9f192086b1cb410456d7bcf6fab2c7",
+          "subtask_idx": 0,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|1",
+          "material_sha256": "f4c618f6c2b82059da213c0af8a3e730a4a019d82d8d7fcdce5759e766a2b296",
+          "torch_seed": 742675018,
+          "cpu_rng_sha256": "5d44a1aed6e8f2fc7fee16b978021326722a2e050714464b2e322b8e56c754b8",
+          "cuda_rng_sha256": "fa3c900c3c2014fd6a0f2b2f9803fda0848b7da8feb914ebf48561bebaf0e463",
+          "subtask_idx": 0,
+          "chunk_idx": 1
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|2",
+          "material_sha256": "de6bebd8a3551b0da59286879de1621c14238453d9bbd9e8eab09b6e8accd3aa",
+          "torch_seed": 1613558465,
+          "cpu_rng_sha256": "c4819f7d7cf723c6c88ed1833815e5d1e7e3954696cb5ba49ed8e2a1e8ff2661",
+          "cuda_rng_sha256": "5d00348999016d0b4b8068e28bae5bab88f35103667d86a192b690539b7d5dcf",
+          "subtask_idx": 0,
+          "chunk_idx": 2
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|3",
+          "material_sha256": "d9234f3f473ee6ffa8edd7e84a6ef1396fc7dddfadd9cf55b085b62bcf963844",
+          "torch_seed": 2038793600,
+          "cpu_rng_sha256": "db64d5a787aaf561b420f5465156cdaa42460b2aa55309bcc4882a1b2fd81495",
+          "cuda_rng_sha256": "99be17ce7a332dbb47d1d54a9d30650c7b6c8b7a2f9179abf0f324b9778efc26",
+          "subtask_idx": 0,
+          "chunk_idx": 3
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|4",
+          "material_sha256": "80b923124966e2c4e27336cf4656cf293d59a3eb21402d7f9b602b053ea12e3c",
+          "torch_seed": 1255745770,
+          "cpu_rng_sha256": "065338228aea988421b0b037d991e64fb0b59c1fd61222376e4a3b3c80a752b9",
+          "cuda_rng_sha256": "5ad6fe55337330c6be7ebc43fbf162374d9048457a8f82b52fec089d5b578695",
+          "subtask_idx": 0,
+          "chunk_idx": 4
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|5",
+          "material_sha256": "d3bd73276dc68159e89902c6c3289930af6052ac7089dca2b88016ed2f68bbac",
+          "torch_seed": 356607915,
+          "cpu_rng_sha256": "3b75e67e9c06a12141fa7b9d1db850e7d4a8719a6d92df384b1190e91eef0519",
+          "cuda_rng_sha256": "35e21a9457b911ab58a376404054b147b6d3c3ab91aaf7287bb61a313795bdc4",
+          "subtask_idx": 0,
+          "chunk_idx": 5
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|0|6",
+          "material_sha256": "d7aaf61c3d68fa315511215a45b9bb14646395c01d1b6d229f11d1241e538166",
+          "torch_seed": 1824450156,
+          "cpu_rng_sha256": "c181cc9bc509ed842e65b7cacd5ea828a35db77d23abca274528a484e69ed83f",
+          "cuda_rng_sha256": "91e67e386feaf20f45462f73b1ab74f32e58fd80491bf88c354da53c1ed1604f",
+          "subtask_idx": 0,
+          "chunk_idx": 6
+        }
+      ],
+      "first_success_step": 60
+    },
+    {
+      "name": "push_blue_block_right",
+      "index": 1,
+      "success": true,
+      "reason": null,
+      "n_steps": 164,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|0",
+          "material_sha256": "8cd6ab137543600f30accc63f03d95315f130021cf2b558bd1825f0022f2f1e3",
+          "torch_seed": 250656312,
+          "cpu_rng_sha256": "269b746516dae24bcb8d9401e652d4c1dd2ae9a3187bdcf97eae8b438127698b",
+          "cuda_rng_sha256": "0f4c1d497a9bd3aecef96db04c46691320774c7bb69162a495c98c336fd35be7",
+          "subtask_idx": 1,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|1",
+          "material_sha256": "768e7178fc56a5102486a979aaa8b045c7225420eda0189eb3fa1916b339b4b2",
+          "torch_seed": 1769179139,
+          "cpu_rng_sha256": "681aa23a4b14a97439f4621909487652dc1ca4bd91b0a220aa13128bef859fe0",
+          "cuda_rng_sha256": "6108bf42756944d9aac75b85e5f3d333c4f33b102ea88685fe355ddadc747fa5",
+          "subtask_idx": 1,
+          "chunk_idx": 1
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|2",
+          "material_sha256": "51572a5f902ba450b3c69fc97f7d40402884b522de192cf91b5662e7d7423e9e",
+          "torch_seed": 853145872,
+          "cpu_rng_sha256": "29e5618293e95bece67e91fc814e1943291f6c1bdc9f84e7768354f247ba57ff",
+          "cuda_rng_sha256": "e5778627cce7f8d73fcf374dcddacb8a899d9fac5d1a8be18811c6b1b86c3bee",
+          "subtask_idx": 1,
+          "chunk_idx": 2
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|3",
+          "material_sha256": "71f2803f9795bad51524d665b1abb98c34356d15d939895d8b83a5c368d30674",
+          "torch_seed": 2071640917,
+          "cpu_rng_sha256": "e832777216482a8ed244bed91f02e0d258b377e3c997ca45756979c9cb99d7ab",
+          "cuda_rng_sha256": "ea4c7ce2f78c4e60323145ff7b1a8ebcace7edcdb26d6a69d3cabca8a1652787",
+          "subtask_idx": 1,
+          "chunk_idx": 3
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|4",
+          "material_sha256": "17510402dada1808c4cc4e16e64c5bb42db59d7d5687cff635285108fa9bcba5",
+          "torch_seed": 159129614,
+          "cpu_rng_sha256": "e4ff8d640240231f261237655a0f2a2e65900689816bce2ee63b3b5defd6faaa",
+          "cuda_rng_sha256": "5065311180bed7e533793a988f7866b8273e11e93d8b92f789b509de6f41850e",
+          "subtask_idx": 1,
+          "chunk_idx": 4
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|5",
+          "material_sha256": "5536bf676b83880638d8d90986fa1de3d929867a4f405cb5b98935619af20bee",
+          "torch_seed": 368117462,
+          "cpu_rng_sha256": "f319da3735e29ca6ccdfc033bc3001f4869bf862ab50e426826c3028db486144",
+          "cuda_rng_sha256": "d247d6302ec2d9c4e4911bb8ed7644b868755d315c1a7612a1d252b2f896b652",
+          "subtask_idx": 1,
+          "chunk_idx": 5
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|6",
+          "material_sha256": "656e9a025375c508721f621c5c5d7355b0fd9d481450c801d028033c9772d2e0",
+          "torch_seed": 508754190,
+          "cpu_rng_sha256": "70036404e254ef85d07f6fd67110addc84fd45ecef7dfae825b82c90ea8e79fd",
+          "cuda_rng_sha256": "91e0ca485e12fe8abfa1846efa7dce943b812bcdae99973a241410e865eb2f36",
+          "subtask_idx": 1,
+          "chunk_idx": 6
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|7",
+          "material_sha256": "4ee95eee2f779539db1699804c2fbaeface0f763707d1324a31b686a873ac3a4",
+          "torch_seed": 1296716566,
+          "cpu_rng_sha256": "2136682a46236e666337622e455a8cdefacc704d38021da932b68d461cf8d8bc",
+          "cuda_rng_sha256": "514058c62b6bfbad011b3e5ebf18d2757ee4a9755bdfe558027f4532248504cc",
+          "subtask_idx": 1,
+          "chunk_idx": 7
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|8",
+          "material_sha256": "2b4e33d609ee3bd53cdca8e4695f394b19525e8050b6d4c0e63272eb5566ce79",
+          "torch_seed": 1619698561,
+          "cpu_rng_sha256": "341a94d5131e43fb2fca68bdbcf6af4816ac2519ed8719ad4e20da19672316ce",
+          "cuda_rng_sha256": "e66cfc4cd9ed9be72349b1c173599db944560d531b423df1db258b8aa790aca5",
+          "subtask_idx": 1,
+          "chunk_idx": 8
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|9",
+          "material_sha256": "03b2a2954ecb7468bfb49ac2d83af47c78aa61e32fd7954d28010e8beccf32b1",
+          "torch_seed": 1446033810,
+          "cpu_rng_sha256": "ba8c1922a46b81e3c0dc69e8e3dd629e19e11d6cd631f4ef4d14266eeb11972b",
+          "cuda_rng_sha256": "f0de29c9747a161000abce52c44bc416d27f5548aa6cd6b41e434f544378de53",
+          "subtask_idx": 1,
+          "chunk_idx": 9
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|10",
+          "material_sha256": "90ae3488c5cb6a81c75c1f504cea4d09e525e735e5de89b1b9f45cc86c5e04e6",
+          "torch_seed": 1730663316,
+          "cpu_rng_sha256": "c9e3646f471284c314d1a1a0e30b6b1b058da7256d899733bdaf3eea9abdbb08",
+          "cuda_rng_sha256": "f151e6cc1398ed7de2351902f7ead6be683354273ecc9f7f1f1ac0c2257c6b8f",
+          "subtask_idx": 1,
+          "chunk_idx": 10
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|11",
+          "material_sha256": "c76b589a4c4c5fe2578fdaac22cfc21378c93dd9b6881a50834a5207954069b8",
+          "torch_seed": 1529024793,
+          "cpu_rng_sha256": "b31e25fd6ab1b67086d5ea5db18954d78ef37ecea2baedbfdad7600966af3e44",
+          "cuda_rng_sha256": "401a187d30c879081ef69103d279e7719bb1d483ab057aba13ffdc5106b38062",
+          "subtask_idx": 1,
+          "chunk_idx": 11
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|12",
+          "material_sha256": "0912facadd97b853aa98c233c9bbd6151ce338d530426057ec7490600b608401",
+          "torch_seed": 1874701800,
+          "cpu_rng_sha256": "84e5a4c6c01c59ad544cdd3225e74feea7b373f1619437a112daa8ea088948c1",
+          "cuda_rng_sha256": "d0f50002a52d7cc956025deaadba7d446a3c6168e26a46ef2a64d8dc880c7e7b",
+          "subtask_idx": 1,
+          "chunk_idx": 12
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|13",
+          "material_sha256": "e6611372f3c77ea1522314f8d12cc0a453114283dd770c2ab97aa34e5fa91b71",
+          "torch_seed": 1082762634,
+          "cpu_rng_sha256": "ec06d2988dbaf493d11e1d778401605026c484feb1cf331f3385afc1c678b6f4",
+          "cuda_rng_sha256": "7aeac32968fccdeb24384c93c131e58700e562bda23440db4dfb13f5674cb22d",
+          "subtask_idx": 1,
+          "chunk_idx": 13
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|14",
+          "material_sha256": "6e7cd1d75b990f5b4c6aea201aae2bb7a9541a4bd04424b1390c8b9e5aafb683",
+          "torch_seed": 949138187,
+          "cpu_rng_sha256": "89cd62b1d33a683cd1b0794f1cb669891d352379b55e3ff95217d9928f7b3812",
+          "cuda_rng_sha256": "651b4b946178fa1c38fa28741546ce95df8c4774672d9f5d003d14d47cda1b1d",
+          "subtask_idx": 1,
+          "chunk_idx": 14
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|15",
+          "material_sha256": "9bfd17c73a0a50d63360cec1ec3bd47654d0d7b31067253edf769ebbe92cf4e6",
+          "torch_seed": 1912897638,
+          "cpu_rng_sha256": "ba3df5e48ca6dd3aa6212aa062cf9264b924c06452499891ed3e9e3a059d82a8",
+          "cuda_rng_sha256": "26325ff7182a06fb170717b5dcf0d2a8f92bc34a590783916b7932752c84e87b",
+          "subtask_idx": 1,
+          "chunk_idx": 15
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|1|16",
+          "material_sha256": "3c69a9e4eb5d0f71c310ba2ab73832ab632cf705f71e57f829308bf582a5221b",
+          "torch_seed": 1680892731,
+          "cpu_rng_sha256": "a4f74af4393f9a075abd4e74f7d53e3dbbe9766829b828f737bccf7101fd1b63",
+          "cuda_rng_sha256": "85866a56eb5aa71ebefeb6feb06dfad156ec171a41e4dad466d519bfd206aa62",
+          "subtask_idx": 1,
+          "chunk_idx": 16
+        }
+      ],
+      "first_success_step": 163
+    },
+    {
+      "name": "lift_red_block_slider",
+      "index": 2,
+      "success": true,
+      "reason": null,
+      "n_steps": 88,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|0",
+          "material_sha256": "a5543d87cfbf74018185463b4e1a4a5e6ba05cc5a14e90175e8bbbef03854e5f",
+          "torch_seed": 443019027,
+          "cpu_rng_sha256": "27a48fad08877b9504e6f46e1dd3d7b1b4401d82597fe2d0a32980ea2c7e250f",
+          "cuda_rng_sha256": "84ce185d9384126ff1dd27659db977ef70d38145565ba7970a64250fd8bdad2e",
+          "subtask_idx": 2,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|1",
+          "material_sha256": "0602971c8f5a678ac43fbd07aa58c610c1d57cde2d7daa03a553941d5ade5920",
+          "torch_seed": 459249091,
+          "cpu_rng_sha256": "caf83bcbce16030a87f22f4abf5f455dbf021de230421308874f918c99ada1a9",
+          "cuda_rng_sha256": "f60484e807a1a3e4e2d0dee764552e62e80efce4e907a82aa5086174944c3d40",
+          "subtask_idx": 2,
+          "chunk_idx": 1
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|2",
+          "material_sha256": "6dc3159774c9915aa0ab50d7b0cf47d964d4b43ef0a27675cc244d7bd3675880",
+          "torch_seed": 1347402890,
+          "cpu_rng_sha256": "2749a73037d5330999863e7db4a382b57d9ae82f52df86ec86771ec87df673bc",
+          "cuda_rng_sha256": "90c9b451d35cef772ece1b2a7f6f84aa565821b99d45f320cdd7635ed21f7c83",
+          "subtask_idx": 2,
+          "chunk_idx": 2
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|3",
+          "material_sha256": "3bb45bd8f9498e50be3cb5fefffa95c6e1a1af3ccfa0a1999ea116ff5d580224",
+          "torch_seed": 1890731522,
+          "cpu_rng_sha256": "d18cd0d3a0398aa2b0e981d1f8a8fbfab8defca1584947fcc829b9dba08b2d42",
+          "cuda_rng_sha256": "3a5fe1b8552cd6407d76017acd7497672cef37b7a4f36f03c20c9ddd90bc2cfe",
+          "subtask_idx": 2,
+          "chunk_idx": 3
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|4",
+          "material_sha256": "11b217887299337f74192ce974d24ef91b6f25c15a4ef11aaa9f0a4d01a322b7",
+          "torch_seed": 368927376,
+          "cpu_rng_sha256": "b6b1e001fa7ec06f191101238c31d194e2395bf9cd74af8c2271fcb0c2246b75",
+          "cuda_rng_sha256": "a4b76bed849ae99689ccf2c191a4b45bfa981f63678547beb108bbff324430b7",
+          "subtask_idx": 2,
+          "chunk_idx": 4
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|5",
+          "material_sha256": "525beb21f84a47ce280fbc3fef17ae51f84257cf32ace11db56b821cdd15a9ce",
+          "torch_seed": 486678035,
+          "cpu_rng_sha256": "f7517b2fcecdfeec977f94edbe8bd79aad35b8a1cef7e1089e5ae0f9877c5e12",
+          "cuda_rng_sha256": "b37c02c62134d82d7d69ba5de9a6ed0f421c75c41db9a85233e3c18c2d74b038",
+          "subtask_idx": 2,
+          "chunk_idx": 5
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|6",
+          "material_sha256": "ce1fc89515dcfd2102bf95eaba143c013047e9874c9fc8ff7bf3971b39ea23bf",
+          "torch_seed": 840732238,
+          "cpu_rng_sha256": "5eaa0488b8fa4f4cca8425bc53e1d7dc490af030eeae622a83f25e933508c9be",
+          "cuda_rng_sha256": "7849a3a88c8d433360f23ec237d0717a2acbf2f32c2287fea5ed0783dab1115e",
+          "subtask_idx": 2,
+          "chunk_idx": 6
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|7",
+          "material_sha256": "73a5f5205fa9324daebe92ab4f4fcb86da47fc3c0de51178ab2069adc2c04585",
+          "torch_seed": 1190468751,
+          "cpu_rng_sha256": "bc2351403f72beec44bf9b46f7fe9347d7795ab8d5fe57ac2fc238eb22af29b2",
+          "cuda_rng_sha256": "b5cc306ffad4353fe95f0bd69ad7f0a8d254a436e0781e8cf64c67ba8cdd981c",
+          "subtask_idx": 2,
+          "chunk_idx": 7
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|2|8",
+          "material_sha256": "5e64cc38b7be9f5a7a7b4eececba90d4c422bb93729065f491bd53435a9e0d8d",
+          "torch_seed": 1955084236,
+          "cpu_rng_sha256": "7d9cf0066c9df112ed4886c96f79d9b0c4d83d5f17e43fdd9cbd60da480a32b8",
+          "cuda_rng_sha256": "75ed0d3d575d3f0490367249532234343f9216f0cbb2755209206b733bde3a60",
+          "subtask_idx": 2,
+          "chunk_idx": 8
+        }
+      ],
+      "first_success_step": 87
+    },
+    {
+      "name": "place_in_slider",
+      "index": 3,
+      "success": true,
+      "reason": null,
+      "n_steps": 16,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|3|0",
+          "material_sha256": "c2440e2ec89cc14c96d4e14f4215c8f47c748d1de57ab1842420023993092e18",
+          "torch_seed": 1294261676,
+          "cpu_rng_sha256": "3baac1a5f9aa90881f45447541b6675f193d2a15a92e8b405a74d61c8338282e",
+          "cuda_rng_sha256": "1c0130006a00d835044bcb441c73aefb61dd8320477534e61a865e5ae823a290",
+          "subtask_idx": 3,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|3|1",
+          "material_sha256": "a38bb1f23e6c45f1d8a894db908169d2981042e1d90e24f282c0f3fcd37c7b24",
+          "torch_seed": 92514776,
+          "cpu_rng_sha256": "161737390e37a0985ac67bd8c72f3a51393fc1c41f11931519e4f3afacfc1ed2",
+          "cuda_rng_sha256": "b214e9dd3d6d3ea24e1efcf527850ed8e6e6179abbb71046f51b2adb05a04a89",
+          "subtask_idx": 3,
+          "chunk_idx": 1
+        }
+      ],
+      "first_success_step": 15
+    },
+    {
+      "name": "lift_blue_block_table",
+      "index": 4,
+      "success": true,
+      "reason": null,
+      "n_steps": 91,
+      "noises": [
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|0",
+          "material_sha256": "e89ab15cea3b311f39693a9597fa2ac5a65d8bce734a8dcd05055be8bb2f1e5e",
+          "torch_seed": 997233628,
+          "cpu_rng_sha256": "53aee4a37a4493b99afb1dc514cd316de7bb6741715198d7a4e3fed49c3daa0d",
+          "cuda_rng_sha256": "e629368dcc1a553b2642c5c004ebcc6a6dc65979ba96435448d17d2aacdd0ab3",
+          "subtask_idx": 4,
+          "chunk_idx": 0
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|1",
+          "material_sha256": "280c1eee78394c05be69af27261449d449e8db90f57f0b937b665327c477a46e",
+          "torch_seed": 1213303266,
+          "cpu_rng_sha256": "6a57c594bb928aa87262cfde79f1b344f997a2458187febef59becdd78680b9f",
+          "cuda_rng_sha256": "80a4941cd6a36970020e17fef84acbc9b57aff324656c0d2a7001ec40d7324bf",
+          "subtask_idx": 4,
+          "chunk_idx": 1
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|2",
+          "material_sha256": "1d8b676922cef0810548f652081a4f54eea93eaee8f7753be48cf7d987413580",
+          "torch_seed": 1575337811,
+          "cpu_rng_sha256": "b02d4fea950a8a39e6815d193982fb2275ccfbd3510d1236018542b52c0638c4",
+          "cuda_rng_sha256": "402de8d71ba7472d825b34bf44113da8564277ebc304e56649193d1f2124c54c",
+          "subtask_idx": 4,
+          "chunk_idx": 2
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|3",
+          "material_sha256": "b074dffc2b3525b2388efac5d25826b3b706f4bec61bbeafe70fb7c0a116ccf3",
+          "torch_seed": 203351469,
+          "cpu_rng_sha256": "7dea5eef01144d91d8bbe642064dcd4505b2027f5876cbf3c1fa1464f2247763",
+          "cuda_rng_sha256": "5c545fe7dc2432ef0437f0d973b7978ffa4885b1c1e5b6f261aa8b897db41fbd",
+          "subtask_idx": 4,
+          "chunk_idx": 3
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|4",
+          "material_sha256": "7be82346c1967a947cb47b51e0611621509439231f5742309a0033df6f709d56",
+          "torch_seed": 963035427,
+          "cpu_rng_sha256": "1a854423eefa536718153954c1809205163a9611bf3899cdc954dd2325e371ba",
+          "cuda_rng_sha256": "8cd62373f9e0a8dc4d3432bf474b443e217e883091329eb69c81bde5bd767b5e",
+          "subtask_idx": 4,
+          "chunk_idx": 4
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|5",
+          "material_sha256": "eab56a896307c5ee1db503d521b60479e729d2698f7eced48eed5b567368c48c",
+          "torch_seed": 947034884,
+          "cpu_rng_sha256": "d9371fefca5b65fe7f95dc8c42394b39ee456771b07fa95e98be719702560447",
+          "cuda_rng_sha256": "4fe82159c19ee8325d98812bcea05338a87b25afd787c0eecb90725806e470b7",
+          "subtask_idx": 4,
+          "chunk_idx": 5
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|6",
+          "material_sha256": "eb665419eaaa965b8dfa77f12fad28347b35cc154ad048f3cab578ee1cdf456f",
+          "torch_seed": 1098333842,
+          "cpu_rng_sha256": "69d2f8b55bf35e5865b03f2098bf961c8970a649920299bc20d47ef1e62b923b",
+          "cuda_rng_sha256": "ba9f0ec150bf62aa90678c9e6779909e9a071b46373ad2cf3a003ad4f766abe2",
+          "subtask_idx": 4,
+          "chunk_idx": 6
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|7",
+          "material_sha256": "fd97134a3d253588fc792fb00cfcbd69bca07cf843b3673c28b1106e1ebff62b",
+          "torch_seed": 944987168,
+          "cpu_rng_sha256": "006c9c172d87f34f6116b2ba5425b82d5c039d171d4615eb5c5106e9efc494f1",
+          "cuda_rng_sha256": "e86ad9629b2f2fc850c88d5d48c8309adaae948d0d684109e0e7e878fc0f91f5",
+          "subtask_idx": 4,
+          "chunk_idx": 7
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|8",
+          "material_sha256": "51905eefa5e553680ce70c4ccd48ddf4dad77a43c436b6d430b34b44579d00f6",
+          "torch_seed": 1225134408,
+          "cpu_rng_sha256": "85f126303274d4c7199dbf0f4f8617df6e7bf3e0b041003e7c5a7c8d60d8208b",
+          "cuda_rng_sha256": "00ac5809821a029cd8f550a79994c3b02e5c22e72e92f372a9c5db54892649d0",
+          "subtask_idx": 4,
+          "chunk_idx": 8
+        },
+        {
+          "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|4|9",
+          "material_sha256": "ddc61b3c4672308262de02e1e7a2eaf89832f432dcc2f09997e421706a3bad0f",
+          "torch_seed": 33449726,
+          "cpu_rng_sha256": "4687da88f38e248d551639c2147bccec5277ccfbd4e825c00ba434870acc856f",
+          "cuda_rng_sha256": "862cd81d4cfde98209534ee8a7b95b235ebe1ff3707fcaadd151bc9b2ebb7470",
+          "subtask_idx": 4,
+          "chunk_idx": 9
+        }
+      ],
+      "first_success_step": 90
+    }
+  ],
+  "completed_prefix_mesa": 5,
+  "mode_a": [
+    {
+      "name": "close_drawer",
+      "index": 0,
+      "paired": "agree",
+      "reason": null,
+      "direct_success": true,
+      "mesa_success": true,
+      "direct_reason": null,
+      "mesa_reason": null
+    },
+    {
+      "name": "push_blue_block_right",
+      "index": 1,
+      "paired": "agree",
+      "reason": null,
+      "direct_success": true,
+      "mesa_success": true,
+      "direct_reason": null,
+      "mesa_reason": null
+    },
+    {
+      "name": "lift_red_block_slider",
+      "index": 2,
+      "paired": "agree",
+      "reason": null,
+      "direct_success": true,
+      "mesa_success": true,
+      "direct_reason": null,
+      "mesa_reason": null
+    },
+    {
+      "name": "place_in_slider",
+      "index": 3,
+      "paired": "agree",
+      "reason": null,
+      "direct_success": true,
+      "mesa_success": true,
+      "direct_reason": null,
+      "mesa_reason": null
+    },
+    {
+      "name": "lift_blue_block_table",
+      "index": 4,
+      "paired": "agree",
+      "reason": null,
+      "direct_success": true,
+      "mesa_success": true,
+      "direct_reason": null,
+      "mesa_reason": null
+    }
+  ],
+  "mode_b": [
+    {
+      "task": "place_in_slider",
+      "family": "place",
+      "role": "success_control",
+      "predecessor": "lift_red_block_slider",
+      "stratum": "lift_red_block_slider",
+      "paired": "agree",
+      "flip": false,
+      "reason": null,
+      "direct": {
+        "success": true,
+        "reason": null,
+        "n_steps": 16,
+        "noises": [
+          {
+            "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|3|0",
+            "material_sha256": "c2440e2ec89cc14c96d4e14f4215c8f47c748d1de57ab1842420023993092e18",
+            "torch_seed": 1294261676,
+            "cpu_rng_sha256": "3baac1a5f9aa90881f45447541b6675f193d2a15a92e8b405a74d61c8338282e",
+            "cuda_rng_sha256": "1c0130006a00d835044bcb441c73aefb61dd8320477534e61a865e5ae823a290",
+            "subtask_idx": 3,
+            "chunk_idx": 0
+          },
+          {
+            "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|3|1",
+            "material_sha256": "a38bb1f23e6c45f1d8a894db908169d2981042e1d90e24f282c0f3fcd37c7b24",
+            "torch_seed": 92514776,
+            "cpu_rng_sha256": "161737390e37a0985ac67bd8c72f3a51393fc1c41f11931519e4f3afacfc1ed2",
+            "cuda_rng_sha256": "b214e9dd3d6d3ea24e1efcf527850ed8e6e6179abbb71046f51b2adb05a04a89",
+            "subtask_idx": 3,
+            "chunk_idx": 1
+          }
+        ],
+        "same_entry": {
+          "same_entry": true,
+          "logic": [],
+          "rgba_note": {},
+          "joint_pos": 0.0,
+          "ee_pos": 0.0,
+          "ee_orn": 0.0,
+          "block_pos": 0.0,
+          "block_orn": 0.0
+        },
+        "diagnostics": {
+          "block": "block_red",
+          "predecessor": "lift_red_block_slider",
+          "entry": {
+            "pos": [
+              -0.2139748910402576,
+              0.07472029047698359,
+              0.4910476857981824
+            ],
+            "orn": [
+              0.02420665138768704,
+              -0.013073423354317625,
+              0.7953874685504936,
+              0.6054765879067758
+            ],
+            "yaw": 1.8400554233572255,
+            "rel_plank": [
+              -0.11397489104025764,
+              -0.015279672790965426,
+              0.06104768579824982
+            ],
+            "support": {
+              "fingers": [
+                "finger_left_tip",
+                "finger_right_tip"
+              ],
+              "table": false,
+              "plank_link": false
+            },
+            "gripper": -1
+          },
+          "release": {
+            "step": 15,
+            "kind": "open_after_contact",
+            "pos": [
+              -0.21908016711021797,
+              0.10483972119542335,
+              0.460380535512445
+            ],
+            "orn": [
+              0.012326934919729365,
+              0.012881452027743013,
+              0.775276280468225,
+              0.6313705756625784
+            ],
+            "yaw": 1.7746444898607516,
+            "rel_plank": [
+              -0.119080167110218,
+              0.014839757927474342,
+              0.030380535512512408
+            ],
+            "support": {
+              "fingers": [],
+              "table": true,
+              "plank_link": true
+            },
+            "gripper": 1
+          },
+          "final": {
+            "pos": [
+              -0.21908016711021797,
+              0.10483972119542335,
+              0.460380535512445
+            ],
+            "orn": [
+              0.012326934919729365,
+              0.012881452027743013,
+              0.775276280468225,
+              0.6313705756625784
+            ],
+            "yaw": 1.7746444898607516,
+            "rel_plank": [
+              -0.119080167110218,
+              0.014839757927474342,
+              0.030380535512512408
+            ],
+            "support": {
+              "fingers": [],
+              "table": true,
+              "plank_link": true
+            },
+            "gripper": 1
+          },
+          "signed_yaw_delta": -0.06541093349647387,
+          "first_finger_contact_step": 0,
+          "gripper_open_steps": 1,
+          "gripper_close_steps": 15,
+          "gripper_transitions": 1
+        }
+      },
+      "mesa": {
+        "success": true,
+        "reason": null,
+        "n_steps": 16,
+        "noises": [
+          {
+            "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|3|0",
+            "material_sha256": "c2440e2ec89cc14c96d4e14f4215c8f47c748d1de57ab1842420023993092e18",
+            "torch_seed": 1294261676,
+            "cpu_rng_sha256": "3baac1a5f9aa90881f45447541b6675f193d2a15a92e8b405a74d61c8338282e",
+            "cuda_rng_sha256": "1c0130006a00d835044bcb441c73aefb61dd8320477534e61a865e5ae823a290",
+            "subtask_idx": 3,
+            "chunk_idx": 0
+          },
+          {
+            "material": "1|bc38a167c312cd19cbf6ef7dbbaaaf460a90bf2387c744f64cc9194b87d61b5f|3|1",
+            "material_sha256": "a38bb1f23e6c45f1d8a894db908169d2981042e1d90e24f282c0f3fcd37c7b24",
+            "torch_seed": 92514776,
+            "cpu_rng_sha256": "161737390e37a0985ac67bd8c72f3a51393fc1c41f11931519e4f3afacfc1ed2",
+            "cuda_rng_sha256": "b214e9dd3d6d3ea24e1efcf527850ed8e6e6179abbb71046f51b2adb05a04a89",
+            "subtask_idx": 3,
+            "chunk_idx": 1
+          }
+        ],
+        "same_entry": {
+          "same_entry": true,
+          "logic": [],
+          "rgba_note": {},
+          "joint_pos": 0.0,
+          "ee_pos": 0.0,
+          "ee_orn": 0.0,
+          "block_pos": 0.0,
+          "block_orn": 0.0
+        },
+        "diagnostics": {
+          "block": "block_red",
+          "predecessor": "lift_red_block_slider",
+          "entry": {
+            "pos": [
+              -0.2139748910402576,
+              0.07472029047698359,
+              0.4910476857981824
+            ],
+            "orn": [
+              0.02420665138768704,
+              -0.013073423354317625,
+              0.7953874685504936,
+              0.6054765879067758
+            ],
+            "yaw": 1.8400554233572255,
+            "rel_plank": [
+              -0.11397489104025764,
+              -0.015279672790965426,
+              0.06104768579824982
+            ],
+            "support": {
+              "fingers": [
+                "finger_left_tip",
+                "finger_right_tip"
+              ],
+              "table": false,
+              "plank_link": false
+            },
+            "gripper": -1
+          },
+          "release": {
+            "step": 15,
+            "kind": "open_after_contact",
+            "pos": [
+              -0.2163045483457342,
+              0.10257889902887585,
+              0.4607699504086444
+            ],
+            "orn": [
+              0.006659810410291727,
+              0.005308088551695359,
+              0.7776991575584672,
+              0.628578946079231
+            ],
+            "yaw": 1.7820539561798645,
+            "rel_plank": [
+              -0.11630454834573424,
+              0.012578935760926835,
+              0.030769950408711777
+            ],
+            "support": {
+              "fingers": [],
+              "table": true,
+              "plank_link": true
+            },
+            "gripper": 1
+          },
+          "final": {
+            "pos": [
+              -0.2163045483457342,
+              0.10257889902887585,
+              0.4607699504086444
+            ],
+            "orn": [
+              0.006659810410291727,
+              0.005308088551695359,
+              0.7776991575584672,
+              0.628578946079231
+            ],
+            "yaw": 1.7820539561798645,
+            "rel_plank": [
+              -0.11630454834573424,
+              0.012578935760926835,
+              0.030769950408711777
+            ],
+            "support": {
+              "fingers": [],
+              "table": true,
+              "plank_link": true
+            },
+            "gripper": 1
+          },
+          "signed_yaw_delta": -0.058001467177360766,
+          "first_finger_contact_step": 0,
+          "gripper_open_steps": 1,
+          "gripper_close_steps": 15,
+          "gripper_transitions": 1
+        }
+      },
+      "workers": {
+        "direct": {
+          "pid": 1194248,
+          "cid": 0,
+          "backend": "pybullet_direct",
+          "plugins": [],
+          "gl": {
+            "GL_VENDOR": null,
+            "GL_RENDERER": null,
+            "GL_VERSION": null
+          },
+          "image_path": {
+            "effective": "ER_TINY_RENDERER",
+            "enum": 65536,
+            "calls": 4
+          },
+          "lp_num_threads": null,
+          "other_clients": [],
+          "cuda_visible_devices": "",
+          "exit": 0
+        },
+        "mesa": {
+          "pid": 1195611,
+          "cid": 0,
+          "backend": "mesa_surfaceless_egl",
+          "plugins": [
+            {
+              "args": [
+                "/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/eglRenderer.cpython-39-x86_64-linux-gnu.so",
+                "_eglRendererPlugin"
+              ],
+              "return": 4
+            }
+          ],
+          "gl": {
+            "GL_VENDOR": "Mesa",
+            "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+            "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+          },
+          "image_path": {
+            "effective": "ER_BULLET_HARDWARE_OPENGL",
+            "enum": 131072,
+            "calls": 4
+          },
+          "lp_num_threads": "8",
+          "other_clients": [],
+          "cuda_visible_devices": "",
+          "exit": 0
+        }
+      },
+      "historical": "success",
+      "this_round_direct_natural": {
+        "success": true,
+        "reason": null,
+        "n_steps": 16
+      }
+    }
+  ],
+  "protocol_reasons": [],
+  "passed_protocol": null,
+  "seed1_families": [
+    "place",
+    "rotate"
+  ]
+}

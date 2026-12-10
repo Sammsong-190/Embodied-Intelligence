@@ -1,0 +1,186 @@
+{
+  "passed": true,
+  "protocol": "mesa_surfaceless_egl_cpu",
+  "parent_cuda_visible_devices": "",
+  "holders_before": [
+    {
+      "pid": 1527232,
+      "cmdline": "tmux new-session -d -s hold_gpu2 CUDA_VISIBLE_DEVICES=2 python3 /tmp/hold_gpu2_songhaoxuan.py > /tmp/hold_gpu2_songhaoxuan.log 2>&1"
+    },
+    {
+      "pid": 3203942,
+      "cmdline": "bash -c CUDA_VISIBLE_DEVICES=2 CUDA_DEVICE_ORDER=PCI_BUS_ID /home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 >> /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/hold_gpu2.log 2>&1"
+    },
+    {
+      "pid": 3203946,
+      "cmdline": "/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480"
+    }
+  ],
+  "gpu_before": {
+    "rows": [
+      "0, GPU-68c7c087-f5f1-a265-b994-0afaa105d48d, 15226 MiB, 33450 MiB",
+      "1, GPU-c805ad58-8e0a-13fc-c66b-08e2a98841fd, 41083 MiB, 7592 MiB",
+      "2, GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230, 20746 MiB, 27930 MiB",
+      "3, GPU-942a66be-30dd-0550-04cc-821da746d285, 47068 MiB, 1608 MiB",
+      "4, GPU-fb2eae40-5026-c448-5ce3-440507d08b55, 37129 MiB, 11546 MiB",
+      "5, GPU-428dbd12-cd2d-91a7-97db-5eae285beb20, 47068 MiB, 1608 MiB",
+      "6, GPU-7993e400-6772-7af8-b31a-643da4b0f350, 39793 MiB, 8882 MiB",
+      "7, GPU-319f33a8-5a7b-7ee2-7553-10a77e9064f1, 35128 MiB, 13548 MiB"
+    ]
+  },
+  "boot": {
+    "cid": 0,
+    "other_clients": [],
+    "pid": 261591,
+    "cuda_visible_devices": "",
+    "plugins": [
+      {
+        "args": [
+          "/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/eglRenderer.cpython-39-x86_64-linux-gnu.so",
+          "_eglRendererPlugin"
+        ],
+        "return": 4
+      }
+    ],
+    "gl": {
+      "GL_VENDOR": "Mesa",
+      "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+      "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+    },
+    "effective": {
+      "merged_config": "/home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset/validation/.hydra/merged_config.yaml",
+      "merged_config_sha256": "75c1c15067e4bd543d1b69a654769836f6cbbf55c4e44ae30da255c45609523f",
+      "statistics": "/home/songhaoxuan/embodied-nav/data/calvin/calvin_debug_dataset/validation/statistics.yaml",
+      "statistics_sha256": "3507d5172bd2ccd84b5a9ea73f7cb5ecae26c1144fba23dd58cc066338a3e4bf",
+      "cameras": {
+        "static": {
+          "width": 200,
+          "height": 200
+        },
+        "gripper": {
+          "width": 84,
+          "height": 84
+        }
+      },
+      "use_egl": true,
+      "use_vr": false,
+      "show_gui": false,
+      "use_scene_info": true,
+      "render_device": "mesa_surfaceless_egl",
+      "render_backend": "mesa_surfaceless_egl",
+      "requested_backend": "mesa_surfaceless_egl",
+      "cuda_device": "cpu",
+      "physical_gpu_uuid": null,
+      "physical_gpu_pci": null,
+      "ep_start_end_ids_used": false
+    },
+    "rgb_stats": {
+      "rgb_static": {
+        "shape": [
+          200,
+          200,
+          3
+        ],
+        "std": 64.54189778471584,
+        "max": 255
+      },
+      "rgb_gripper": {
+        "shape": [
+          84,
+          84,
+          3
+        ],
+        "std": 67.86671851614106,
+        "max": 255
+      }
+    },
+    "warm_starting_factor": null,
+    "fixed_links": [
+      {
+        "body_name": "table",
+        "links": [
+          {
+            "index": 0,
+            "joint_name": "base__button",
+            "link_name": "button_link"
+          },
+          {
+            "index": 1,
+            "joint_name": "base__switch",
+            "link_name": "switch_link"
+          },
+          {
+            "index": 2,
+            "joint_name": "base__slide",
+            "link_name": "slide_link"
+          },
+          {
+            "index": 3,
+            "joint_name": "base__drawer",
+            "link_name": "drawer_link"
+          },
+          {
+            "index": 4,
+            "joint_name": "base__led",
+            "link_name": "led_link"
+          },
+          {
+            "index": 5,
+            "joint_name": "base__light",
+            "link_name": "light_link"
+          },
+          {
+            "index": 6,
+            "joint_name": "base__plank",
+            "link_name": "plank_link"
+          }
+        ]
+      }
+    ]
+  },
+  "plugin_returns": [
+    4
+  ],
+  "gripper_hash_before": "fa9d99c280bfe2c17f2c7c2b19ebeccfaa206e644f5f90b9075767b13779c47b",
+  "gripper_hash_after": "b46dc1bed80dfff39e991495be88d2e01fe14a5bb333776979dacad4d7200294",
+  "led_green_pixels": {
+    "before": 0,
+    "after": 302,
+    "turned_on": true
+  },
+  "bulb_yellow_pixels": {
+    "before": 0,
+    "after": 152,
+    "turned_on": true
+  },
+  "worker_exit": 0,
+  "stderr_tail": "pybullet build time: Nov 28 2023 23:52:03\nGym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nUsers of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\nargv[0]=--width=200\nargv[1]=--height=200\nEGL device choice: -1 of 9.\nlibEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.\nlibEGL warning: failed to open /dev/dri/card8: Permission denied\n\nlibEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.\nlibEGL warning: failed to open /dev/dri/card7: Permission denied\n\nlibEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.\nlibEGL warning: failed to open /dev/dri/card6: Permission denied\n\nlibEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.\nlibEGL warning: failed to open /dev/dri/card5: Permission denied\n\nlibEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.\nlibEGL warning: failed to open /dev/dri/card4: Permission denied\n\nlibEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.\nlibEGL warning: failed to open /dev/dri/card3: Permission denied\n\nlibEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.\nlibEGL warning: failed to open /dev/dri/card2: Permission denied\n\nlibEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.\nlibEGL warning: failed to open /dev/dri/card1: Permission denied\n\nLoaded EGL 1.5 after reload.\nGL_VENDOR=Mesa\nGL_RENDERER=llvmpipe (LLVM 15.0.7, 256 bits)\nGL_VERSION=4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4\nGL_SHADING_LANGUAGE_VERSION=4.50\nVersion = 4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4\nVendor = Mesa\nRenderer = llvmpipe (LLVM 15.0.7, 256 bits)\nven = Mesa\nven = Mesa",
+  "holders_after": [
+    {
+      "pid": 1527232,
+      "cmdline": "tmux new-session -d -s hold_gpu2 CUDA_VISIBLE_DEVICES=2 python3 /tmp/hold_gpu2_songhaoxuan.py > /tmp/hold_gpu2_songhaoxuan.log 2>&1"
+    },
+    {
+      "pid": 3203942,
+      "cmdline": "bash -c CUDA_VISIBLE_DEVICES=2 CUDA_DEVICE_ORDER=PCI_BUS_ID /home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 >> /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/hold_gpu2.log 2>&1"
+    },
+    {
+      "pid": 3203946,
+      "cmdline": "/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480"
+    }
+  ],
+  "gpu_after": {
+    "rows": [
+      "0, GPU-68c7c087-f5f1-a265-b994-0afaa105d48d, 15226 MiB, 33450 MiB",
+      "1, GPU-c805ad58-8e0a-13fc-c66b-08e2a98841fd, 41083 MiB, 7592 MiB",
+      "2, GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230, 20746 MiB, 27930 MiB",
+      "3, GPU-942a66be-30dd-0550-04cc-821da746d285, 47068 MiB, 1608 MiB",
+      "4, GPU-fb2eae40-5026-c448-5ce3-440507d08b55, 37129 MiB, 11546 MiB",
+      "5, GPU-428dbd12-cd2d-91a7-97db-5eae285beb20, 47068 MiB, 1608 MiB",
+      "6, GPU-7993e400-6772-7af8-b31a-643da4b0f350, 40237 MiB, 8438 MiB",
+      "7, GPU-319f33a8-5a7b-7ee2-7553-10a77e9064f1, 35128 MiB, 13548 MiB"
+    ]
+  },
+  "reasons": [],
+  "samples": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/audits/mesa_egl_samples"
+}

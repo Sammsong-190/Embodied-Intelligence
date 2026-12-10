@@ -1,9 +1,8 @@
-"""Clean-client prefix replay.
+"""Earlier clean-client helpers.
 
-Each compared rollout is a new PyBullet client. It is reset from the chain's
-initial robot and scene observations, then advanced with the recorded action
-prefix. ``saveState`` is not used to score contact or grasp branches: it does
-not restore the solver warm-start. ``reset_from_storage`` is not used either.
+Script 3 sign-off does not import this module in the parent process. Discovery
+and replay each run in their own subprocess. ``saveState`` is not a scoring
+path, and ``reset_from_storage`` is not used.
 """
 
 from __future__ import annotations

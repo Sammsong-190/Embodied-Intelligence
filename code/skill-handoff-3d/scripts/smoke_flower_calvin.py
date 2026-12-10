@@ -122,13 +122,10 @@ def slim_preprocess(frames, slim):
 
 
 def discretize_gripper(action):
-    import numpy as np
+    """The only environment action entry. The array that reaches env.step is float32."""
+    from skill_handoff_3d.env_action import env_command
 
-    values = np.array(action, dtype=np.float32).reshape(-1).copy()
-    if values.shape != (7,):
-        raise RuntimeError(f"expected 7 actions, got {values.shape}")
-    values[-1] = 1.0 if values[-1] > 0 else -1.0
-    return values
+    return env_command(action)
 
 
 def compare_preprocess_and_actions(model, frames):
@@ -185,18 +182,30 @@ def compare_preprocess_and_actions(model, frames):
     return report
 
 
-def build_env():
+def build_env(backend="pybullet_direct"):
+    """Build one play-table env.
+
+    ``pybullet_direct`` is the TinyRenderer DIRECT path. ``mesa_surfaceless_egl``
+    loads the PyBullet EGL plugin and is only used from a CPU subprocess.
+    """
     import hydra
     from omegaconf import OmegaConf
 
+    if backend not in ("pybullet_direct", "mesa_surfaceless_egl"):
+        raise RuntimeError(f"unknown render backend {backend}")
     cfg = OmegaConf.load(MERGED_CONFIG)
     del cfg.cameras["tactile"]
-    cfg.env.use_egl = False
+    cfg.env.use_egl = backend == "mesa_surfaceless_egl"
     cfg.env.use_vr = False
     cfg.env.show_gui = False
     cfg.env.use_scene_info = True
     OmegaConf.resolve(cfg)
     env = hydra.utils.instantiate(cfg.env)
+    use_egl = bool(cfg.env.use_egl)
+    if backend == "pybullet_direct":
+        render_backend = "pybullet_direct_cpu_software"
+    else:
+        render_backend = "mesa_surfaceless_egl"
     effective = {
         "merged_config": str(MERGED_CONFIG),
         "merged_config_sha256": sha256_file(MERGED_CONFIG),
@@ -206,19 +215,24 @@ def build_env():
             name: {"width": int(cfg.cameras[name].width), "height": int(cfg.cameras[name].height)}
             for name in cfg.cameras
         },
-        "use_egl": bool(cfg.env.use_egl),
+        "use_egl": use_egl,
         "use_vr": bool(cfg.env.use_vr),
         "show_gui": bool(cfg.env.show_gui),
         "use_scene_info": bool(cfg.env.use_scene_info),
-        "render_device": "pybullet_direct_cpu_software",
-        "render_backend": "pybullet_direct_cpu_software",
+        "render_device": render_backend,
+        "render_backend": render_backend,
+        "requested_backend": backend,
         "cuda_device": "cuda:0" if os.environ.get("CUDA_VISIBLE_DEVICES") not in ("", None) else "cpu",
         "physical_gpu_uuid": os.environ.get("SKILL3D_GPU_UUID"),
         "physical_gpu_pci": os.environ.get("SKILL3D_GPU_PCI"),
         "ep_start_end_ids_used": False,
     }
-    if effective["use_egl"] or list(effective["cameras"]) != ["static", "gripper"]:
+    if use_egl != (backend == "mesa_surfaceless_egl"):
         raise RuntimeError(f"environment config was not applied: {effective}")
+    if list(effective["cameras"]) != ["static", "gripper"]:
+        raise RuntimeError(f"environment config was not applied: {effective}")
+    if int(env.cid) != 0:
+        raise RuntimeError(f"play table client is {env.cid}, expected the only client 0")
     return env, effective, hydra.utils.instantiate(cfg.tasks)
 
 

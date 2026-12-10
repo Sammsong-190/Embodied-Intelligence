@@ -1,340 +1,848 @@
 {
-  "names": {
-    "scene_blocks": [
-      "block_red",
-      "block_blue",
-      "block_pink"
-    ],
-    "illegal_names_raise": true
-  },
-  "cuda_import": {
-    "cuda_visible_devices": "99",
-    "unchanged": true
-  },
-  "protocol": "clean_client_prefix",
-  "live_scene": {
-    "blocks": [
-      "block_red",
-      "block_blue",
-      "block_pink"
-    ],
-    "buttons": [
-      "base__button"
-    ],
-    "switches": [
-      "base__switch"
-    ],
-    "lights": [
-      "lightbulb",
-      "led"
+  "passed": true,
+  "protocol": "subprocess_client0_float32",
+  "parent_cuda_visible_devices": "",
+  "holders_before": [
+    {
+      "pid": 1527232,
+      "cmdline": "tmux new-session -d -s hold_gpu2 CUDA_VISIBLE_DEVICES=2 python3 /tmp/hold_gpu2_songhaoxuan.py > /tmp/hold_gpu2_songhaoxuan.log 2>&1"
+    },
+    {
+      "pid": 3203942,
+      "cmdline": "bash -c CUDA_VISIBLE_DEVICES=2 CUDA_DEVICE_ORDER=PCI_BUS_ID /home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 >> /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/hold_gpu2.log 2>&1"
+    },
+    {
+      "pid": 3203946,
+      "cmdline": "/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480"
+    }
+  ],
+  "gpu_before": {
+    "rows": [
+      "0, GPU-68c7c087-f5f1-a265-b994-0afaa105d48d, 15226 MiB, 33450 MiB",
+      "1, GPU-c805ad58-8e0a-13fc-c66b-08e2a98841fd, 41083 MiB, 7592 MiB",
+      "2, GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230, 20746 MiB, 27930 MiB",
+      "3, GPU-942a66be-30dd-0550-04cc-821da746d285, 47068 MiB, 1608 MiB",
+      "4, GPU-fb2eae40-5026-c448-5ce3-440507d08b55, 37129 MiB, 11546 MiB",
+      "5, GPU-428dbd12-cd2d-91a7-97db-5eae285beb20, 47068 MiB, 1608 MiB",
+      "6, GPU-7993e400-6772-7af8-b31a-643da4b0f350, 40457 MiB, 8218 MiB",
+      "7, GPU-319f33a8-5a7b-7ee2-7553-10a77e9064f1, 35128 MiB, 13548 MiB"
     ]
   },
-  "render_backend": "pybullet_direct_cpu_software",
-  "contact": {
-    "passed": true,
-    "prefix_passed": true,
-    "future_steps": 10,
-    "post_event_probe_steps": 0,
-    "prefix_actions_hash": "c4d6d91f2cf56a54120926b4a54e8de097562fc09427d49cc9b0d23633434b5d",
-    "snapshot_state_hash": [
-      "f016482df5775667e9fa53a44454bdf2ecc7f211b6564eb112af5c22753134ff",
-      "f016482df5775667e9fa53a44454bdf2ecc7f211b6564eb112af5c22753134ff",
-      "f016482df5775667e9fa53a44454bdf2ecc7f211b6564eb112af5c22753134ff"
-    ],
-    "motor_cmd_hash": [
-      "b2fe1cc9f7f14056514e780063eea4424dfa18788bc66673e4d619ae784d7000",
-      "b2fe1cc9f7f14056514e780063eea4424dfa18788bc66673e4d619ae784d7000",
-      "b2fe1cc9f7f14056514e780063eea4424dfa18788bc66673e4d619ae784d7000"
-    ],
-    "env_config_hash": [
-      "2cbb53877a9eac748f8241316b87217d56e337f70043837e03c6628692a1a068",
-      "2cbb53877a9eac748f8241316b87217d56e337f70043837e03c6628692a1a068",
-      "2cbb53877a9eac748f8241316b87217d56e337f70043837e03c6628692a1a068"
-    ],
-    "cids": [
-      0,
-      0,
-      0
-    ],
-    "cids_released": true,
-    "prefix_joint_pos": 0.0,
-    "prefix_ee_pos": 0.0,
-    "prefix_block_pos": 0.0,
-    "fixed_joint_pos": 0.0,
-    "fixed_ee_pos": 0.0,
-    "fixed_ee_orn": 0.0,
-    "fixed_block_pos": 0.0,
-    "fixed_block_orn": 2.9802322387695312e-08,
-    "rgb_mae": 0.0,
-    "rgb_p99": 0.0,
-    "rgb_frac_gt2": 0.0,
-    "reasons": {
-      "restore_1": [],
-      "restore_2": []
+  "switch_fixture": "default_reset_joint_at_rest",
+  "cases": {
+    "contact": {
+      "kind": "contact",
+      "task": "push_red_block_right",
+      "prefix_steps": 23,
+      "future_steps": 10,
+      "post_event_probe_steps": 0,
+      "fixed": {
+        "passed": true,
+        "prefix_passed": true,
+        "discovery_vs": {
+          "clean_orig": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 10,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 0.0,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": null,
+            "action_mean_abs": null,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": null,
+            "first_success_step_candidate": null
+          },
+          "restore_1": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 10,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 0.0,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": null,
+            "action_mean_abs": null,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": null,
+            "first_success_step_candidate": null
+          },
+          "restore_2": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 10,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 0.0,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": null,
+            "action_mean_abs": null,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": null,
+            "first_success_step_candidate": null
+          }
+        },
+        "restore_vs": {
+          "passed": true,
+          "prefix_passed": true,
+          "first_divergence_step": null,
+          "steps": 10,
+          "t0_reasons": [],
+          "t0_joint_pos": 0.0,
+          "t0_joint_vel": 0.0,
+          "t0_ee_pos": 0.0,
+          "t0_ee_orn": 0.0,
+          "t0_target_pos": 0.0,
+          "t0_block_pos": 0.0,
+          "t0_block_orn": 0.0,
+          "joint_pos": 0.0,
+          "ee_pos": 0.0,
+          "ee_orn": 0.0,
+          "target_pos": 0.0,
+          "block_pos": 0.0,
+          "block_orn": 0.0,
+          "rgb_mae": 0.0,
+          "rgb_p99": 0.0,
+          "rgb_frac_gt2": 0.0,
+          "rgb_equal": true,
+          "command_bits_equal": true,
+          "command_float32": true,
+          "action_max_abs": null,
+          "action_mean_abs": null,
+          "gripper_equal": true,
+          "oracle_equal": true,
+          "oracle_t0_reference": false,
+          "oracle_t0_candidate": false,
+          "first_success_step_reference": null,
+          "first_success_step_candidate": null
+        }
+      },
+      "closed": null,
+      "fixed_first_success_step": {
+        "discovery": null,
+        "clean_orig": null,
+        "restore_1": null,
+        "restore_2": null,
+        "restore_pair": null,
+        "oracle_t0_discovery": false,
+        "oracle_equal": true
+      },
+      "closed_first_success_step": null,
+      "snap_contacts": [
+        {
+          "body_name": "block_red",
+          "link_name": "base_link",
+          "joint_name": ""
+        },
+        {
+          "body_name": "led",
+          "link_name": "base_link",
+          "joint_name": ""
+        }
+      ],
+      "support_contacts": [
+        {
+          "body_name": "block_blue",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "led",
+          "other_link": "base_link",
+          "other_joint": ""
+        },
+        {
+          "body_name": "block_pink",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "led",
+          "other_link": "plank_link",
+          "other_joint": "base__plank"
+        },
+        {
+          "body_name": "block_red",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "led",
+          "other_link": "base_link",
+          "other_joint": ""
+        },
+        {
+          "body_name": "block_red",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "robot",
+          "other_link": "finger_left_tip",
+          "other_joint": "joint_finger_tip_left"
+        },
+        {
+          "body_name": "block_red",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "robot",
+          "other_link": "panda_leftfinger",
+          "other_joint": "panda_finger_joint1"
+        }
+      ],
+      "command_dtype": "float32",
+      "passed": true,
+      "fixed_links": [
+        {
+          "body_name": "table",
+          "links": [
+            {
+              "index": 0,
+              "joint_name": "base__button",
+              "link_name": "button_link"
+            },
+            {
+              "index": 1,
+              "joint_name": "base__switch",
+              "link_name": "switch_link"
+            },
+            {
+              "index": 2,
+              "joint_name": "base__slide",
+              "link_name": "slide_link"
+            },
+            {
+              "index": 3,
+              "joint_name": "base__drawer",
+              "link_name": "drawer_link"
+            },
+            {
+              "index": 4,
+              "joint_name": "base__led",
+              "link_name": "led_link"
+            },
+            {
+              "index": 5,
+              "joint_name": "base__light",
+              "link_name": "light_link"
+            },
+            {
+              "index": 6,
+              "joint_name": "base__plank",
+              "link_name": "plank_link"
+            }
+          ]
+        }
+      ],
+      "named_links_distinct": true,
+      "table_support": []
     },
-    "contacts_before": {
-      "block_uids": [],
-      "block_names": [],
-      "scene_uids": [
-        5
+    "button": {
+      "kind": "button",
+      "task": "turn_off_led",
+      "prefix_steps": 9,
+      "future_steps": 15,
+      "post_event_probe_steps": 12,
+      "fixed": {
+        "passed": true,
+        "prefix_passed": true,
+        "discovery_vs": {
+          "clean_orig": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 15,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 4.2146848510894035e-08,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": null,
+            "action_mean_abs": null,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": 2,
+            "first_success_step_candidate": 2
+          },
+          "restore_1": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 15,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 4.2146848510894035e-08,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": null,
+            "action_mean_abs": null,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": 2,
+            "first_success_step_candidate": 2
+          },
+          "restore_2": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 15,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 4.2146848510894035e-08,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": null,
+            "action_mean_abs": null,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": 2,
+            "first_success_step_candidate": 2
+          }
+        },
+        "restore_vs": {
+          "passed": true,
+          "prefix_passed": true,
+          "first_divergence_step": null,
+          "steps": 15,
+          "t0_reasons": [],
+          "t0_joint_pos": 0.0,
+          "t0_joint_vel": 0.0,
+          "t0_ee_pos": 0.0,
+          "t0_ee_orn": 0.0,
+          "t0_target_pos": 0.0,
+          "t0_block_pos": 0.0,
+          "t0_block_orn": 0.0,
+          "joint_pos": 0.0,
+          "ee_pos": 0.0,
+          "ee_orn": 0.0,
+          "target_pos": 0.0,
+          "block_pos": 0.0,
+          "block_orn": 4.2146848510894035e-08,
+          "rgb_mae": 0.0,
+          "rgb_p99": 0.0,
+          "rgb_frac_gt2": 0.0,
+          "rgb_equal": true,
+          "command_bits_equal": true,
+          "command_float32": true,
+          "action_max_abs": null,
+          "action_mean_abs": null,
+          "gripper_equal": true,
+          "oracle_equal": true,
+          "oracle_t0_reference": false,
+          "oracle_t0_candidate": false,
+          "first_success_step_reference": 2,
+          "first_success_step_candidate": 2
+        }
+      },
+      "closed": {
+        "passed": true,
+        "prefix_passed": true,
+        "discovery_vs": {
+          "clean_orig": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 15,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 4.2146848510894035e-08,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": 0.0,
+            "action_mean_abs": 0.0,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": 2,
+            "first_success_step_candidate": 2
+          },
+          "restore_1": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 15,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 4.2146848510894035e-08,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": 0.0,
+            "action_mean_abs": 0.0,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": 2,
+            "first_success_step_candidate": 2
+          },
+          "restore_2": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 15,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 4.2146848510894035e-08,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": 0.0,
+            "action_mean_abs": 0.0,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": 2,
+            "first_success_step_candidate": 2
+          }
+        },
+        "restore_vs": {
+          "passed": true,
+          "prefix_passed": true,
+          "first_divergence_step": null,
+          "steps": 15,
+          "t0_reasons": [],
+          "t0_joint_pos": 0.0,
+          "t0_joint_vel": 0.0,
+          "t0_ee_pos": 0.0,
+          "t0_ee_orn": 0.0,
+          "t0_target_pos": 0.0,
+          "t0_block_pos": 0.0,
+          "t0_block_orn": 0.0,
+          "joint_pos": 0.0,
+          "ee_pos": 0.0,
+          "ee_orn": 0.0,
+          "target_pos": 0.0,
+          "block_pos": 0.0,
+          "block_orn": 4.2146848510894035e-08,
+          "rgb_mae": 0.0,
+          "rgb_p99": 0.0,
+          "rgb_frac_gt2": 0.0,
+          "rgb_equal": true,
+          "command_bits_equal": true,
+          "command_float32": true,
+          "action_max_abs": 0.0,
+          "action_mean_abs": 0.0,
+          "gripper_equal": true,
+          "oracle_equal": true,
+          "oracle_t0_reference": false,
+          "oracle_t0_candidate": false,
+          "first_success_step_reference": 2,
+          "first_success_step_candidate": 2
+        }
+      },
+      "fixed_first_success_step": {
+        "discovery": 2,
+        "clean_orig": 2,
+        "restore_1": 2,
+        "restore_2": 2,
+        "restore_pair": 2,
+        "oracle_t0_discovery": false,
+        "oracle_equal": true
+      },
+      "closed_first_success_step": {
+        "discovery": 2,
+        "clean_orig": 2,
+        "restore_1": 2,
+        "restore_2": 2,
+        "restore_pair": 2,
+        "oracle_t0_discovery": false,
+        "oracle_equal": true
+      },
+      "snap_contacts": [],
+      "support_contacts": [
+        {
+          "body_name": "block_blue",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "led",
+          "other_link": "base_link",
+          "other_joint": ""
+        },
+        {
+          "body_name": "block_pink",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "led",
+          "other_link": "plank_link",
+          "other_joint": "base__plank"
+        },
+        {
+          "body_name": "block_red",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "led",
+          "other_link": "plank_link",
+          "other_joint": "base__plank"
+        }
       ],
-      "scene_names": [
-        "base__drawer"
-      ]
+      "command_dtype": "float32",
+      "passed": true
     },
-    "contacts_after": {
-      "block_uids": [
-        2
+    "switch": {
+      "kind": "switch",
+      "task": "turn_on_lightbulb",
+      "prefix_steps": 21,
+      "future_steps": 22,
+      "post_event_probe_steps": 12,
+      "fixed": {
+        "passed": true,
+        "prefix_passed": true,
+        "discovery_vs": {
+          "clean_orig": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 22,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 0.0,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": null,
+            "action_mean_abs": null,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": 9,
+            "first_success_step_candidate": 9
+          },
+          "restore_1": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 22,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 0.0,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": null,
+            "action_mean_abs": null,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": 9,
+            "first_success_step_candidate": 9
+          },
+          "restore_2": {
+            "passed": true,
+            "prefix_passed": true,
+            "first_divergence_step": null,
+            "steps": 22,
+            "t0_reasons": [],
+            "t0_joint_pos": 0.0,
+            "t0_joint_vel": 0.0,
+            "t0_ee_pos": 0.0,
+            "t0_ee_orn": 0.0,
+            "t0_target_pos": 0.0,
+            "t0_block_pos": 0.0,
+            "t0_block_orn": 0.0,
+            "joint_pos": 0.0,
+            "ee_pos": 0.0,
+            "ee_orn": 0.0,
+            "target_pos": 0.0,
+            "block_pos": 0.0,
+            "block_orn": 0.0,
+            "rgb_mae": 0.0,
+            "rgb_p99": 0.0,
+            "rgb_frac_gt2": 0.0,
+            "rgb_equal": true,
+            "command_bits_equal": true,
+            "command_float32": true,
+            "action_max_abs": null,
+            "action_mean_abs": null,
+            "gripper_equal": true,
+            "oracle_equal": true,
+            "oracle_t0_reference": false,
+            "oracle_t0_candidate": false,
+            "first_success_step_reference": 9,
+            "first_success_step_candidate": 9
+          }
+        },
+        "restore_vs": {
+          "passed": true,
+          "prefix_passed": true,
+          "first_divergence_step": null,
+          "steps": 22,
+          "t0_reasons": [],
+          "t0_joint_pos": 0.0,
+          "t0_joint_vel": 0.0,
+          "t0_ee_pos": 0.0,
+          "t0_ee_orn": 0.0,
+          "t0_target_pos": 0.0,
+          "t0_block_pos": 0.0,
+          "t0_block_orn": 0.0,
+          "joint_pos": 0.0,
+          "ee_pos": 0.0,
+          "ee_orn": 0.0,
+          "target_pos": 0.0,
+          "block_pos": 0.0,
+          "block_orn": 0.0,
+          "rgb_mae": 0.0,
+          "rgb_p99": 0.0,
+          "rgb_frac_gt2": 0.0,
+          "rgb_equal": true,
+          "command_bits_equal": true,
+          "command_float32": true,
+          "action_max_abs": null,
+          "action_mean_abs": null,
+          "gripper_equal": true,
+          "oracle_equal": true,
+          "oracle_t0_reference": false,
+          "oracle_t0_candidate": false,
+          "first_success_step_reference": 9,
+          "first_success_step_candidate": 9
+        }
+      },
+      "closed": null,
+      "fixed_first_success_step": {
+        "discovery": 9,
+        "clean_orig": 9,
+        "restore_1": 9,
+        "restore_2": 9,
+        "restore_pair": 9,
+        "oracle_t0_discovery": false,
+        "oracle_equal": true
+      },
+      "closed_first_success_step": null,
+      "snap_contacts": [],
+      "support_contacts": [
+        {
+          "body_name": "block_blue",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "led",
+          "other_link": "plank_link",
+          "other_joint": "base__plank"
+        },
+        {
+          "body_name": "block_pink",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "led",
+          "other_link": "plank_link",
+          "other_joint": "base__plank"
+        },
+        {
+          "body_name": "block_red",
+          "link_name": "base_link",
+          "joint_name": "",
+          "other_body": "led",
+          "other_link": "base_link",
+          "other_joint": ""
+        }
       ],
-      "block_names": [
-        "block_red"
-      ],
-      "scene_uids": [
-        5
-      ],
-      "scene_names": [
-        "base__drawer"
-      ]
+      "command_dtype": "float32",
+      "passed": true
     }
   },
-  "button": {
-    "passed": true,
-    "prefix_passed": true,
-    "future_steps": 12,
-    "post_event_probe_steps": 12,
-    "prefix_actions_hash": "ea66d0f682fda762783a1dd04f1e530bce4a42887d603ebc8227ec0d2e387178",
-    "snapshot_state_hash": [
-      "21076f236acdbecf4cc188825bfcb36c40d1d3e2feeab070c815c3410bec5339",
-      "21076f236acdbecf4cc188825bfcb36c40d1d3e2feeab070c815c3410bec5339",
-      "21076f236acdbecf4cc188825bfcb36c40d1d3e2feeab070c815c3410bec5339"
-    ],
-    "motor_cmd_hash": [
-      "996cfb93ea4775191ba0bd3df725ed1255c30c16c46cc335ad3754502e7ed950",
-      "996cfb93ea4775191ba0bd3df725ed1255c30c16c46cc335ad3754502e7ed950",
-      "996cfb93ea4775191ba0bd3df725ed1255c30c16c46cc335ad3754502e7ed950"
-    ],
-    "env_config_hash": [
-      "2cbb53877a9eac748f8241316b87217d56e337f70043837e03c6628692a1a068",
-      "2cbb53877a9eac748f8241316b87217d56e337f70043837e03c6628692a1a068",
-      "2cbb53877a9eac748f8241316b87217d56e337f70043837e03c6628692a1a068"
-    ],
-    "cids": [
-      0,
-      0,
-      0
-    ],
-    "cids_released": true,
-    "prefix_joint_pos": 0.0,
-    "prefix_ee_pos": 0.0,
-    "prefix_block_pos": 0.0,
-    "fixed_joint_pos": 0.0,
-    "fixed_ee_pos": 0.0,
-    "fixed_ee_orn": 0.0,
-    "fixed_block_pos": 0.0,
-    "fixed_block_orn": 0.0,
-    "rgb_mae": 0.0,
-    "rgb_p99": 0.0,
-    "rgb_frac_gt2": 0.0,
-    "reasons": {
-      "restore_1": [],
-      "restore_2": []
+  "holders_after": [
+    {
+      "pid": 1527232,
+      "cmdline": "tmux new-session -d -s hold_gpu2 CUDA_VISIBLE_DEVICES=2 python3 /tmp/hold_gpu2_songhaoxuan.py > /tmp/hold_gpu2_songhaoxuan.log 2>&1"
     },
-    "pre_logical": {
-      "buttons": {
-        "base__button": {
-          "logical": 0,
-          "prev_is_pressed": false,
-          "joint": 0.0,
-          "pressed": false
-        }
-      },
-      "switches": {
-        "base__switch": {
-          "logical": 0,
-          "joint": 1.3010426069826065e-18,
-          "pressed": false
-        }
-      },
-      "lights": {
-        "lightbulb": {
-          "logical": 0,
-          "rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        "led": {
-          "logical": 0,
-          "rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      },
-      "gripper": -1
+    {
+      "pid": 3203942,
+      "cmdline": "bash -c CUDA_VISIBLE_DEVICES=2 CUDA_DEVICE_ORDER=PCI_BUS_ID /home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 >> /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/hold_gpu2.log 2>&1"
     },
-    "post_logical": {
-      "buttons": {
-        "base__button": {
-          "logical": 1,
-          "prev_is_pressed": true,
-          "joint": 0.013535581055218569,
-          "pressed": true
-        }
-      },
-      "switches": {
-        "base__switch": {
-          "logical": 0,
-          "joint": 1.416690838714394e-18,
-          "pressed": false
-        }
-      },
-      "lights": {
-        "lightbulb": {
-          "logical": 0,
-          "rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        "led": {
-          "logical": 1,
-          "rgba": [
-            0.0,
-            1.0,
-            0.0,
-            1.0
-          ]
-        }
-      },
-      "gripper": -1
+    {
+      "pid": 3203946,
+      "cmdline": "/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480"
     }
+  ],
+  "gpu_after": {
+    "rows": [
+      "0, GPU-68c7c087-f5f1-a265-b994-0afaa105d48d, 15226 MiB, 33450 MiB",
+      "1, GPU-c805ad58-8e0a-13fc-c66b-08e2a98841fd, 41083 MiB, 7592 MiB",
+      "2, GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230, 20746 MiB, 27930 MiB",
+      "3, GPU-942a66be-30dd-0550-04cc-821da746d285, 47068 MiB, 1608 MiB",
+      "4, GPU-fb2eae40-5026-c448-5ce3-440507d08b55, 37129 MiB, 11546 MiB",
+      "5, GPU-428dbd12-cd2d-91a7-97db-5eae285beb20, 47068 MiB, 1608 MiB",
+      "6, GPU-7993e400-6772-7af8-b31a-643da4b0f350, 40457 MiB, 8218 MiB",
+      "7, GPU-319f33a8-5a7b-7ee2-7553-10a77e9064f1, 35128 MiB, 13548 MiB"
+    ]
   },
-  "switch": {
-    "passed": true,
-    "prefix_passed": true,
-    "future_steps": 12,
-    "post_event_probe_steps": 12,
-    "prefix_actions_hash": "ff28d7ce1cc122495f91bc48275c0292f8b538cd9eacbdb01bf47cd96a7417dd",
-    "snapshot_state_hash": [
-      "27ae4d6f4aff5cd08b114d12a52ba4f2124f9df804d8e5ec09c506f201d0e31f",
-      "27ae4d6f4aff5cd08b114d12a52ba4f2124f9df804d8e5ec09c506f201d0e31f",
-      "27ae4d6f4aff5cd08b114d12a52ba4f2124f9df804d8e5ec09c506f201d0e31f"
-    ],
-    "motor_cmd_hash": [
-      "37dad570fd9e75f5f151200335baa879d925fe962dda6e2589a6d3a72c41cb3f",
-      "37dad570fd9e75f5f151200335baa879d925fe962dda6e2589a6d3a72c41cb3f",
-      "37dad570fd9e75f5f151200335baa879d925fe962dda6e2589a6d3a72c41cb3f"
-    ],
-    "env_config_hash": [
-      "2cbb53877a9eac748f8241316b87217d56e337f70043837e03c6628692a1a068",
-      "2cbb53877a9eac748f8241316b87217d56e337f70043837e03c6628692a1a068",
-      "2cbb53877a9eac748f8241316b87217d56e337f70043837e03c6628692a1a068"
-    ],
-    "cids": [
-      0,
-      0,
-      0
-    ],
-    "cids_released": true,
-    "prefix_joint_pos": 0.0,
-    "prefix_ee_pos": 0.0,
-    "prefix_block_pos": 0.0,
-    "fixed_joint_pos": 0.0,
-    "fixed_ee_pos": 0.0,
-    "fixed_ee_orn": 0.0,
-    "fixed_block_pos": 0.0,
-    "fixed_block_orn": 0.0,
-    "rgb_mae": 0.0,
-    "rgb_p99": 0.0,
-    "rgb_frac_gt2": 0.0,
-    "reasons": {
-      "restore_1": [],
-      "restore_2": []
-    },
-    "pre_logical": {
-      "buttons": {
-        "base__button": {
-          "logical": 0,
-          "prev_is_pressed": false,
-          "joint": 0.0,
-          "pressed": false
-        }
-      },
-      "switches": {
-        "base__switch": {
-          "logical": 0,
-          "joint": 0.028896079254061204,
-          "pressed": false
-        }
-      },
-      "lights": {
-        "lightbulb": {
-          "logical": 0,
-          "rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        "led": {
-          "logical": 0,
-          "rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      },
-      "gripper": -1
-    },
-    "post_logical": {
-      "buttons": {
-        "base__button": {
-          "logical": 0,
-          "prev_is_pressed": false,
-          "joint": 0.0,
-          "pressed": false
-        }
-      },
-      "switches": {
-        "base__switch": {
-          "logical": 1,
-          "joint": 0.04449943020755352,
-          "pressed": true
-        }
-      },
-      "lights": {
-        "lightbulb": {
-          "logical": 1,
-          "rgba": [
-            1.0,
-            1.0,
-            0.0,
-            1.0
-          ]
-        },
-        "led": {
-          "logical": 0,
-          "rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        }
-      },
-      "gripper": -1
-    }
-  },
-  "passed": true,
-  "elapsed_seconds": 55.97968500107527
+  "reasons": []
 }

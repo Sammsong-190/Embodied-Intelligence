@@ -439,33 +439,46 @@ def support_flags(obs, block: str) -> dict:
 
 
 def diagnose(task: str, predecessor: str, entry, steps) -> dict:
+    """Release is the first open after the fingers touch the block, not the initial open."""
     block = target_block(task, predecessor)
     grippers = [int(entry["logic"]["gripper"])] + [int(step["logic"]["gripper"]) for step in steps]
-    release = None
-    for index in range(1, len(grippers)):
-        if grippers[index - 1] == -1 and grippers[index] == 1:
-            release = index - 1
-            break
-    release_obs = steps[release] if release is not None and release < len(steps) else (steps[-1] if steps else entry)
     first_contact = None
+    release = None
+    touched = False
     for index, step in enumerate(steps):
         if finger_names(step, block):
-            first_contact = index
-            break
+            if first_contact is None:
+                first_contact = index
+            touched = True
+        if touched and grippers[index] == -1 and grippers[index + 1] == 1 and release is None:
+            release = index
+    final = steps[-1] if steps else entry
+    if release is not None:
+        release_obs = steps[release]
+        kind = "open_after_contact"
+    elif steps and bool(steps[-1].get("oracle")):
+        release_obs = final
+        release = len(steps) - 1
+        kind = "success_step"
+    else:
+        release_obs = final
+        kind = "final_step"
     entry_pose = pose_of(entry, block)
-    end_pose = pose_of(release_obs, block)
+    release_pose = pose_of(release_obs, block)
+    final_pose = pose_of(final, block)
     return {
         "block": block,
         "predecessor": predecessor,
         "entry": {**entry_pose, "support": support_flags(entry, block), "gripper": int(entry["logic"]["gripper"])},
         "release": {
             "step": release,
-            "kind": "gripper_open" if release is not None else "no_open_transition",
-            **end_pose,
+            "kind": kind,
+            **release_pose,
             "support": support_flags(release_obs, block),
             "gripper": int(release_obs["logic"]["gripper"]),
         },
-        "signed_yaw_delta": wrap_angle(end_pose["yaw"] - entry_pose["yaw"]),
+        "final": {**final_pose, "support": support_flags(final, block), "gripper": int(final["logic"]["gripper"])},
+        "signed_yaw_delta": wrap_angle(final_pose["yaw"] - entry_pose["yaw"]),
         "first_finger_contact_step": first_contact,
         "gripper_open_steps": int(sum(value == 1 for value in grippers[1:])),
         "gripper_close_steps": int(sum(value == -1 for value in grippers[1:])),

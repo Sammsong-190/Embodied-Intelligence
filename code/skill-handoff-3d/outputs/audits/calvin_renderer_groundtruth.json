@@ -1,0 +1,4523 @@
+{
+  "elapsed_sec": 50.298,
+  "cuda_visible_devices": "",
+  "pybullet_imported_by_parent": false,
+  "validation_episode_count": 1675,
+  "reset_contract": "env.reset(robot_obs, scene_obs) writes the official state, calls stepSimulation once, then observe renders that state",
+  "holder_before": [
+    {
+      "pid": 1237943,
+      "cmdline": "bash -c CUDA_VISIBLE_DEVICES=2 CUDA_DEVICE_ORDER=PCI_BUS_ID /home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 >> /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/hold_gpu2.log 2>&1"
+    },
+    {
+      "pid": 1237946,
+      "cmdline": "/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480"
+    }
+  ],
+  "holder_after": [
+    {
+      "pid": 1237943,
+      "cmdline": "bash -c CUDA_VISIBLE_DEVICES=2 CUDA_DEVICE_ORDER=PCI_BUS_ID /home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 >> /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/hold_gpu2.log 2>&1"
+    },
+    {
+      "pid": 1237946,
+      "cmdline": "/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480"
+    }
+  ],
+  "holder_unchanged": true,
+  "hold_gpu2_cmd_before": [
+    {
+      "pid": 1237943,
+      "cmdline": "bash -c CUDA_VISIBLE_DEVICES=2 CUDA_DEVICE_ORDER=PCI_BUS_ID /home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 >> /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/hold_gpu2.log 2>&1"
+    },
+    {
+      "pid": 1527232,
+      "cmdline": "tmux new-session -d -s hold_gpu2 CUDA_VISIBLE_DEVICES=2 python3 /tmp/hold_gpu2_songhaoxuan.py > /tmp/hold_gpu2_songhaoxuan.log 2>&1"
+    }
+  ],
+  "hold_gpu2_cmd_after": [
+    {
+      "pid": 1237943,
+      "cmdline": "bash -c CUDA_VISIBLE_DEVICES=2 CUDA_DEVICE_ORDER=PCI_BUS_ID /home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 >> /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/hold_gpu2.log 2>&1"
+    },
+    {
+      "pid": 1527232,
+      "cmdline": "tmux new-session -d -s hold_gpu2 CUDA_VISIBLE_DEVICES=2 python3 /tmp/hold_gpu2_songhaoxuan.py > /tmp/hold_gpu2_songhaoxuan.log 2>&1"
+    }
+  ],
+  "gpu2_before": "2, GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230, 00000000:38:00.0, 21262 MiB, 27413 MiB",
+  "gpu2_after": "2, GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230, 00000000:38:00.0, 21262 MiB, 27413 MiB",
+  "configs": [
+    {
+      "id": "A_direct",
+      "backend": "pybullet_direct",
+      "extra_env": {},
+      "use_egl": false,
+      "camera_call": "upstream getCameraImage, renderer argument omitted; worker records the TinyRenderer default"
+    },
+    {
+      "id": "B_mesa_unmodified",
+      "backend": "mesa_surfaceless_egl",
+      "extra_env": {
+        "SKILL3D_RENDERER_MODE": "passthrough"
+      },
+      "use_egl": true,
+      "camera_call": "upstream getCameraImage is not replaced and no renderer argument is injected"
+    },
+    {
+      "id": "C_mesa_explicit_opengl",
+      "backend": "mesa_surfaceless_egl",
+      "extra_env": {
+        "SKILL3D_RENDERER_MODE": "hardware"
+      },
+      "use_egl": true,
+      "camera_call": "worker passes ER_BULLET_HARDWARE_OPENGL because CALVIN omitted renderer"
+    }
+  ],
+  "pipelines": {
+    "A_direct": {
+      "pid": 2627232,
+      "cid": 0,
+      "other_clients": [],
+      "cuda_visible_devices": "",
+      "plugins": [],
+      "gl": {
+        "GL_VENDOR": null,
+        "GL_RENDERER": null,
+        "GL_VERSION": null
+      },
+      "image_path": {
+        "effective": "ER_TINY_RENDERER",
+        "enum": 65536,
+        "calls": 4,
+        "mode": "default",
+        "injected": false,
+        "argument": "omitted"
+      },
+      "lp_num_threads": null,
+      "use_egl": false,
+      "render_backend": "pybullet_direct_cpu_software",
+      "show_gui": false,
+      "cameras": {
+        "static": {
+          "width": 200,
+          "height": 200
+        },
+        "gripper": {
+          "width": 84,
+          "height": 84
+        }
+      },
+      "returncode": 0
+    },
+    "B_mesa_unmodified": {
+      "pid": 2627516,
+      "cid": 0,
+      "other_clients": [],
+      "cuda_visible_devices": "",
+      "plugins": [
+        {
+          "args": [
+            "/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/eglRenderer.cpython-39-x86_64-linux-gnu.so",
+            "_eglRendererPlugin"
+          ],
+          "return": 4
+        }
+      ],
+      "gl": {
+        "GL_VENDOR": "Mesa",
+        "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+      },
+      "image_path": {
+        "effective": "renderer_argument_omitted",
+        "enum": null,
+        "calls": 0,
+        "mode": "passthrough",
+        "injected": false,
+        "argument": "not_intercepted"
+      },
+      "lp_num_threads": null,
+      "use_egl": true,
+      "render_backend": "mesa_surfaceless_egl",
+      "show_gui": false,
+      "cameras": {
+        "static": {
+          "width": 200,
+          "height": 200
+        },
+        "gripper": {
+          "width": 84,
+          "height": 84
+        }
+      },
+      "returncode": 0
+    },
+    "C_mesa_explicit_opengl": {
+      "pid": 2627822,
+      "cid": 0,
+      "other_clients": [],
+      "cuda_visible_devices": "",
+      "plugins": [
+        {
+          "args": [
+            "/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/eglRenderer.cpython-39-x86_64-linux-gnu.so",
+            "_eglRendererPlugin"
+          ],
+          "return": 4
+        }
+      ],
+      "gl": {
+        "GL_VENDOR": "Mesa",
+        "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+      },
+      "image_path": {
+        "effective": "ER_BULLET_HARDWARE_OPENGL",
+        "enum": 131072,
+        "calls": 4,
+        "mode": "hardware",
+        "injected": true,
+        "argument": "omitted"
+      },
+      "lp_num_threads": null,
+      "use_egl": true,
+      "render_backend": "mesa_surfaceless_egl",
+      "show_gui": false,
+      "cameras": {
+        "static": {
+          "width": 200,
+          "height": 200
+        },
+        "gripper": {
+          "width": 84,
+          "height": 84
+        }
+      },
+      "returncode": 0
+    }
+  },
+  "frames": [
+    {
+      "episode": "episode_0553567",
+      "role": "ordinary",
+      "scene_flags": {
+        "slider": 0.2800000000000001,
+        "drawer": 0.0,
+        "button": 0.0,
+        "switch": 2.0845593769654938e-17,
+        "light_0": 0.0,
+        "light_1": 0.0,
+        "block_z": [
+          0.45996707197614767,
+          0.4609900525177129,
+          0.46098998257975615
+        ],
+        "lifted": false
+      },
+      "lights_after_reset": {
+        "A_direct": {
+          "lightbulb": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "lightbulb": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "lightbulb": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "visual_shape_rgba_meaning": "视觉形状 RGBA 元数据差异（getVisualShapeData()[7]）",
+      "state_agreement": {
+        "B_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        },
+        "C_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        }
+      },
+      "image_path": {
+        "A_direct": {
+          "effective": "ER_TINY_RENDERER",
+          "enum": 65536,
+          "calls": 8,
+          "mode": "default",
+          "injected": false,
+          "argument": "omitted"
+        },
+        "B_mesa_unmodified": {
+          "effective": "renderer_argument_omitted",
+          "enum": null,
+          "calls": 0,
+          "mode": "passthrough",
+          "injected": false,
+          "argument": "not_intercepted"
+        },
+        "C_mesa_explicit_opengl": {
+          "effective": "ER_BULLET_HARDWARE_OPENGL",
+          "enum": 131072,
+          "calls": 8,
+          "mode": "hardware",
+          "injected": true,
+          "argument": "omitted"
+        }
+      },
+      "distributions": {
+        "official": {
+          "static": {
+            "channel_mean": [
+              165.223175,
+              143.114475,
+              126.520575
+            ],
+            "channel_std": [
+              50.78892170463334,
+              64.01743294192899,
+              76.20364542900408
+            ],
+            "luminance_mean": 146.61670503999997,
+            "luminance_std": 60.82648745361148,
+            "luminance_p10": 84.5782,
+            "luminance_p50": 122.7392,
+            "luminance_p90": 241.0,
+            "luminance_hist_8": [
+              395,
+              524,
+              7707,
+              13267,
+              3177,
+              3208,
+              7211,
+              4511
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              160.3922902494331,
+              135.12273242630386,
+              116.94557823129252
+            ],
+            "channel_std": [
+              51.650672503252125,
+              60.86372332161521,
+              71.06261122424402
+            ],
+            "luminance_mean": 139.1826498866213,
+            "luminance_std": 57.88069600827519,
+            "luminance_p10": 93.03349999999999,
+            "luminance_p50": 124.1134,
+            "luminance_p90": 220.99999999999997,
+            "luminance_hist_8": [
+              306,
+              64,
+              485,
+              3076,
+              1088,
+              744,
+              612,
+              681
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "A_direct": {
+          "static": {
+            "channel_mean": [
+              150.413275,
+              131.34335,
+              117.190675
+            ],
+            "channel_std": [
+              57.002454146943315,
+              67.71797738250531,
+              77.75912819755874
+            ],
+            "luminance_mean": 134.37579291999998,
+            "luminance_std": 65.16801187977956,
+            "luminance_p10": 68.5822,
+            "luminance_p50": 116.68820000000001,
+            "luminance_p90": 238.99999999999997,
+            "luminance_hist_8": [
+              377,
+              2189,
+              14618,
+              5844,
+              4130,
+              369,
+              6754,
+              5719
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              153.7906746031746,
+              129.90844671201813,
+              112.96173469387755
+            ],
+            "channel_std": [
+              53.47302314644454,
+              61.82618050081796,
+              71.18679683552881
+            ],
+            "luminance_mean": 133.76225575396825,
+            "luminance_std": 59.06569727980641,
+            "luminance_p10": 74.5822,
+            "luminance_p50": 122.90599999999999,
+            "luminance_p90": 238.99999999999997,
+            "luminance_hist_8": [
+              299,
+              102,
+              1382,
+              2256,
+              1224,
+              108,
+              924,
+              761
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "static": {
+            "channel_mean": [
+              165.613925,
+              143.540575,
+              126.800775
+            ],
+            "channel_std": [
+              50.69112960957148,
+              63.7704896771961,
+              76.06411035698358
+            ],
+            "luminance_mean": 147.02475565,
+            "luminance_std": 60.65409921816044,
+            "luminance_p10": 85.0,
+            "luminance_p50": 122.969,
+            "luminance_p90": 243.0,
+            "luminance_hist_8": [
+              367,
+              485,
+              7500,
+              13468,
+              3261,
+              3190,
+              7196,
+              4533
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              160.86692176870747,
+              135.4890873015873,
+              117.49943310657596
+            ],
+            "channel_std": [
+              51.54557353186182,
+              60.722204385239586,
+              70.74166336881378
+            ],
+            "luminance_mean": 139.58556187641724,
+            "luminance_std": 57.723689649563156,
+            "luminance_p10": 93.28419999999998,
+            "luminance_p50": 124.47359999999998,
+            "luminance_p90": 220.99999999999997,
+            "luminance_hist_8": [
+              306,
+              64,
+              460,
+              3056,
+              1106,
+              771,
+              612,
+              681
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "static": {
+            "channel_mean": [
+              165.613925,
+              143.540575,
+              126.800775
+            ],
+            "channel_std": [
+              50.69112960957148,
+              63.7704896771961,
+              76.06411035698358
+            ],
+            "luminance_mean": 147.02475565,
+            "luminance_std": 60.65409921816044,
+            "luminance_p10": 85.0,
+            "luminance_p50": 122.969,
+            "luminance_p90": 243.0,
+            "luminance_hist_8": [
+              367,
+              485,
+              7500,
+              13468,
+              3261,
+              3190,
+              7196,
+              4533
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              160.86692176870747,
+              135.4890873015873,
+              117.49943310657596
+            ],
+            "channel_std": [
+              51.54557353186182,
+              60.722204385239586,
+              70.74166336881378
+            ],
+            "luminance_mean": 139.58556187641724,
+            "luminance_std": 57.723689649563156,
+            "luminance_p10": 93.28419999999998,
+            "luminance_p50": 124.47359999999998,
+            "luminance_p90": 220.99999999999997,
+            "luminance_hist_8": [
+              306,
+              64,
+              460,
+              3056,
+              1106,
+              771,
+              612,
+              681
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        }
+      },
+      "comparisons": {
+        "static": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              23.04215,
+              20.270625,
+              18.33975
+            ],
+            "mae_mean": 20.550841666666667,
+            "p99": [
+              93.0,
+              111.0,
+              127.01000000000204
+            ],
+            "p99_mean": 110.33666666666734,
+            "channel_mean_left": [
+              165.613925,
+              143.540575,
+              126.800775
+            ],
+            "channel_mean_right": [
+              150.413275,
+              131.34335,
+              117.190675
+            ],
+            "correlation": [
+              0.9004455475582337,
+              0.9333984084906477,
+              0.9461320045965365
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              165.613925,
+              143.540575,
+              126.800775
+            ],
+            "channel_mean_right": [
+              165.613925,
+              143.540575,
+              126.800775
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              23.04215,
+              20.270625,
+              18.33975
+            ],
+            "mae_mean": 20.550841666666667,
+            "p99": [
+              93.0,
+              111.0,
+              127.01000000000204
+            ],
+            "p99_mean": 110.33666666666734,
+            "channel_mean_left": [
+              150.413275,
+              131.34335,
+              117.190675
+            ],
+            "channel_mean_right": [
+              165.613925,
+              143.540575,
+              126.800775
+            ],
+            "correlation": [
+              0.9004455475582337,
+              0.9333984084906478,
+              0.9461320045965365
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              22.7923,
+              20.002925,
+              18.064
+            ],
+            "mae_mean": 20.286408333333334,
+            "p99": [
+              90.0,
+              110.0,
+              127.0
+            ],
+            "p99_mean": 109.0,
+            "channel_mean_left": [
+              150.413275,
+              131.34335,
+              117.190675
+            ],
+            "channel_mean_right": [
+              165.223175,
+              143.114475,
+              126.520575
+            ],
+            "correlation": [
+              0.9020885613683718,
+              0.9350848622331824,
+              0.9473575282676592
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              1.1049,
+              1.2087,
+              1.22215
+            ],
+            "mae_mean": 1.1785833333333333,
+            "p99": [
+              8.0,
+              8.0,
+              7.0
+            ],
+            "p99_mean": 7.666666666666667,
+            "channel_mean_left": [
+              165.613925,
+              143.540575,
+              126.800775
+            ],
+            "channel_mean_right": [
+              165.223175,
+              143.114475,
+              126.520575
+            ],
+            "correlation": [
+              0.9935596260869575,
+              0.9939192536824977,
+              0.9957900305612847
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              1.1049,
+              1.2087,
+              1.22215
+            ],
+            "mae_mean": 1.1785833333333333,
+            "p99": [
+              8.0,
+              8.0,
+              7.0
+            ],
+            "p99_mean": 7.666666666666667,
+            "channel_mean_left": [
+              165.613925,
+              143.540575,
+              126.800775
+            ],
+            "channel_mean_right": [
+              165.223175,
+              143.114475,
+              126.520575
+            ],
+            "correlation": [
+              0.9935596260869575,
+              0.9939192536824977,
+              0.9957900305612847
+            ]
+          }
+        },
+        "gripper": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              18.78996598639456,
+              17.128826530612244,
+              16.287131519274375
+            ],
+            "mae_mean": 17.401974678760393,
+            "p99": [
+              132.0,
+              120.0,
+              142.0
+            ],
+            "p99_mean": 131.33333333333334,
+            "channel_mean_left": [
+              160.86692176870747,
+              135.4890873015873,
+              117.49943310657596
+            ],
+            "channel_mean_right": [
+              153.7906746031746,
+              129.90844671201813,
+              112.96173469387755
+            ],
+            "correlation": [
+              0.8712881732122103,
+              0.9109924902331968,
+              0.9290295860834322
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              160.86692176870747,
+              135.4890873015873,
+              117.49943310657596
+            ],
+            "channel_mean_right": [
+              160.86692176870747,
+              135.4890873015873,
+              117.49943310657596
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              18.78996598639456,
+              17.128826530612244,
+              16.287131519274375
+            ],
+            "mae_mean": 17.401974678760393,
+            "p99": [
+              132.0,
+              120.0,
+              142.0
+            ],
+            "p99_mean": 131.33333333333334,
+            "channel_mean_left": [
+              153.7906746031746,
+              129.90844671201813,
+              112.96173469387755
+            ],
+            "channel_mean_right": [
+              160.86692176870747,
+              135.4890873015873,
+              117.49943310657596
+            ],
+            "correlation": [
+              0.8712881732122103,
+              0.9109924902331967,
+              0.9290295860834321
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              18.600765306122447,
+              17.00283446712018,
+              16.10062358276644
+            ],
+            "mae_mean": 17.23474111866969,
+            "p99": [
+              131.44999999999982,
+              120.0,
+              144.34999999999945
+            ],
+            "p99_mean": 131.93333333333308,
+            "channel_mean_left": [
+              153.7906746031746,
+              129.90844671201813,
+              112.96173469387755
+            ],
+            "channel_mean_right": [
+              160.3922902494331,
+              135.12273242630386,
+              116.94557823129252
+            ],
+            "correlation": [
+              0.8724088334495826,
+              0.9114388068700442,
+              0.9291913602256827
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              0.6106859410430839,
+              0.5494614512471655,
+              0.6683673469387755
+            ],
+            "mae_mean": 0.6095049130763417,
+            "p99": [
+              3.0,
+              3.0,
+              4.0
+            ],
+            "p99_mean": 3.3333333333333335,
+            "channel_mean_left": [
+              160.86692176870747,
+              135.4890873015873,
+              117.49943310657596
+            ],
+            "channel_mean_right": [
+              160.3922902494331,
+              135.12273242630386,
+              116.94557823129252
+            ],
+            "correlation": [
+              0.9997170306268354,
+              0.9998067167319258,
+              0.9998530817232023
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              0.6106859410430839,
+              0.5494614512471655,
+              0.6683673469387755
+            ],
+            "mae_mean": 0.6095049130763417,
+            "p99": [
+              3.0,
+              3.0,
+              4.0
+            ],
+            "p99_mean": 3.3333333333333335,
+            "channel_mean_left": [
+              160.86692176870747,
+              135.4890873015873,
+              117.49943310657596
+            ],
+            "channel_mean_right": [
+              160.3922902494331,
+              135.12273242630386,
+              116.94557823129252
+            ],
+            "correlation": [
+              0.9997170306268354,
+              0.9998067167319258,
+              0.9998530817232023
+            ]
+          }
+        }
+      },
+      "strip_order": [
+        "official",
+        "A_direct",
+        "B_mesa_unmodified",
+        "C_mesa_explicit_opengl"
+      ],
+      "samples": {
+        "static": "outputs/audits/calvin_renderer_gt_samples/episode_0553567/static_official_A_B_C.png",
+        "gripper": "outputs/audits/calvin_renderer_gt_samples/episode_0553567/gripper_official_A_B_C.png"
+      }
+    },
+    {
+      "episode": "episode_0553771",
+      "role": "one_light_index4",
+      "scene_flags": {
+        "slider": 0.2800000000000001,
+        "drawer": 0.0,
+        "button": 0.0,
+        "switch": 0.08802615941415555,
+        "light_0": 1.0,
+        "light_1": 0.0,
+        "block_z": [
+          0.45999000955519764,
+          0.4996241374869498,
+          0.4599900095327914
+        ],
+        "lifted": false
+      },
+      "lights_after_reset": {
+        "A_direct": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "visual_shape_rgba_meaning": "视觉形状 RGBA 元数据差异（getVisualShapeData()[7]）",
+      "state_agreement": {
+        "B_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        },
+        "C_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        }
+      },
+      "image_path": {
+        "A_direct": {
+          "effective": "ER_TINY_RENDERER",
+          "enum": 65536,
+          "calls": 12,
+          "mode": "default",
+          "injected": false,
+          "argument": "omitted"
+        },
+        "B_mesa_unmodified": {
+          "effective": "renderer_argument_omitted",
+          "enum": null,
+          "calls": 0,
+          "mode": "passthrough",
+          "injected": false,
+          "argument": "not_intercepted"
+        },
+        "C_mesa_explicit_opengl": {
+          "effective": "ER_BULLET_HARDWARE_OPENGL",
+          "enum": 131072,
+          "calls": 12,
+          "mode": "hardware",
+          "injected": true,
+          "argument": "omitted"
+        }
+      },
+      "distributions": {
+        "official": {
+          "static": {
+            "channel_mean": [
+              168.591175,
+              148.79645,
+              133.340425
+            ],
+            "channel_std": [
+              51.45330394755399,
+              65.17156103238206,
+              77.05758097565337
+            ],
+            "luminance_mean": 151.88888353000002,
+            "luminance_std": 61.88977584096999,
+            "luminance_p10": 85.29339999999999,
+            "luminance_p50": 127.89679999999998,
+            "luminance_p90": 244.99999999999997,
+            "luminance_hist_8": [
+              402,
+              666,
+              6727,
+              12252,
+              2982,
+              3681,
+              8221,
+              5069
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              159.00085034013605,
+              124.62996031746032,
+              117.63860544217687
+            ],
+            "channel_std": [
+              48.44692843267123,
+              60.83110240340001,
+              64.20245097684273
+            ],
+            "luminance_mean": 131.43243571428573,
+            "luminance_std": 53.94516517038206,
+            "luminance_p10": 68.0,
+            "luminance_p50": 119.9756,
+            "luminance_p90": 220.99999999999997,
+            "luminance_hist_8": [
+              263,
+              381,
+              311,
+              3240,
+              1386,
+              344,
+              672,
+              459
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "A_direct": {
+          "static": {
+            "channel_mean": [
+              152.914025,
+              135.760325,
+              123.0262
+            ],
+            "channel_std": [
+              57.21436867867525,
+              68.0656608055367,
+              78.01812522459124
+            ],
+            "luminance_mean": 138.487797795,
+            "luminance_std": 65.40815311368772,
+            "luminance_p10": 68.5822,
+            "luminance_p50": 123.4114,
+            "luminance_p90": 238.99999999999997,
+            "luminance_hist_8": [
+              385,
+              2248,
+              13579,
+              4772,
+              5135,
+              733,
+              7332,
+              5816
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              154.2470238095238,
+              120.03132086167801,
+              115.22732426303855
+            ],
+            "channel_std": [
+              50.84719120450203,
+              60.60915744106365,
+              66.25511079833305
+            ],
+            "luminance_mean": 126.95873075396824,
+            "luminance_std": 53.697747482052286,
+            "luminance_p10": 68.06720000000001,
+            "luminance_p50": 121.4756,
+            "luminance_p90": 207.99999999999997,
+            "luminance_hist_8": [
+              262,
+              213,
+              1296,
+              2544,
+              1495,
+              68,
+              526,
+              652
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "static": {
+            "channel_mean": [
+              169.186025,
+              149.47115,
+              133.915375
+            ],
+            "channel_std": [
+              51.55079698413377,
+              65.11125684301832,
+              77.11208604109588
+            ],
+            "luminance_mean": 152.53940547000002,
+            "luminance_std": 61.90805197523719,
+            "luminance_p10": 85.50599999999999,
+            "luminance_p50": 128.25779999999997,
+            "luminance_p90": 246.0,
+            "luminance_hist_8": [
+              392,
+              616,
+              6519,
+              12422,
+              3005,
+              3642,
+              8235,
+              5169
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              159.2689909297052,
+              124.74645691609977,
+              117.92545351473923
+            ],
+            "channel_std": [
+              48.42947196688033,
+              60.8104530304126,
+              63.99744980187516
+            ],
+            "luminance_mean": 131.59347120181405,
+            "luminance_std": 53.90928643723813,
+            "luminance_p10": 68.0,
+            "luminance_p50": 120.47559999999999,
+            "luminance_p90": 220.99999999999997,
+            "luminance_hist_8": [
+              263,
+              381,
+              328,
+              3225,
+              1388,
+              341,
+              671,
+              459
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "static": {
+            "channel_mean": [
+              169.186025,
+              149.47115,
+              133.915375
+            ],
+            "channel_std": [
+              51.55079698413377,
+              65.11125684301832,
+              77.11208604109588
+            ],
+            "luminance_mean": 152.53940547000002,
+            "luminance_std": 61.90805197523719,
+            "luminance_p10": 85.50599999999999,
+            "luminance_p50": 128.25779999999997,
+            "luminance_p90": 246.0,
+            "luminance_hist_8": [
+              392,
+              616,
+              6519,
+              12422,
+              3005,
+              3642,
+              8235,
+              5169
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              159.2689909297052,
+              124.74645691609977,
+              117.92545351473923
+            ],
+            "channel_std": [
+              48.42947196688033,
+              60.8104530304126,
+              63.99744980187516
+            ],
+            "luminance_mean": 131.59347120181405,
+            "luminance_std": 53.90928643723813,
+            "luminance_p10": 68.0,
+            "luminance_p50": 120.47559999999999,
+            "luminance_p90": 220.99999999999997,
+            "luminance_hist_8": [
+              263,
+              381,
+              328,
+              3225,
+              1388,
+              341,
+              671,
+              459
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        }
+      },
+      "comparisons": {
+        "static": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              24.3275,
+              21.811025,
+              19.725325
+            ],
+            "mae_mean": 21.954616666666666,
+            "p99": [
+              102.0,
+              123.0,
+              139.0
+            ],
+            "p99_mean": 121.33333333333333,
+            "channel_mean_left": [
+              169.186025,
+              149.47115,
+              133.915375
+            ],
+            "channel_mean_right": [
+              152.914025,
+              135.760325,
+              123.0262
+            ],
+            "correlation": [
+              0.8842198922797497,
+              0.9212066561375913,
+              0.939221283164325
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              169.186025,
+              149.47115,
+              133.915375
+            ],
+            "channel_mean_right": [
+              169.186025,
+              149.47115,
+              133.915375
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              24.3275,
+              21.811025,
+              19.725325
+            ],
+            "mae_mean": 21.954616666666666,
+            "p99": [
+              102.0,
+              123.0,
+              139.0
+            ],
+            "p99_mean": 121.33333333333333,
+            "channel_mean_left": [
+              152.914025,
+              135.760325,
+              123.0262
+            ],
+            "channel_mean_right": [
+              169.186025,
+              149.47115,
+              133.915375
+            ],
+            "correlation": [
+              0.8842198922797497,
+              0.9212066561375913,
+              0.939221283164325
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              23.86265,
+              21.266475,
+              19.208525
+            ],
+            "mae_mean": 21.445883333333335,
+            "p99": [
+              91.01000000000204,
+              113.0,
+              129.0
+            ],
+            "p99_mean": 111.00333333333401,
+            "channel_mean_left": [
+              152.914025,
+              135.760325,
+              123.0262
+            ],
+            "channel_mean_right": [
+              168.591175,
+              148.79645,
+              133.340425
+            ],
+            "correlation": [
+              0.892952182905427,
+              0.9282960334495015,
+              0.9438220911497794
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              1.3183,
+              1.4434,
+              1.3758
+            ],
+            "mae_mean": 1.3791666666666667,
+            "p99": [
+              9.0,
+              10.0,
+              9.0
+            ],
+            "p99_mean": 9.333333333333334,
+            "channel_mean_left": [
+              169.186025,
+              149.47115,
+              133.915375
+            ],
+            "channel_mean_right": [
+              168.591175,
+              148.79645,
+              133.340425
+            ],
+            "correlation": [
+              0.985657034929149,
+              0.9889014889724839,
+              0.9934748664128554
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              1.3183,
+              1.4434,
+              1.3758
+            ],
+            "mae_mean": 1.3791666666666667,
+            "p99": [
+              9.0,
+              10.0,
+              9.0
+            ],
+            "p99_mean": 9.333333333333334,
+            "channel_mean_left": [
+              169.186025,
+              149.47115,
+              133.915375
+            ],
+            "channel_mean_right": [
+              168.591175,
+              148.79645,
+              133.340425
+            ],
+            "correlation": [
+              0.985657034929149,
+              0.9889014889724839,
+              0.9934748664128554
+            ]
+          }
+        },
+        "gripper": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              17.741638321995463,
+              14.599489795918368,
+              16.217403628117914
+            ],
+            "mae_mean": 16.18617724867725,
+            "p99": [
+              95.44999999999982,
+              115.0,
+              148.0
+            ],
+            "p99_mean": 119.48333333333328,
+            "channel_mean_left": [
+              159.2689909297052,
+              124.74645691609977,
+              117.92545351473923
+            ],
+            "channel_mean_right": [
+              154.2470238095238,
+              120.03132086167801,
+              115.22732426303855
+            ],
+            "correlation": [
+              0.8690899821501371,
+              0.924874336233705,
+              0.9143779132836697
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              159.2689909297052,
+              124.74645691609977,
+              117.92545351473923
+            ],
+            "channel_mean_right": [
+              159.2689909297052,
+              124.74645691609977,
+              117.92545351473923
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              17.741638321995463,
+              14.599489795918368,
+              16.217403628117914
+            ],
+            "mae_mean": 16.18617724867725,
+            "p99": [
+              95.44999999999982,
+              115.0,
+              148.0
+            ],
+            "p99_mean": 119.48333333333328,
+            "channel_mean_left": [
+              154.2470238095238,
+              120.03132086167801,
+              115.22732426303855
+            ],
+            "channel_mean_right": [
+              159.2689909297052,
+              124.74645691609977,
+              117.92545351473923
+            ],
+            "correlation": [
+              0.869089982150137,
+              0.924874336233705,
+              0.9143779132836697
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              17.678996598639454,
+              14.596371882086167,
+              16.14002267573696
+            ],
+            "mae_mean": 16.138463718820862,
+            "p99": [
+              97.0,
+              115.0,
+              148.44999999999982
+            ],
+            "p99_mean": 120.14999999999993,
+            "channel_mean_left": [
+              154.2470238095238,
+              120.03132086167801,
+              115.22732426303855
+            ],
+            "channel_mean_right": [
+              159.00085034013605,
+              124.62996031746032,
+              117.63860544217687
+            ],
+            "correlation": [
+              0.8690182552223593,
+              0.9247090963305111,
+              0.914490280939784
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              0.5266439909297053,
+              0.4852607709750567,
+              0.604875283446712
+            ],
+            "mae_mean": 0.5389266817838246,
+            "p99": [
+              3.0,
+              3.0,
+              3.0
+            ],
+            "p99_mean": 3.0,
+            "channel_mean_left": [
+              159.2689909297052,
+              124.74645691609977,
+              117.92545351473923
+            ],
+            "channel_mean_right": [
+              159.00085034013605,
+              124.62996031746032,
+              117.63860544217687
+            ],
+            "correlation": [
+              0.9997062999809433,
+              0.9995454783575366,
+              0.999126664098626
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              0.5266439909297053,
+              0.4852607709750567,
+              0.604875283446712
+            ],
+            "mae_mean": 0.5389266817838246,
+            "p99": [
+              3.0,
+              3.0,
+              3.0
+            ],
+            "p99_mean": 3.0,
+            "channel_mean_left": [
+              159.2689909297052,
+              124.74645691609977,
+              117.92545351473923
+            ],
+            "channel_mean_right": [
+              159.00085034013605,
+              124.62996031746032,
+              117.63860544217687
+            ],
+            "correlation": [
+              0.9997062999809433,
+              0.9995454783575366,
+              0.999126664098626
+            ]
+          }
+        }
+      },
+      "strip_order": [
+        "official",
+        "A_direct",
+        "B_mesa_unmodified",
+        "C_mesa_explicit_opengl"
+      ],
+      "samples": {
+        "static": "outputs/audits/calvin_renderer_gt_samples/episode_0553771/static_official_A_B_C.png",
+        "gripper": "outputs/audits/calvin_renderer_gt_samples/episode_0553771/gripper_official_A_B_C.png"
+      }
+    },
+    {
+      "episode": "episode_0554527",
+      "role": "one_light_index5",
+      "scene_flags": {
+        "slider": 0.024854326449883224,
+        "drawer": 2.7311159846697275e-13,
+        "button": 1.3869513227871245e-19,
+        "switch": 0.040464274857909044,
+        "light_0": 0.0,
+        "light_1": 1.0,
+        "block_z": [
+          0.4599900095361492,
+          0.3623499994778297,
+          0.3623499994778671
+        ],
+        "lifted": false
+      },
+      "lights_after_reset": {
+        "A_direct": {
+          "lightbulb": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "lightbulb": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "lightbulb": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "visual_shape_rgba_meaning": "视觉形状 RGBA 元数据差异（getVisualShapeData()[7]）",
+      "state_agreement": {
+        "B_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        },
+        "C_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        }
+      },
+      "image_path": {
+        "A_direct": {
+          "effective": "ER_TINY_RENDERER",
+          "enum": 65536,
+          "calls": 16,
+          "mode": "default",
+          "injected": false,
+          "argument": "omitted"
+        },
+        "B_mesa_unmodified": {
+          "effective": "renderer_argument_omitted",
+          "enum": null,
+          "calls": 0,
+          "mode": "passthrough",
+          "injected": false,
+          "argument": "not_intercepted"
+        },
+        "C_mesa_explicit_opengl": {
+          "effective": "ER_BULLET_HARDWARE_OPENGL",
+          "enum": 131072,
+          "calls": 16,
+          "mode": "hardware",
+          "injected": true,
+          "argument": "omitted"
+        }
+      },
+      "distributions": {
+        "official": {
+          "static": {
+            "channel_mean": [
+              165.804975,
+              147.60805,
+              130.624975
+            ],
+            "channel_std": [
+              50.929090314371166,
+              62.89276091250486,
+              75.9462815498519
+            ],
+            "luminance_mean": 150.25053824,
+            "luminance_std": 60.675584220350906,
+            "luminance_p10": 84.5054,
+            "luminance_p50": 127.68419999999999,
+            "luminance_p90": 238.0,
+            "luminance_hist_8": [
+              241,
+              338,
+              8104,
+              11443,
+              3239,
+              4040,
+              7881,
+              4714
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              147.7123015873016,
+              116.4717970521542,
+              85.08560090702947
+            ],
+            "channel_std": [
+              31.783208328678008,
+              35.215695075497536,
+              42.96243398259933
+            ],
+            "luminance_mean": 120.84744495464852,
+            "luminance_std": 34.396819252205205,
+            "luminance_p10": 89.02629999999999,
+            "luminance_p50": 113.55179999999999,
+            "luminance_p90": 143.25639999999999,
+            "luminance_hist_8": [
+              0,
+              0,
+              1201,
+              3632,
+              1606,
+              242,
+              130,
+              245
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "A_direct": {
+          "static": {
+            "channel_mean": [
+              150.238125,
+              134.546825,
+              120.004175
+            ],
+            "channel_std": [
+              55.99230993167165,
+              65.54512268215977,
+              76.196753261339
+            ],
+            "luminance_mean": 136.83281605,
+            "luminance_std": 63.73906404317676,
+            "luminance_p10": 69.36959999999999,
+            "luminance_p50": 122.40339999999999,
+            "luminance_p90": 238.99999999999997,
+            "luminance_hist_8": [
+              219,
+              2042,
+              14373,
+              4624,
+              5485,
+              877,
+              7163,
+              5217
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              130.2155612244898,
+              102.7797619047619,
+              75.06689342403628
+            ],
+            "channel_std": [
+              35.98979669941291,
+              37.44614755668111,
+              42.60836595708476
+            ],
+            "luminance_mean": 106.61174373582767,
+            "luminance_std": 36.96160395406459,
+            "luminance_p10": 73.29739999999998,
+            "luminance_p50": 92.65039999999999,
+            "luminance_p90": 138.62120000000002,
+            "luminance_hist_8": [
+              0,
+              58,
+              3650,
+              2052,
+              959,
+              4,
+              66,
+              267
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "static": {
+            "channel_mean": [
+              166.7713,
+              148.5791,
+              131.582625
+            ],
+            "channel_std": [
+              50.45113721523034,
+              62.57378359337079,
+              75.79406159528182
+            ],
+            "luminance_mean": 151.219616225,
+            "luminance_std": 60.35679330386921,
+            "luminance_p10": 85.0,
+            "luminance_p50": 128.9054,
+            "luminance_p90": 238.0,
+            "luminance_hist_8": [
+              220,
+              337,
+              7715,
+              11524,
+              3326,
+              4172,
+              7992,
+              4714
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              148.0199829931973,
+              116.64158163265306,
+              85.43934240362812
+            ],
+            "channel_std": [
+              31.76483660345438,
+              35.17356253106239,
+              42.871132039862886
+            ],
+            "luminance_mean": 121.05982808956914,
+            "luminance_std": 34.352682337929295,
+            "luminance_p10": 89.7054,
+            "luminance_p50": 113.91,
+            "luminance_p90": 142.969,
+            "luminance_hist_8": [
+              0,
+              0,
+              1172,
+              3653,
+              1615,
+              239,
+              133,
+              244
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "static": {
+            "channel_mean": [
+              166.7713,
+              148.5791,
+              131.582625
+            ],
+            "channel_std": [
+              50.45113721523034,
+              62.57378359337079,
+              75.79406159528182
+            ],
+            "luminance_mean": 151.219616225,
+            "luminance_std": 60.35679330386921,
+            "luminance_p10": 85.0,
+            "luminance_p50": 128.9054,
+            "luminance_p90": 238.0,
+            "luminance_hist_8": [
+              220,
+              337,
+              7715,
+              11524,
+              3326,
+              4172,
+              7992,
+              4714
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              148.0199829931973,
+              116.64158163265306,
+              85.43934240362812
+            ],
+            "channel_std": [
+              31.76483660345438,
+              35.17356253106239,
+              42.871132039862886
+            ],
+            "luminance_mean": 121.05982808956914,
+            "luminance_std": 34.352682337929295,
+            "luminance_p10": 89.7054,
+            "luminance_p50": 113.91,
+            "luminance_p90": 142.969,
+            "luminance_hist_8": [
+              0,
+              0,
+              1172,
+              3653,
+              1615,
+              239,
+              133,
+              244
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        }
+      },
+      "comparisons": {
+        "static": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              24.375075,
+              22.056425,
+              19.98625
+            ],
+            "mae_mean": 22.13925,
+            "p99": [
+              95.0,
+              111.0,
+              122.0
+            ],
+            "p99_mean": 109.33333333333333,
+            "channel_mean_left": [
+              166.7713,
+              148.5791,
+              131.582625
+            ],
+            "channel_mean_right": [
+              150.238125,
+              134.546825,
+              120.004175
+            ],
+            "correlation": [
+              0.8837642924067495,
+              0.9175774814524728,
+              0.9379921631102991
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              166.7713,
+              148.5791,
+              131.582625
+            ],
+            "channel_mean_right": [
+              166.7713,
+              148.5791,
+              131.582625
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              24.375075,
+              22.056425,
+              19.98625
+            ],
+            "mae_mean": 22.13925,
+            "p99": [
+              95.0,
+              111.0,
+              122.0
+            ],
+            "p99_mean": 109.33333333333333,
+            "channel_mean_left": [
+              150.238125,
+              134.546825,
+              120.004175
+            ],
+            "channel_mean_right": [
+              166.7713,
+              148.5791,
+              131.582625
+            ],
+            "correlation": [
+              0.8837642924067496,
+              0.9175774814524728,
+              0.9379921631102989
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              23.5289,
+              21.230675,
+              19.2215
+            ],
+            "mae_mean": 21.327025,
+            "p99": [
+              83.0,
+              96.0,
+              100.0
+            ],
+            "p99_mean": 93.0,
+            "channel_mean_left": [
+              150.238125,
+              134.546825,
+              120.004175
+            ],
+            "channel_mean_right": [
+              165.804975,
+              147.60805,
+              130.624975
+            ],
+            "correlation": [
+              0.894879274236632,
+              0.9259422931442616,
+              0.9431719565876999
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              1.482475,
+              1.48785,
+              1.412
+            ],
+            "mae_mean": 1.460775,
+            "p99": [
+              22.0,
+              21.0,
+              17.0
+            ],
+            "p99_mean": 20.0,
+            "channel_mean_left": [
+              166.7713,
+              148.5791,
+              131.582625
+            ],
+            "channel_mean_right": [
+              165.804975,
+              147.60805,
+              130.624975
+            ],
+            "correlation": [
+              0.9859089297878346,
+              0.9903802937364126,
+              0.9946501719734349
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              1.482475,
+              1.48785,
+              1.412
+            ],
+            "mae_mean": 1.460775,
+            "p99": [
+              22.0,
+              21.0,
+              17.0
+            ],
+            "p99_mean": 20.0,
+            "channel_mean_left": [
+              166.7713,
+              148.5791,
+              131.582625
+            ],
+            "channel_mean_right": [
+              165.804975,
+              147.60805,
+              130.624975
+            ],
+            "correlation": [
+              0.9859089297878346,
+              0.9903802937364126,
+              0.9946501719734349
+            ]
+          }
+        },
+        "gripper": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              21.04733560090703,
+              16.943735827664398,
+              13.498015873015873
+            ],
+            "mae_mean": 17.1630291005291,
+            "p99": [
+              63.44999999999982,
+              85.0,
+              113.0
+            ],
+            "p99_mean": 87.14999999999993,
+            "channel_mean_left": [
+              148.0199829931973,
+              116.64158163265306,
+              85.43934240362812
+            ],
+            "channel_mean_right": [
+              130.2155612244898,
+              102.7797619047619,
+              75.06689342403628
+            ],
+            "correlation": [
+              0.855938424462936,
+              0.8850822119153295,
+              0.9063479486969082
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              148.0199829931973,
+              116.64158163265306,
+              85.43934240362812
+            ],
+            "channel_mean_right": [
+              148.0199829931973,
+              116.64158163265306,
+              85.43934240362812
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              0.9999999999999999
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              21.04733560090703,
+              16.943735827664398,
+              13.498015873015873
+            ],
+            "mae_mean": 17.1630291005291,
+            "p99": [
+              63.44999999999982,
+              85.0,
+              113.0
+            ],
+            "p99_mean": 87.14999999999993,
+            "channel_mean_left": [
+              130.2155612244898,
+              102.7797619047619,
+              75.06689342403628
+            ],
+            "channel_mean_right": [
+              148.0199829931973,
+              116.64158163265306,
+              85.43934240362812
+            ],
+            "correlation": [
+              0.8559384244629361,
+              0.8850822119153295,
+              0.906347948696908
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              20.824121315192745,
+              16.800878684807255,
+              13.272108843537415
+            ],
+            "mae_mean": 16.965702947845806,
+            "p99": [
+              63.0,
+              85.0,
+              113.0
+            ],
+            "p99_mean": 87.0,
+            "channel_mean_left": [
+              130.2155612244898,
+              102.7797619047619,
+              75.06689342403628
+            ],
+            "channel_mean_right": [
+              147.7123015873016,
+              116.4717970521542,
+              85.08560090702947
+            ],
+            "correlation": [
+              0.8563852870475787,
+              0.8863642735458529,
+              0.9072376858617763
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              0.5318877551020408,
+              0.4552154195011338,
+              0.5700113378684807
+            ],
+            "mae_mean": 0.5190381708238851,
+            "p99": [
+              2.0,
+              2.0,
+              2.0
+            ],
+            "p99_mean": 2.0,
+            "channel_mean_left": [
+              148.0199829931973,
+              116.64158163265306,
+              85.43934240362812
+            ],
+            "channel_mean_right": [
+              147.7123015873016,
+              116.4717970521542,
+              85.08560090702947
+            ],
+            "correlation": [
+              0.9979752922808101,
+              0.9990816887070662,
+              0.9989842229136654
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              0.5318877551020408,
+              0.4552154195011338,
+              0.5700113378684807
+            ],
+            "mae_mean": 0.5190381708238851,
+            "p99": [
+              2.0,
+              2.0,
+              2.0
+            ],
+            "p99_mean": 2.0,
+            "channel_mean_left": [
+              148.0199829931973,
+              116.64158163265306,
+              85.43934240362812
+            ],
+            "channel_mean_right": [
+              147.7123015873016,
+              116.4717970521542,
+              85.08560090702947
+            ],
+            "correlation": [
+              0.9979752922808101,
+              0.9990816887070662,
+              0.9989842229136654
+            ]
+          }
+        }
+      },
+      "strip_order": [
+        "official",
+        "A_direct",
+        "B_mesa_unmodified",
+        "C_mesa_explicit_opengl"
+      ],
+      "samples": {
+        "static": "outputs/audits/calvin_renderer_gt_samples/episode_0554527/static_official_A_B_C.png",
+        "gripper": "outputs/audits/calvin_renderer_gt_samples/episode_0554527/gripper_official_A_B_C.png"
+      }
+    },
+    {
+      "episode": "episode_0554274",
+      "role": "both_lights",
+      "scene_flags": {
+        "slider": 0.2800000000000001,
+        "drawer": 1.7404274212300547e-07,
+        "button": 0.011950802822783551,
+        "switch": 0.08800000000000004,
+        "light_0": 1.0,
+        "light_1": 1.0,
+        "block_z": [
+          0.46097612634589474,
+          0.3623499990207606,
+          0.36234999946261165
+        ],
+        "lifted": false
+      },
+      "lights_after_reset": {
+        "A_direct": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              0.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "visual_shape_rgba_meaning": "视觉形状 RGBA 元数据差异（getVisualShapeData()[7]）",
+      "state_agreement": {
+        "B_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        },
+        "C_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        }
+      },
+      "image_path": {
+        "A_direct": {
+          "effective": "ER_TINY_RENDERER",
+          "enum": 65536,
+          "calls": 20,
+          "mode": "default",
+          "injected": false,
+          "argument": "omitted"
+        },
+        "B_mesa_unmodified": {
+          "effective": "renderer_argument_omitted",
+          "enum": null,
+          "calls": 0,
+          "mode": "passthrough",
+          "injected": false,
+          "argument": "not_intercepted"
+        },
+        "C_mesa_explicit_opengl": {
+          "effective": "ER_BULLET_HARDWARE_OPENGL",
+          "enum": 131072,
+          "calls": 20,
+          "mode": "hardware",
+          "injected": true,
+          "argument": "omitted"
+        }
+      },
+      "distributions": {
+        "official": {
+          "static": {
+            "channel_mean": [
+              162.12435,
+              142.6173,
+              119.31365
+            ],
+            "channel_std": [
+              50.34880521996029,
+              60.990392200001466,
+              74.88736224275428
+            ],
+            "luminance_mean": 145.0819753,
+            "luminance_std": 58.04257877810273,
+            "luminance_p10": 86.0034,
+            "luminance_p50": 121.9782,
+            "luminance_p90": 227.31099999999998,
+            "luminance_hist_8": [
+              169,
+              320,
+              7749,
+              14181,
+              3409,
+              3810,
+              6254,
+              4108
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              165.59183673469389,
+              142.78231292517006,
+              122.67871315192744
+            ],
+            "channel_std": [
+              51.4772703867219,
+              62.515054459755206,
+              74.28639789321774
+            ],
+            "luminance_mean": 146.1801377834467,
+            "luminance_std": 59.907637729784,
+            "luminance_p10": 87.4968,
+            "luminance_p50": 129.11339999999998,
+            "luminance_p90": 220.99999999999997,
+            "luminance_hist_8": [
+              241,
+              103,
+              729,
+              2338,
+              1096,
+              946,
+              934,
+              669
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "A_direct": {
+          "static": {
+            "channel_mean": [
+              147.412475,
+              130.865075,
+              111.04975
+            ],
+            "channel_std": [
+              57.218102374811195,
+              66.09952133143156,
+              77.69132721827772
+            ],
+            "luminance_mean": 132.952385775,
+            "luminance_std": 63.81562648016657,
+            "luminance_p10": 69.51,
+            "luminance_p50": 113.8378,
+            "luminance_p90": 238.99999999999997,
+            "luminance_hist_8": [
+              147,
+              2029,
+              15503,
+              6087,
+              3806,
+              573,
+              6322,
+              5533
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              160.88477891156464,
+              139.55966553287982,
+              120.43225623582767
+            ],
+            "channel_std": [
+              52.88419155252609,
+              63.39143736484171,
+              74.57410787248767
+            ],
+            "luminance_mean": 142.71238568594103,
+            "luminance_std": 61.09261986677436,
+            "luminance_p10": 73.15039999999999,
+            "luminance_p50": 129.1226,
+            "luminance_p90": 238.99999999999997,
+            "luminance_hist_8": [
+              246,
+              185,
+              995,
+              2015,
+              1255,
+              101,
+              1483,
+              776
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "static": {
+            "channel_mean": [
+              162.743525,
+              142.973475,
+              119.9681
+            ],
+            "channel_std": [
+              50.02190965541375,
+              60.84289951526288,
+              74.64652692784843
+            ],
+            "luminance_mean": 145.51559955500002,
+            "luminance_std": 57.95191416296814,
+            "luminance_p10": 86.2025,
+            "luminance_p50": 122.29919999999998,
+            "luminance_p90": 228.02387999999965,
+            "luminance_hist_8": [
+              151,
+              303,
+              7572,
+              14277,
+              3489,
+              3798,
+              6278,
+              4132
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              165.73979591836735,
+              142.8360260770975,
+              122.91284013605443
+            ],
+            "channel_std": [
+              51.51675126774631,
+              62.53480808741586,
+              74.16020513460771
+            ],
+            "luminance_mean": 146.26691352040817,
+            "luminance_std": 59.9154715125848,
+            "luminance_p10": 88.065,
+            "luminance_p50": 129.2656,
+            "luminance_p90": 220.99999999999997,
+            "luminance_hist_8": [
+              243,
+              103,
+              698,
+              2370,
+              1094,
+              944,
+              940,
+              664
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "static": {
+            "channel_mean": [
+              162.743525,
+              142.973475,
+              119.9681
+            ],
+            "channel_std": [
+              50.02190965541375,
+              60.84289951526288,
+              74.64652692784843
+            ],
+            "luminance_mean": 145.51559955500002,
+            "luminance_std": 57.95191416296814,
+            "luminance_p10": 86.2025,
+            "luminance_p50": 122.29919999999998,
+            "luminance_p90": 228.02387999999965,
+            "luminance_hist_8": [
+              151,
+              303,
+              7572,
+              14277,
+              3489,
+              3798,
+              6278,
+              4132
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              165.73979591836735,
+              142.8360260770975,
+              122.91284013605443
+            ],
+            "channel_std": [
+              51.51675126774631,
+              62.53480808741586,
+              74.16020513460771
+            ],
+            "luminance_mean": 146.26691352040817,
+            "luminance_std": 59.9154715125848,
+            "luminance_p10": 88.065,
+            "luminance_p50": 129.2656,
+            "luminance_p90": 220.99999999999997,
+            "luminance_hist_8": [
+              243,
+              103,
+              698,
+              2370,
+              1094,
+              944,
+              940,
+              664
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        }
+      },
+      "comparisons": {
+        "static": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              23.00295,
+              20.11205,
+              17.26125
+            ],
+            "mae_mean": 20.125416666666666,
+            "p99": [
+              93.0,
+              109.0,
+              125.0
+            ],
+            "p99_mean": 109.0,
+            "channel_mean_left": [
+              162.743525,
+              142.973475,
+              119.9681
+            ],
+            "channel_mean_right": [
+              147.412475,
+              130.865075,
+              111.04975
+            ],
+            "correlation": [
+              0.8999939352222487,
+              0.9344196182356473,
+              0.9507544460583931
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              162.743525,
+              142.973475,
+              119.9681
+            ],
+            "channel_mean_right": [
+              162.743525,
+              142.973475,
+              119.9681
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              23.00295,
+              20.11205,
+              17.26125
+            ],
+            "mae_mean": 20.125416666666666,
+            "p99": [
+              93.0,
+              109.0,
+              125.0
+            ],
+            "p99_mean": 109.0,
+            "channel_mean_left": [
+              147.412475,
+              130.865075,
+              111.04975
+            ],
+            "channel_mean_right": [
+              162.743525,
+              142.973475,
+              119.9681
+            ],
+            "correlation": [
+              0.8999939352222487,
+              0.9344196182356473,
+              0.9507544460583931
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              22.538975,
+              19.843325,
+              16.8987
+            ],
+            "mae_mean": 19.76033333333333,
+            "p99": [
+              86.0,
+              107.0,
+              108.0
+            ],
+            "p99_mean": 100.33333333333333,
+            "channel_mean_left": [
+              147.412475,
+              130.865075,
+              111.04975
+            ],
+            "channel_mean_right": [
+              162.12435,
+              142.6173,
+              119.31365
+            ],
+            "correlation": [
+              0.9049626104771183,
+              0.9363033710030603,
+              0.9521843750981238
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              1.213375,
+              1.143025,
+              1.10855
+            ],
+            "mae_mean": 1.1549833333333333,
+            "p99": [
+              7.0,
+              7.0,
+              6.010000000002037
+            ],
+            "p99_mean": 6.670000000000679,
+            "channel_mean_left": [
+              162.743525,
+              142.973475,
+              119.9681
+            ],
+            "channel_mean_right": [
+              162.12435,
+              142.6173,
+              119.31365
+            ],
+            "correlation": [
+              0.9899430982822379,
+              0.9947887081510783,
+              0.9974426720310521
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              1.213375,
+              1.143025,
+              1.10855
+            ],
+            "mae_mean": 1.1549833333333333,
+            "p99": [
+              7.0,
+              7.0,
+              6.010000000002037
+            ],
+            "p99_mean": 6.670000000000679,
+            "channel_mean_left": [
+              162.743525,
+              142.973475,
+              119.9681
+            ],
+            "channel_mean_right": [
+              162.12435,
+              142.6173,
+              119.31365
+            ],
+            "correlation": [
+              0.9899430982822379,
+              0.9947887081510783,
+              0.9974426720310521
+            ]
+          }
+        },
+        "gripper": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              17.473497732426303,
+              15.932256235827664,
+              15.037840136054422
+            ],
+            "mae_mean": 16.14786470143613,
+            "p99": [
+              124.44999999999982,
+              133.79999999999927,
+              159.0
+            ],
+            "p99_mean": 139.08333333333303,
+            "channel_mean_left": [
+              165.73979591836735,
+              142.8360260770975,
+              122.91284013605443
+            ],
+            "channel_mean_right": [
+              160.88477891156464,
+              139.55966553287982,
+              120.43225623582767
+            ],
+            "correlation": [
+              0.8758795276753676,
+              0.9159931563167265,
+              0.9348620205926738
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              165.73979591836735,
+              142.8360260770975,
+              122.91284013605443
+            ],
+            "channel_mean_right": [
+              165.73979591836735,
+              142.8360260770975,
+              122.91284013605443
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              17.473497732426303,
+              15.932256235827664,
+              15.037840136054422
+            ],
+            "mae_mean": 16.14786470143613,
+            "p99": [
+              124.44999999999982,
+              133.79999999999927,
+              159.0
+            ],
+            "p99_mean": 139.08333333333303,
+            "channel_mean_left": [
+              160.88477891156464,
+              139.55966553287982,
+              120.43225623582767
+            ],
+            "channel_mean_right": [
+              165.73979591836735,
+              142.8360260770975,
+              122.91284013605443
+            ],
+            "correlation": [
+              0.8758795276753675,
+              0.9159931563167265,
+              0.9348620205926736
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              17.377125850340136,
+              15.889314058956916,
+              14.970663265306122
+            ],
+            "mae_mean": 16.079034391534393,
+            "p99": [
+              124.44999999999982,
+              133.2499999999991,
+              159.0
+            ],
+            "p99_mean": 138.89999999999964,
+            "channel_mean_left": [
+              160.88477891156464,
+              139.55966553287982,
+              120.43225623582767
+            ],
+            "channel_mean_right": [
+              165.59183673469389,
+              142.78231292517006,
+              122.67871315192744
+            ],
+            "correlation": [
+              0.8761719173247067,
+              0.9161269598466684,
+              0.9351132513920588
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              0.6598639455782312,
+              0.6191893424036281,
+              0.6454081632653061
+            ],
+            "mae_mean": 0.6414871504157218,
+            "p99": [
+              5.449999999999818,
+              5.0,
+              5.0
+            ],
+            "p99_mean": 5.149999999999939,
+            "channel_mean_left": [
+              165.73979591836735,
+              142.8360260770975,
+              122.91284013605443
+            ],
+            "channel_mean_right": [
+              165.59183673469389,
+              142.78231292517006,
+              122.67871315192744
+            ],
+            "correlation": [
+              0.9980640727459152,
+              0.9990425800237008,
+              0.9994596795438435
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              0.6598639455782312,
+              0.6191893424036281,
+              0.6454081632653061
+            ],
+            "mae_mean": 0.6414871504157218,
+            "p99": [
+              5.449999999999818,
+              5.0,
+              5.0
+            ],
+            "p99_mean": 5.149999999999939,
+            "channel_mean_left": [
+              165.73979591836735,
+              142.8360260770975,
+              122.91284013605443
+            ],
+            "channel_mean_right": [
+              165.59183673469389,
+              142.78231292517006,
+              122.67871315192744
+            ],
+            "correlation": [
+              0.9980640727459152,
+              0.9990425800237008,
+              0.9994596795438435
+            ]
+          }
+        }
+      },
+      "strip_order": [
+        "official",
+        "A_direct",
+        "B_mesa_unmodified",
+        "C_mesa_explicit_opengl"
+      ],
+      "samples": {
+        "static": "outputs/audits/calvin_renderer_gt_samples/episode_0554274/static_official_A_B_C.png",
+        "gripper": "outputs/audits/calvin_renderer_gt_samples/episode_0554274/gripper_official_A_B_C.png"
+      }
+    },
+    {
+      "episode": "episode_0554005",
+      "role": "block_visible_lifted",
+      "scene_flags": {
+        "slider": 0.2800000000000001,
+        "drawer": 0.21662177046509132,
+        "button": 0.0,
+        "switch": 0.08800000000000004,
+        "light_0": 1.0,
+        "light_1": 0.0,
+        "block_z": [
+          0.45998954101071166,
+          0.5003200486395246,
+          0.3623497427749355
+        ],
+        "lifted": true
+      },
+      "lights_after_reset": {
+        "A_direct": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              0.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "lightbulb": {
+            "logical": 1,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "led": {
+            "logical": 0,
+            "rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "visual_shape_rgba_meaning": "视觉形状 RGBA 元数据差异（getVisualShapeData()[7]）",
+      "state_agreement": {
+        "B_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        },
+        "C_vs_A": {
+          "joint_pos_max_abs": 0.0,
+          "block_pos_max_abs": 0.0
+        }
+      },
+      "image_path": {
+        "A_direct": {
+          "effective": "ER_TINY_RENDERER",
+          "enum": 65536,
+          "calls": 24,
+          "mode": "default",
+          "injected": false,
+          "argument": "omitted"
+        },
+        "B_mesa_unmodified": {
+          "effective": "renderer_argument_omitted",
+          "enum": null,
+          "calls": 0,
+          "mode": "passthrough",
+          "injected": false,
+          "argument": "not_intercepted"
+        },
+        "C_mesa_explicit_opengl": {
+          "effective": "ER_BULLET_HARDWARE_OPENGL",
+          "enum": 131072,
+          "calls": 24,
+          "mode": "hardware",
+          "injected": true,
+          "argument": "omitted"
+        }
+      },
+      "distributions": {
+        "official": {
+          "static": {
+            "channel_mean": [
+              159.719025,
+              135.84095,
+              116.6668
+            ],
+            "channel_std": [
+              50.026288869447185,
+              62.27523707781047,
+              73.9627894806571
+            ],
+            "luminance_mean": 139.533055115,
+            "luminance_std": 59.09323932172484,
+            "luminance_p10": 83.7186,
+            "luminance_p50": 117.9822,
+            "luminance_p90": 232.0,
+            "luminance_hist_8": [
+              394,
+              541,
+              9051,
+              14665,
+              2984,
+              2009,
+              6018,
+              4338
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              150.01601473922904,
+              112.88988095238095,
+              95.4281462585034
+            ],
+            "channel_std": [
+              38.64322607563533,
+              40.65244091105286,
+              47.97033754052447
+            ],
+            "luminance_mean": 119.52215975056687,
+            "luminance_std": 34.97853724295795,
+            "luminance_p10": 91.71459999999999,
+            "luminance_p50": 121.4034,
+            "luminance_p90": 140.8699,
+            "luminance_hist_8": [
+              280,
+              85,
+              591,
+              3960,
+              1466,
+              354,
+              320,
+              0
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "A_direct": {
+          "static": {
+            "channel_mean": [
+              142.012725,
+              121.282825,
+              104.981625
+            ],
+            "channel_std": [
+              53.2725540318312,
+              62.52207038334043,
+              72.09195958884303
+            ],
+            "luminance_mean": 124.5130551,
+            "luminance_std": 60.030320228062095,
+            "luminance_p10": 68.0832,
+            "luminance_p50": 108.5478,
+            "luminance_p90": 238.99999999999997,
+            "luminance_hist_8": [
+              374,
+              2160,
+              16191,
+              6699,
+              5417,
+              613,
+              4052,
+              4494
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              145.20323129251702,
+              108.58319160997732,
+              92.36848072562358
+            ],
+            "channel_std": [
+              39.85583531437232,
+              40.27435525742066,
+              49.08668686514726
+            ],
+            "luminance_mean": 115.19790992063491,
+            "luminance_std": 34.76263901410345,
+            "luminance_p10": 75.512,
+            "luminance_p50": 119.1226,
+            "luminance_p90": 141.83780000000002,
+            "luminance_hist_8": [
+              278,
+              59,
+              1142,
+              3684,
+              1561,
+              69,
+              219,
+              44
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "B_mesa_unmodified": {
+          "static": {
+            "channel_mean": [
+              160.304175,
+              136.3768,
+              117.3338
+            ],
+            "channel_std": [
+              50.16076557000875,
+              62.35063970610086,
+              73.93869201953737
+            ],
+            "luminance_mean": 140.088855325,
+            "luminance_std": 59.17886068753086,
+            "luminance_p10": 84.08028,
+            "luminance_p50": 118.54780000000001,
+            "luminance_p90": 235.0,
+            "luminance_hist_8": [
+              394,
+              525,
+              8861,
+              14547,
+              3269,
+              1968,
+              6018,
+              4418
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              150.6685090702948,
+              113.41284013605443,
+              96.19571995464852
+            ],
+            "channel_std": [
+              38.61867631404246,
+              40.63931833263615,
+              47.674501506844415
+            ],
+            "luminance_mean": 120.09031927437641,
+            "luminance_std": 34.95976039927731,
+            "luminance_p10": 92.3564,
+            "luminance_p50": 122.18160000000002,
+            "luminance_p90": 141.4756,
+            "luminance_hist_8": [
+              279,
+              84,
+              560,
+              3815,
+              1643,
+              353,
+              322,
+              0
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        },
+        "C_mesa_explicit_opengl": {
+          "static": {
+            "channel_mean": [
+              160.304175,
+              136.3768,
+              117.3338
+            ],
+            "channel_std": [
+              50.16076557000875,
+              62.35063970610086,
+              73.93869201953737
+            ],
+            "luminance_mean": 140.088855325,
+            "luminance_std": 59.17886068753086,
+            "luminance_p10": 84.08028,
+            "luminance_p50": 118.54780000000001,
+            "luminance_p90": 235.0,
+            "luminance_hist_8": [
+              394,
+              525,
+              8861,
+              14547,
+              3269,
+              1968,
+              6018,
+              4418
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          },
+          "gripper": {
+            "channel_mean": [
+              150.6685090702948,
+              113.41284013605443,
+              96.19571995464852
+            ],
+            "channel_std": [
+              38.61867631404246,
+              40.63931833263615,
+              47.674501506844415
+            ],
+            "luminance_mean": 120.09031927437641,
+            "luminance_std": 34.95976039927731,
+            "luminance_p10": 92.3564,
+            "luminance_p50": 122.18160000000002,
+            "luminance_p90": 141.4756,
+            "luminance_hist_8": [
+              279,
+              84,
+              560,
+              3815,
+              1643,
+              353,
+              322,
+              0
+            ],
+            "luminance_hist_edges": [
+              0,
+              32,
+              64,
+              96,
+              128,
+              160,
+              192,
+              224,
+              256
+            ]
+          }
+        }
+      },
+      "comparisons": {
+        "static": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              23.94065,
+              20.941775,
+              18.467975
+            ],
+            "mae_mean": 21.1168,
+            "p99": [
+              96.0,
+              119.0,
+              128.01000000000204
+            ],
+            "p99_mean": 114.33666666666734,
+            "channel_mean_left": [
+              160.304175,
+              136.3768,
+              117.3338
+            ],
+            "channel_mean_right": [
+              142.012725,
+              121.282825,
+              104.981625
+            ],
+            "correlation": [
+              0.8873635093835391,
+              0.9225442453903145,
+              0.9417795192893721
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              160.304175,
+              136.3768,
+              117.3338
+            ],
+            "channel_mean_right": [
+              160.304175,
+              136.3768,
+              117.3338
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              23.94065,
+              20.941775,
+              18.467975
+            ],
+            "mae_mean": 21.1168,
+            "p99": [
+              96.0,
+              119.0,
+              128.01000000000204
+            ],
+            "p99_mean": 114.33666666666734,
+            "channel_mean_left": [
+              142.012725,
+              121.282825,
+              104.981625
+            ],
+            "channel_mean_right": [
+              160.304175,
+              136.3768,
+              117.3338
+            ],
+            "correlation": [
+              0.8873635093835393,
+              0.9225442453903145,
+              0.9417795192893721
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              23.49075,
+              20.506375,
+              18.032875
+            ],
+            "mae_mean": 20.676666666666666,
+            "p99": [
+              87.0,
+              112.0,
+              119.01000000000204
+            ],
+            "p99_mean": 106.00333333333401,
+            "channel_mean_left": [
+              142.012725,
+              121.282825,
+              104.981625
+            ],
+            "channel_mean_right": [
+              159.719025,
+              135.84095,
+              116.6668
+            ],
+            "correlation": [
+              0.8945867425165254,
+              0.9281568747833154,
+              0.9448878928216722
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              1.43285,
+              1.48915,
+              1.43865
+            ],
+            "mae_mean": 1.45355,
+            "p99": [
+              9.010000000002037,
+              9.0,
+              8.0
+            ],
+            "p99_mean": 8.670000000000678,
+            "channel_mean_left": [
+              160.304175,
+              136.3768,
+              117.3338
+            ],
+            "channel_mean_right": [
+              159.719025,
+              135.84095,
+              116.6668
+            ],
+            "correlation": [
+              0.9848750363025494,
+              0.9888245692930907,
+              0.9935951846215739
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              1.43285,
+              1.48915,
+              1.43865
+            ],
+            "mae_mean": 1.45355,
+            "p99": [
+              9.010000000002037,
+              9.0,
+              8.0
+            ],
+            "p99_mean": 8.670000000000678,
+            "channel_mean_left": [
+              160.304175,
+              136.3768,
+              117.3338
+            ],
+            "channel_mean_right": [
+              159.719025,
+              135.84095,
+              116.6668
+            ],
+            "correlation": [
+              0.9848750363025494,
+              0.9888245692930907,
+              0.9935951846215739
+            ]
+          }
+        },
+        "gripper": {
+          "B_vs_A": {
+            "identical": false,
+            "mae": [
+              15.054280045351474,
+              12.846938775510203,
+              12.797477324263038
+            ],
+            "mae_mean": 13.566232048374905,
+            "p99": [
+              69.0,
+              85.89999999999964,
+              96.44999999999982
+            ],
+            "p99_mean": 83.78333333333315,
+            "channel_mean_left": [
+              150.6685090702948,
+              113.41284013605443,
+              96.19571995464852
+            ],
+            "channel_mean_right": [
+              145.20323129251702,
+              108.58319160997732,
+              92.36848072562358
+            ],
+            "correlation": [
+              0.8659744531025946,
+              0.8897951043023435,
+              0.9089221749528332
+            ]
+          },
+          "B_vs_C": {
+            "identical": true,
+            "mae": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mae_mean": 0.0,
+            "p99": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p99_mean": 0.0,
+            "channel_mean_left": [
+              150.6685090702948,
+              113.41284013605443,
+              96.19571995464852
+            ],
+            "channel_mean_right": [
+              150.6685090702948,
+              113.41284013605443,
+              96.19571995464852
+            ],
+            "correlation": [
+              1.0,
+              1.0,
+              0.9999999999999999
+            ]
+          },
+          "A_vs_C": {
+            "identical": false,
+            "mae": [
+              15.054280045351474,
+              12.846938775510203,
+              12.797477324263038
+            ],
+            "mae_mean": 13.566232048374905,
+            "p99": [
+              69.0,
+              85.89999999999964,
+              96.44999999999982
+            ],
+            "p99_mean": 83.78333333333315,
+            "channel_mean_left": [
+              145.20323129251702,
+              108.58319160997732,
+              92.36848072562358
+            ],
+            "channel_mean_right": [
+              150.6685090702948,
+              113.41284013605443,
+              96.19571995464852
+            ],
+            "correlation": [
+              0.8659744531025945,
+              0.8897951043023435,
+              0.9089221749528333
+            ]
+          },
+          "A_direct_vs_official": {
+            "identical": false,
+            "mae": [
+              14.83404195011338,
+              12.808390022675736,
+              12.697137188208616
+            ],
+            "mae_mean": 13.44652305366591,
+            "p99": [
+              69.0,
+              95.34999999999945,
+              97.0
+            ],
+            "p99_mean": 87.11666666666649,
+            "channel_mean_left": [
+              145.20323129251702,
+              108.58319160997732,
+              92.36848072562358
+            ],
+            "channel_mean_right": [
+              150.01601473922904,
+              112.88988095238095,
+              95.4281462585034
+            ],
+            "correlation": [
+              0.8656716223618575,
+              0.8865742982039919,
+              0.9057867440419051
+            ]
+          },
+          "B_mesa_unmodified_vs_official": {
+            "identical": false,
+            "mae": [
+              0.9401927437641724,
+              0.903344671201814,
+              1.2060657596371882
+            ],
+            "mae_mean": 1.0165343915343916,
+            "p99": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "p99_mean": 4.0,
+            "channel_mean_left": [
+              150.6685090702948,
+              113.41284013605443,
+              96.19571995464852
+            ],
+            "channel_mean_right": [
+              150.01601473922904,
+              112.88988095238095,
+              95.4281462585034
+            ],
+            "correlation": [
+              0.996920345676078,
+              0.9955323878294358,
+              0.9934375699391855
+            ]
+          },
+          "C_mesa_explicit_opengl_vs_official": {
+            "identical": false,
+            "mae": [
+              0.9401927437641724,
+              0.903344671201814,
+              1.2060657596371882
+            ],
+            "mae_mean": 1.0165343915343916,
+            "p99": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "p99_mean": 4.0,
+            "channel_mean_left": [
+              150.6685090702948,
+              113.41284013605443,
+              96.19571995464852
+            ],
+            "channel_mean_right": [
+              150.01601473922904,
+              112.88988095238095,
+              95.4281462585034
+            ],
+            "correlation": [
+              0.996920345676078,
+              0.9955323878294358,
+              0.9934375699391855
+            ]
+          }
+        }
+      },
+      "strip_order": [
+        "official",
+        "A_direct",
+        "B_mesa_unmodified",
+        "C_mesa_explicit_opengl"
+      ],
+      "samples": {
+        "static": "outputs/audits/calvin_renderer_gt_samples/episode_0554005/static_official_A_B_C.png",
+        "gripper": "outputs/audits/calvin_renderer_gt_samples/episode_0554005/gripper_official_A_B_C.png"
+      }
+    }
+  ],
+  "aggregate": {
+    "B_vs_A": {
+      "static": {
+        "identical": false,
+        "mae_mean": 21.177385,
+        "label": "different",
+        "mae": [
+          23.737665,
+          21.03838,
+          18.75611
+        ],
+        "p99": [
+          95.8,
+          114.6,
+          128.2040000000008
+        ],
+        "correlation": [
+          0.8911574353701042,
+          0.9258292819413347,
+          0.9431758832437852
+        ]
+      },
+      "gripper": {
+        "identical": false,
+        "mae_mean": 16.093055555555555,
+        "label": "different",
+        "mae": [
+          18.021343537414964,
+          15.490249433106573,
+          14.767573696145124
+        ],
+        "p99": [
+          96.86999999999989,
+          107.93999999999978,
+          131.68999999999997
+        ],
+        "correlation": [
+          0.8676341121206491,
+          0.9053474598002602,
+          0.9187079287219035
+        ]
+      }
+    },
+    "B_vs_C": {
+      "static": {
+        "identical": true,
+        "mae_mean": 0.0,
+        "label": "identical",
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p99": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correlation": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "gripper": {
+        "identical": true,
+        "mae_mean": 0.0,
+        "label": "identical",
+        "mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p99": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correlation": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "A_vs_C": {
+      "static": {
+        "identical": false,
+        "mae_mean": 21.177385,
+        "label": "different",
+        "mae": [
+          23.737665,
+          21.03838,
+          18.75611
+        ],
+        "p99": [
+          95.8,
+          114.6,
+          128.2040000000008
+        ],
+        "correlation": [
+          0.8911574353701042,
+          0.9258292819413347,
+          0.9431758832437851
+        ]
+      },
+      "gripper": {
+        "identical": false,
+        "mae_mean": 16.093055555555555,
+        "label": "different",
+        "mae": [
+          18.021343537414964,
+          15.490249433106573,
+          14.767573696145124
+        ],
+        "p99": [
+          96.86999999999989,
+          107.93999999999978,
+          131.68999999999997
+        ],
+        "correlation": [
+          0.8676341121206489,
+          0.9053474598002602,
+          0.9187079287219033
+        ]
+      }
+    },
+    "A_direct_vs_official": {
+      "static": {
+        "identical": false,
+        "mae_mean": 20.69926333333333,
+        "label": "different",
+        "mae": [
+          23.242714999999997,
+          20.569955,
+          18.28512
+        ],
+        "p99": [
+          87.40200000000041,
+          107.6,
+          116.6020000000004
+        ],
+        "correlation": [
+          0.8978938743008149,
+          0.9307566869226642,
+          0.9462847687849869
+        ]
+      },
+      "gripper": {
+        "identical": false,
+        "mae_mean": 15.972893046107334,
+        "label": "different",
+        "mae": [
+          17.86301020408163,
+          15.41955782312925,
+          14.636111111111111
+        ],
+        "p99": [
+          96.97999999999993,
+          109.71999999999971,
+          132.35999999999984
+        ],
+        "correlation": [
+          0.867931183081217,
+          0.9050426869594137,
+          0.9183638644922414
+        ]
+      }
+    },
+    "B_mesa_unmodified_vs_official": {
+      "static": {
+        "identical": false,
+        "mae_mean": 1.3254116666666667,
+        "label": "near",
+        "mae": [
+          1.3103799999999999,
+          1.3544249999999998,
+          1.31143
+        ],
+        "p99": [
+          11.002000000000407,
+          11.0,
+          9.402000000000408
+        ],
+        "correlation": [
+          0.9879887450777456,
+          0.9913628627671127,
+          0.9949905851200402
+        ]
+      },
+      "gripper": {
+        "identical": false,
+        "mae_mean": 0.6650982615268329,
+        "label": "near",
+        "mae": [
+          0.6538548752834468,
+          0.6024943310657596,
+          0.7389455782312926
+        ],
+        "p99": [
+          3.489999999999964,
+          3.4,
+          3.6
+        ],
+        "correlation": [
+          0.9984766082621164,
+          0.998601770329933,
+          0.9981722436437046
+        ]
+      }
+    },
+    "C_mesa_explicit_opengl_vs_official": {
+      "static": {
+        "identical": false,
+        "mae_mean": 1.3254116666666667,
+        "label": "near",
+        "mae": [
+          1.3103799999999999,
+          1.3544249999999998,
+          1.31143
+        ],
+        "p99": [
+          11.002000000000407,
+          11.0,
+          9.402000000000408
+        ],
+        "correlation": [
+          0.9879887450777456,
+          0.9913628627671127,
+          0.9949905851200402
+        ]
+      },
+      "gripper": {
+        "identical": false,
+        "mae_mean": 0.6650982615268329,
+        "label": "near",
+        "mae": [
+          0.6538548752834468,
+          0.6024943310657596,
+          0.7389455782312926
+        ],
+        "p99": [
+          3.489999999999964,
+          3.4,
+          3.6
+        ],
+        "correlation": [
+          0.9984766082621164,
+          0.998601770329933,
+          0.9981722436437046
+        ]
+      }
+    }
+  },
+  "conclusion": {
+    "unmodified_mesa_path": "upstream_use_egl_matches_explicit_opengl",
+    "unmodified_mesa_text": "use_egl=True 且不改 getCameraImage 时，双相机与显式 ER_BULLET_HARDWARE_OPENGL 逐像素相同，并与 DIRECT 明显不同。上游省略 renderer 时画面走硬件 OpenGL。",
+    "official_closest": "hardware_opengl_B_and_C",
+    "official_rank": [
+      {
+        "pipeline": "B_mesa_unmodified",
+        "mean_mae": 0.9952549640967499,
+        "static_mae": 1.3254116666666667,
+        "gripper_mae": 0.6650982615268329,
+        "static_label": "near",
+        "gripper_label": "near"
+      },
+      {
+        "pipeline": "C_mesa_explicit_opengl",
+        "mean_mae": 0.9952549640967499,
+        "static_mae": 1.3254116666666667,
+        "gripper_mae": 0.6650982615268329,
+        "static_label": "near",
+        "gripper_label": "near"
+      },
+      {
+        "pipeline": "A_direct",
+        "mean_mae": 18.336078189720332,
+        "static_mae": 20.69926333333333,
+        "gripper_mae": 15.972893046107334,
+        "static_label": "different",
+        "gripper_label": "different"
+      }
+    ],
+    "official_text": "官方 calvin_debug_dataset 原帧与硬件 OpenGL 管线吻合：未修改 Mesa 路径与显式 OpenGL 逐像素相同，static MAE 1.3254，gripper MAE 0.6651。DIRECT TinyRenderer 的 static MAE 20.6993，gripper MAE 15.9729。OpenGL 与官方原帧的通道均值只差约 0.5 个灰度，TinyRenderer 整体偏暗约 15 个灰度。reset 写入状态后还会 stepSimulation 一次，因此 OpenGL 复现也不要求 MAE 为 0。"
+  }
+}

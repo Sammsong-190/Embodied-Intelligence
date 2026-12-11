@@ -42,7 +42,25 @@ import pybullet as p
 
 PLUGIN_LOG = []
 _LOAD_PLUGIN = p.loadPlugin
-RENDERER = {"effective": None, "enum": None, "calls": 0}
+# hardware: Mesa worker supplies ER_BULLET_HARDWARE_OPENGL when CALVIN omits renderer.
+# passthrough: forward the upstream getCameraImage arguments unchanged.
+_REQUESTED_RENDERER_MODE = os.environ.get("SKILL3D_RENDERER_MODE", "")
+if _REQUESTED_RENDERER_MODE not in ("", "hardware", "passthrough"):
+    raise RuntimeError(f"unknown SKILL3D_RENDERER_MODE {_REQUESTED_RENDERER_MODE}")
+# Unset keeps the accepted pair-eval path: Mesa injects the hardware renderer,
+# and DIRECT still records the untouched TinyRenderer default.
+if _REQUESTED_RENDERER_MODE == "":
+    RENDERER_MODE = "hardware" if BACKEND == "mesa_surfaceless_egl" else "default"
+else:
+    RENDERER_MODE = _REQUESTED_RENDERER_MODE
+RENDERER = {
+    "effective": None,
+    "enum": None,
+    "calls": 0,
+    "mode": RENDERER_MODE,
+    "injected": False,
+    "argument": None,
+}
 _GET_CAMERA_IMAGE = p.getCameraImage
 
 
@@ -57,15 +75,23 @@ def _load_plugin(*args, **kwargs):
 
 
 def _camera_image(*args, **kwargs):
-    """Record the renderer and, on Mesa, refuse the silent TinyRenderer default."""
+    """Record the renderer. Only the hardware mode adds an argument CALVIN omitted."""
+    supplied = "renderer" in kwargs
     renderer = kwargs.get("renderer")
     hardware = int(p.ER_BULLET_HARDWARE_OPENGL)
     tiny = int(p.ER_TINY_RENDERER)
-    if renderer is None and BACKEND == "mesa_surfaceless_egl":
+    injected = False
+    if not supplied and RENDERER_MODE == "hardware" and BACKEND == "mesa_surfaceless_egl":
+        kwargs = dict(kwargs)
         kwargs["renderer"] = hardware
         renderer = hardware
-    if renderer is None:
-        effective, enum = "ER_TINY_RENDERER", tiny
+        injected = True
+    if not supplied and not injected:
+        if RENDERER_MODE == "passthrough":
+            effective, enum = "renderer_argument_omitted", None
+        else:
+            # DIRECT, or hardware mode that did not inject. PyBullet's own default is TinyRenderer.
+            effective, enum = "ER_TINY_RENDERER", tiny
     elif int(renderer) == hardware:
         effective, enum = "ER_BULLET_HARDWARE_OPENGL", hardware
     elif int(renderer) == tiny:
@@ -76,11 +102,20 @@ def _camera_image(*args, **kwargs):
     RENDERER["effective"] = effective
     RENDERER["enum"] = enum
     RENDERER["calls"] = int(RENDERER["calls"]) + 1
+    RENDERER["mode"] = RENDERER_MODE
+    RENDERER["injected"] = injected
+    RENDERER["argument"] = "omitted" if not supplied else "supplied"
     return _GET_CAMERA_IMAGE(*args, **kwargs)
 
 
 p.loadPlugin = _load_plugin
-p.getCameraImage = _camera_image
+if RENDERER_MODE == "passthrough":
+    # Leave calvin_env's getCameraImage call untouched. The EGL plugin may still load.
+    RENDERER["effective"] = "renderer_argument_omitted"
+    RENDERER["argument"] = "not_intercepted"
+    RENDERER["injected"] = False
+else:
+    p.getCameraImage = _camera_image
 
 from skill_handoff_3d.env_action import command_from_bits, command_sha256, env_command, pack_f64
 from skill_handoff_3d.rng_codec import apply_np_random, pack_np_random
@@ -512,7 +547,14 @@ def _header(state, include_images: bool, rgb_obs=None, command=None):
         "support_contacts": _support_contacts(env, body_names, link_names, joint_names),
         "table_links": _table_links(env, body_names, link_names, joint_names),
         "logical_parts": _logical_parts(env, body_names, link_names, joint_names),
-        "image_path": {"effective": RENDERER["effective"], "enum": RENDERER["enum"], "calls": RENDERER["calls"]},
+        "image_path": {
+            "effective": RENDERER["effective"],
+            "enum": RENDERER["enum"],
+            "calls": RENDERER["calls"],
+            "mode": RENDERER["mode"],
+            "injected": RENDERER["injected"],
+            "argument": RENDERER["argument"],
+        },
         "oracle": _oracle(state),
         "task": state["task"],
         "command": command_record,

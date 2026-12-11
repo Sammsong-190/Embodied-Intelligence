@@ -266,8 +266,18 @@ def start_marker(obs, task, index) -> dict:
     return {"task": task, "subtask_idx": index, "sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(), "state": payload}
 
 
+RGBA_NOTE_MEANING = "视觉形状 RGBA 元数据差异（getVisualShapeData()[7]）"
+
+
+def _rgba_note(by_light) -> dict:
+    return {"meaning": RGBA_NOTE_MEANING, "by_light": by_light}
+
+
 def _state_logic(current, reference):
-    """Physics-side logic. Bulb RGBA is a renderer output, not a contact or joint."""
+    """Separate simulator logic from visual-shape RGBA metadata.
+
+    The RGBA values come from getVisualShapeData()[7]. They are not camera pixels.
+    """
     reasons = []
     rgba = {}
     for item in _logic_reasons(current, reference):
@@ -334,7 +344,7 @@ def physics_gate(reference_entry, candidate_entry, reference_steps, candidate_st
         "max": maximum,
         "first": first,
         "t0_logic": logic0,
-        "rgba_note": rgba0,
+        "rgba_note": _rgba_note(rgba0),
         "rgba_mismatch_steps": rgba_steps,
         "first_success": {"reference": ref_success, "candidate": live_success},
         "n_steps": len(candidate_steps),
@@ -748,7 +758,7 @@ def same_entry(reference, candidate) -> dict:
     return {
         "same_entry": bool(traj["passed"] and not logic),
         "logic": logic,
-        "rgba_note": rgba,
+        "rgba_note": _rgba_note(rgba),
         "joint_pos": traj["joint_pos"],
         "ee_pos": traj["ee_pos"],
         "ee_orn": traj["ee_orn"],

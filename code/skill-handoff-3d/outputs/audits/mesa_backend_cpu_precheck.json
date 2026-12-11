@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "protocol": "mesa_passthrough_llvmpipe_lp8",
+  "parent_cuda_visible_devices": "",
+  "holders_before": [
+    1237943,
+    1237946
+  ],
+  "boot": {
+    "pid": 2706237,
+    "cid": 0,
+    "other_clients": [],
+    "cuda_visible_devices": "",
+    "lp_num_threads": "8",
+    "plugins": [
+      {
+        "args": [
+          "/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/eglRenderer.cpython-39-x86_64-linux-gnu.so",
+          "_eglRendererPlugin"
+        ],
+        "return": 4
+      }
+    ],
+    "gl": {
+      "GL_VENDOR": "Mesa",
+      "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+      "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+    },
+    "image_path": {
+      "effective": "renderer_argument_omitted",
+      "enum": null,
+      "calls": 0,
+      "mode": "passthrough",
+      "injected": false,
+      "argument": "not_intercepted"
+    },
+    "use_egl": true,
+    "render_backend": "mesa_surfaceless_egl",
+    "cameras": {
+      "static": {
+        "width": 200,
+        "height": 200
+      },
+      "gripper": {
+        "width": 84,
+        "height": 84
+      }
+    },
+    "table_plank": {
+      "body_name": "table",
+      "body_uid": 5,
+      "link_index": 6,
+      "link_name": "plank_link",
+      "joint_name": "base__plank",
+      "pos": [
+        -0.09999999999999996,
+        0.08999996326794901,
+        0.4299999999999326
+      ],
+      "orn": [
+        0.7071080798594738,
+        -0.0,
+        -0.0,
+        0.7071054825112362
+      ]
+    }
+  },
+  "second_boot_lp_num_threads": "8",
+  "independent_render_equal": true,
+  "repeat_sha256": {
+    "rgb_static": "43d100305f6bcf4a0b44101fd8c387a9891ad50aa2acd19a49ea9bc7c09ab65c",
+    "rgb_gripper": "cfbb9891e592d7d8c49229f0e938d45ccc76a1fe43a9ecac9de22e10cfdf5ef9"
+  },
+  "block_poses": {
+    "block_red": {
+      "pos": [
+        0.049972190886708345,
+        -0.11998095689685638,
+        0.459977779592551
+      ],
+      "orn": [
+        -0.0007883567888696926,
+        -0.00030987079791430636,
+        0.5589453937756605,
+        0.8292040335470118
+      ]
+    },
+    "block_blue": {
+      "pos": [
+        0.07034911401225431,
+        0.09237334765739712,
+        0.4609113193540045
+      ],
+      "orn": [
+        0.0016323375858162505,
+        -0.0012674089050027293,
+        0.8172718876107078,
+        0.5762485495599134
+      ]
+    },
+    "block_pink": {
+      "pos": [
+        0.22999498189295958,
+        -0.11999496650219903,
+        0.4599900074941283
+      ],
+      "orn": [
+        -9.836661034769273e-06,
+        -6.133303414514274e-06,
+        0.5888655629159413,
+        0.8082309995770481
+      ]
+    }
+  },
+  "chain_id": "b7e5eae5fe2656cb8598b96f928bdb1a1f0ffa339282744510eef2053a3e7ecd",
+  "holders_after": [
+    1237943,
+    1237946
+  ],
+  "holder_unchanged": true,
+  "reasons": []
+}

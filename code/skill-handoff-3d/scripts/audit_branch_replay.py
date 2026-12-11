@@ -247,10 +247,17 @@ def _replay_future(session, bundle, mode, model, preprocess, action_source):
         return steps
     restore_policy(model, bundle.get("policy"))
     restore_parent_rng(model, bundle.get("parent_rng"))
+    clock = None
+    if bundle.get("lock_chunk_rng"):
+        clock = ChunkClock(bundle["chain_id"], int(bundle.get("policy_seed") or 0))
+        clock.subtask_idx = int(bundle["subtask_idx"])
+        clock.chunk_idx = int(bundle["chunk_idx"])
     for _item in bundle["future"]:
         if action_source is not None:
             action = action_source(obs)
         else:
+            if clock is not None:
+                clock.before_step(model)
             action = _policy_action(model, preprocess, obs, bundle["lang_text"])
         obs = _advance_action(session, action)
         steps.append(obs)
@@ -268,9 +275,11 @@ def _policy_action(model, preprocess, obs, lang):
         return model.step(processed, {"lang_text": lang})
 
 
-def _open_replay(bundle, mode, model, preprocess, action_source):
-    session = WorkerSession("pybullet_direct")
+def _open_replay(bundle, mode, model, preprocess, action_source, *, backend="pybullet_direct", extra_env=None):
+    session = WorkerSession(backend, extra_env=extra_env)
     try:
+        if backend != "pybullet_direct":
+            _assert_requested_mesa(session.boot, extra_env)
         session.reset(bundle["robot_b64"], bundle["scene_b64"])
         if bundle.get("place_red"):
             session.place_red()
@@ -292,16 +301,20 @@ def _layer(reference, replays, phase):
     return {"passed": passed, "prefix_passed": prefix, "discovery_vs": compared, "restore_vs": restore}
 
 
-def _replay_bundle(bundle, model, preprocess, source_factory=None, closed=True):
+def _replay_bundle(bundle, model, preprocess, source_factory=None, closed=True, *, backend="pybullet_direct", extra_env=None):
     reference = {"snap": bundle["snap"], "steps": bundle["future"]}
-    fixed_runs = {name: _open_replay(bundle, "fixed", None, None, None) for name in REPLAY_NAMES}
+    fixed_runs = {
+        name: _open_replay(bundle, "fixed", None, None, None, backend=backend, extra_env=extra_env) for name in REPLAY_NAMES
+    }
     fixed = _layer(reference, fixed_runs, "fixed")
     closed_layer = None
     if closed and fixed["prefix_passed"] and fixed["passed"]:
         closed_runs = {}
         for name in REPLAY_NAMES:
             source = None if source_factory is None else source_factory()
-            closed_runs[name] = _open_replay(bundle, "closed", model, preprocess, source)
+            closed_runs[name] = _open_replay(
+                bundle, "closed", model, preprocess, source, backend=backend, extra_env=extra_env
+            )
         closed_layer = _layer(reference, closed_runs, "closed")
     elif closed:
         closed_layer = {"passed": False, "prefix_passed": False, "skipped": True}
@@ -359,8 +372,16 @@ def _constraint_ok(record) -> bool:
     if record.get("category") == "contact_block":
         if not _new_pairs(record, blocks=True):
             return False
+    if record.get("category") == "chunk_mid" and record.get("rollout_step_counter") not in (None, 5):
+        return False
     if record.get("category") == "contact_env":
         if not _new_pairs(record, blocks=False):
+            return False
+    if record.get("category") == "switch_post" and record.get("require_camera_bulb"):
+        yellow = record.get("bulb_yellow") or {}
+        if yellow.get("source") != "camera_rgb":
+            return False
+        if not _visible(int(yellow.get("before") or 0), int(yellow.get("after") or 0), bool(yellow.get("turned_on"))):
             return False
     return True
 
@@ -404,6 +425,13 @@ def make_record(bundle, fixed, closed) -> dict:
         "post_event_probe": bool(bundle.get("post_event_probe")),
         "post_event_probe_steps": len(bundle["future"]) if bundle.get("post_event_probe") else 0,
         "grasp_carry": bundle.get("carry"),
+        "bulb_yellow": bundle.get("bulb_yellow"),
+        "require_camera_bulb": bool(bundle.get("require_camera_bulb")),
+        "policy_seed": bundle.get("policy_seed"),
+        "subtask_idx": bundle.get("subtask_idx"),
+        "chunk_idx": bundle.get("chunk_idx"),
+        "lock_chunk_rng": bool(bundle.get("lock_chunk_rng")),
+        "rollout_step_counter": bundle.get("rollout_step_counter"),
         "contacts_before": bundle.get("contacts_before"),
         "contacts_after": bundle.get("contacts_after"),
         "snap_contacts": bundle["snap"].get("contacts"),
@@ -444,7 +472,10 @@ def make_record(bundle, fixed, closed) -> dict:
         "physically_irreproducible": phase == "物理不可复现",
         "passed": False,
     }
-    record["passed"] = phase is None and _constraint_ok(record) and record["discovery_to_replay"] and record["restore_to_restore"]
+    constraint = _constraint_ok(record)
+    if phase is None and not constraint:
+        record["failure_phase"] = "camera_bulb" if record.get("category") == "switch_post" else "snapshot_constraint"
+    record["passed"] = phase is None and constraint and record["discovery_to_replay"] and record["restore_to_restore"]
     return record
 
 
@@ -727,7 +758,20 @@ def _flipped(before, after, kind):
 
 
 class Scan:
-    def __init__(self, session, model, preprocess, annotations, skip, used_keys, chunk_anchors, stop_on, wanted):
+    def __init__(
+        self,
+        session,
+        model,
+        preprocess,
+        annotations,
+        skip,
+        used_keys,
+        chunk_anchors,
+        stop_on,
+        wanted,
+        clock_factory=None,
+        require_camera_bulb=False,
+    ):
         self.session = session
         self.model = model
         self.preprocess = preprocess
@@ -737,6 +781,11 @@ class Scan:
         self.chunk_anchors = chunk_anchors
         self.stop_on = stop_on
         self.wanted = set(wanted or [])
+        self.clock_factory = clock_factory
+        self.clock = None
+        self.require_camera_bulb = bool(require_camera_bulb)
+        self._subtask_idx = 0
+        self._bulb_rgb = None
         self.bundles = {}
         self.provisional = {}
         self.events = []
@@ -760,7 +809,7 @@ class Scan:
         return (self.chain["chain_id"], task, int(step))
 
     def _make(self, category, task, step_index, obs, contacts_before, contacts_after):
-        return {
+        item = {
             "category": category,
             "chain_id": self.chain["chain_id"],
             "manifest_index": self.chain.get("manifest_index"),
@@ -780,7 +829,14 @@ class Scan:
             "robot_b64": self.robot_b64,
             "scene_b64": self.scene_b64,
             "place_red": False,
+            "rollout_step_counter": None if self.model is None else int(self.model.rollout_step_counter),
         }
+        if self.clock is not None:
+            item["lock_chunk_rng"] = True
+            item["policy_seed"] = int(self.clock.seed)
+            item["subtask_idx"] = int(self.clock.subtask_idx)
+            item["chunk_idx"] = int(self.clock.chunk_idx)
+        return item
 
     def _accept(self, category, task, step_index, item) -> bool:
         if category in self.skip or category in self.bundles or category in self.provisional:
@@ -834,6 +890,11 @@ class Scan:
         self.events.append({"op": "begin_task", "task": task})
         if self.model is not None:
             self.model.reset()
+            if int(self.model.rollout_step_counter) != 0 or int(self.model.multistep) != 10:
+                raise RuntimeError(f"policy chunk state {self.model.rollout_step_counter} / {self.model.multistep}")
+        if self.clock is not None:
+            self.clock.start_subtask(self._subtask_idx)
+            self._subtask_idx += 1
         obs = self.session.observe(True)
         self.motion = Motion(task)
         self.motion.note_speed(obs)
@@ -857,7 +918,13 @@ class Scan:
                 self._accept("button_post", task, step_index, self._make("button_post", **_make_args(boundary)))
                 want_button = False
             if want_switch:
-                self._accept("switch_post", task, step_index, self._make("switch_post", **_make_args(boundary)))
+                item = self._make("switch_post", **_make_args(boundary))
+                if self._bulb_rgb is None and self.require_camera_bulb:
+                    raise RuntimeError("switch_post has no camera yellow-pixel measurement")
+                if self._bulb_rgb is not None:
+                    item["bulb_yellow"] = self._bulb_rgb
+                    item["require_camera_bulb"] = bool(self.require_camera_bulb)
+                self._accept("switch_post", task, step_index, item)
                 want_switch = False
             taken = self.skip | set(self.bundles) | set(self.provisional)
             for category in self.motion.categories(self.model, taken):
@@ -871,6 +938,8 @@ class Scan:
             if oracle_hit and not self._short():
                 break
             counter_before = 0 if self.model is None else int(self.model.rollout_step_counter)
+            if self.clock is not None and self.model is not None:
+                self.clock.before_step(self.model)
             action = _policy_action(self.model, self.preprocess, obs, self.annotations[task][0])
             stepped = self.session.step(action, include_images=False)
             obs = self.session.observe(True)
@@ -884,6 +953,7 @@ class Scan:
                 if self._accept("button_pre", task, step_index, rolling_button):
                     want_button = "button_post" not in (self.skip | set(self.bundles) | set(self.provisional))
             if rolling_switch is not None and _flipped(boundary["obs"], obs, "switch"):
+                self._bulb_rgb = _bulb_pixels(boundary["obs"], obs)
                 if self._accept("switch_pre", task, step_index, rolling_switch):
                     want_switch = "switch_post" not in (self.skip | set(self.bundles) | set(self.provisional))
             stored = store_obs(obs)
@@ -910,7 +980,90 @@ def _make_args(boundary):
     }
 
 
-def discover(model, preprocess, annotations, chains, robot_scene, skip, used_keys, chunk_anchors, stop_on, wanted):
+def _assert_requested_mesa(boot, extra_env) -> None:
+    requested = extra_env or {}
+    path = boot.get("image_path") or {}
+    if requested.get("SKILL3D_RENDERER_MODE") == "passthrough":
+        if path.get("mode") != "passthrough" or path.get("injected") or path.get("argument") != "not_intercepted":
+            raise RuntimeError(f"getCameraImage was not left untouched: {path}")
+    if requested.get("LP_NUM_THREADS") not in (None, ""):
+        if str(boot.get("lp_num_threads") or "") != str(requested["LP_NUM_THREADS"]):
+            raise RuntimeError(f"LP_NUM_THREADS is {boot.get('lp_num_threads')!r}")
+    plugins = [item.get("return") for item in boot.get("plugins") or []]
+    if 4 not in plugins:
+        raise RuntimeError(f"EGL plugin return is {plugins}")
+    renderer = str((boot.get("gl") or {}).get("GL_RENDERER") or "")
+    if "llvmpipe" not in renderer.lower():
+        raise RuntimeError(f"GL_RENDERER is {renderer}")
+    for name in SCENE_BLOCKS:
+        block = (boot.get("physics") or {}).get("blocks", {}).get(name)
+        if not block or len(block.get("pos") or []) != 3:
+            raise RuntimeError(f"missing block pose {name}")
+
+
+class ChunkClock:
+    """Deterministic Torch noise for each new action chunk.
+
+    The material is ``seed|chain_id|subtask_idx|chunk_idx``. Replay restores
+    the snapshot's chunk index and applies the same function before ``model.step``.
+    """
+
+    def __init__(self, chain_id: str, seed: int = 0):
+        self.chain_id = str(chain_id)
+        self.seed = int(seed)
+        self.subtask_idx = 0
+        self.chunk_idx = 0
+        self.noises = []
+
+    def start_subtask(self, subtask_idx: int) -> None:
+        self.subtask_idx = int(subtask_idx)
+        self.chunk_idx = 0
+
+    def before_step(self, model):
+        if model is None or int(model.rollout_step_counter) % int(model.multistep) != 0:
+            return None
+        from smoke_flower_calvin import seed_chunk
+
+        noise = seed_chunk(self.seed, self.chain_id, self.subtask_idx, self.chunk_idx)
+        self.chunk_idx += 1
+        self.noises.append(noise)
+        return noise
+
+
+def _bulb_pixels(before, after) -> dict:
+    """Bulb evidence from camera RGB. Visual-shape RGBA metadata is not read."""
+    if not before.get("rgb") or not after.get("rgb"):
+        raise RuntimeError("switch camera frames are missing")
+    logical_before = int(before["logic"]["lights"]["lightbulb"]["logical"])
+    logical_after = int(after["logic"]["lights"]["lightbulb"]["logical"])
+    return {
+        "camera": "rgb_static",
+        "before": _color_count(before["rgb"]["rgb_static"], "yellow"),
+        "after": _color_count(after["rgb"]["rgb_static"], "yellow"),
+        "turned_on": logical_after > logical_before,
+        "logical_before": logical_before,
+        "logical_after": logical_after,
+        "source": "camera_rgb",
+    }
+
+
+def discover(
+    model,
+    preprocess,
+    annotations,
+    chains,
+    robot_scene,
+    skip,
+    used_keys,
+    chunk_anchors,
+    stop_on,
+    wanted,
+    *,
+    backend="pybullet_direct",
+    extra_env=None,
+    clock_factory=None,
+    require_camera_bulb=False,
+):
     """One fresh OS process per chain.
 
     The locked switch is velocity-controlled. A later reset in the same process
@@ -925,15 +1078,36 @@ def discover(model, preprocess, annotations, chains, robot_scene, skip, used_key
     for index, chain in enumerate(chains):
         if scan is not None and (scan.stop() or set(SLOTS) - set(skip) <= set(scan.bundles)):
             break
-        session = WorkerSession("pybullet_direct")
+        session = WorkerSession(backend, extra_env=extra_env)
         try:
             boot = session.boot
-            if boot["effective"]["render_backend"] != "pybullet_direct_cpu_software" or boot["effective"]["use_egl"]:
-                raise RuntimeError(f"discovery worker is not PyBullet DIRECT: {boot['effective']}")
+            if backend == "pybullet_direct":
+                if boot["effective"]["render_backend"] != "pybullet_direct_cpu_software" or boot["effective"]["use_egl"]:
+                    raise RuntimeError(f"discovery worker is not PyBullet DIRECT: {boot['effective']}")
+            elif boot["effective"]["render_backend"] != "mesa_surfaceless_egl" or not boot["effective"]["use_egl"]:
+                raise RuntimeError(f"discovery worker is not Mesa EGL: {boot['effective']}")
+            else:
+                _assert_requested_mesa(boot, extra_env)
             if scan is None:
-                scan = Scan(session, model, preprocess, annotations, skip, used_keys, chunk_anchors, stop_on, wanted)
+                scan = Scan(
+                    session,
+                    model,
+                    preprocess,
+                    annotations,
+                    skip,
+                    used_keys,
+                    chunk_anchors,
+                    stop_on,
+                    wanted,
+                    clock_factory=clock_factory,
+                    require_camera_bulb=require_camera_bulb,
+                )
             else:
                 scan.session = session
+            scan._subtask_idx = 0
+            scan._bulb_rgb = None
+            if scan.clock_factory is not None:
+                scan.clock = scan.clock_factory(chain["chain_id"])
             scanned = index + 1
             robot_b64, scene_b64 = robot_scene(chain)
             scan.robot_b64 = robot_b64

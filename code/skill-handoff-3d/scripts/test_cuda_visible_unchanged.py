@@ -25,6 +25,7 @@ import skill_handoff_3d.policy_state
 import skill_handoff_3d.rng_codec
 import smoke_flower_calvin
 import audit_branch_replay
+import audit_mesa_replay_4
 import eval_mesa_direct_paired
 
 importlib.reload(skill_handoff_3d.offline)

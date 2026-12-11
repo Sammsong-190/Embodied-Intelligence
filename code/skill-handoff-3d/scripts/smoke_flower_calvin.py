@@ -402,6 +402,130 @@ def write_json(path: Path, record: dict) -> None:
     temporary.replace(path)
 
 
+def seed_chunk(seed: int, chain_id: str, subtask_idx: int, chunk_idx: int) -> dict:
+    """Lock Torch CPU and CUDA noise before one new action chunk."""
+    import torch
+
+    material = f"{int(seed)}|{chain_id}|{int(subtask_idx)}|{int(chunk_idx)}"
+    digest = hashlib.sha256(material.encode("utf-8")).hexdigest()
+    value = int(digest[:16], 16) % (2**31 - 1)
+    torch.manual_seed(value)
+    cuda_hash = None
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(value)
+        cuda_hash = hashlib.sha256(torch.cuda.get_rng_state().detach().cpu().numpy().tobytes()).hexdigest()
+    cpu_hash = hashlib.sha256(torch.get_rng_state().numpy().tobytes()).hexdigest()
+    return {
+        "material": material,
+        "material_sha256": digest,
+        "torch_seed": int(value),
+        "cpu_rng_sha256": cpu_hash,
+        "cuda_rng_sha256": cuda_hash,
+        "subtask_idx": int(subtask_idx),
+        "chunk_idx": int(chunk_idx),
+    }
+
+
+MESA_EXTRA = {"SKILL3D_RENDERER_MODE": "passthrough", "LP_NUM_THREADS": "8"}
+MESA_JSONL = OUT_DIR / "ref24_mesa_chains.jsonl"
+MESA_SUMMARY = OUT_DIR / "ref24_mesa_summary.json"
+MESA_FRAMES = OUT_DIR / "ref24_mesa_frames"
+MESA_PRECHECK = ROOT / "outputs" / "audits" / "mesa_backend_cpu_precheck.json"
+DIRECT_SUMMARY = OUT_DIR / "ref24_direct_summary.json"
+DIRTY_PREFIXES = (
+    "code/skill-handoff-3d/logs/",
+    "logs/",
+    "code/skill-handoff-3d/outputs/smoke/ref24_mesa",
+    "code/skill-handoff-3d/outputs/audits/branch_replay_mesa_4",
+)
+
+
+def code_dirty():
+    text = subprocess.check_output(["git", "-C", "/home/songhaoxuan/embodied-nav", "status", "--porcelain"], text=True)
+    revision = git_revision()
+    bad = []
+    for line in text.splitlines():
+        path = line[3:]
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        path = path.strip().strip('"')
+        if path.startswith(DIRTY_PREFIXES):
+            continue
+        bad.append(line)
+    return revision, bad
+
+
+def _sha256_rgb(image) -> str:
+    import numpy as np
+
+    return hashlib.sha256(np.ascontiguousarray(image, dtype=np.uint8).tobytes()).hexdigest()
+
+
+def _block_poses(obs) -> dict:
+    from skill_handoff_3d.scene_objects import SCENE_BLOCKS
+
+    blocks = (obs.get("physics") or {}).get("blocks") or {}
+    found = {}
+    for name in SCENE_BLOCKS:
+        item = blocks.get(name)
+        if not item or len(item.get("pos") or []) != 3:
+            raise RuntimeError(f"scene object {name!r} cannot be resolved; blocks={sorted(blocks)}")
+        found[name] = {"pos": [float(value) for value in item["pos"]], "orn": [float(value) for value in item["orn"]]}
+    return found
+
+
+def _assert_mesa_boot(boot) -> None:
+    path = boot.get("image_path") or {}
+    if path.get("mode") != "passthrough" or path.get("injected") or path.get("argument") != "not_intercepted":
+        raise RuntimeError(f"getCameraImage was not left untouched: {path}")
+    if str(boot.get("lp_num_threads") or "") != "8":
+        raise RuntimeError(f"LP_NUM_THREADS is {boot.get('lp_num_threads')!r}")
+    plugins = [item.get("return") for item in boot.get("plugins") or []]
+    if plugins != [4] and 4 not in plugins:
+        raise RuntimeError(f"EGL plugin return is {plugins}")
+    gl = boot.get("gl") or {}
+    if "llvmpipe" not in str(gl.get("GL_RENDERER") or "").lower():
+        raise RuntimeError(f"GL_RENDERER is {gl.get('GL_RENDERER')}")
+    if "mesa" not in str(gl.get("GL_VENDOR") or "").lower():
+        raise RuntimeError(f"GL_VENDOR is {gl.get('GL_VENDOR')}")
+    cameras = (boot.get("effective") or {}).get("cameras") or {}
+    if cameras.get("static") != {"width": 200, "height": 200} or cameras.get("gripper") != {"width": 84, "height": 84}:
+        raise RuntimeError(f"camera config {cameras}")
+    plank = (boot.get("table_links") or {}).get("plank_link") or {}
+    if plank.get("body_name") != "table" or plank.get("joint_name") != "base__plank":
+        raise RuntimeError(f"table/base__plank is {plank}")
+    _block_poses(boot)
+
+
+def _render_fingerprint(obs) -> dict:
+    static = obs["rgb"]["rgb_static"]
+    gripper = obs["rgb"]["rgb_gripper"]
+    if tuple(static.shape) != (200, 200, 3) or tuple(gripper.shape) != (84, 84, 3):
+        raise RuntimeError(f"camera shapes {static.shape} {gripper.shape}")
+    return {
+        "rgb_static_sha256": _sha256_rgb(static),
+        "rgb_gripper_sha256": _sha256_rgb(gripper),
+        "rgb_static_shape": list(static.shape),
+        "rgb_gripper_shape": list(gripper.shape),
+        "rgb_stats": obs.get("rgb_stats"),
+    }
+
+
+def _holder_pids():
+    found = []
+    for entry in os.listdir("/proc"):
+        if not entry.isdigit():
+            continue
+        path = Path("/proc") / entry / "cmdline"
+        try:
+            text = path.read_bytes().replace(b"\x00", b" ").decode("utf-8", "replace")
+        except OSError:
+            continue
+        if "hold_gpu.py" in text:
+            found.append(int(entry))
+    return tuple(sorted(found))
+
+
 def git_revision() -> str:
     try:
         return subprocess.check_output(
@@ -962,18 +1086,507 @@ def run_gpu(max_chains: int):
     print(json.dumps(printable, indent=2), flush=True)
 
 
+def _official_state(chain):
+    import numpy as np
+    from flower.evaluation.utils import get_env_state_for_initial_condition
+    from skill_handoff_3d.env_action import pack_f64
+    from skill_handoff_3d.initial_condition import OFFICIAL_KEY_ORDER, rebuild_initial_condition
+
+    condition = rebuild_initial_condition(chain["initial_condition"])
+    if list(condition) != OFFICIAL_KEY_ORDER:
+        raise RuntimeError(f"initial condition order {list(condition)}")
+    robot_obs, scene_obs = get_env_state_for_initial_condition(condition)
+    return (
+        pack_f64(np.array(robot_obs, dtype=np.float64, copy=True)),
+        pack_f64(np.array(scene_obs, dtype=np.float64, copy=True)),
+        list(condition),
+    )
+
+
+def _slim_boot(boot) -> dict:
+    return {
+        "pid": boot.get("pid"),
+        "cid": boot.get("cid"),
+        "other_clients": boot.get("other_clients"),
+        "cuda_visible_devices": boot.get("cuda_visible_devices"),
+        "lp_num_threads": boot.get("lp_num_threads"),
+        "plugins": boot.get("plugins"),
+        "gl": boot.get("gl"),
+        "image_path": boot.get("image_path"),
+        "use_egl": (boot.get("effective") or {}).get("use_egl"),
+        "render_backend": (boot.get("effective") or {}).get("render_backend"),
+        "cameras": (boot.get("effective") or {}).get("cameras"),
+        "table_plank": (boot.get("table_links") or {}).get("plank_link"),
+    }
+
+
+def rollout_mesa_chain(session, model, chain, annotations, official, chain_index, frame_dir, failure_slots):
+    import numpy as np
+    import torch
+    from skill_handoff_3d.scene_objects import target_block
+
+    boot = session.boot
+    _assert_mesa_boot(boot)
+    robot_b64, scene_b64, key_order = _official_state(chain)
+    session.reset(robot_b64, scene_b64)
+    first = session.observe(True)
+    second = session.observe(True)
+    fingerprint = _render_fingerprint(first)
+    again = _render_fingerprint(second)
+    if fingerprint != again or not np.array_equal(first["rgb"]["rgb_static"], second["rgb"]["rgb_static"]):
+        raise RuntimeError(f"chain {chain_index} repeat render diverged")
+    if not np.array_equal(first["rgb"]["rgb_gripper"], second["rgb"]["rgb_gripper"]):
+        raise RuntimeError(f"chain {chain_index} gripper repeat render diverged")
+    poses = _block_poses(first)
+    forward_times = []
+    env_times = []
+    noises = []
+    started_chain = time.perf_counter()
+    subtasks = []
+    completed = 0
+    first_failure = None
+    nan_actions = 0
+    shape_ok = True
+    image_range = {}
+    with torch.inference_mode():
+        for subtask_idx, name in enumerate(chain["sequence"]):
+            session.begin_task(name)
+            raw = session.observe(True)
+            _block_poses(raw)
+            focus = target_block(name)
+            if focus is not None and focus not in raw["physics"]["blocks"]:
+                raise RuntimeError(f"target {focus} is missing at {name}")
+            for camera in ("rgb_static", "rgb_gripper"):
+                image = np.asarray(raw["rgb"][camera])
+                slot = image_range.setdefault(
+                    camera,
+                    {"shape": list(image.shape), "dtype": str(image.dtype), "min": int(image.min()), "max": int(image.max())},
+                )
+                slot["min"] = min(slot["min"], int(image.min()))
+                slot["max"] = max(slot["max"], int(image.max()))
+            lang = annotations[name][0]
+            goal = {"lang_text": lang}
+            model.reset()
+            if int(model.rollout_step_counter) != 0 or int(model.multistep) != 10:
+                raise RuntimeError(f"policy chunk state {model.rollout_step_counter} / {model.multistep}")
+            start_frames = {camera: np.array(raw["rgb"][camera], copy=True) for camera in ("rgb_static", "rgb_gripper")}
+            start_pose = _block_poses(raw)
+            success = False
+            reason = None
+            steps = 0
+            input_shape = None
+            actions = []
+            grippers = []
+            chunks = []
+            finite = True
+            chunk_idx = 0
+            print(f"chain {chain_index} subtask_start {name}", flush=True)
+            for _ in range(EP_LEN):
+                obs = official_preprocess(
+                    {"rgb_static": raw["rgb"]["rgb_static"], "rgb_gripper": raw["rgb"]["rgb_gripper"]},
+                    official,
+                )
+                input_shape = {camera: list(obs["rgb_obs"][camera].shape) for camera in ("rgb_static", "rgb_gripper")}
+                if any(shape != [1, 1, 3, 224, 224] for shape in input_shape.values()):
+                    shape_ok = False
+                    reason = "input_shape"
+                    break
+                if int(model.rollout_step_counter) % int(model.multistep) == 0:
+                    noises.append(seed_chunk(0, chain["chain_id"], subtask_idx, chunk_idx))
+                    chunk_idx += 1
+                    torch.cuda.synchronize()
+                    started = time.perf_counter()
+                    action = model.step(obs, goal)
+                    torch.cuda.synchronize()
+                    forward_times.append(time.perf_counter() - started)
+                    chunk = model.pred_action_seq.detach().float().cpu().numpy().reshape(10, 7)
+                    chunks.append(chunk.copy())
+                    if not np.isfinite(chunk).all():
+                        finite = False
+                        nan_actions += 1
+                else:
+                    action = model.step(obs, goal)
+                values = action.detach().float().cpu().numpy().reshape(-1)
+                if values.shape != (7,) or not np.isfinite(values).all():
+                    nan_actions += 1
+                    finite = False
+                    reason = "nan_action"
+                    break
+                actions.append(values.copy())
+                started = time.perf_counter()
+                raw = session.step(values, include_images=True, timeout=300)
+                env_times.append(time.perf_counter() - started)
+                grippers.append(int(raw["command"]["values"][-1]))
+                steps += 1
+                if steps % 60 == 0:
+                    print(f"chain {chain_index} subtask_progress {name} steps={steps}", flush=True)
+                if bool(raw["oracle"]):
+                    success = True
+                    break
+            if reason is None and not success:
+                reason = "timeout_360"
+            end_pose = _block_poses(raw)
+            frames = None
+            if not success and failure_slots[0] < 3 and frame_dir is not None:
+                frame_dir.mkdir(parents=True, exist_ok=True)
+                stem = f"chain{chain_index:02d}_{chain['chain_id'][:8]}_{name}"
+                frames = {
+                    "start_static": save_png(frame_dir / f"{stem}_start_static.png", start_frames["rgb_static"]),
+                    "start_gripper": save_png(frame_dir / f"{stem}_start_gripper.png", start_frames["rgb_gripper"]),
+                }
+                if steps > 0:
+                    frames["end_static"] = save_png(frame_dir / f"{stem}_end_static.png", raw["rgb"]["rgb_static"])
+                    frames["end_gripper"] = save_png(frame_dir / f"{stem}_end_gripper.png", raw["rgb"]["rgb_gripper"])
+                failure_slots[0] += 1
+            record = {
+                "name": name,
+                "family": task_family(name),
+                "lang": lang,
+                "steps": steps,
+                "success": success,
+                "failure": None if success else reason,
+                "input_shape": input_shape,
+                "input_shape_ok": input_shape == {
+                    "rgb_static": [1, 1, 3, 224, 224],
+                    "rgb_gripper": [1, 1, 3, 224, 224],
+                },
+                "actions_finite": finite and nan_actions == 0,
+                "target_block": focus,
+                "noise_chunks": chunk_idx,
+            }
+            if name.startswith("rotate_") or not success:
+                record["action_chunks"] = chunk_brief(chunks)
+                record["action_stats"] = action_stats(actions)
+                record["gripper"] = gripper_summary(grippers)
+                record["object_pose"] = {"start": start_pose, "end": end_pose}
+                if frames is not None:
+                    record["failure_frames"] = frames
+            print(f"chain {chain_index} subtask_end {name} steps={steps} success={success} failure={reason}", flush=True)
+            subtasks.append(record)
+            if success:
+                completed += 1
+            else:
+                first_failure = {"name": name, "steps": steps, "reason": reason}
+                break
+    elapsed = time.perf_counter() - started_chain
+    total_steps = sum(item["steps"] for item in subtasks)
+    return {
+        "chain_index": chain_index,
+        "chain_id": chain["chain_id"],
+        "sequence": list(chain["sequence"]),
+        "initial_condition_key_order": key_order,
+        "seed": 0,
+        "policy_seed": 0,
+        "completed_prefix": completed,
+        "first_failure": first_failure,
+        "subtasks": subtasks,
+        "noise": noises,
+        "nan_actions": nan_actions,
+        "input_shape_ok": shape_ok,
+        "crash": False,
+        "image_range": image_range,
+        "channel_order": "RGB",
+        "forward_seconds": time_stats(forward_times),
+        "env_step_seconds": time_stats(env_times),
+        "env_steps": total_steps,
+        "elapsed_seconds": elapsed,
+        "steps_per_second": total_steps / elapsed if elapsed else 0.0,
+        "shared_gpu_measurement": True,
+        "render_backend": "mesa_surfaceless_egl",
+        "renderer_mode": "passthrough",
+        "lp_num_threads": boot.get("lp_num_threads"),
+        "plugins": boot.get("plugins"),
+        "gl": boot.get("gl"),
+        "image_path": boot.get("image_path"),
+        "repeat_render": fingerprint,
+        "block_poses": poses,
+        "worker_pid": boot.get("pid"),
+        "worker_cid": boot.get("cid"),
+        "cuda_device": "cuda:0",
+        "physical_gpu_pci": "00000000:38:00.0",
+    }
+
+
+def _enable_deterministic():
+    import warnings
+    import torch
+
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.use_deterministic_algorithms(True, warn_only=True)
+    warnings.filterwarnings("ignore", message=".*Deterministic.*")
+
+
+def run_mesa_cpu_precheck():
+    import traceback
+
+    import numpy as np
+    from skill_handoff_3d.worker_session import WorkerSession
+
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    before = _holder_pids()
+    reasons = []
+    report = {
+        "passed": False,
+        "protocol": "mesa_passthrough_llvmpipe_lp8",
+        "parent_cuda_visible_devices": "",
+        "holders_before": list(before),
+    }
+    try:
+        if "pybullet" in sys.modules:
+            raise RuntimeError("parent imported pybullet")
+        child = os.environ.copy()
+        child["CUDA_VISIBLE_DEVICES"] = "99"
+        subprocess.check_call([sys.executable, str(ROOT / "scripts" / "test_cuda_visible_unchanged.py")], env=child)
+        if os.environ.get("CUDA_VISIBLE_DEVICES") not in ("", None):
+            raise RuntimeError("import test changed the parent CUDA_VISIBLE_DEVICES")
+        chain = reference_chains(1)[0]
+        robot_b64, scene_b64, _order = _official_state(chain)
+
+        def capture():
+            session = WorkerSession("mesa_surfaceless_egl", extra_env=dict(MESA_EXTRA))
+            try:
+                _assert_mesa_boot(session.boot)
+                if session.boot.get("cuda_visible_devices") not in ("", None) or int(session.boot.get("cid", -1)) != 0:
+                    raise RuntimeError(f"worker isolation failed: {session.boot.get('cid')} {session.boot.get('cuda_visible_devices')}")
+                if session.boot.get("other_clients"):
+                    raise RuntimeError(f"extra physics clients {session.boot.get('other_clients')}")
+                session.reset(robot_b64, scene_b64)
+                first = session.observe(True)
+                second = session.observe(True)
+                _block_poses(first)
+                if not np.array_equal(first["rgb"]["rgb_static"], second["rgb"]["rgb_static"]) or not np.array_equal(
+                    first["rgb"]["rgb_gripper"], second["rgb"]["rgb_gripper"]
+                ):
+                    raise RuntimeError("second render in the same process changed pixels")
+                return _slim_boot(session.boot), first["rgb"]["rgb_static"].copy(), first["rgb"]["rgb_gripper"].copy(), _block_poses(first)
+            finally:
+                session.close()
+
+        boot_a, static_a, gripper_a, blocks = capture()
+        boot_b, static_b, gripper_b, _blocks_b = capture()
+        report["boot"] = boot_a
+        report["second_boot_lp_num_threads"] = boot_b.get("lp_num_threads")
+        report["independent_render_equal"] = bool(np.array_equal(static_a, static_b) and np.array_equal(gripper_a, gripper_b))
+        report["repeat_sha256"] = {"rgb_static": _sha256_rgb(static_a), "rgb_gripper": _sha256_rgb(gripper_a)}
+        report["block_poses"] = blocks
+        report["chain_id"] = chain["chain_id"]
+        if not report["independent_render_equal"]:
+            reasons.append("independent subprocess renders differ")
+        if "pybullet" in sys.modules:
+            reasons.append("parent imported pybullet")
+    except Exception as exc:
+        reasons.append(f"{type(exc).__name__}: {exc}")
+        report["traceback"] = traceback.format_exc()
+    after = _holder_pids()
+    report["holders_after"] = list(after)
+    report["holder_unchanged"] = before == after
+    if before != after:
+        reasons.append(f"hold_gpu.py pids changed {before} -> {after}")
+    report["reasons"] = reasons
+    report["passed"] = not reasons
+    MESA_PRECHECK.parent.mkdir(parents=True, exist_ok=True)
+    write_json(MESA_PRECHECK, report)
+    print(json.dumps({"passed": report["passed"], "reasons": reasons, "out": str(MESA_PRECHECK)}, indent=2), flush=True)
+    if not report["passed"]:
+        raise SystemExit(1)
+
+
+def _focus_tasks(chains) -> dict:
+    found = {}
+    for chain in chains:
+        for sub in chain.get("subtasks") or []:
+            name = sub["name"]
+            if name == "place_in_slider" or name.startswith("rotate_") or name.startswith("lift_"):
+                slot = found.setdefault(name, {"attempts": 0, "success": 0})
+                slot["attempts"] += 1
+                slot["success"] += int(bool(sub["success"]))
+    for slot in found.values():
+        slot["success_rate"] = slot["success"] / slot["attempts"] if slot["attempts"] else 0.0
+    return found
+
+
+def run_mesa_ref24():
+    import traceback
+
+    import numpy as np
+    import torch
+    from skill_handoff_3d.flower_loader import _force_local_from_pretrained, build_cpu_flower, load_local_paths
+    from skill_handoff_3d.worker_session import WorkerSession
+    from transformers import AutoModelForCausalLM, AutoProcessor
+
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != "2":
+        raise RuntimeError("Mesa reference must see only physical GPU 2")
+    if "pybullet" in sys.modules:
+        raise RuntimeError("parent imported pybullet")
+    revision, dirty = code_dirty()
+    if dirty:
+        raise RuntimeError(f"working tree is dirty: {dirty[:12]}")
+    _enable_deterministic()
+    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+        raise RuntimeError("cuda:0 is not the single visible device")
+    identity = nvml_snapshot()
+    if identity["uuid"] != "GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230":
+        raise RuntimeError(f"unexpected GPU uuid {identity['uuid']}")
+    if identity["pci_bus_id"] != "00000000:38:00.0":
+        raise RuntimeError(f"unexpected GPU pci {identity['pci_bus_id']}")
+    direct_mtime = DIRECT_SUMMARY.stat().st_mtime
+    paths = load_local_paths()
+    calls = []
+    _force_local_from_pretrained(AutoProcessor, calls)
+    _force_local_from_pretrained(AutoModelForCausalLM, calls)
+    model, captured = build_cpu_flower(paths, calls)
+    torch.cuda.reset_peak_memory_stats()
+    model = model.to("cuda:0")
+    torch.cuda.synchronize()
+    load_memory = {
+        "max_memory_allocated_mib": torch.cuda.max_memory_allocated() / (1024 ** 2),
+        "max_memory_reserved_mib": torch.cuda.max_memory_reserved() / (1024 ** 2),
+        "device_name": torch.cuda.get_device_name(0),
+    }
+    model.eval()
+    rng = np.random.default_rng(0)
+    synthetic = {
+        "rgb_static": rng.integers(0, 256, size=(200, 200, 3), dtype=np.uint8),
+        "rgb_gripper": rng.integers(0, 256, size=(84, 84, 3), dtype=np.uint8),
+    }
+    alignment = compare_preprocess_and_actions(model, synthetic)
+    model.reset()
+    official, _slim = val_transforms()
+    annotations = load_annotations()
+    manifest_sha = sha256_file(MANIFEST)
+    if manifest_sha != "70f9efa3910272b2aaa60beed5bad586f8dfbc3a1fba81b5656cd73691d7c5e1":
+        raise RuntimeError(f"gate_dev.json hash changed: {manifest_sha}")
+    weights = Path(paths["pretrained_model_path"])
+    meta = {
+        "checkpoint_path": str(weights),
+        "checkpoint_sha256": sha256_file(weights),
+        "flower_config": str(Path(paths["flower_config"])),
+        "flower_config_sha256": sha256_file(Path(paths["flower_config"])),
+        "preprocess_config": str(TRANSFORMS),
+        "preprocess_config_sha256": sha256_file(TRANSFORMS),
+        "git_revision": revision,
+        "git_dirty": False,
+        "script_sha256": sha256_file(Path(__file__).resolve()),
+        "render_backend": "mesa_surfaceless_egl",
+        "renderer_mode": "passthrough",
+        "lp_num_threads": "8",
+        "camera_call": "upstream getCameraImage, renderer argument not injected",
+        "policy_seed": 0,
+        "channel_order": "RGB",
+        "cuda_device": "cuda:0",
+        "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+        "physical_gpu_uuid": identity["uuid"],
+        "physical_gpu_pci": identity["pci_bus_id"],
+        "env_gpu_uuid": os.environ.get("SKILL3D_GPU_UUID"),
+        "env_gpu_pci": os.environ.get("SKILL3D_GPU_PCI"),
+        "load_device_before_move": captured["device"],
+        "ep_len": EP_LEN,
+        "action_chunk": 10,
+        "manifest_sha256": manifest_sha,
+        "shared_gpu_measurement": True,
+        "direct_summary_mtime": direct_mtime,
+    }
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    MESA_JSONL.write_text("", encoding="utf-8")
+    selected = reference_chains(24)
+    chains = []
+    failure_slots = [0]
+    for index, record in enumerate(selected):
+        session = WorkerSession("mesa_surfaceless_egl", extra_env=dict(MESA_EXTRA))
+        try:
+            chain_record = rollout_mesa_chain(
+                session, model, record, annotations, official, index, MESA_FRAMES, failure_slots
+            )
+            chain_record["worker_exit"] = session.close() or (None if session.proc is None else session.proc.returncode)
+        except Exception as exc:
+            chain_record = {
+                "chain_index": index,
+                "chain_id": record["chain_id"],
+                "sequence": list(record["sequence"]),
+                "seed": 0,
+                "completed_prefix": 0,
+                "first_failure": {"name": None, "steps": None, "reason": "crash"},
+                "subtasks": [],
+                "nan_actions": 0,
+                "input_shape_ok": False,
+                "crash": True,
+                "error": f"{type(exc).__name__}: {exc}",
+                "traceback": traceback.format_exc(),
+                "render_backend": "mesa_surfaceless_egl",
+                "cuda_device": "cuda:0",
+                "physical_gpu_pci": "00000000:38:00.0",
+            }
+            print(f"chain {index} crash {chain_record['error']}", flush=True)
+            session.close()
+        if "pybullet" in sys.modules:
+            raise RuntimeError("parent imported pybullet")
+        chain_record["meta"] = {"git_revision": revision, "git_dirty": False}
+        chains.append(chain_record)
+        append_jsonl(MESA_JSONL, chain_record)
+        print(f"chain_flushed {index + 1}/24 prefix={chain_record.get('completed_prefix')}", flush=True)
+    torch.cuda.synchronize()
+    inference_memory = {
+        "max_memory_allocated_mib": torch.cuda.max_memory_allocated() / (1024 ** 2),
+        "max_memory_reserved_mib": torch.cuda.max_memory_reserved() / (1024 ** 2),
+    }
+    nvml = nvml_snapshot()
+    if DIRECT_SUMMARY.stat().st_mtime != direct_mtime:
+        raise RuntimeError("DIRECT 24-chain summary was modified")
+    report = build_report(24, chains, meta, {"render_backend": "mesa_surfaceless_egl", "use_egl": True}, alignment, None, load_memory, inference_memory, nvml)
+    report["focus_tasks"] = _focus_tasks(chains)
+    report["passed"] = bool(
+        report["first_task_success"] >= 20
+        and report["completed_prefix_sum"] >= 72
+        and report["mean_completed_prefix"] >= 3.0
+        and report["zero_crash"]
+        and report["zero_nan_actions"]
+        and report["zero_input_shape_errors"]
+        and report["n_records"] == 24
+    )
+    write_json(MESA_SUMMARY, report)
+    print(
+        json.dumps(
+            {
+                "summary": str(MESA_SUMMARY),
+                "passed": report["passed"],
+                "first_task_success": report["first_task_success_of"],
+                "completed_prefix": report["completed_prefix_of"],
+                "mean_completed_prefix": report["mean_completed_prefix"],
+            },
+            indent=2,
+        ),
+        flush=True,
+    )
+    if not report["passed"]:
+        raise SystemExit(1)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-chains", type=int, choices=(1, 24))
     parser.add_argument("--cpu-env-check", action="store_true")
+    parser.add_argument("--mesa-cpu-precheck", action="store_true")
+    parser.add_argument("--mesa-ref24", action="store_true")
     args = parser.parse_args()
     sys.path.insert(0, str(FLOWER_ROOT))
     if args.cpu_env_check:
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
         cpu_env_check()
         return
+    if args.mesa_cpu_precheck:
+        os.environ["CUDA_VISIBLE_DEVICES"] = ""
+        run_mesa_cpu_precheck()
+        return
+    if args.mesa_ref24:
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+        run_mesa_ref24()
+        return
     if args.max_chains is None:
-        raise SystemExit("pass --max-chains 1 or 24, or --cpu-env-check")
+        raise SystemExit("pass --max-chains 1 or 24, --cpu-env-check, --mesa-cpu-precheck, or --mesa-ref24")
     run_gpu(args.max_chains)
 
 

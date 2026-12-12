@@ -1,0 +1,447 @@
+{
+  "action_chunk": 10,
+  "alignment_action_equal": true,
+  "comparisons": [
+    {
+      "chain_id": "64650e773c03d45a9e8d92cfc1d4f49d60d20517f8a16aece3c006bcff1d9f86",
+      "chunk_mismatches": [],
+      "chunks_equal": true,
+      "equal": true,
+      "n_chunks": [
+        58,
+        58
+      ],
+      "subtasks": [
+        {
+          "equal": true,
+          "failure": [
+            null,
+            null
+          ],
+          "first_success_step": [
+            46,
+            46
+          ],
+          "name": "lift_blue_block_table",
+          "steps": {
+            "equal": true,
+            "mismatches": [],
+            "n": 47
+          },
+          "success": [
+            true,
+            true
+          ]
+        },
+        {
+          "equal": true,
+          "failure": [
+            null,
+            null
+          ],
+          "first_success_step": [
+            41,
+            41
+          ],
+          "name": "place_in_slider",
+          "steps": {
+            "equal": true,
+            "mismatches": [],
+            "n": 42
+          },
+          "success": [
+            true,
+            true
+          ]
+        },
+        {
+          "equal": true,
+          "failure": [
+            null,
+            null
+          ],
+          "first_success_step": [
+            110,
+            110
+          ],
+          "name": "lift_pink_block_slider",
+          "steps": {
+            "equal": true,
+            "mismatches": [],
+            "n": 111
+          },
+          "success": [
+            true,
+            true
+          ]
+        },
+        {
+          "equal": true,
+          "failure": [
+            "timeout_360",
+            "timeout_360"
+          ],
+          "first_success_step": [
+            null,
+            null
+          ],
+          "name": "stack_block",
+          "steps": {
+            "equal": true,
+            "mismatches": [],
+            "n": 360
+          },
+          "success": [
+            false,
+            false
+          ]
+        }
+      ],
+      "subtasks_equal": true,
+      "terminal": [
+        {
+          "completed_prefix": 3,
+          "first_failure": {
+            "name": "stack_block",
+            "reason": "timeout_360",
+            "steps": 360
+          },
+          "first_success_step": 46,
+          "subtask_success": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "worker_exit": 0
+        },
+        {
+          "completed_prefix": 3,
+          "first_failure": {
+            "name": "stack_block",
+            "reason": "timeout_360",
+            "steps": 360
+          },
+          "first_success_step": 46,
+          "subtask_success": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "worker_exit": 0
+        }
+      ],
+      "terminal_equal": true,
+      "worker_exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "chain_id": "681ea6dd99e905b4d2893811082eed7786512b5346a089fab85a38406d23350b",
+      "chunk_mismatches": [],
+      "chunks_equal": true,
+      "equal": true,
+      "n_chunks": [
+        36,
+        36
+      ],
+      "subtasks": [
+        {
+          "equal": true,
+          "failure": [
+            "timeout_360",
+            "timeout_360"
+          ],
+          "first_success_step": [
+            null,
+            null
+          ],
+          "name": "push_blue_block_left",
+          "steps": {
+            "equal": true,
+            "mismatches": [],
+            "n": 360
+          },
+          "success": [
+            false,
+            false
+          ]
+        }
+      ],
+      "subtasks_equal": true,
+      "terminal": [
+        {
+          "completed_prefix": 0,
+          "first_failure": {
+            "name": "push_blue_block_left",
+            "reason": "timeout_360",
+            "steps": 360
+          },
+          "first_success_step": null,
+          "subtask_success": [
+            false
+          ],
+          "worker_exit": 0
+        },
+        {
+          "completed_prefix": 0,
+          "first_failure": {
+            "name": "push_blue_block_left",
+            "reason": "timeout_360",
+            "steps": 360
+          },
+          "first_success_step": null,
+          "subtask_success": [
+            false
+          ],
+          "worker_exit": 0
+        }
+      ],
+      "terminal_equal": true,
+      "worker_exit": [
+        0,
+        0
+      ]
+    }
+  ],
+  "cuda_visible_devices": "2",
+  "ep_len": 360,
+  "git_dirty": false,
+  "git_revision": "dcd41b75992f1523cd004ef344e028943d777494",
+  "load_memory": {
+    "device_name": "NVIDIA RTX A6000",
+    "max_memory_allocated_mib": 3668.5654296875,
+    "max_memory_reserved_mib": 3726.0
+  },
+  "modes": {
+    "1x8": {
+      "chains": [
+        {
+          "chain_id": "64650e773c03d45a9e8d92cfc1d4f49d60d20517f8a16aece3c006bcff1d9f86",
+          "completed_prefix": 3,
+          "env_step_seconds": {
+            "max": 0.44850919395685196,
+            "mean": 0.23971242191536085,
+            "min": 0.1364542543888092,
+            "n": 560,
+            "sum": 134.23895627260208
+          },
+          "env_steps": 560,
+          "first_success_step": 46,
+          "forward_seconds": {
+            "max": 0.6598929837346077,
+            "mean": 0.3724396174837803,
+            "min": 0.28890468925237656,
+            "n": 58,
+            "sum": 21.601497814059258
+          },
+          "n_chunks": 58,
+          "queue_wait_seconds": {
+            "max": 8.935481309890747e-05,
+            "mean": 9.787122585943767e-06,
+            "min": 1.9669532775878906e-06,
+            "n": 560,
+            "sum": 0.0054807886481285095
+          },
+          "rollout_seconds": 207.71925146132708,
+          "worker_exit": 0
+        },
+        {
+          "chain_id": "681ea6dd99e905b4d2893811082eed7786512b5346a089fab85a38406d23350b",
+          "completed_prefix": 0,
+          "env_step_seconds": {
+            "max": 0.3442857787013054,
+            "mean": 0.2193979313597083,
+            "min": 0.11966259777545929,
+            "n": 360,
+            "sum": 78.98325528949499
+          },
+          "env_steps": 360,
+          "first_success_step": null,
+          "forward_seconds": {
+            "max": 0.6617107391357422,
+            "mean": 0.3670632123119301,
+            "min": 0.2891560569405556,
+            "n": 36,
+            "sum": 13.214275643229485
+          },
+          "n_chunks": 36,
+          "queue_wait_seconds": {
+            "max": 7.293373346328735e-05,
+            "mean": 7.064702610174815e-06,
+            "min": 2.2351741790771484e-06,
+            "n": 360,
+            "sum": 0.0025432929396629333
+          },
+          "rollout_seconds": 121.24591961503029,
+          "worker_exit": 0
+        }
+      ],
+      "e2e_seconds": 337.71373918652534,
+      "env_step_seconds_sum": 213.22221156209707,
+      "env_steps": 920,
+      "errors": [],
+      "forward_calls": 94,
+      "forward_seconds_sum": 34.81577345728874,
+      "jsonl": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/audits/concurrency_pilot_2/mode_1x8.jsonl",
+      "lp_num_threads": "8",
+      "mode": "1x8",
+      "nvml_end": {
+        "apps": [
+          {
+            "pid": 265560,
+            "used_memory_mib": 4358
+          }
+        ],
+        "container_pid": 859471,
+        "experiment_nvml_memory_mib": null,
+        "memory_free_mib": 44312,
+        "memory_used_mib": 4364,
+        "nvml_self_pid": null,
+        "pci_bus_id": "00000000:38:00.0",
+        "shared_gpu_measurement": true,
+        "utilization_gpu_percent": 0,
+        "uuid": "GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230"
+      },
+      "nvml_peak_used_mib": 4364,
+      "parallel_workers": 1,
+      "queue_wait_seconds_mean": 8.721827812816786e-06,
+      "queue_wait_seconds_sum": 0.008024081587791443,
+      "rollout_wall_seconds": 328.96517107635736,
+      "steps_per_second": 2.7966486451736112,
+      "torch_max_memory_allocated_mib": 3849.24951171875,
+      "torch_max_memory_reserved_mib": 3984.0,
+      "worker_boot_seconds": [
+        2.9682401344180107,
+        2.7300880551338196
+      ],
+      "worker_boot_seconds_sum": 5.69832818955183
+    },
+    "2x4": {
+      "chains": [
+        {
+          "chain_id": "64650e773c03d45a9e8d92cfc1d4f49d60d20517f8a16aece3c006bcff1d9f86",
+          "completed_prefix": 3,
+          "env_step_seconds": {
+            "max": 0.42041144520044327,
+            "mean": 0.23442579078088913,
+            "min": 0.11277149617671967,
+            "n": 560,
+            "sum": 131.27844283729792
+          },
+          "env_steps": 560,
+          "first_success_step": 46,
+          "forward_seconds": {
+            "max": 0.7225877121090889,
+            "mean": 0.3999161951500794,
+            "min": 0.3310279846191406,
+            "n": 58,
+            "sum": 23.195139318704605
+          },
+          "n_chunks": 58,
+          "queue_wait_seconds": {
+            "max": 0.6083742529153824,
+            "mean": 0.016347277576902082,
+            "min": 2.4065375328063965e-06,
+            "n": 560,
+            "sum": 9.154475443065166
+          },
+          "rollout_seconds": 179.519606128335,
+          "worker_exit": 0
+        },
+        {
+          "chain_id": "681ea6dd99e905b4d2893811082eed7786512b5346a089fab85a38406d23350b",
+          "completed_prefix": 0,
+          "env_step_seconds": {
+            "max": 0.38625603914260864,
+            "mean": 0.2393605960946944,
+            "min": 0.14111217856407166,
+            "n": 360,
+            "sum": 86.16981459408998
+          },
+          "env_steps": 360,
+          "first_success_step": null,
+          "forward_seconds": {
+            "max": 0.730291336774826,
+            "mean": 0.4007209779487716,
+            "min": 0.30672308802604675,
+            "n": 36,
+            "sum": 14.425955206155777
+          },
+          "n_chunks": 36,
+          "queue_wait_seconds": {
+            "max": 0.6545612663030624,
+            "mean": 0.03144653135289748,
+            "min": 2.779066562652588e-06,
+            "n": 360,
+            "sum": 11.320751287043095
+          },
+          "rollout_seconds": 122.53115956485271,
+          "worker_exit": 0
+        }
+      ],
+      "e2e_seconds": 185.70500425994396,
+      "env_step_seconds_sum": 217.4482574313879,
+      "env_steps": 920,
+      "errors": [],
+      "forward_calls": 94,
+      "forward_seconds_sum": 37.62109452486038,
+      "jsonl": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/audits/concurrency_pilot_2/mode_2x4.jsonl",
+      "lp_num_threads": "4",
+      "mode": "2x4",
+      "nvml_end": {
+        "apps": [
+          {
+            "pid": 265560,
+            "used_memory_mib": 4564
+          }
+        ],
+        "container_pid": 859471,
+        "experiment_nvml_memory_mib": null,
+        "memory_free_mib": 44106,
+        "memory_used_mib": 4570,
+        "nvml_self_pid": null,
+        "pci_bus_id": "00000000:38:00.0",
+        "shared_gpu_measurement": true,
+        "utilization_gpu_percent": 0,
+        "uuid": "GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230"
+      },
+      "nvml_peak_used_mib": 4570,
+      "parallel_workers": 2,
+      "queue_wait_seconds_mean": 0.022255681228378545,
+      "queue_wait_seconds_sum": 20.47522673010826,
+      "rollout_wall_seconds": 179.74755861610174,
+      "steps_per_second": 5.118289266809472,
+      "torch_max_memory_allocated_mib": 3913.25,
+      "torch_max_memory_reserved_mib": 4058.0,
+      "worker_boot_seconds": [
+        2.863739751279354,
+        3.578282691538334
+      ],
+      "worker_boot_seconds_sum": 6.442022442817688
+    }
+  },
+  "ordered_ids_sha256": "09baa9643028b06687c396cde3f65d9dc70ee5ecffd7e80aa9d0a12039b2cab5",
+  "passed": true,
+  "physical_gpu_pci": "00000000:38:00.0",
+  "physical_gpu_uuid": "GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230",
+  "pilot_chain_ids": [
+    "64650e773c03d45a9e8d92cfc1d4f49d60d20517f8a16aece3c006bcff1d9f86",
+    "681ea6dd99e905b4d2893811082eed7786512b5346a089fab85a38406d23350b"
+  ],
+  "policy_seed": 0,
+  "protocol": "mesa_passthrough_1x8_vs_2x4",
+  "speedup": {
+    "e2e_1x8_seconds": 337.71373918652534,
+    "e2e_2x4_seconds": 185.70500425994396,
+    "e2e_speedup": 1.8185494813796423,
+    "rollout_speedup": 1.8301509829068061,
+    "rollout_wall_1x8_seconds": 328.96517107635736,
+    "rollout_wall_2x4_seconds": 179.74755861610174,
+    "steps_per_second_1x8": 2.7966486451736112,
+    "steps_per_second_2x4": 5.118289266809472
+  },
+  "train_calib_count": 413
+}

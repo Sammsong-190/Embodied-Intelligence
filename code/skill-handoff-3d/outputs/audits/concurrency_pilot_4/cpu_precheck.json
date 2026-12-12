@@ -1,0 +1,84 @@
+{
+  "holder_unchanged": true,
+  "holders_after": [
+    863241,
+    863244
+  ],
+  "holders_before": [
+    863241,
+    863244
+  ],
+  "parent_cuda_visible_devices": "",
+  "passed": true,
+  "protocol": "dynamic_pool_mock_1_2_4",
+  "reasons": [],
+  "schedules": [
+    {
+      "exits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_workers": 1,
+      "n_tasks": 4,
+      "passed": true,
+      "slots": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "exits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_workers": 2,
+      "n_tasks": 4,
+      "passed": true,
+      "slots": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "exits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_workers": 4,
+      "n_tasks": 4,
+      "passed": true,
+      "slots": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "train_calib": {
+    "ordered_ids_sha256": "09baa9643028b06687c396cde3f65d9dc70ee5ecffd7e80aa9d0a12039b2cab5",
+    "pilot_chain_ids": [
+      "64650e773c03d45a9e8d92cfc1d4f49d60d20517f8a16aece3c006bcff1d9f86",
+      "681ea6dd99e905b4d2893811082eed7786512b5346a089fab85a38406d23350b",
+      "93326b67cae931f8641d2f03ab7be65eba584a470eb7b7d553a1bd0cd7e8b03c",
+      "ab474278e4c8313289711f802f58369383645e798a5d969f50a18419d261d7f7"
+    ],
+    "prefixes": [
+      "64650e773c03",
+      "681ea6dd99e9",
+      "93326b67cae9",
+      "ab474278e4c8"
+    ],
+    "train_calib_count": 413
+  }
+}

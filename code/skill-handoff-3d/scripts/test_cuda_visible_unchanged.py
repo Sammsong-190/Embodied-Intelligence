@@ -28,6 +28,7 @@ import audit_branch_replay
 import audit_mesa_replay_4
 import eval_mesa_direct_paired
 import pilot_mesa_concurrency_2
+import pilot_mesa_concurrency_4
 
 importlib.reload(skill_handoff_3d.offline)
 skill_handoff_3d.offline.enable_offline()

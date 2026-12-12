@@ -440,7 +440,17 @@ def _event_sha(events: dict) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def rollout_chain(session, service: PolicyService, chain, annotations, official, chain_index: int) -> dict:
+def rollout_chain(
+    session,
+    service: PolicyService,
+    chain,
+    annotations,
+    official,
+    chain_index: int,
+    *,
+    record_reset: bool = False,
+    log_prefix: str = "",
+) -> dict:
     import numpy as np
     from skill_handoff_3d.env_action import command_sha256, env_command
     from smoke_flower_calvin import EP_LEN, official_preprocess
@@ -450,6 +460,16 @@ def rollout_chain(session, service: PolicyService, chain, annotations, official,
 
     robot_b64, scene_b64, key_order = _official_state(chain)
     session.reset(robot_b64, scene_b64)
+    reset_rgb = None
+    if record_reset:
+        reset_obs = session.observe(True)
+        reset_static, reset_gripper = _frame_arrays(reset_obs)
+        reset_rgb = {
+            "rgb_static_sha256": _sha256_array(reset_static),
+            "rgb_gripper_sha256": _sha256_array(reset_gripper),
+            "rgb_static_shape": [200, 200, 3],
+            "rgb_gripper_shape": [84, 84, 3],
+        }
     slot = ChainSlot(chain["chain_id"])
     preprocess_lock = service.preprocess_lock
     subtasks = []
@@ -470,7 +490,7 @@ def rollout_chain(session, service: PolicyService, chain, annotations, official,
         reason = None
         steps = []
         first_success_step = None
-        print(f"mode_chain {chain_index} subtask_start {name}", flush=True)
+        print(f"{log_prefix}mode_chain {chain_index} subtask_start {name}", flush=True)
         for _ in range(EP_LEN):
             with preprocess_lock:
                 obs = official_preprocess(
@@ -515,14 +535,14 @@ def rollout_chain(session, service: PolicyService, chain, annotations, official,
                 chain_first_success = global_step
             global_step += 1
             if len(steps) % 60 == 0:
-                print(f"mode_chain {chain_index} subtask_progress {name} steps={len(steps)}", flush=True)
+                print(f"{log_prefix}mode_chain {chain_index} subtask_progress {name} steps={len(steps)}", flush=True)
             if oracle:
                 success = True
                 break
         if reason is None and not success:
             reason = "timeout_360"
         print(
-            f"mode_chain {chain_index} subtask_end {name} steps={len(steps)} success={success} failure={reason}",
+            f"{log_prefix}mode_chain {chain_index} subtask_end {name} steps={len(steps)} success={success} failure={reason}",
             flush=True,
         )
         subtasks.append(
@@ -561,6 +581,8 @@ def rollout_chain(session, service: PolicyService, chain, annotations, official,
         "env_step_seconds": _time_stats(env_times),
         "env_steps": global_step,
         "rollout_seconds": time.perf_counter() - started,
+        "reset_rgb": reset_rgb,
+        "queue_waits": [float(value) for value in slot.queue_waits],
         "terminal": {
             "completed_prefix": completed,
             "subtask_success": [bool(item["success"]) for item in subtasks],

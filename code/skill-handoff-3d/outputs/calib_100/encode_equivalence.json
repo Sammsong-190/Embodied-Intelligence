@@ -1,0 +1,19 @@
+{
+  "action_equal": true,
+  "action_shape": [
+    1,
+    10,
+    7
+  ],
+  "device": "cuda:0",
+  "feat_dtype": "float32",
+  "feat_sha256": "dfa7c7409362a3b2e27af8663ece64f71eb05d95c8cf728be99c56830cf44780",
+  "feat_shape": [
+    1024
+  ],
+  "forward_randn_calls": 1,
+  "git_revision": "0fe3d22957669b7ea8b2bc955b8bf98f935199f1",
+  "max_abs_diff": 0.0,
+  "noise_equal": true,
+  "split_randn_calls": 1
+}

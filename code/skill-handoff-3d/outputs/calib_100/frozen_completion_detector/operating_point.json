@@ -1,0 +1,37 @@
+{
+  "C_selection": {
+    "C": 0.1,
+    "grid": {
+      "0.001": 0.3272039973254196,
+      "0.01": 0.23630073387158482,
+      "0.1": 0.21072290309782107,
+      "1.0": 0.27059630329741324,
+      "10.0": 0.41990754459188223
+    },
+    "oof_log_loss": 0.21072290309782107
+  },
+  "m": 1,
+  "oof": {
+    "delay_median": 0.0,
+    "delay_n": 268,
+    "delay_p90": 10.0,
+    "early_false_then_positive": 48,
+    "false_switch_denom": 367,
+    "false_switch_numer": 61,
+    "false_switch_rate": 0.16621253405994552,
+    "intra_chunk_only_segments": 1,
+    "m": 1,
+    "n_segments": 370,
+    "recall_denom": 353,
+    "recall_numer": 268,
+    "recall_rate": 0.7592067988668555,
+    "reversion_false_triggers": 0,
+    "reversion_segments": 4,
+    "tau": 0.68,
+    "truncated_360": 1,
+    "untriggered": 37,
+    "window": "boundaries from t=10 through t_b2; a segment is scored once, at its first trigger"
+  },
+  "tau": 0.68,
+  "tier": "below_secondary"
+}

@@ -147,8 +147,11 @@ class WorkerSession:
     def place_red(self) -> dict:
         return self.request({"op": "place_red"})
 
-    def begin_task(self, task: str) -> dict:
-        return self.request({"op": "begin_task", "task": task})
+    def begin_task(self, task: str, lang_text: str | None = None) -> dict:
+        cmd = {"op": "begin_task", "task": task}
+        if lang_text is not None:
+            cmd["lang_text"] = str(lang_text)
+        return self.request(cmd)
 
     def observe(self, include_images: bool = True, timeout: float = 180) -> dict:
         return self.request({"op": "observe", "include_images": include_images}, timeout=timeout)

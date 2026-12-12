@@ -522,6 +522,35 @@ def _events(state):
     }
 
 
+def _public_and_privileged(state):
+    """Public robot observation stays apart from scene and task-oracle fields.
+
+    ``robot_obs`` comes from the environment's public state observation.
+    Scene state, contacts, physics, logic, events, and the oracle are not
+    copied into ``public_obs``. The scene hash is an audit field only.
+    """
+    env = state.get("env")
+    if env is None:
+        return None, None
+    state_obs = env.get_state_obs()
+    robot = np.ascontiguousarray(np.array(state_obs["robot_obs"], copy=True), dtype=np.float64).reshape(-1)
+    scene = np.ascontiguousarray(np.array(state_obs["scene_obs"], copy=True), dtype=np.float64).reshape(-1)
+    lang = state.get("lang_text")
+    public = {
+        "robot_obs_dtype": "float64",
+        "robot_obs_shape": [int(robot.shape[0])],
+        "robot_obs_sha256": hashlib.sha256(robot.tobytes()).hexdigest(),
+        "robot_obs_b64": pack_f64(robot),
+        "lang_text": None if lang is None else str(lang),
+    }
+    privileged = {
+        "scene_obs_dtype": "float64",
+        "scene_obs_shape": [int(scene.shape[0])],
+        "scene_obs_sha256": hashlib.sha256(scene.tobytes()).hexdigest(),
+    }
+    return public, privileged
+
+
 def _header(state, include_images: bool, rgb_obs=None, command=None):
     env = state["env"]
     body_names, link_names, joint_names = _link_maps(env.cid)
@@ -577,6 +606,9 @@ def _header(state, include_images: bool, rgb_obs=None, command=None):
         "env_rng": pack_np_random(env.np_random),
         "scene_rng": pack_np_random(env.scene.np_random),
     }
+    public_obs, privileged = _public_and_privileged(state)
+    header["public_obs"] = public_obs
+    header["privileged"] = privileged
     return header, payload
 
 
@@ -648,6 +680,7 @@ def _reset(state, cmd):
     state["env"].reset(robot_obs=np.array(robot, copy=True), scene_obs=np.array(scene, copy=True))
     _sync_buttons(state["env"])
     state["task"] = None
+    state["lang_text"] = None
     state["start_info"] = None
     return _header(state, False)
 
@@ -663,6 +696,8 @@ def _place_red(state):
 
 def _begin_task(state, cmd):
     state["task"] = str(cmd["task"])
+    lang = cmd.get("lang_text")
+    state["lang_text"] = None if lang is None else str(lang)
     state["start_info"] = state["env"].get_info()
     return _header(state, False)
 
@@ -712,7 +747,7 @@ def _handle(state, cmd):
 
 
 def main():
-    state = {"env": None, "tasks": None, "effective": None, "task": None, "start_info": None}
+    state = {"env": None, "tasks": None, "effective": None, "task": None, "lang_text": None, "start_info": None}
     while True:
         line = sys.stdin.buffer.readline()
         if not line:

@@ -12,6 +12,7 @@ import os
 import select
 import struct
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -72,19 +73,27 @@ def _attach_images(header: dict) -> dict:
 
 class WorkerSession:
     _active = None
+    _live = set()
+    _guard = threading.Lock()
 
-    def __init__(self, backend: str = "pybullet_direct", mesa: bool = False, extra_env=None):
+    def __init__(self, backend: str = "pybullet_direct", mesa: bool = False, extra_env=None, exclusive: bool = True):
         if backend not in ("pybullet_direct", "mesa_surfaceless_egl"):
             raise RuntimeError(f"unknown backend {backend}")
-        if WorkerSession._active is not None:
-            raise RuntimeError("a play-table worker is already running in this process")
-        WorkerSession._active = self
         self.backend = backend
+        self.exclusive = bool(exclusive)
         self.extra_env = {str(key): str(value) for key, value in (extra_env or {}).items()}
         self.proc = None
         self.stderr_path = None
         self.boot = None
         self._stderr = None
+        with WorkerSession._guard:
+            if self.exclusive and (WorkerSession._active is not None or WorkerSession._live):
+                raise RuntimeError("a play-table worker is already running in this process")
+            if not self.exclusive and WorkerSession._active is not None:
+                raise RuntimeError("an exclusive play-table worker is already running")
+            WorkerSession._live.add(self)
+            if self.exclusive:
+                WorkerSession._active = self
         try:
             self._spawn(mesa or backend == "mesa_surfaceless_egl")
             self.boot = self.request({"op": "boot", "backend": backend}, timeout=240)
@@ -186,8 +195,10 @@ class WorkerSession:
             if self._stderr is not None:
                 self._stderr.close()
                 self._stderr = None
-            if WorkerSession._active is self:
-                WorkerSession._active = None
+            with WorkerSession._guard:
+                WorkerSession._live.discard(self)
+                if WorkerSession._active is self:
+                    WorkerSession._active = None
 
     def stderr_tail(self, limit: int = 80) -> str:
         if self.stderr_path is None or not self.stderr_path.exists():

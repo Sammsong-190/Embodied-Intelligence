@@ -1,0 +1,322 @@
+{
+  "comparison": {
+    "byte_equal": true,
+    "frames": [
+      {
+        "byte_equal": true,
+        "camera": "rgb_static",
+        "frame": "reset",
+        "lp4_sha256": "c284e66f0b892bd96e717415ffdb962d068ac0bbe8ffb2a588e12b03195b04e6",
+        "lp8_sha256": "c284e66f0b892bd96e717415ffdb962d068ac0bbe8ffb2a588e12b03195b04e6",
+        "mae": 0.0,
+        "shape": [
+          200,
+          200,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_gripper",
+        "frame": "reset",
+        "lp4_sha256": "acda81f6b88d6e74a0ee7702e055a1864cd980a12b780eae6e553482d1286fb2",
+        "lp8_sha256": "acda81f6b88d6e74a0ee7702e055a1864cd980a12b780eae6e553482d1286fb2",
+        "mae": 0.0,
+        "shape": [
+          84,
+          84,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_static",
+        "frame": 0,
+        "lp4_sha256": "028bb360ae52d7043e47b19ed57bee1ed7c63c6d4c3fd9bf12c8b79706cd2950",
+        "lp8_sha256": "028bb360ae52d7043e47b19ed57bee1ed7c63c6d4c3fd9bf12c8b79706cd2950",
+        "mae": 0.0,
+        "shape": [
+          200,
+          200,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_gripper",
+        "frame": 0,
+        "lp4_sha256": "ae7855c78f408fe3ab37d7493a2fe6efb28b9c09de423cf3be9d088113a070fc",
+        "lp8_sha256": "ae7855c78f408fe3ab37d7493a2fe6efb28b9c09de423cf3be9d088113a070fc",
+        "mae": 0.0,
+        "shape": [
+          84,
+          84,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_static",
+        "frame": 1,
+        "lp4_sha256": "83aa8200601caf943d487b7bce90a3b9501fdfdf1185da47a7aecdac7d06884f",
+        "lp8_sha256": "83aa8200601caf943d487b7bce90a3b9501fdfdf1185da47a7aecdac7d06884f",
+        "mae": 0.0,
+        "shape": [
+          200,
+          200,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_gripper",
+        "frame": 1,
+        "lp4_sha256": "069c61f3a9d00cf72abe6ec9a566a109683e68e0f397940768a1f7b8511f87e1",
+        "lp8_sha256": "069c61f3a9d00cf72abe6ec9a566a109683e68e0f397940768a1f7b8511f87e1",
+        "mae": 0.0,
+        "shape": [
+          84,
+          84,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_static",
+        "frame": 2,
+        "lp4_sha256": "c90787ce586555e00c7ae7ebb0634dd03e60e5630d864664ea8b43a6e3c128bb",
+        "lp8_sha256": "c90787ce586555e00c7ae7ebb0634dd03e60e5630d864664ea8b43a6e3c128bb",
+        "mae": 0.0,
+        "shape": [
+          200,
+          200,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_gripper",
+        "frame": 2,
+        "lp4_sha256": "94d852834a8d51a4adc00665b0c9738264af98c2882746423de96a05dea405a5",
+        "lp8_sha256": "94d852834a8d51a4adc00665b0c9738264af98c2882746423de96a05dea405a5",
+        "mae": 0.0,
+        "shape": [
+          84,
+          84,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_static",
+        "frame": 3,
+        "lp4_sha256": "fbc98d5c629d3971093a6811d0f6a13959a7aad85afc1a6b1211ffaa40638831",
+        "lp8_sha256": "fbc98d5c629d3971093a6811d0f6a13959a7aad85afc1a6b1211ffaa40638831",
+        "mae": 0.0,
+        "shape": [
+          200,
+          200,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_gripper",
+        "frame": 3,
+        "lp4_sha256": "ce51162af94b26b92a768e173dd13cc09d4412b2a956cd0ce65cf95547265fc7",
+        "lp8_sha256": "ce51162af94b26b92a768e173dd13cc09d4412b2a956cd0ce65cf95547265fc7",
+        "mae": 0.0,
+        "shape": [
+          84,
+          84,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_static",
+        "frame": 4,
+        "lp4_sha256": "4cc71d4657b247bc72fc9213117f8fd65673e4ecb2af37808a494155df8ad8fc",
+        "lp8_sha256": "4cc71d4657b247bc72fc9213117f8fd65673e4ecb2af37808a494155df8ad8fc",
+        "mae": 0.0,
+        "shape": [
+          200,
+          200,
+          3
+        ]
+      },
+      {
+        "byte_equal": true,
+        "camera": "rgb_gripper",
+        "frame": 4,
+        "lp4_sha256": "35cf2161843cc8a292e92e636fb33bcce391351367eedcd7794a945f44917746",
+        "lp8_sha256": "35cf2161843cc8a292e92e636fb33bcce391351367eedcd7794a945f44917746",
+        "mae": 0.0,
+        "shape": [
+          84,
+          84,
+          3
+        ]
+      }
+    ]
+  },
+  "fixed_actions": [
+    [
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "holder_unchanged": true,
+  "holders_after": [
+    2865589,
+    2865592
+  ],
+  "holders_before": [
+    2865589,
+    2865592
+  ],
+  "lp4": {
+    "boot": {
+      "cameras": {
+        "gripper": {
+          "height": 84,
+          "width": 84
+        },
+        "static": {
+          "height": 200,
+          "width": 200
+        }
+      },
+      "cid": 0,
+      "cuda_visible_devices": "",
+      "gl": {
+        "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "GL_VENDOR": "Mesa",
+        "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+      },
+      "image_path": {
+        "argument": "not_intercepted",
+        "calls": 0,
+        "effective": "renderer_argument_omitted",
+        "enum": null,
+        "injected": false,
+        "mode": "passthrough"
+      },
+      "lp_num_threads": "4",
+      "other_clients": [],
+      "pid": 858961,
+      "plugins": [
+        {
+          "args": [
+            "/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/eglRenderer.cpython-39-x86_64-linux-gnu.so",
+            "_eglRendererPlugin"
+          ],
+          "return": 4
+        }
+      ],
+      "use_egl": true
+    },
+    "exit": 0
+  },
+  "lp8": {
+    "boot": {
+      "cameras": {
+        "gripper": {
+          "height": 84,
+          "width": 84
+        },
+        "static": {
+          "height": 200,
+          "width": 200
+        }
+      },
+      "cid": 0,
+      "cuda_visible_devices": "",
+      "gl": {
+        "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "GL_VENDOR": "Mesa",
+        "GL_VERSION": "4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+      },
+      "image_path": {
+        "argument": "not_intercepted",
+        "calls": 0,
+        "effective": "renderer_argument_omitted",
+        "enum": null,
+        "injected": false,
+        "mode": "passthrough"
+      },
+      "lp_num_threads": "8",
+      "other_clients": [],
+      "pid": 858825,
+      "plugins": [
+        {
+          "args": [
+            "/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/eglRenderer.cpython-39-x86_64-linux-gnu.so",
+            "_eglRendererPlugin"
+          ],
+          "return": 4
+        }
+      ],
+      "use_egl": true
+    },
+    "exit": 0
+  },
+  "parent_cuda_visible_devices": "",
+  "passed": true,
+  "protocol": "lp8_vs_lp4_passthrough_5steps",
+  "reasons": [],
+  "train_calib": {
+    "directed_ab_count": 213,
+    "natural_count": 100,
+    "order_path": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/audits/concurrency_pilot_2/train_calib_order.json",
+    "ordered_ids_sha256": "09baa9643028b06687c396cde3f65d9dc70ee5ecffd7e80aa9d0a12039b2cab5",
+    "pilot_chain_ids": [
+      "64650e773c03d45a9e8d92cfc1d4f49d60d20517f8a16aece3c006bcff1d9f86",
+      "681ea6dd99e905b4d2893811082eed7786512b5346a089fab85a38406d23350b"
+    ],
+    "train_calib_count": 413,
+    "train_chains": 700,
+    "union_count": 287
+  }
+}

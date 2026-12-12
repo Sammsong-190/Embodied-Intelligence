@@ -507,6 +507,21 @@ def _images(rgb_obs):
     return payload, hashes, stats, list(static.shape), list(gripper.shape), static.nbytes
 
 
+def _events(state):
+    """Discrete scene events. Joint floats stay out of this record."""
+    logic = _logic(state["env"])
+    achieved = []
+    if state.get("tasks") is not None and state.get("start_info") is not None:
+        achieved = sorted(state["tasks"].get_task_info(state["start_info"], state["env"].get_info()))
+    return {
+        "achieved_tasks": achieved,
+        "buttons": {name: int(item["logical"]) for name, item in sorted(logic["buttons"].items())},
+        "switches": {name: int(item["logical"]) for name, item in sorted(logic["switches"].items())},
+        "lights": {name: int(item["logical"]) for name, item in sorted(logic["lights"].items())},
+        "gripper": int(logic["gripper"]),
+    }
+
+
 def _header(state, include_images: bool, rgb_obs=None, command=None):
     env = state["env"]
     body_names, link_names, joint_names = _link_maps(env.cid)
@@ -556,6 +571,7 @@ def _header(state, include_images: bool, rgb_obs=None, command=None):
             "argument": RENDERER["argument"],
         },
         "oracle": _oracle(state),
+        "events": _events(state),
         "task": state["task"],
         "command": command_record,
         "env_rng": pack_np_random(env.np_random),

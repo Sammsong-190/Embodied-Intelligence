@@ -1,0 +1,107 @@
+spatial_backfill_80 start pending=80 done=0 workers=8 lp=4
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/lightning_fabric/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+backfill_done  1/80 idx= 1 681ea6dd99e9 rows=36 probes_verified=0 elapsed=83.1s
+backfill_done  2/80 idx= 5 4b3f5eaa97ba rows=53 probes_verified=2 elapsed=189.5s
+backfill_done  3/80 idx= 0 64650e773c03 rows=32 probes_verified=4 elapsed=192.1s
+backfill_done  4/80 idx= 2 93326b67cae9 rows=39 probes_verified=4 elapsed=254.8s
+backfill_done  5/80 idx= 4 105083c30de9 rows=41 probes_verified=4 elapsed=279.7s
+backfill_done  6/80 idx= 7 7b58446aa774 rows=41 probes_verified=4 elapsed=289.5s
+backfill_done  7/80 idx= 6 a22d07d095be rows=39 probes_verified=4 elapsed=293.6s
+backfill_done  8/80 idx= 8 791c55137565 rows=37 probes_verified=4 elapsed=318.1s
+backfill_done  9/80 idx=10 2691d95e5a1c rows=56 probes_verified=3 elapsed=405.6s
+backfill_done 10/80 idx= 3 ab474278e4c8 rows=59 probes_verified=4 elapsed=439.1s
+backfill_done 11/80 idx= 9 08f7073c3643 rows=66 probes_verified=4 elapsed=510.2s
+backfill_done 12/80 idx=15 06022de8fbf5 rows=33 probes_verified=4 elapsed=520.5s
+backfill_done 13/80 idx=11 422a84b3895e rows=41 probes_verified=4 elapsed=538.7s
+backfill_done 14/80 idx=13 ab14f5082013 rows=38 probes_verified=4 elapsed=544.3s
+backfill_done 15/80 idx=12 3ab4e3ce6db7 rows=43 probes_verified=4 elapsed=550.9s
+backfill_done 16/80 idx=18 04bf22d9b83b rows=36 probes_verified=0 elapsed=598.4s
+backfill_done 17/80 idx=14 3e8621e233b4 rows=55 probes_verified=4 elapsed=712.5s
+backfill_done 18/80 idx=20 76b34f5316a2 rows=38 probes_verified=4 elapsed=755.4s
+backfill_done 19/80 idx=17 229739f5e495 rows=46 probes_verified=4 elapsed=757.8s
+backfill_done 20/80 idx=23 79455bc09e5b rows=52 probes_verified=2 elapsed=769.6s
+backfill_done 21/80 idx=16 09f6d6421a01 rows=48 probes_verified=4 elapsed=779.4s
+backfill_done 22/80 idx=21 0a0c8ead768c rows=40 probes_verified=4 elapsed=807.6s
+backfill_done 23/80 idx=22 7a047c69e9f9 rows=52 probes_verified=4 elapsed=837.3s
+backfill_done 24/80 idx=24 4864413b1edd rows=42 probes_verified=4 elapsed=980.2s
+backfill_done 25/80 idx=19 546202410347 rows=90 probes_verified=4 elapsed=996.9s
+backfill_done 26/80 idx=25 574e5112fef1 rows=33 probes_verified=4 elapsed=1006.5s
+backfill_done 27/80 idx=26 822a85fdf96f rows=39 probes_verified=4 elapsed=1017.4s
+backfill_done 28/80 idx=28 78e8282ce1b7 rows=35 probes_verified=4 elapsed=1022.4s
+backfill_done 29/80 idx=29 9e39747540d2 rows=39 probes_verified=4 elapsed=1058.5s
+backfill_done 30/80 idx=30 3879d2fccb38 rows=36 probes_verified=4 elapsed=1069.7s
+backfill_done 31/80 idx=27 00196564c651 rows=50 probes_verified=4 elapsed=1138.2s
+backfill_done 32/80 idx=31 12d6b5f8f051 rows=54 probes_verified=2 elapsed=1169.8s
+backfill_done 33/80 idx=32 a31d3dca5889 rows=41 probes_verified=4 elapsed=1236.7s
+backfill_done 34/80 idx=33 872e9f8fb8b2 rows=35 probes_verified=4 elapsed=1245.1s
+backfill_done 35/80 idx=34 1fe3461e5645 rows=40 probes_verified=4 elapsed=1297.3s
+backfill_done 36/80 idx=36 16f22548bd25 rows=39 probes_verified=4 elapsed=1326.5s
+backfill_done 37/80 idx=37 62bb9dbec541 rows=45 probes_verified=4 elapsed=1356.6s
+backfill_done 38/80 idx=35 6cd12162f972 rows=54 probes_verified=4 elapsed=1379.9s
+backfill_done 39/80 idx=38 5341f9339ce9 rows=43 probes_verified=4 elapsed=1406.1s
+backfill_done 40/80 idx=39 4566f693b7a0 rows=40 probes_verified=4 elapsed=1435.9s
+backfill_done 41/80 idx=40 97329b390529 rows=38 probes_verified=4 elapsed=1491.5s
+backfill_done 42/80 idx=42 28c26b3c990f rows=37 probes_verified=4 elapsed=1546.7s
+backfill_done 43/80 idx=41 7181e273d004 rows=45 probes_verified=4 elapsed=1547.3s
+backfill_done 44/80 idx=43 2880a71be641 rows=41 probes_verified=4 elapsed=1617.8s
+backfill_done 45/80 idx=44 5bbf9c70b164 rows=64 probes_verified=3 elapsed=1638.1s
+backfill_done 46/80 idx=47 466eb54c62a2 rows=34 probes_verified=4 elapsed=1640.6s
+backfill_done 47/80 idx=48 65faf22d3db4 rows=51 probes_verified=2 elapsed=1655.9s
+backfill_done 48/80 idx=46 ac2c6d6f0bc3 rows=42 probes_verified=4 elapsed=1709.2s
+backfill_done 49/80 idx=45 af7be8a9a2e0 rows=46 probes_verified=4 elapsed=1718.9s
+backfill_done 50/80 idx=49 5e2adafb7610 rows=44 probes_verified=4 elapsed=1833.2s
+backfill_done 51/80 idx=50 6436b7487361 rows=54 probes_verified=4 elapsed=1920.5s
+backfill_done 52/80 idx=51 8c56ecfde74c rows=45 probes_verified=4 elapsed=1942.8s
+backfill_done 53/80 idx=52 009c5dd262a8 rows=44 probes_verified=4 elapsed=1948.0s
+backfill_done 54/80 idx=54 00a8178913fc rows=45 probes_verified=4 elapsed=1952.9s
+backfill_done 55/80 idx=53 89d2a1984cb5 rows=71 probes_verified=4 elapsed=1999.6s
+backfill_done 56/80 idx=55 031cbf58cf72 rows=53 probes_verified=4 elapsed=2003.8s
+backfill_done 57/80 idx=56 aa5c549532dd rows=65 probes_verified=4 elapsed=2030.8s
+backfill_done 58/80 idx=57 071d8fd011ea rows=44 probes_verified=4 elapsed=2125.9s
+backfill_done 59/80 idx=58 264bbcca33e3 rows=42 probes_verified=4 elapsed=2159.0s
+backfill_done 60/80 idx=63 8b7249473ab0 rows=48 probes_verified=2 elapsed=2165.5s
+backfill_done 61/80 idx=59 33176aed9b92 rows=34 probes_verified=4 elapsed=2179.7s
+backfill_done 62/80 idx=61 81b388f987f1 rows=37 probes_verified=4 elapsed=2208.5s
+backfill_done 63/80 idx=60 7a9d298a7385 rows=63 probes_verified=3 elapsed=2225.9s
+backfill_done 64/80 idx=64 0b3458253b56 rows=32 probes_verified=4 elapsed=2279.7s
+backfill_done 65/80 idx=67 4eab131d1950 rows=44 probes_verified=1 elapsed=2293.4s
+backfill_done 66/80 idx=62 3ba6ef5ccb98 rows=49 probes_verified=4 elapsed=2369.7s
+backfill_done 67/80 idx=71 7de9d862fc0a rows=42 probes_verified=1 elapsed=2393.3s
+backfill_done 68/80 idx=68 4b26ea4affa6 rows=57 probes_verified=3 elapsed=2407.2s
+backfill_done 69/80 idx=65 28f819a15db8 rows=37 probes_verified=4 elapsed=2408.7s
+backfill_done 70/80 idx=70 b784314d7d64 rows=41 probes_verified=4 elapsed=2498.2s
+backfill_done 71/80 idx=66 5ee6d21fc865 rows=61 probes_verified=4 elapsed=2509.9s
+backfill_done 72/80 idx=69 1dae072f1f05 rows=48 probes_verified=4 elapsed=2521.9s
+backfill_done 73/80 idx=72 5f765f4b25d3 rows=35 probes_verified=4 elapsed=2556.8s
+backfill_done 74/80 idx=73 8b8079532fb9 rows=38 probes_verified=4 elapsed=2601.5s
+backfill_done 75/80 idx=75 4f01b1c3a322 rows=30 probes_verified=4 elapsed=2628.4s
+backfill_done 76/80 idx=77 50e3e0c8ecd6 rows=51 probes_verified=2 elapsed=2668.3s
+backfill_done 77/80 idx=74 896be484294d rows=49 probes_verified=4 elapsed=2699.6s
+backfill_done 78/80 idx=78 42d2ae328a75 rows=37 probes_verified=4 elapsed=2722.1s
+backfill_done 79/80 idx=76 33c6fea7d354 rows=53 probes_verified=4 elapsed=2784.5s
+backfill_done 80/80 idx=79 298969c7c4a8 rows=47 probes_verified=4 elapsed=2835.7s
+{
+  "passed": true,
+  "backfill_version": "spatial-rgb-80-v1",
+  "n_requested": 80,
+  "n_complete": 80,
+  "total_rows": 3614,
+  "total_probe_rgb_verified": 290,
+  "max_workers": 8,
+  "lp_num_threads": "4",
+  "elapsed_seconds": 2835.89,
+  "holders_before": [
+    953260,
+    953263
+  ],
+  "holders_after": [
+    953260,
+    953263
+  ],
+  "holder_unchanged": true,
+  "errors": [],
+  "chains_80_99_touched": false
+}

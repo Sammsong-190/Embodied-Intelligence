@@ -1,0 +1,22 @@
+{
+  "backfill_version": "spatial-rgb-80-v1",
+  "chains_80_99_touched": false,
+  "elapsed_seconds": 2835.89,
+  "errors": [],
+  "holder_unchanged": true,
+  "holders_after": [
+    953260,
+    953263
+  ],
+  "holders_before": [
+    953260,
+    953263
+  ],
+  "lp_num_threads": "4",
+  "max_workers": 8,
+  "n_complete": 80,
+  "n_requested": 80,
+  "passed": true,
+  "total_probe_rgb_verified": 290,
+  "total_rows": 3614
+}

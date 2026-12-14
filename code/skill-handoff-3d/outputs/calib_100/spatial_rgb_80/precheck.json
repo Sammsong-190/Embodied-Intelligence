@@ -1,0 +1,19 @@
+{
+  "chain0_id": "64650e773c03d45a9e8d92cfc1d4f49d60d20517f8a16aece3c006bcff1d9f86",
+  "holder_unchanged": true,
+  "holders_after": [
+    953260,
+    953263
+  ],
+  "holders_before": [
+    953260,
+    953263
+  ],
+  "lp4_seconds": 192.2,
+  "lp4_vs_lp8_mismatches": [],
+  "lp8_seconds": 179.94,
+  "main_t_b1_rgb_verified": 4,
+  "n_rows": 32,
+  "passed": true,
+  "probe_rgb_verified": 4
+}

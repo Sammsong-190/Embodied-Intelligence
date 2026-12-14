@@ -1,0 +1,1383 @@
+{
+  "candidates": {
+    "spatial_v2_hgb": {
+      "diagnostic_pareto_on_outer_probs": {
+        "m=1": {
+          "fs<=0.05": {
+            "fs": 0.049,
+            "fs_frac": "18/367",
+            "rec": 0.7139,
+            "rec_frac": "252/353",
+            "tau": 0.78
+          },
+          "fs<=0.08": {
+            "fs": 0.0763,
+            "fs_frac": "28/367",
+            "rec": 0.7507,
+            "rec_frac": "265/353",
+            "tau": 0.73
+          },
+          "fs<=0.10": {
+            "fs": 0.0981,
+            "fs_frac": "36/367",
+            "rec": 0.7734,
+            "rec_frac": "273/353",
+            "tau": 0.7
+          },
+          "fs<=0.15": {
+            "fs": 0.1226,
+            "fs_frac": "45/367",
+            "rec": 0.7904,
+            "rec_frac": "279/353",
+            "tau": 0.65
+          }
+        },
+        "m=2": {
+          "fs<=0.05": {
+            "fs": 0.0463,
+            "fs_frac": "17/367",
+            "rec": 0.6856,
+            "rec_frac": "242/353",
+            "tau": 0.53
+          },
+          "fs<=0.08": {
+            "fs": 0.0736,
+            "fs_frac": "27/367",
+            "rec": 0.7875,
+            "rec_frac": "278/353",
+            "tau": 0.43
+          },
+          "fs<=0.10": {
+            "fs": 0.0954,
+            "fs_frac": "35/367",
+            "rec": 0.7904,
+            "rec_frac": "279/353",
+            "tau": 0.39
+          },
+          "fs<=0.15": {
+            "fs": 0.1499,
+            "fs_frac": "55/367",
+            "rec": 0.8187,
+            "rec_frac": "289/353",
+            "tau": 0.25
+          }
+        }
+      },
+      "elapsed_seconds": 229.47,
+      "feature_dim": 175,
+      "invariance": {
+        "max_abs_diff": 0.0,
+        "n": 16,
+        "passed": true,
+        "score_max_abs_diff": 0.0,
+        "vector_max_abs_diff": 0.0
+      },
+      "name": "spatial_v2_hgb",
+      "nested_metrics": {
+        "by_family": {
+          "close_drawer": {
+            "fs_denom": 12,
+            "fs_numer": 1,
+            "fs_rate": 0.08333333333333333,
+            "rec_denom": 12,
+            "rec_numer": 10,
+            "rec_rate": 0.8333333333333334,
+            "segments": 12
+          },
+          "lift": {
+            "fs_denom": 83,
+            "fs_numer": 12,
+            "fs_rate": 0.14457831325301204,
+            "rec_denom": 80,
+            "rec_numer": 62,
+            "rec_rate": 0.775,
+            "segments": 83
+          },
+          "move_slider": {
+            "fs_denom": 45,
+            "fs_numer": 7,
+            "fs_rate": 0.15555555555555556,
+            "rec_denom": 45,
+            "rec_numer": 37,
+            "rec_rate": 0.8222222222222222,
+            "segments": 45
+          },
+          "open_drawer": {
+            "fs_denom": 33,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 33,
+            "rec_numer": 33,
+            "rec_rate": 1.0,
+            "segments": 33
+          },
+          "place": {
+            "fs_denom": 44,
+            "fs_numer": 9,
+            "fs_rate": 0.20454545454545456,
+            "rec_denom": 42,
+            "rec_numer": 37,
+            "rec_rate": 0.8809523809523809,
+            "segments": 46
+          },
+          "push": {
+            "fs_denom": 36,
+            "fs_numer": 12,
+            "fs_rate": 0.3333333333333333,
+            "rec_denom": 32,
+            "rec_numer": 9,
+            "rec_rate": 0.28125,
+            "segments": 36
+          },
+          "push_into": {
+            "fs_denom": 8,
+            "fs_numer": 5,
+            "fs_rate": 0.625,
+            "rec_denom": 6,
+            "rec_numer": 2,
+            "rec_rate": 0.3333333333333333,
+            "segments": 8
+          },
+          "rotate": {
+            "fs_denom": 32,
+            "fs_numer": 6,
+            "fs_rate": 0.1875,
+            "rec_denom": 30,
+            "rec_numer": 21,
+            "rec_rate": 0.7,
+            "segments": 32
+          },
+          "stack": {
+            "fs_denom": 11,
+            "fs_numer": 3,
+            "fs_rate": 0.2727272727272727,
+            "rec_denom": 11,
+            "rec_numer": 6,
+            "rec_rate": 0.5454545454545454,
+            "segments": 11
+          },
+          "turn_off_led": {
+            "fs_denom": 15,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 15,
+            "rec_numer": 15,
+            "rec_rate": 1.0,
+            "segments": 15
+          },
+          "turn_off_lightbulb": {
+            "fs_denom": 10,
+            "fs_numer": 1,
+            "fs_rate": 0.1,
+            "rec_denom": 10,
+            "rec_numer": 9,
+            "rec_rate": 0.9,
+            "segments": 10
+          },
+          "turn_on_led": {
+            "fs_denom": 11,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 11,
+            "rec_numer": 11,
+            "rec_rate": 1.0,
+            "segments": 11
+          },
+          "turn_on_lightbulb": {
+            "fs_denom": 20,
+            "fs_numer": 4,
+            "fs_rate": 0.2,
+            "rec_denom": 18,
+            "rec_numer": 16,
+            "rec_rate": 0.8888888888888888,
+            "segments": 20
+          },
+          "unstack": {
+            "fs_denom": 7,
+            "fs_numer": 1,
+            "fs_rate": 0.14285714285714285,
+            "rec_denom": 8,
+            "rec_numer": 2,
+            "rec_rate": 0.25,
+            "segments": 8
+          }
+        },
+        "delay_median": 0.0,
+        "delay_n": 270,
+        "delay_p90": 10.0,
+        "early_false_then_positive": 51,
+        "false_switch_denom": 367,
+        "false_switch_numer": 61,
+        "false_switch_rate": 0.16621253405994552,
+        "intra_chunk_only_segments": 1,
+        "n_segments": 370,
+        "nested_tier": "below_secondary",
+        "recall_denom": 353,
+        "recall_numer": 270,
+        "recall_rate": 0.7648725212464589,
+        "reversion_false_triggers": 0,
+        "reversion_segments": 4,
+        "truncated_360": 1,
+        "untriggered": 32
+      },
+      "nested_oof_log_loss": 0.19692997940784818,
+      "outer_folds": [
+        {
+          "inner_fs": 0.14625850340136054,
+          "inner_m": 1,
+          "inner_rec": 0.773851590106007,
+          "inner_tau": 0.61,
+          "inner_tier": "below_secondary",
+          "outer_fold": 0,
+          "selected_hp": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_depth": 4,
+            "max_iter": 200
+          }
+        },
+        {
+          "inner_fs": 0.13898305084745763,
+          "inner_m": 1,
+          "inner_rec": 0.7684210526315789,
+          "inner_tau": 0.63,
+          "inner_tier": "below_secondary",
+          "outer_fold": 1,
+          "selected_hp": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_depth": 4,
+            "max_iter": 200
+          }
+        },
+        {
+          "inner_fs": 0.12152777777777778,
+          "inner_m": 1,
+          "inner_rec": 0.7709090909090909,
+          "inner_tau": 0.65,
+          "inner_tier": "below_secondary",
+          "outer_fold": 2,
+          "selected_hp": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_depth": 4,
+            "max_iter": 200
+          }
+        },
+        {
+          "inner_fs": 0.19112627986348124,
+          "inner_m": 1,
+          "inner_rec": 0.773851590106007,
+          "inner_tau": 0.57,
+          "inner_tier": "below_secondary",
+          "outer_fold": 3,
+          "selected_hp": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_depth": 4,
+            "max_iter": 200
+          }
+        },
+        {
+          "inner_fs": 0.15771812080536912,
+          "inner_m": 1,
+          "inner_rec": 0.7622377622377622,
+          "inner_tau": 0.61,
+          "inner_tier": "below_secondary",
+          "outer_fold": 4,
+          "selected_hp": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_depth": 4,
+            "max_iter": 200
+          }
+        }
+      ]
+    },
+    "spatial_v2_pca16_inter": {
+      "diagnostic_pareto_on_outer_probs": {
+        "m=1": {
+          "fs<=0.05": {
+            "fs": 0.049,
+            "fs_frac": "18/367",
+            "rec": 0.6629,
+            "rec_frac": "234/353",
+            "tau": 0.88
+          },
+          "fs<=0.08": {
+            "fs": 0.079,
+            "fs_frac": "29/367",
+            "rec": 0.7847,
+            "rec_frac": "277/353",
+            "tau": 0.77
+          },
+          "fs<=0.10": {
+            "fs": 0.0981,
+            "fs_frac": "36/367",
+            "rec": 0.8159,
+            "rec_frac": "288/353",
+            "tau": 0.71
+          },
+          "fs<=0.15": {
+            "fs": 0.1144,
+            "fs_frac": "42/367",
+            "rec": 0.8244,
+            "rec_frac": "291/353",
+            "tau": 0.66
+          }
+        },
+        "m=2": {
+          "fs<=0.05": {
+            "fs": 0.0463,
+            "fs_frac": "17/367",
+            "rec": 0.7167,
+            "rec_frac": "253/353",
+            "tau": 0.57
+          },
+          "fs<=0.08": {
+            "fs": 0.079,
+            "fs_frac": "29/367",
+            "rec": 0.796,
+            "rec_frac": "281/353",
+            "tau": 0.45
+          },
+          "fs<=0.10": {
+            "fs": 0.0817,
+            "fs_frac": "30/367",
+            "rec": 0.813,
+            "rec_frac": "287/353",
+            "tau": 0.42
+          },
+          "fs<=0.15": {
+            "fs": 0.1144,
+            "fs_frac": "42/367",
+            "rec": 0.8414,
+            "rec_frac": "297/353",
+            "tau": 0.28
+          }
+        }
+      },
+      "elapsed_seconds": 288.71,
+      "feature_dim": 6519,
+      "invariance": {
+        "max_abs_diff": 0.0,
+        "n": 16,
+        "passed": true,
+        "score_max_abs_diff": 0.0,
+        "vector_max_abs_diff": 0.0
+      },
+      "name": "spatial_v2_pca16_inter",
+      "nested_metrics": {
+        "by_family": {
+          "close_drawer": {
+            "fs_denom": 12,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 12,
+            "rec_numer": 12,
+            "rec_rate": 1.0,
+            "segments": 12
+          },
+          "lift": {
+            "fs_denom": 83,
+            "fs_numer": 12,
+            "fs_rate": 0.14457831325301204,
+            "rec_denom": 80,
+            "rec_numer": 65,
+            "rec_rate": 0.8125,
+            "segments": 83
+          },
+          "move_slider": {
+            "fs_denom": 45,
+            "fs_numer": 4,
+            "fs_rate": 0.08888888888888889,
+            "rec_denom": 45,
+            "rec_numer": 38,
+            "rec_rate": 0.8444444444444444,
+            "segments": 45
+          },
+          "open_drawer": {
+            "fs_denom": 33,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 33,
+            "rec_numer": 33,
+            "rec_rate": 1.0,
+            "segments": 33
+          },
+          "place": {
+            "fs_denom": 44,
+            "fs_numer": 7,
+            "fs_rate": 0.1590909090909091,
+            "rec_denom": 42,
+            "rec_numer": 37,
+            "rec_rate": 0.8809523809523809,
+            "segments": 46
+          },
+          "push": {
+            "fs_denom": 36,
+            "fs_numer": 6,
+            "fs_rate": 0.16666666666666666,
+            "rec_denom": 32,
+            "rec_numer": 11,
+            "rec_rate": 0.34375,
+            "segments": 36
+          },
+          "push_into": {
+            "fs_denom": 8,
+            "fs_numer": 1,
+            "fs_rate": 0.125,
+            "rec_denom": 6,
+            "rec_numer": 3,
+            "rec_rate": 0.5,
+            "segments": 8
+          },
+          "rotate": {
+            "fs_denom": 32,
+            "fs_numer": 1,
+            "fs_rate": 0.03125,
+            "rec_denom": 30,
+            "rec_numer": 27,
+            "rec_rate": 0.9,
+            "segments": 32
+          },
+          "stack": {
+            "fs_denom": 11,
+            "fs_numer": 2,
+            "fs_rate": 0.18181818181818182,
+            "rec_denom": 11,
+            "rec_numer": 9,
+            "rec_rate": 0.8181818181818182,
+            "segments": 11
+          },
+          "turn_off_led": {
+            "fs_denom": 15,
+            "fs_numer": 3,
+            "fs_rate": 0.2,
+            "rec_denom": 15,
+            "rec_numer": 12,
+            "rec_rate": 0.8,
+            "segments": 15
+          },
+          "turn_off_lightbulb": {
+            "fs_denom": 10,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 10,
+            "rec_numer": 10,
+            "rec_rate": 1.0,
+            "segments": 10
+          },
+          "turn_on_led": {
+            "fs_denom": 11,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 11,
+            "rec_numer": 10,
+            "rec_rate": 0.9090909090909091,
+            "segments": 11
+          },
+          "turn_on_lightbulb": {
+            "fs_denom": 20,
+            "fs_numer": 1,
+            "fs_rate": 0.05,
+            "rec_denom": 18,
+            "rec_numer": 18,
+            "rec_rate": 1.0,
+            "segments": 20
+          },
+          "unstack": {
+            "fs_denom": 7,
+            "fs_numer": 2,
+            "fs_rate": 0.2857142857142857,
+            "rec_denom": 8,
+            "rec_numer": 2,
+            "rec_rate": 0.25,
+            "segments": 8
+          }
+        },
+        "delay_median": 0.0,
+        "delay_n": 287,
+        "delay_p90": 10.0,
+        "early_false_then_positive": 32,
+        "false_switch_denom": 367,
+        "false_switch_numer": 39,
+        "false_switch_rate": 0.10626702997275204,
+        "intra_chunk_only_segments": 1,
+        "n_segments": 370,
+        "nested_tier": "below_secondary",
+        "recall_denom": 353,
+        "recall_numer": 287,
+        "recall_rate": 0.8130311614730878,
+        "reversion_false_triggers": 0,
+        "reversion_segments": 4,
+        "truncated_360": 1,
+        "untriggered": 34
+      },
+      "nested_oof_log_loss": 0.17529777834850752,
+      "outer_folds": [
+        {
+          "inner_fs": 0.11904761904761904,
+          "inner_m": 1,
+          "inner_rec": 0.8021201413427562,
+          "inner_tau": 0.66,
+          "inner_tier": "below_secondary",
+          "outer_fold": 0,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.09491525423728814,
+          "inner_m": 1,
+          "inner_rec": 0.8070175438596491,
+          "inner_tau": 0.71,
+          "inner_tier": "secondary",
+          "outer_fold": 1,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.11805555555555555,
+          "inner_m": 1,
+          "inner_rec": 0.8072727272727273,
+          "inner_tau": 0.63,
+          "inner_tier": "below_secondary",
+          "outer_fold": 2,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.09215017064846416,
+          "inner_m": 2,
+          "inner_rec": 0.8091872791519434,
+          "inner_tau": 0.37,
+          "inner_tier": "secondary",
+          "outer_fold": 3,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.14093959731543623,
+          "inner_m": 1,
+          "inner_rec": 0.8286713286713286,
+          "inner_tau": 0.74,
+          "inner_tier": "below_secondary",
+          "outer_fold": 4,
+          "selected_hp": 0.1
+        }
+      ]
+    },
+    "spatial_v2_shared": {
+      "diagnostic_pareto_on_outer_probs": {
+        "m=1": {
+          "fs<=0.05": {
+            "fs": 0.0436,
+            "fs_frac": "16/367",
+            "rec": 0.6091,
+            "rec_frac": "215/353",
+            "tau": 0.9
+          },
+          "fs<=0.08": {
+            "fs": 0.0763,
+            "fs_frac": "28/367",
+            "rec": 0.7677,
+            "rec_frac": "271/353",
+            "tau": 0.79
+          },
+          "fs<=0.10": {
+            "fs": 0.0954,
+            "fs_frac": "35/367",
+            "rec": 0.813,
+            "rec_frac": "287/353",
+            "tau": 0.72
+          },
+          "fs<=0.15": {
+            "fs": 0.1008,
+            "fs_frac": "37/367",
+            "rec": 0.8215,
+            "rec_frac": "290/353",
+            "tau": 0.7
+          }
+        },
+        "m=2": {
+          "fs<=0.05": {
+            "fs": 0.0463,
+            "fs_frac": "17/367",
+            "rec": 0.7139,
+            "rec_frac": "252/353",
+            "tau": 0.56
+          },
+          "fs<=0.08": {
+            "fs": 0.079,
+            "fs_frac": "29/367",
+            "rec": 0.7904,
+            "rec_frac": "279/353",
+            "tau": 0.45
+          },
+          "fs<=0.10": {
+            "fs": 0.0926,
+            "fs_frac": "34/367",
+            "rec": 0.8074,
+            "rec_frac": "285/353",
+            "tau": 0.41
+          },
+          "fs<=0.15": {
+            "fs": 0.1144,
+            "fs_frac": "42/367",
+            "rec": 0.8357,
+            "rec_frac": "295/353",
+            "tau": 0.31
+          }
+        }
+      },
+      "elapsed_seconds": 319.29,
+      "feature_dim": 6311,
+      "invariance": {
+        "max_abs_diff": 0.0,
+        "n": 16,
+        "passed": true,
+        "score_max_abs_diff": 0.0,
+        "vector_max_abs_diff": 0.0
+      },
+      "name": "spatial_v2_shared",
+      "nested_metrics": {
+        "by_family": {
+          "close_drawer": {
+            "fs_denom": 12,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 12,
+            "rec_numer": 12,
+            "rec_rate": 1.0,
+            "segments": 12
+          },
+          "lift": {
+            "fs_denom": 83,
+            "fs_numer": 12,
+            "fs_rate": 0.14457831325301204,
+            "rec_denom": 80,
+            "rec_numer": 65,
+            "rec_rate": 0.8125,
+            "segments": 83
+          },
+          "move_slider": {
+            "fs_denom": 45,
+            "fs_numer": 5,
+            "fs_rate": 0.1111111111111111,
+            "rec_denom": 45,
+            "rec_numer": 37,
+            "rec_rate": 0.8222222222222222,
+            "segments": 45
+          },
+          "open_drawer": {
+            "fs_denom": 33,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 33,
+            "rec_numer": 33,
+            "rec_rate": 1.0,
+            "segments": 33
+          },
+          "place": {
+            "fs_denom": 44,
+            "fs_numer": 8,
+            "fs_rate": 0.18181818181818182,
+            "rec_denom": 42,
+            "rec_numer": 36,
+            "rec_rate": 0.8571428571428571,
+            "segments": 46
+          },
+          "push": {
+            "fs_denom": 36,
+            "fs_numer": 8,
+            "fs_rate": 0.2222222222222222,
+            "rec_denom": 32,
+            "rec_numer": 11,
+            "rec_rate": 0.34375,
+            "segments": 36
+          },
+          "push_into": {
+            "fs_denom": 8,
+            "fs_numer": 1,
+            "fs_rate": 0.125,
+            "rec_denom": 6,
+            "rec_numer": 3,
+            "rec_rate": 0.5,
+            "segments": 8
+          },
+          "rotate": {
+            "fs_denom": 32,
+            "fs_numer": 1,
+            "fs_rate": 0.03125,
+            "rec_denom": 30,
+            "rec_numer": 27,
+            "rec_rate": 0.9,
+            "segments": 32
+          },
+          "stack": {
+            "fs_denom": 11,
+            "fs_numer": 2,
+            "fs_rate": 0.18181818181818182,
+            "rec_denom": 11,
+            "rec_numer": 9,
+            "rec_rate": 0.8181818181818182,
+            "segments": 11
+          },
+          "turn_off_led": {
+            "fs_denom": 15,
+            "fs_numer": 3,
+            "fs_rate": 0.2,
+            "rec_denom": 15,
+            "rec_numer": 12,
+            "rec_rate": 0.8,
+            "segments": 15
+          },
+          "turn_off_lightbulb": {
+            "fs_denom": 10,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 10,
+            "rec_numer": 10,
+            "rec_rate": 1.0,
+            "segments": 10
+          },
+          "turn_on_led": {
+            "fs_denom": 11,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 11,
+            "rec_numer": 11,
+            "rec_rate": 1.0,
+            "segments": 11
+          },
+          "turn_on_lightbulb": {
+            "fs_denom": 20,
+            "fs_numer": 2,
+            "fs_rate": 0.1,
+            "rec_denom": 18,
+            "rec_numer": 17,
+            "rec_rate": 0.9444444444444444,
+            "segments": 20
+          },
+          "unstack": {
+            "fs_denom": 7,
+            "fs_numer": 2,
+            "fs_rate": 0.2857142857142857,
+            "rec_denom": 8,
+            "rec_numer": 3,
+            "rec_rate": 0.375,
+            "segments": 8
+          }
+        },
+        "delay_median": 0.0,
+        "delay_n": 286,
+        "delay_p90": 10.0,
+        "early_false_then_positive": 36,
+        "false_switch_denom": 367,
+        "false_switch_numer": 44,
+        "false_switch_rate": 0.11989100817438691,
+        "intra_chunk_only_segments": 1,
+        "n_segments": 370,
+        "nested_tier": "below_secondary",
+        "recall_denom": 353,
+        "recall_numer": 286,
+        "recall_rate": 0.8101983002832861,
+        "reversion_false_triggers": 0,
+        "reversion_segments": 4,
+        "truncated_360": 1,
+        "untriggered": 31
+      },
+      "nested_oof_log_loss": 0.17839173043892229,
+      "outer_folds": [
+        {
+          "inner_fs": 0.12244897959183673,
+          "inner_m": 1,
+          "inner_rec": 0.7950530035335689,
+          "inner_tau": 0.64,
+          "inner_tier": "below_secondary",
+          "outer_fold": 0,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.09830508474576272,
+          "inner_m": 1,
+          "inner_rec": 0.8070175438596491,
+          "inner_tau": 0.7,
+          "inner_tier": "secondary",
+          "outer_fold": 1,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.14583333333333334,
+          "inner_m": 1,
+          "inner_rec": 0.8,
+          "inner_tau": 0.59,
+          "inner_tier": "below_secondary",
+          "outer_fold": 2,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.09556313993174062,
+          "inner_m": 2,
+          "inner_rec": 0.8021201413427562,
+          "inner_tau": 0.37,
+          "inner_tier": "secondary",
+          "outer_fold": 3,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.15436241610738255,
+          "inner_m": 1,
+          "inner_rec": 0.8251748251748252,
+          "inner_tau": 0.67,
+          "inner_tier": "below_secondary",
+          "outer_fold": 4,
+          "selected_hp": 0.1
+        }
+      ]
+    },
+    "spatial_v3_target": {
+      "diagnostic_pareto_on_outer_probs": {
+        "m=1": {
+          "fs<=0.05": {
+            "fs": 0.049,
+            "fs_frac": "18/367",
+            "rec": 0.6289,
+            "rec_frac": "222/353",
+            "tau": 0.89
+          },
+          "fs<=0.08": {
+            "fs": 0.079,
+            "fs_frac": "29/367",
+            "rec": 0.7734,
+            "rec_frac": "273/353",
+            "tau": 0.79
+          },
+          "fs<=0.10": {
+            "fs": 0.0981,
+            "fs_frac": "36/367",
+            "rec": 0.813,
+            "rec_frac": "287/353",
+            "tau": 0.72
+          },
+          "fs<=0.15": {
+            "fs": 0.1226,
+            "fs_frac": "45/367",
+            "rec": 0.8272,
+            "rec_frac": "292/353",
+            "tau": 0.64
+          }
+        },
+        "m=2": {
+          "fs<=0.05": {
+            "fs": 0.0463,
+            "fs_frac": "17/367",
+            "rec": 0.7139,
+            "rec_frac": "252/353",
+            "tau": 0.57
+          },
+          "fs<=0.08": {
+            "fs": 0.079,
+            "fs_frac": "29/367",
+            "rec": 0.7875,
+            "rec_frac": "278/353",
+            "tau": 0.45
+          },
+          "fs<=0.10": {
+            "fs": 0.0899,
+            "fs_frac": "33/367",
+            "rec": 0.8045,
+            "rec_frac": "284/353",
+            "tau": 0.41
+          },
+          "fs<=0.15": {
+            "fs": 0.1417,
+            "fs_frac": "52/367",
+            "rec": 0.83,
+            "rec_frac": "293/353",
+            "tau": 0.25
+          }
+        }
+      },
+      "elapsed_seconds": 247.02,
+      "feature_dim": 6731,
+      "invariance": {
+        "max_abs_diff": 0.0,
+        "n": 16,
+        "passed": true,
+        "score_max_abs_diff": 0.0,
+        "vector_max_abs_diff": 0.0
+      },
+      "name": "spatial_v3_target",
+      "nested_metrics": {
+        "by_family": {
+          "close_drawer": {
+            "fs_denom": 12,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 12,
+            "rec_numer": 12,
+            "rec_rate": 1.0,
+            "segments": 12
+          },
+          "lift": {
+            "fs_denom": 83,
+            "fs_numer": 13,
+            "fs_rate": 0.1566265060240964,
+            "rec_denom": 80,
+            "rec_numer": 66,
+            "rec_rate": 0.825,
+            "segments": 83
+          },
+          "move_slider": {
+            "fs_denom": 45,
+            "fs_numer": 6,
+            "fs_rate": 0.13333333333333333,
+            "rec_denom": 45,
+            "rec_numer": 38,
+            "rec_rate": 0.8444444444444444,
+            "segments": 45
+          },
+          "open_drawer": {
+            "fs_denom": 33,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 33,
+            "rec_numer": 33,
+            "rec_rate": 1.0,
+            "segments": 33
+          },
+          "place": {
+            "fs_denom": 44,
+            "fs_numer": 9,
+            "fs_rate": 0.20454545454545456,
+            "rec_denom": 42,
+            "rec_numer": 37,
+            "rec_rate": 0.8809523809523809,
+            "segments": 46
+          },
+          "push": {
+            "fs_denom": 36,
+            "fs_numer": 6,
+            "fs_rate": 0.16666666666666666,
+            "rec_denom": 32,
+            "rec_numer": 13,
+            "rec_rate": 0.40625,
+            "segments": 36
+          },
+          "push_into": {
+            "fs_denom": 8,
+            "fs_numer": 1,
+            "fs_rate": 0.125,
+            "rec_denom": 6,
+            "rec_numer": 2,
+            "rec_rate": 0.3333333333333333,
+            "segments": 8
+          },
+          "rotate": {
+            "fs_denom": 32,
+            "fs_numer": 2,
+            "fs_rate": 0.0625,
+            "rec_denom": 30,
+            "rec_numer": 25,
+            "rec_rate": 0.8333333333333334,
+            "segments": 32
+          },
+          "stack": {
+            "fs_denom": 11,
+            "fs_numer": 2,
+            "fs_rate": 0.18181818181818182,
+            "rec_denom": 11,
+            "rec_numer": 9,
+            "rec_rate": 0.8181818181818182,
+            "segments": 11
+          },
+          "turn_off_led": {
+            "fs_denom": 15,
+            "fs_numer": 3,
+            "fs_rate": 0.2,
+            "rec_denom": 15,
+            "rec_numer": 12,
+            "rec_rate": 0.8,
+            "segments": 15
+          },
+          "turn_off_lightbulb": {
+            "fs_denom": 10,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 10,
+            "rec_numer": 10,
+            "rec_rate": 1.0,
+            "segments": 10
+          },
+          "turn_on_led": {
+            "fs_denom": 11,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 11,
+            "rec_numer": 10,
+            "rec_rate": 0.9090909090909091,
+            "segments": 11
+          },
+          "turn_on_lightbulb": {
+            "fs_denom": 20,
+            "fs_numer": 2,
+            "fs_rate": 0.1,
+            "rec_denom": 18,
+            "rec_numer": 17,
+            "rec_rate": 0.9444444444444444,
+            "segments": 20
+          },
+          "unstack": {
+            "fs_denom": 7,
+            "fs_numer": 2,
+            "fs_rate": 0.2857142857142857,
+            "rec_denom": 8,
+            "rec_numer": 3,
+            "rec_rate": 0.375,
+            "segments": 8
+          }
+        },
+        "delay_median": 0.0,
+        "delay_n": 287,
+        "delay_p90": 10.0,
+        "early_false_then_positive": 37,
+        "false_switch_denom": 367,
+        "false_switch_numer": 46,
+        "false_switch_rate": 0.12534059945504086,
+        "intra_chunk_only_segments": 1,
+        "n_segments": 370,
+        "nested_tier": "below_secondary",
+        "recall_denom": 353,
+        "recall_numer": 287,
+        "recall_rate": 0.8130311614730878,
+        "reversion_false_triggers": 0,
+        "reversion_segments": 4,
+        "truncated_360": 1,
+        "untriggered": 29
+      },
+      "nested_oof_log_loss": 0.1791491319536498,
+      "outer_folds": [
+        {
+          "inner_fs": 0.12244897959183673,
+          "inner_m": 1,
+          "inner_rec": 0.8021201413427562,
+          "inner_tau": 0.65,
+          "inner_tier": "below_secondary",
+          "outer_fold": 0,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.09830508474576272,
+          "inner_m": 1,
+          "inner_rec": 0.8175438596491228,
+          "inner_tau": 0.71,
+          "inner_tier": "secondary",
+          "outer_fold": 1,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.1527777777777778,
+          "inner_m": 1,
+          "inner_rec": 0.7963636363636364,
+          "inner_tau": 0.58,
+          "inner_tier": "below_secondary",
+          "outer_fold": 2,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.11945392491467577,
+          "inner_m": 1,
+          "inner_rec": 0.8056537102473498,
+          "inner_tau": 0.66,
+          "inner_tier": "below_secondary",
+          "outer_fold": 3,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.15100671140939598,
+          "inner_m": 1,
+          "inner_rec": 0.8181818181818182,
+          "inner_tau": 0.68,
+          "inner_tier": "below_secondary",
+          "outer_fold": 4,
+          "selected_hp": 0.1
+        }
+      ]
+    },
+    "v2_lang_interaction_baseline": {
+      "diagnostic_pareto_on_outer_probs": {
+        "m=1": {
+          "fs<=0.05": {
+            "fs": 0.0463,
+            "fs_frac": "17/367",
+            "rec": 0.5212,
+            "rec_frac": "184/353",
+            "tau": 0.92
+          },
+          "fs<=0.08": {
+            "fs": 0.079,
+            "fs_frac": "29/367",
+            "rec": 0.6912,
+            "rec_frac": "244/353",
+            "tau": 0.83
+          },
+          "fs<=0.10": {
+            "fs": 0.0981,
+            "fs_frac": "36/367",
+            "rec": 0.7479,
+            "rec_frac": "264/353",
+            "tau": 0.77
+          },
+          "fs<=0.15": {
+            "fs": 0.1335,
+            "fs_frac": "49/367",
+            "rec": 0.7904,
+            "rec_frac": "279/353",
+            "tau": 0.69
+          }
+        },
+        "m=2": {
+          "fs<=0.05": {
+            "fs": 0.0463,
+            "fs_frac": "17/367",
+            "rec": 0.5552,
+            "rec_frac": "196/353",
+            "tau": 0.7
+          },
+          "fs<=0.08": {
+            "fs": 0.079,
+            "fs_frac": "29/367",
+            "rec": 0.6799,
+            "rec_frac": "240/353",
+            "tau": 0.54
+          },
+          "fs<=0.10": {
+            "fs": 0.0981,
+            "fs_frac": "36/367",
+            "rec": 0.779,
+            "rec_frac": "275/353",
+            "tau": 0.38
+          },
+          "fs<=0.15": {
+            "fs": 0.1281,
+            "fs_frac": "47/367",
+            "rec": 0.8272,
+            "rec_frac": "292/353",
+            "tau": 0.26
+          }
+        }
+      },
+      "elapsed_seconds": 260.64,
+      "feature_dim": 4751,
+      "invariance": {
+        "max_abs_diff": 0.0,
+        "n": 16,
+        "passed": true,
+        "score_max_abs_diff": 0.0,
+        "vector_max_abs_diff": 0.0
+      },
+      "name": "v2_lang_interaction_baseline",
+      "nested_metrics": {
+        "by_family": {
+          "close_drawer": {
+            "fs_denom": 12,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 12,
+            "rec_numer": 12,
+            "rec_rate": 1.0,
+            "segments": 12
+          },
+          "lift": {
+            "fs_denom": 83,
+            "fs_numer": 15,
+            "fs_rate": 0.18072289156626506,
+            "rec_denom": 80,
+            "rec_numer": 61,
+            "rec_rate": 0.7625,
+            "segments": 83
+          },
+          "move_slider": {
+            "fs_denom": 45,
+            "fs_numer": 8,
+            "fs_rate": 0.17777777777777778,
+            "rec_denom": 45,
+            "rec_numer": 32,
+            "rec_rate": 0.7111111111111111,
+            "segments": 45
+          },
+          "open_drawer": {
+            "fs_denom": 33,
+            "fs_numer": 0,
+            "fs_rate": 0.0,
+            "rec_denom": 33,
+            "rec_numer": 33,
+            "rec_rate": 1.0,
+            "segments": 33
+          },
+          "place": {
+            "fs_denom": 44,
+            "fs_numer": 6,
+            "fs_rate": 0.13636363636363635,
+            "rec_denom": 42,
+            "rec_numer": 36,
+            "rec_rate": 0.8571428571428571,
+            "segments": 46
+          },
+          "push": {
+            "fs_denom": 36,
+            "fs_numer": 9,
+            "fs_rate": 0.25,
+            "rec_denom": 32,
+            "rec_numer": 10,
+            "rec_rate": 0.3125,
+            "segments": 36
+          },
+          "push_into": {
+            "fs_denom": 8,
+            "fs_numer": 2,
+            "fs_rate": 0.25,
+            "rec_denom": 6,
+            "rec_numer": 4,
+            "rec_rate": 0.6666666666666666,
+            "segments": 8
+          },
+          "rotate": {
+            "fs_denom": 32,
+            "fs_numer": 3,
+            "fs_rate": 0.09375,
+            "rec_denom": 30,
+            "rec_numer": 26,
+            "rec_rate": 0.8666666666666667,
+            "segments": 32
+          },
+          "stack": {
+            "fs_denom": 11,
+            "fs_numer": 2,
+            "fs_rate": 0.18181818181818182,
+            "rec_denom": 11,
+            "rec_numer": 9,
+            "rec_rate": 0.8181818181818182,
+            "segments": 11
+          },
+          "turn_off_led": {
+            "fs_denom": 15,
+            "fs_numer": 1,
+            "fs_rate": 0.06666666666666667,
+            "rec_denom": 15,
+            "rec_numer": 12,
+            "rec_rate": 0.8,
+            "segments": 15
+          },
+          "turn_off_lightbulb": {
+            "fs_denom": 10,
+            "fs_numer": 1,
+            "fs_rate": 0.1,
+            "rec_denom": 10,
+            "rec_numer": 8,
+            "rec_rate": 0.8,
+            "segments": 10
+          },
+          "turn_on_led": {
+            "fs_denom": 11,
+            "fs_numer": 1,
+            "fs_rate": 0.09090909090909091,
+            "rec_denom": 11,
+            "rec_numer": 9,
+            "rec_rate": 0.8181818181818182,
+            "segments": 11
+          },
+          "turn_on_lightbulb": {
+            "fs_denom": 20,
+            "fs_numer": 3,
+            "fs_rate": 0.15,
+            "rec_denom": 18,
+            "rec_numer": 16,
+            "rec_rate": 0.8888888888888888,
+            "segments": 20
+          },
+          "unstack": {
+            "fs_denom": 7,
+            "fs_numer": 1,
+            "fs_rate": 0.14285714285714285,
+            "rec_denom": 8,
+            "rec_numer": 5,
+            "rec_rate": 0.625,
+            "segments": 8
+          }
+        },
+        "delay_median": 0.0,
+        "delay_n": 273,
+        "delay_p90": 10.0,
+        "early_false_then_positive": 38,
+        "false_switch_denom": 367,
+        "false_switch_numer": 52,
+        "false_switch_rate": 0.14168937329700274,
+        "intra_chunk_only_segments": 1,
+        "n_segments": 370,
+        "nested_tier": "below_secondary",
+        "recall_denom": 353,
+        "recall_numer": 273,
+        "recall_rate": 0.773371104815864,
+        "reversion_false_triggers": 1,
+        "reversion_segments": 4,
+        "truncated_360": 1,
+        "untriggered": 41
+      },
+      "nested_oof_log_loss": 0.19959389173132014,
+      "outer_folds": [
+        {
+          "inner_fs": 0.20748299319727892,
+          "inner_m": 1,
+          "inner_rec": 0.7667844522968198,
+          "inner_tau": 0.56,
+          "inner_tier": "below_secondary",
+          "outer_fold": 0,
+          "selected_hp": 0.1
+        },
+        {
+          "inner_fs": 0.09491525423728814,
+          "inner_m": 2,
+          "inner_rec": 0.8140350877192982,
+          "inner_tau": 0.35,
+          "inner_tier": "secondary",
+          "outer_fold": 1,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.1284722222222222,
+          "inner_m": 1,
+          "inner_rec": 0.7745454545454545,
+          "inner_tau": 0.63,
+          "inner_tier": "below_secondary",
+          "outer_fold": 2,
+          "selected_hp": 0.01
+        },
+        {
+          "inner_fs": 0.09897610921501707,
+          "inner_m": 2,
+          "inner_rec": 0.8127208480565371,
+          "inner_tau": 0.35,
+          "inner_tier": "secondary",
+          "outer_fold": 3,
+          "selected_hp": 0.1
+        },
+        {
+          "inner_fs": 0.14429530201342283,
+          "inner_m": 1,
+          "inner_rec": 0.7762237762237763,
+          "inner_tau": 0.64,
+          "inner_tier": "below_secondary",
+          "outer_fold": 4,
+          "selected_hp": 0.01
+        }
+      ]
+    }
+  },
+  "chains_80_99_touched": false,
+  "holder_unchanged": true,
+  "holders": [
+    953260,
+    953263
+  ],
+  "n_chains": 80,
+  "n_segments": 370,
+  "nested_cv": "5 outer folds (16 chains each) x 4 inner folds (48 fit / 16 inner-val)"
+}

@@ -108,7 +108,6 @@ def _select_strict_cap_m1(segments, probs_map: dict, fs_cap: float) -> dict:
             ),
         )
         return {"selected": best, "feasible": True, "fs_cap": fs_cap}
-    # If infeasible even at highest tau, pick lowest fs then highest recall
     best = min(cands, key=lambda c: (c["false_switch_rate"], -c["recall_rate"], -c["tau"]))
     return {"selected": best, "feasible": False, "fs_cap": fs_cap}
 
@@ -132,12 +131,16 @@ def _diagnostic_pareto_fine(segments, probs_map: dict) -> dict:
                         c["tau"],
                     ),
                 )
+                fs_n = best["false_switch_numer"]
+                fs_d = best["false_switch_denom"]
+                rec_n = best["recall_numer"]
+                rec_d = best["recall_denom"]
                 rows[f"fs<={lim:.3f}"] = {
                     "tau": best["tau"],
                     "fs": round(best["false_switch_rate"], 4),
-                    "fs_frac": f"{best[false_switch_numer]}/{best[false_switch_denom]}",
+                    "fs_frac": f"{fs_n}/{fs_d}",
                     "rec": round(best["recall_rate"], 4),
-                    "rec_frac": f"{best[recall_numer]}/{best[recall_denom]}",
+                    "rec_frac": f"{rec_n}/{rec_d}",
                     "med": best["delay_median"],
                     "p90": best["delay_p90"],
                 }
@@ -294,7 +297,7 @@ def _run_nested_candidate(
     neg_w = float(spec["neg_max_weight"])
     pos_w = float(spec["pos_max_weight"])
     eval_seeds = tuple(spec["eval_seeds"])
-    select_by = spec["select_by"]  # "log_loss" or "rec_at_fs40"
+    select_by = spec["select_by"]
 
     def _subset(chain_indices):
         chosen = set(chain_indices)
@@ -317,7 +320,6 @@ def _run_nested_candidate(
         ot_segs, ot_feats, ot_targets = _subset(outer_train_idx)
         ov_segs, ov_feats, _ = _subset(outer_test_idx)
 
-        # Inner 4-fold CV strictly inside outer_train_idx to select HP (seed=0 for fast clean selection)
         best_hp = None
         best_score = None
         best_inner_probs_1seed = None
@@ -357,7 +359,6 @@ def _run_nested_candidate(
                 best_hp = hp
                 best_inner_probs_1seed = pmap
 
-        # If eval_seeds has >1 seed, compute exact multi-seed inner OOF for best_hp so tau matches ensemble distribution!
         if len(eval_seeds) > 1:
             best_inner_probs = {}
             for ifold_idx in inner_folds:
@@ -383,7 +384,6 @@ def _run_nested_candidate(
         else:
             best_inner_probs = best_inner_probs_1seed
 
-        # Select operating points strictly on inner OOF under all 5 policies
         picks = {}
         for pname, cap in (
             ("strict_cap_3.0", 0.030),
@@ -404,7 +404,6 @@ def _run_nested_candidate(
             leg_sel["recall_rate"],
         )
 
-        # Fit on outer_train and score outer_test ONCE
         fold_probs, _, _ = _fit_predict_ensemble(
             ot_feats,
             ot_targets,
@@ -439,8 +438,10 @@ def _run_nested_candidate(
         outer_fold_logs.append(fold_log)
         p35 = picks["strict_cap_3.5"]
         p40 = picks["strict_cap_4.0"]
+        wd_val = best_hp["weight_decay"]
+        dp_val = best_hp["dropout"]
         print(
-            f"[{name}] fold={outer_k} wd={best_hp[weight_decay]} dp={best_hp[dropout]} "
+            f"[{name}] fold={outer_k} wd={wd_val} dp={dp_val} "
             f"cap3.5(tau={p35[0]:.2f} in_fs={p35[2]*100:.1f}% in_rec={p35[3]*100:.1f}%) "
             f"cap4.0(tau={p40[0]:.2f} in_fs={p40[2]*100:.1f}% in_rec={p40[3]*100:.1f}%)",
             flush=True,
@@ -450,7 +451,6 @@ def _run_nested_candidate(
     nested_by_policy = {p: _score_per_segment_triggers(segments, seg_decisions[p]) for p in policy_names}
     diag_pareto = _diagnostic_pareto_fine(segments, outer_probs)
 
-    # Causality & privileged invariance audit on a refitted model (strictly on dev segments)
     ref_hp = outer_fold_logs[0]["selected_hp"]
     _, ref_model, ref_std = _fit_predict_one_seed(
         seg_feats,
@@ -494,7 +494,6 @@ def _load_dev_data():
     segments = _load_merged_segments_140()
     actual_indices = sorted({int(s["chain_index"]) for s in segments})
     validate_actual_ids(actual_indices, protocol["development"], "development")
-    # Explicitly assert zero overlap with historical 80..99 and sealed 160..199
     if set(actual_indices) & (set(protocol["historical_used"]) | set(protocol["sealed"])):
         raise RuntimeError("split leakage detected")
 
@@ -514,7 +513,7 @@ def run_cpu_precheck() -> int:
     from smoke_flower_calvin import _holder_pids
 
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
-        raise RuntimeError("CPU precheck must run with CUDA_VISIBLE_DEVICES=")
+        raise RuntimeError("CPU precheck must run with CUDA_VISIBLE_DEVICES=''")
     if torch.cuda.is_available():
         raise RuntimeError("CUDA must be invisible in CPU precheck")
 
@@ -523,7 +522,6 @@ def run_cpu_precheck() -> int:
     protocol, split_sha, segments, seg_feats, seg_targets, folds = _load_dev_data()
     device = torch.device("cpu")
 
-    # Smoke fit both MLP and GRU + minimax on 24 segments for 3 epochs, test save/reload + causality + invariance
     checks = {}
     for mode, loss_m, nw, pw in (("mlp", "bce", 0.0, 0.0), ("gru", "minimax", 1.0, 0.5)):
         pmap, model, std = _fit_predict_one_seed(
@@ -545,7 +543,6 @@ def run_cpu_precheck() -> int:
         if not audit["passed"]:
             raise RuntimeError(f"CPU precheck audit failed ({mode}): {audit}")
 
-        # Checkpoint save/reload bit-exactness check
         tmp_ckpt = OUT_DIR / f"_precheck_{mode}.pt"
         OUT_DIR.mkdir(parents=True, exist_ok=True)
         torch.save({"state_dict": model.state_dict(), "std": std.stats}, tmp_ckpt)
@@ -615,10 +612,13 @@ def run_gpu_benchmark(epochs: int, batch_size: int) -> int:
 
     t_all = time.perf_counter()
     protocol, split_sha, segments, seg_feats, seg_targets, folds = _load_dev_data()
+    n_rows = sum(len(s["rows"]) for s in segments)
+    n_dev = len(protocol["development"])
+    low_d = seg_feats[0]["low_dim"].shape[1]
+    dev_name = gpu_info["device_name"]
     print(
-        f"Loaded {len(segments)} segments ({sum(len(s[rows]) for s in segments)} rows) "
-        f"from {len(protocol[development])} dev chains | low_dim={seg_feats[0][low_dim].shape[1]} | "
-        f"device={gpu_info[device_name]} git={git_rev[:7]} dirty={bool(dirty)}",
+        f"Loaded {len(segments)} segments ({n_rows} rows) from {n_dev} dev chains | "
+        f"low_dim={low_d} | device={dev_name} git={git_rev[:7]} dirty={bool(dirty)}",
         flush=True,
     )
 
@@ -673,7 +673,7 @@ def run_gpu_benchmark(epochs: int, batch_size: int) -> int:
     results = {}
     for spec in specs:
         res = _run_nested_candidate(spec, segments, seg_feats, seg_targets, folds, device, epochs, batch_size)
-        _write(OUT_DIR / f"{spec[name]}_outer_probs.json", res["outer_probs"])
+        _write(OUT_DIR / f"{spec['name']}_outer_probs.json", res["outer_probs"])
         results[spec["name"]] = {k: v for k, v in res.items() if k != "outer_probs"}
 
     summary = {
@@ -684,9 +684,9 @@ def run_gpu_benchmark(epochs: int, batch_size: int) -> int:
         "script_sha256": _sha256_file(Path(__file__)),
         "module_sha256": _sha256_file(ROOT / "src" / "skill_handoff_3d" / "spatial_temporal_net.py"),
         "split_config_sha256": split_sha,
-        "n_chains": len(protocol["development"]),
+        "n_chains": n_dev,
         "n_segments": len(segments),
-        "n_rows": sum(len(s["rows"]) for s in segments),
+        "n_rows": n_rows,
         "development_indices": protocol["development"],
         "historical_indices_not_read": protocol["historical_used"],
         "sealed_indices_not_read": protocol["sealed"],
@@ -705,18 +705,29 @@ def run_gpu_benchmark(epochs: int, batch_size: int) -> int:
 
     print("\n=== GPU 2 PYTORCH STRICT NESTED 5-FOLD CV SUMMARY (140 DEV CHAINS) ===", flush=True)
     for cname, c in results.items():
+        pcount = c["param_count"]
+        nll = c["nested_oof_log_loss"]
+        elap = c["elapsed_seconds"]
+        apriv = c["audit"]["privileged_max_abs_diff"]
+        acaus = c["audit"]["causal_max_abs_diff"]
         print(
-            f"\n{cname} (params={c[param_count]}, ll={c[nested_oof_log_loss]:.4f}, "
-            f"t={c[elapsed_seconds]}s, audit_priv={c[audit][privileged_max_abs_diff]}, "
-            f"audit_causal={c[audit][causal_max_abs_diff]:.2e})",
+            f"\n{cname} (params={pcount}, ll={nll:.4f}, t={elap}s, audit_priv={apriv}, audit_causal={acaus:.2e})",
             flush=True,
         )
         for pname in ("strict_cap_3.0", "strict_cap_3.5", "strict_cap_4.0", "strict_cap_5.0", "legacy_op"):
             nm = c["nested_by_policy"][pname]
+            fs_r = nm["false_switch_rate"] * 100.0
+            fs_n = nm["false_switch_numer"]
+            fs_d = nm["false_switch_denom"]
+            rc_r = nm["recall_rate"] * 100.0
+            rc_n = nm["recall_numer"]
+            rc_d = nm["recall_denom"]
+            dmed = nm["delay_median"]
+            dp90 = nm["delay_p90"]
+            ntier = nm["nested_tier"]
             print(
-                f"  {pname:15s}: fs={nm[false_switch_rate]*100:5.2f}% ({nm[false_switch_numer]:2d}/{nm[false_switch_denom]}) "
-                f"rec={nm[recall_rate]*100:5.2f}% ({nm[recall_numer]:3d}/{nm[recall_denom]}) "
-                f"med={nm[delay_median]} p90={nm[delay_p90]} tier={nm[nested_tier]}",
+                f"  {pname:15s}: fs={fs_r:5.2f}% ({fs_n:2d}/{fs_d}) rec={rc_r:5.2f}% ({rc_n:3d}/{rc_d}) "
+                f"med={dmed} p90={dp90} tier={ntier}",
                 flush=True,
             )
         p1 = c["diagnostic_pareto_on_outer_probs"]["m=1"]
@@ -725,11 +736,9 @@ def run_gpu_benchmark(epochs: int, batch_size: int) -> int:
         for fam in ("push", "push_into", "stack", "unstack", "lift", "place", "move_slider", "rotate"):
             if fam in bf:
                 d = bf[fam]
-                print(
-                    f"    [cap3.5] {fam:12s}: fs={d[fs_numer]:2d}/{d[fs_denom]:3d} ({(d[fs_rate] or 0)*100:4.1f}%) "
-                    f"rec={d[rec_numer]:3d}/{d[rec_denom]:3d} ({(d[rec_rate] or 0)*100:4.1f}%)",
-                    flush=True,
-                )
+                fn, fd, fr = d["fs_numer"], d["fs_denom"], (d["fs_rate"] or 0.0) * 100.0
+                rn, rd, rr = d["rec_numer"], d["rec_denom"], (d["rec_rate"] or 0.0) * 100.0
+                print(f"    [cap3.5] {fam:12s}: fs={fn:2d}/{fd:3d} ({fr:4.1f}%) rec={rn:3d}/{rd:3d} ({rr:4.1f}%)", flush=True)
     return 0
 
 

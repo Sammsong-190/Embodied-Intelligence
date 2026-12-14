@@ -873,6 +873,7 @@ def _snapshot(chain, subtask_idx, name, lang, step_t, slot, raw, feat, feat0, ro
         "chain_id": chain["chain_id"],
         "sequence": list(chain["sequence"]),
         "initial_condition": chain["initial_condition"],
+        "reset_state": chain["reset_state"],
         "subtask_idx": int(subtask_idx),
         "name": name,
         "lang": lang,
@@ -1070,19 +1071,24 @@ def _check_replay_state(raw, snapshot) -> None:
 
 
 def run_probe(service, official, snapshot) -> dict:
-    from smoke_flower_calvin import _official_state
-
     with mesa_session() as session:
-        robot_b64, scene_b64, _order = _official_state(snapshot)
+        robot_b64, scene_b64, _order = snapshot["reset_state"]
         session.reset(robot_b64, scene_b64)
         last = None
         for group in snapshot["replay"]:
             session.begin_task(group["name"], group["lang"])
+            session.observe(True)
             for bits in group["commands"]:
                 last = session.step_bits(bits, include_images=True, timeout=300)
         if last is None:
             raise RuntimeError("probe prefix is empty")
-        _check_replay_state(last, snapshot)
+        try:
+            _check_replay_state(last, snapshot)
+        except RuntimeError as exc:
+            raise RuntimeError(
+                f"chain {snapshot['chain_index']} task {snapshot['subtask_idx']} "
+                f"at {snapshot['t_b1']}: {exc}"
+            ) from exc
         slot = ChainSlot(snapshot["chain_id"])
         slot.subtask_idx = int(snapshot["subtask_idx"])
         slot.chunk_idx = int(snapshot["chunk_idx"])
@@ -1144,10 +1150,8 @@ def run_probe(service, official, snapshot) -> dict:
 
 def run_main(service, official, annotations, chain) -> dict:
     from pilot_mesa_concurrency_2 import _slim_boot
-    from smoke_flower_calvin import _official_state
-
     with mesa_session() as session:
-        robot_b64, scene_b64, key_order = _official_state(chain)
+        robot_b64, scene_b64, key_order = chain["reset_state"]
         session.reset(robot_b64, scene_b64)
         slot = ChainSlot(chain["chain_id"])
         replay_groups = []
@@ -1186,6 +1190,7 @@ def run_main(service, official, annotations, chain) -> dict:
             "chain_index": int(chain["chain_index"]),
             "sequence": list(chain["sequence"]),
             "initial_condition_key_order": key_order,
+            "reset_state": chain["reset_state"],
             "protocol_version": PROTOCOL_VERSION,
             "policy_seed": 0,
             "lp_num_threads": LP,
@@ -1367,10 +1372,14 @@ def run_gpu() -> int:
     annotations = load_annotations()
     train = json.loads(TRAIN_MANIFEST.read_text(encoding="utf-8"))
     by_id = {item["chain_id"]: item for item in train["chains"]}
+    # FLOWER temp_seed changes global NumPy RNG. Build each reset once, before threads start.
+    from smoke_flower_calvin import _official_state
+
     selected = []
     for index, chain_id in enumerate(ids):
         chain = dict(by_id[chain_id])
         chain["chain_index"] = START_INDEX + index
+        chain["reset_state"] = _official_state(chain)
         selected.append(chain)
     pending_ids = chains_to_collect(ids)
     pending = [chain for chain in selected if chain["chain_id"] in set(pending_ids)]

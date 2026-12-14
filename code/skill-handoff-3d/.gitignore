@@ -8,3 +8,5 @@ logs/calvin_debug_parallel.log
 logs/*.strace
 logs/phase1_deps_install.log
 outputs/audits/generator_sequences_1000.pkl
+logs/bullet_worker_*.log
+logs/*.lock

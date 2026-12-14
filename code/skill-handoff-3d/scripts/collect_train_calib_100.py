@@ -33,12 +33,25 @@ SUMMARY_PATH = OUT_DIR / "collection_summary.json"
 EQUIV_PATH = OUT_DIR / "encode_equivalence.json"
 ORDER_HASH = "09baa9643028b06687c396cde3f65d9dc70ee5ecffd7e80aa9d0a12039b2cab5"
 PROTOCOL_VERSION = "train-calib-4x4-v1"
+START_INDEX = 0
 N_CHAINS = 100
 EP_LEN = 360
 MAX_WORKERS = 4
 LP = "4"
 MESA_LOCK = threading.Lock()
 MESA_OPEN = 0
+
+
+def use_spatial_extension():
+    """Select the independent extension before starting any workers."""
+    global START_INDEX, OUT_DIR, CHAINS, PRECHECK_PATH, SUMMARY_PATH, EQUIV_PATH, PROTOCOL_VERSION
+    START_INDEX = 100
+    OUT_DIR = ROOT / "outputs" / "calib_100_199"
+    CHAINS = OUT_DIR / "chains"
+    PRECHECK_PATH = OUT_DIR / "cpu_precheck.json"
+    SUMMARY_PATH = OUT_DIR / "collection_summary.json"
+    EQUIV_PATH = OUT_DIR / "encode_equivalence.json"
+    PROTOCOL_VERSION = "train-calib-100-199-spatial-v1"
 
 
 def _dumps(payload) -> str:
@@ -176,7 +189,10 @@ class DynamicJobPool:
         with self._cv:
             if self._stop:
                 raise RuntimeError("pool is closed")
-            self._pending.append(job)
+            if START_INDEX and job["kind"] == "probe":
+                self._pending.appendleft(job)
+            else:
+                self._pending.append(job)
             self._cv.notify()
 
     def _claim(self):
@@ -428,11 +444,11 @@ def calib_ids():
     selection = train_calib_selection()
     if selection["ordered_ids_sha256"] != ORDER_HASH:
         raise RuntimeError(f"Train-Calib order hash is {selection['ordered_ids_sha256']}")
-    ids = list(selection["chain_ids"][:N_CHAINS])
+    ids = list(selection["chain_ids"][START_INDEX:START_INDEX + N_CHAINS])
     if len(ids) != N_CHAINS:
         raise RuntimeError(f"Train-Calib prefix has {len(ids)} chains")
     prefixes = ("64650e773c03", "681ea6dd99e9", "93326b67cae9", "ab474278e4c8")
-    for chain_id, prefix in zip(ids, prefixes):
+    for chain_id, prefix in zip(selection["chain_ids"], prefixes):
         if not chain_id.startswith(prefix):
             raise RuntimeError(f"{chain_id} does not start with {prefix}")
     return selection, ids
@@ -469,7 +485,7 @@ def run_cpu_precheck() -> int:
             raise RuntimeError("import test changed the parent CUDA_VISIBLE_DEVICES")
         selection, ids = calib_ids()
         report["ordered_ids_sha256"] = selection["ordered_ids_sha256"]
-        report["calib_100_sha256"] = _sha_text("\n".join(ids))
+        report["calib_100_199_sha256" if START_INDEX else "calib_100_sha256"] = _sha_text("\n".join(ids))
         report["chain_ids"] = ids
         report["metrics"] = self_check_metrics()
         report["sklearn_head"] = _sklearn_smoke()
@@ -792,6 +808,28 @@ def _execute_chunk(session, actions, oracle_steps, command_bits):
     return last
 
 
+def _camera_grids(raw):
+    from skill_handoff_3d.spatial_rgb_features import compute_static_grid, compute_gripper_grid
+
+    rgb = raw["rgb"]
+    return compute_static_grid(rgb["rgb_static"]), compute_gripper_grid(rgb["rgb_gripper"])
+
+
+def _add_grids(feature, raw, initial, previous):
+    from backfill_spatial_rgb_80 import _pack_spatial_row
+
+    current = _camera_grids(raw)
+    if feature["has_prev_boundary_delta"] != (previous is not None):
+        raise RuntimeError("RGB and encoder histories disagree")
+    prev_static, prev_gripper = previous if previous is not None else (None, None)
+    feature.update(_pack_spatial_row(
+        feature["id"], feature["subtask_idx"], feature["t"], feature["source"],
+        current[0], initial[0], prev_static, current[1], initial[1], prev_gripper,
+        previous is not None, raw["rgb_sha256"], raw["public_obs"]["robot_obs_sha256"], "live_mesa",
+    ))
+    return current
+
+
 def _boundary_feature(subtask_idx, step_t, source, feat, feat0, feat_prev, robot, robot0, command_bits, encode_seconds, encode_kind, lang):
     from skill_handoff_3d.completion_features import pack_array
     from skill_handoff_3d.env_action import command_from_bits
@@ -867,6 +905,8 @@ def _run_subtask(session, service, official, chain, slot, subtask_idx, name, lan
         chunk["phase"] = "anchor"
         chunks.append(chunk)
     robot0 = _robot(raw)
+    initial_grids = _camera_grids(raw) if START_INDEX else None
+    previous_grids = None
     group = {"name": name, "lang": lang, "commands": []}
     replay_groups.append(group)
     features = []
@@ -918,6 +958,8 @@ def _run_subtask(session, service, official, chain, slot, subtask_idx, name, lan
             encode_kind,
             lang,
         )
+        if START_INDEX:
+            previous_grids = _add_grids(feature, raw, initial_grids, previous_grids)
         label = _label(feature, block_oracle)
         if int(label["y"]) != y_value:
             raise RuntimeError("boundary label drifted from the live oracle")
@@ -929,6 +971,8 @@ def _run_subtask(session, service, official, chain, slot, subtask_idx, name, lan
             if switch and not is_last and step_t < EP_LEN:
                 kind = "probe"
                 probe = _snapshot(chain, subtask_idx, name, lang, step_t, slot, raw, feat, feat0, robot0, replay_groups)
+                if START_INDEX:
+                    probe["initial_grids"] = initial_grids
                 if probe["chunk_idx"] != step_t // 10:
                     raise RuntimeError("probe chunk index does not match t_b1")
             elif switch and step_t == EP_LEN:
@@ -964,6 +1008,8 @@ def _run_subtask(session, service, official, chain, slot, subtask_idx, name, lan
                     "checks": {"state": "same_process", "chunk_idx": chunk_idx_before},
                     "encode_seconds": float(end_seconds),
                 }
+                if START_INDEX:
+                    _add_grids(probe["feature"], end_raw, initial_grids, previous_grids)
                 probe["label"] = _label(probe["feature"], cont_oracle)
             else:
                 kind = "timeout"
@@ -1070,6 +1116,8 @@ def run_probe(service, official, snapshot) -> dict:
             "probe_endpoint",
             snapshot["lang"],
         )
+        if START_INDEX:
+            _add_grids(feature, end_raw, snapshot["initial_grids"], _camera_grids(last))
         return {
             "in_process": False,
             "subtask_idx": int(snapshot["subtask_idx"]),
@@ -1206,11 +1254,18 @@ def finalize_chain(main: dict, probe_records: dict) -> None:
         for key, value in main.items()
         if key not in ("features", "labels", "probes")
     }
+    if START_INDEX:
+        from skill_handoff_3d.spatial_rgb_features import extract_spatial_blocks
+
+        for row in features:
+            blocks = extract_spatial_blocks(row)
+            if not all(np.isfinite(value).all() for value in blocks.values()):
+                raise RuntimeError(f"non-finite public input {row['id']}")
     files["main.json"] = main_payload
     files["features.json"] = {
         "chain_id": main["chain_id"],
         "protocol_version": PROTOCOL_VERSION,
-        "feature_version": "public-v1",
+        "feature_version": "public-v2-spatial-v1" if START_INDEX else "public-v1",
         "rows": features,
     }
     files["labels.json"] = {
@@ -1279,9 +1334,11 @@ def run_gpu() -> int:
     if dirty:
         raise RuntimeError(f"working tree is dirty: {dirty[:12]}")
     precheck = json.loads(PRECHECK_PATH.read_text(encoding="utf-8"))
-    if not precheck.get("passed"):
+    if not precheck.get("passed") or precheck.get("protocol") != PROTOCOL_VERSION:
         raise RuntimeError("Train-Calib CPU precheck did not pass")
     selection, ids = calib_ids()
+    if precheck["chain_ids"] != ids:
+        raise RuntimeError("CPU and GPU chain selections differ")
     _enable_deterministic()
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise RuntimeError("cuda:0 is not the single visible device")
@@ -1313,7 +1370,7 @@ def run_gpu() -> int:
     selected = []
     for index, chain_id in enumerate(ids):
         chain = dict(by_id[chain_id])
-        chain["chain_index"] = index
+        chain["chain_index"] = START_INDEX + index
         selected.append(chain)
     pending_ids = chains_to_collect(ids)
     pending = [chain for chain in selected if chain["chain_id"] in set(pending_ids)]
@@ -1363,6 +1420,7 @@ def run_gpu() -> int:
         "git_revision": revision,
         "git_dirty": False,
         "ordered_ids_sha256": selection["ordered_ids_sha256"],
+        "start_index": START_INDEX,
         "n_requested": N_CHAINS,
         "n_complete": len(complete),
         "stats": stats,

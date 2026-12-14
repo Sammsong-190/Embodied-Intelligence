@@ -1,0 +1,113 @@
+2026-12-14T01:16:04+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-14T01:16:04+00:00 verified_holder pid=953263 start=Sat Dec 12 05:33:41 2026 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 
+2026-12-14T01:16:04+00:00 memory_before_release used_mib=20746
+2026-12-14T01:16:05+00:00 holder_released used_mib=0 free_mib=48676 background_apps=
+2026-12-14T01:16:05+00:00 starting_experiment cuda_visible_devices=2 cmd=/home/songhaoxuan/envs/flower_calvin/bin/python -u scripts/collect_train_calib_100_199.py --gpu
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/lightning_fabric/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+Global seed set to 0
+Global seed set to 0
+Loading Florence-2 from /home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+Loading pretrained weights from /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9/model.safetensors...
+Loaded safetensors file
+Pretrained weights loaded with the following issues:
+  ⚠️ Missing keys (not found in checkpoint, using default init): 2
+    ['vlm.language_model.final_logits_bias', 'vlm.language_model.model.shared.weight'] ...
+  ⚠️ Unexpected keys (ignored): 2
+    ['vlm.language_final_logits_bias', 'vlm.language_shared.weight'] ...
+collect_start pending=100 complete=0
+chain 100 subtask_start 0 open_drawer
+chain 102 subtask_start 0 lift_blue_block_slider
+chain 103 subtask_start 0 lift_red_block_sliderchain 101 subtask_start 0 move_slider_left
+
+chain 103 subtask_end 0 lift_red_block_slider kind=probe t_b1=60
+chain 103 subtask_start 1 place_in_slider
+chain 102 subtask_end 0 lift_blue_block_slider kind=probe t_b1=70
+chain 102 subtask_start 1 place_in_slider
+chain 100 subtask_end 0 open_drawer kind=probe t_b1=70
+chain 100 subtask_start 1 move_slider_right
+chain 103 subtask_end 1 place_in_slider kind=probe t_b1=20
+chain 103 subtask_start 2 open_drawer
+chain 101 subtask_end 0 move_slider_left kind=probe t_b1=80
+chain 101 subtask_start 1 lift_pink_block_table
+chain 102 subtask_end 1 place_in_slider kind=probe t_b1=20
+chain 102 subtask_start 2 push_red_block_left
+chain 103 subtask_end 2 open_drawer kind=probe t_b1=80
+chain 103 subtask_start 3 push_into_drawer
+chain 101 subtask_end 1 lift_pink_block_table kind=probe t_b1=80
+chain 101 subtask_start 2 place_in_slider
+chain 100 subtask_end 1 move_slider_right kind=probe t_b1=100
+chain 100 subtask_start 2 push_blue_block_right
+chain 102 subtask_end 2 push_red_block_left kind=probe t_b1=100
+chain 102 subtask_start 3 push_into_drawer
+chain 103 subtask_end 3 push_into_drawer kind=probe t_b1=100
+chain 103 subtask_start 4 move_slider_right
+chain 101 subtask_end 2 place_in_slider kind=probe t_b1=160
+chain 101 subtask_start 3 push_red_block_left
+chain 103 subtask_end 4 move_slider_right kind=last_task_probe t_b1=80
+chain_main_done 103 94785ae6be39 probes=5
+chain 100 subtask_end 2 push_blue_block_right kind=probe t_b1=200
+chain 100 subtask_start 3 lift_blue_block_table
+chain 100 subtask_end 3 lift_blue_block_table kind=probe t_b1=60
+chain 100 subtask_start 4 place_in_slider
+chain 102 subtask_end 3 push_into_drawer kind=timeout t_b1=None
+chain_main_done 102 501e3f6a170e probes=3
+Traceback (most recent call last):
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 225, in _worker
+    run_job(slot_id, job, self.submit)
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1407, in run_job
+    probe = run_probe(service, official, job["snapshot"])
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1085, in run_probe
+    _check_replay_state(last, snapshot)
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1062, in _check_replay_state
+    raise RuntimeError("replay robot_obs diverged")
+RuntimeError: replay robot_obs diverged
+
+chain 101 subtask_end 3 push_red_block_left kind=probe t_b1=280
+chain 101 subtask_start 4 open_drawer
+Traceback (most recent call last):
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 225, in _worker
+    run_job(slot_id, job, self.submit)
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1407, in run_job
+    probe = run_probe(service, official, job["snapshot"])
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1085, in run_probe
+    _check_replay_state(last, snapshot)
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1069, in _check_replay_state
+    raise RuntimeError("replay scene hash diverged")
+RuntimeError: replay scene hash diverged
+
+chain 101 subtask_end 4 open_drawer kind=last_task_probe t_b1=70
+chain_main_done 101 8f202d5a5183 probes=5
+Traceback (most recent call last):
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 225, in _worker
+    run_job(slot_id, job, self.submit)
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1407, in run_job
+    probe = run_probe(service, official, job["snapshot"])
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1085, in run_probe
+    _check_replay_state(last, snapshot)
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1062, in _check_replay_state
+    raise RuntimeError("replay robot_obs diverged")
+RuntimeError: replay robot_obs diverged
+
+Traceback (most recent call last):
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 225, in _worker
+    run_job(slot_id, job, self.submit)
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1407, in run_job
+    probe = run_probe(service, official, job["snapshot"])
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1085, in run_probe
+    _check_replay_state(last, snapshot)
+  File "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/collect_train_calib_100.py", line 1069, in _check_replay_state
+    raise RuntimeError("replay scene hash diverged")
+RuntimeError: replay scene hash diverged
+
+chain 100 subtask_end 4 place_in_slider kind=timeout t_b1=None
+chain_main_done 100 2bc2e7fe030c probes=4
+chain_probe_done 101 subtask 1
+2026-12-14T01:20:45+00:00 experiment_exit=143
+2026-12-14T01:20:45+00:00 restore_calculation free_mib=48676 restore_mib=20480
+2026-12-14T01:20:45+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-14T01:20:45+00:00 restored_holder pid=1189723 mib=20480 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 
+2026-12-14T01:20:46+00:00 restore_verify exit=143 holder_pid=1189723 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480  gpu=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230,00000000:38:00.0,24,48652,0 apps=1152750, 20740;

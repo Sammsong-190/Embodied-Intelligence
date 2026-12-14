@@ -1,0 +1,1406 @@
+2026-12-14T01:22:13+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-14T01:22:13+00:00 verified_holder pid=1189723 start=Mon Dec 14 01:20:45 2026 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 
+2026-12-14T01:22:13+00:00 memory_before_release used_mib=20746
+2026-12-14T01:22:14+00:00 holder_released used_mib=0 free_mib=48676 background_apps=
+2026-12-14T01:22:14+00:00 starting_experiment cuda_visible_devices=2 cmd=/home/songhaoxuan/envs/flower_calvin/bin/python -u scripts/collect_train_calib_100_199.py --gpu
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/lightning_fabric/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+Global seed set to 0
+Global seed set to 0
+Loading Florence-2 from /home/songhaoxuan/.cache/huggingface/hub/microsoft/Florence-2-large/21a599d414c4d928c9032694c424fb94458e3594
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+Loading pretrained weights from /home/songhaoxuan/.cache/huggingface/hub/flower_calvin_d/64d4f698f737c1b9fb4e6cff2f8b7e0b3a53c8f9/model.safetensors...
+Loaded safetensors file
+Pretrained weights loaded with the following issues:
+  ⚠️ Missing keys (not found in checkpoint, using default init): 2
+    ['vlm.language_model.final_logits_bias', 'vlm.language_model.model.shared.weight'] ...
+  ⚠️ Unexpected keys (ignored): 2
+    ['vlm.language_final_logits_bias', 'vlm.language_shared.weight'] ...
+collect_start pending=100 complete=0
+chain 101 subtask_start 0 move_slider_left
+chain 100 subtask_start 0 open_drawer
+chain 103 subtask_start 0 lift_red_block_slider
+chain 102 subtask_start 0 lift_blue_block_slider
+chain 103 subtask_end 0 lift_red_block_slider kind=probe t_b1=60
+chain 103 subtask_start 1 place_in_slider
+chain 100 subtask_end 0 open_drawer kind=probe t_b1=70
+chain 100 subtask_start 1 move_slider_right
+chain 102 subtask_end 0 lift_blue_block_slider kind=probe t_b1=70
+chain 102 subtask_start 1 place_in_slider
+chain 101 subtask_end 0 move_slider_left kind=probe t_b1=80
+chain 101 subtask_start 1 lift_pink_block_table
+chain 103 subtask_end 1 place_in_slider kind=probe t_b1=20
+chain 103 subtask_start 2 open_drawer
+chain 102 subtask_end 1 place_in_slider kind=probe t_b1=20
+chain 102 subtask_start 2 push_red_block_left
+chain 101 subtask_end 1 lift_pink_block_table kind=probe t_b1=80
+chain 101 subtask_start 2 place_in_slider
+chain 103 subtask_end 2 open_drawer kind=probe t_b1=80
+chain 103 subtask_start 3 push_into_drawer
+chain 100 subtask_end 1 move_slider_right kind=probe t_b1=100
+chain 100 subtask_start 2 push_blue_block_right
+chain 102 subtask_end 2 push_red_block_left kind=probe t_b1=100
+chain 102 subtask_start 3 push_into_drawer
+chain 103 subtask_end 3 push_into_drawer kind=probe t_b1=100
+chain 103 subtask_start 4 move_slider_right
+chain 102 subtask_end 3 push_into_drawer kind=probe t_b1=80
+chain 102 subtask_start 4 close_drawer
+chain 101 subtask_end 2 place_in_slider kind=probe t_b1=160
+chain 101 subtask_start 3 push_red_block_left
+chain 102 subtask_end 4 close_drawer kind=last_task_probe t_b1=60
+chain_main_done 102 501e3f6a170e probes=5
+chain 103 subtask_end 4 move_slider_right kind=last_task_probe t_b1=80
+chain_main_done 103 94785ae6be39 probes=5
+chain 100 subtask_end 2 push_blue_block_right kind=probe t_b1=200
+chain 100 subtask_start 3 lift_blue_block_table
+chain 100 subtask_end 3 lift_blue_block_table kind=probe t_b1=60
+chain 100 subtask_start 4 place_in_slider
+chain_probe_done 102 subtask 3
+chain_probe_done 103 subtask 3
+chain 101 subtask_end 3 push_red_block_left kind=probe t_b1=280
+chain 101 subtask_start 4 open_drawer
+chain 101 subtask_end 4 open_drawer kind=last_task_probe t_b1=70
+chain_main_done 101 8f202d5a5183 probes=5
+chain_probe_done 103 subtask 1
+chain_probe_done 103 subtask 2
+chain 100 subtask_end 4 place_in_slider kind=timeout t_b1=None
+chain_main_done 100 2bc2e7fe030c probes=4
+chain_probe_done 101 subtask 1
+chain_probe_done 101 subtask 2
+chain_probe_done 100 subtask 1
+chain_probe_done 101 subtask 3
+chain_probe_done 100 subtask 3
+chain_probe_done 100 subtask 2
+chain_probe_done 100 subtask 0
+chain_probe_done 101 subtask 0
+chain_probe_done 103 subtask 0
+chain 104 subtask_start 0 push_blue_block_right
+chain_probe_done 102 subtask 1
+chain_probe_done 102 subtask 0
+chain 105 subtask_start 0 rotate_blue_block_right
+chain 106 subtask_start 0 move_slider_right
+chain_probe_done 102 subtask 2
+chain 104 subtask_end 0 push_blue_block_right kind=probe t_b1=130
+chain 104 subtask_start 1 open_drawer
+chain 107 subtask_start 0 rotate_red_block_right
+chain 106 subtask_end 0 move_slider_right kind=probe t_b1=70
+chain 106 subtask_start 1 push_into_drawer
+chain 105 subtask_end 0 rotate_blue_block_right kind=probe t_b1=90
+chain 105 subtask_start 1 lift_pink_block_slider
+chain 104 subtask_end 1 open_drawer kind=probe t_b1=70
+chain 104 subtask_start 2 lift_pink_block_slider
+chain 105 subtask_end 1 lift_pink_block_slider kind=probe t_b1=80
+chain 105 subtask_start 2 place_in_slider
+chain 106 subtask_end 1 push_into_drawer kind=probe t_b1=90
+chain 106 subtask_start 2 lift_red_block_slider
+chain 107 subtask_end 0 rotate_red_block_right kind=probe t_b1=90
+chain 107 subtask_start 1 turn_off_led
+chain 105 subtask_end 2 place_in_slider kind=probe t_b1=20
+chain 105 subtask_start 3 push_into_drawer
+chain 104 subtask_end 2 lift_pink_block_slider kind=probe t_b1=100
+chain 104 subtask_start 3 place_in_slider
+chain 107 subtask_end 1 turn_off_led kind=probe t_b1=60
+chain 107 subtask_start 2 open_drawer
+chain 106 subtask_end 2 lift_red_block_slider kind=probe t_b1=80
+chain 106 subtask_start 3 place_in_slider
+chain 104 subtask_end 3 place_in_slider kind=probe t_b1=30
+chain 104 subtask_start 4 push_into_drawer
+chain 106 subtask_end 3 place_in_slider kind=probe t_b1=20
+chain 106 subtask_start 4 lift_blue_block_drawer
+chain 105 subtask_end 3 push_into_drawer kind=probe t_b1=90
+chain 105 subtask_start 4 close_drawer
+chain 107 subtask_end 2 open_drawer kind=probe t_b1=80
+chain 107 subtask_start 3 push_into_drawer
+chain 105 subtask_end 4 close_drawer kind=last_task_probe t_b1=70
+chain_main_done 105 9f22c338444c probes=5
+chain 106 subtask_end 4 lift_blue_block_drawer kind=last_task_probe t_b1=80
+chain_main_done 106 a40c57a8ed6b probes=5
+chain 107 subtask_end 3 push_into_drawer kind=probe t_b1=90
+chain 107 subtask_start 4 lift_pink_block_slider
+chain 107 subtask_end 4 lift_pink_block_slider kind=last_task_probe t_b1=90
+chain_main_done 107 5c086f7bf44a probes=5
+chain 104 subtask_end 4 push_into_drawer kind=last_task_probe t_b1=260
+chain_main_done 104 a4a7419a1cb5 probes=5
+chain_probe_done 105 subtask 3
+chain_probe_done 106 subtask 3
+chain_probe_done 107 subtask 3
+chain_probe_done 104 subtask 1
+chain_probe_done 104 subtask 3
+chain_probe_done 104 subtask 2
+chain_probe_done 104 subtask 0
+chain_probe_done 107 subtask 0
+chain_probe_done 107 subtask 2
+chain_probe_done 107 subtask 1
+chain_probe_done 106 subtask 0
+chain_probe_done 106 subtask 1
+chain_probe_done 106 subtask 2
+chain 108 subtask_start 0 push_blue_block_left
+chain_probe_done 105 subtask 2
+chain 109 subtask_start 0 push_into_drawer
+chain_probe_done 105 subtask 0
+chain_probe_done 105 subtask 1
+chain 110 subtask_start 0 turn_on_lightbulb
+chain 111 subtask_start 0 rotate_blue_block_right
+chain 110 subtask_end 0 turn_on_lightbulb kind=probe t_b1=60
+chain 110 subtask_start 1 push_blue_block_left
+chain 111 subtask_end 0 rotate_blue_block_right kind=probe t_b1=90
+chain 111 subtask_start 1 turn_off_lightbulb
+chain 109 subtask_end 0 push_into_drawer kind=probe t_b1=150
+chain 109 subtask_start 1 lift_red_block_slider
+chain 111 subtask_end 1 turn_off_lightbulb kind=probe t_b1=60
+chain 111 subtask_start 2 close_drawer
+chain 109 subtask_end 1 lift_red_block_slider kind=probe t_b1=60
+chain 109 subtask_start 2 place_in_slider
+chain 109 subtask_end 2 place_in_slider kind=probe t_b1=30
+chain 109 subtask_start 3 move_slider_right
+chain 111 subtask_end 2 close_drawer kind=probe t_b1=80
+chain 111 subtask_start 3 move_slider_left
+chain 108 subtask_end 0 push_blue_block_left kind=truncated_360 t_b1=360
+chain 108 subtask_start 1 move_slider_right
+chain 109 subtask_end 3 move_slider_right kind=probe t_b1=90
+chain 109 subtask_start 4 turn_off_led
+chain 108 subtask_end 1 move_slider_right kind=probe t_b1=80
+chain 108 subtask_start 2 open_drawer
+chain 111 subtask_end 3 move_slider_left kind=probe t_b1=100
+chain 111 subtask_start 4 lift_blue_block_table
+chain 109 subtask_end 4 turn_off_led kind=last_task_probe t_b1=50
+chain_main_done 109 2ae68a935a0c probes=5
+chain 108 subtask_end 2 open_drawer kind=probe t_b1=80
+chain 108 subtask_start 3 push_into_drawer
+chain 111 subtask_end 4 lift_blue_block_table kind=last_task_probe t_b1=60
+chain_main_done 111 afd8ca99274e probes=5
+chain 110 subtask_end 1 push_blue_block_left kind=timeout t_b1=None
+chain_main_done 110 7638c26f84bb probes=1
+chain_probe_done 110 subtask 0
+chain 108 subtask_end 3 push_into_drawer kind=probe t_b1=110
+chain 108 subtask_start 4 lift_pink_block_slider
+chain 108 subtask_end 4 lift_pink_block_slider kind=last_task_probe t_b1=80
+chain_main_done 108 93ce28a6a79a probes=4
+chain_probe_done 109 subtask 3
+chain_probe_done 111 subtask 3
+chain_probe_done 111 subtask 2
+chain_probe_done 111 subtask 1
+chain_probe_done 111 subtask 0
+chain_probe_done 108 subtask 2
+chain_probe_done 108 subtask 1
+chain_probe_done 108 subtask 3
+chain 112 subtask_start 0 rotate_blue_block_right
+chain_probe_done 109 subtask 2
+chain 113 subtask_start 0 open_drawer
+chain_probe_done 109 subtask 0
+chain_probe_done 109 subtask 1
+chain 114 subtask_start 0 push_red_block_left
+chain 112 subtask_end 0 rotate_blue_block_right kind=probe t_b1=100
+chain 112 subtask_start 1 open_drawer
+chain 113 subtask_end 0 open_drawer kind=probe t_b1=70
+chain 113 subtask_start 1 turn_off_led
+chain 115 subtask_start 0 push_blue_block_right
+chain 114 subtask_end 0 push_red_block_left kind=probe t_b1=60
+chain 114 subtask_start 1 push_into_drawer
+chain 113 subtask_end 1 turn_off_led kind=probe t_b1=70
+chain 113 subtask_start 2 move_slider_right
+chain 112 subtask_end 1 open_drawer kind=probe t_b1=80
+chain 112 subtask_start 2 turn_off_led
+chain 115 subtask_end 0 push_blue_block_right kind=probe t_b1=110
+chain 115 subtask_start 1 open_drawer
+chain 112 subtask_end 2 turn_off_led kind=probe t_b1=60
+chain 112 subtask_start 3 lift_blue_block_table
+chain 113 subtask_end 2 move_slider_right kind=probe t_b1=70
+chain 113 subtask_start 3 push_red_block_right
+chain 115 subtask_end 1 open_drawer kind=probe t_b1=60
+chain 115 subtask_start 2 lift_blue_block_table
+chain 113 subtask_end 3 push_red_block_right kind=probe t_b1=70
+chain 113 subtask_start 4 lift_red_block_table
+chain 112 subtask_end 3 lift_blue_block_table kind=probe t_b1=80
+chain 112 subtask_start 4 place_in_slider
+chain 115 subtask_end 2 lift_blue_block_table kind=probe t_b1=80
+chain 115 subtask_start 3 place_in_slider
+chain 112 subtask_end 4 place_in_slider kind=last_task_probe t_b1=30
+chain_main_done 112 800234be8f16 probes=5
+chain 113 subtask_end 4 lift_red_block_table kind=last_task_probe t_b1=60
+chain_main_done 113 0f51cce96403 probes=5
+chain 114 subtask_end 1 push_into_drawer kind=timeout t_b1=None
+chain_main_done 114 5d002f65541a probes=1
+chain_probe_done 114 subtask 0
+chain_probe_done 113 subtask 3
+chain_probe_done 112 subtask 3
+chain 115 subtask_end 3 place_in_slider kind=timeout t_b1=None
+chain_main_done 115 3333d2d65bfb probes=3
+chain_probe_done 113 subtask 0
+chain_probe_done 113 subtask 2
+chain_probe_done 113 subtask 1
+chain_probe_done 115 subtask 0
+chain_probe_done 115 subtask 1
+chain_probe_done 115 subtask 2
+chain 116 subtask_start 0 lift_blue_block_table
+chain 116 subtask_end 0 lift_blue_block_table kind=probe t_b1=50
+chain 116 subtask_start 1 place_in_slider
+chain_probe_done 112 subtask 2
+chain_probe_done 112 subtask 0
+chain 117 subtask_start 0 lift_pink_block_slider
+chain 118 subtask_start 0 open_drawer
+chain 116 subtask_end 1 place_in_slider kind=probe t_b1=40
+chain 116 subtask_start 2 turn_on_led
+chain_probe_done 112 subtask 1
+chain 119 subtask_start 0 lift_pink_block_slider
+chain 117 subtask_end 0 lift_pink_block_slider kind=probe t_b1=70
+chain 117 subtask_start 1 place_in_slider
+chain 116 subtask_end 2 turn_on_led kind=probe t_b1=50
+chain 116 subtask_start 3 rotate_pink_block_right
+chain 118 subtask_end 0 open_drawer kind=probe t_b1=70
+chain 118 subtask_start 1 push_pink_block_left
+chain 117 subtask_end 1 place_in_slider kind=probe t_b1=40
+chain 117 subtask_start 2 close_drawer
+chain 119 subtask_end 0 lift_pink_block_slider kind=probe t_b1=70
+chain 119 subtask_start 1 stack_block
+chain 118 subtask_end 1 push_pink_block_left kind=probe t_b1=100
+chain 118 subtask_start 2 lift_red_block_table
+chain 117 subtask_end 2 close_drawer kind=probe t_b1=90
+chain 117 subtask_start 3 rotate_red_block_left
+chain 118 subtask_end 2 lift_red_block_table kind=probe t_b1=60
+chain 118 subtask_start 3 place_in_slider
+chain 116 subtask_end 3 rotate_pink_block_right kind=probe t_b1=190
+chain 116 subtask_start 4 lift_red_block_slider
+chain 117 subtask_end 3 rotate_red_block_left kind=probe t_b1=90
+chain 117 subtask_start 4 lift_red_block_table
+chain 117 subtask_end 4 lift_red_block_table kind=last_task_probe t_b1=70
+chain_main_done 117 95625b2146ee probes=5
+chain 116 subtask_end 4 lift_red_block_slider kind=last_task_probe t_b1=70
+chain_main_done 116 0ce46124c197 probes=5
+chain 119 subtask_end 1 stack_block kind=timeout t_b1=None
+chain_main_done 119 35c9c862f37f probes=1
+chain_probe_done 119 subtask 0
+chain_probe_done 117 subtask 3
+chain 118 subtask_end 3 place_in_slider kind=timeout t_b1=None
+chain_main_done 118 0c58ec96097f probes=3
+chain_probe_done 116 subtask 3
+chain_probe_done 116 subtask 2
+chain_probe_done 116 subtask 1
+chain_probe_done 118 subtask 0
+chain_probe_done 116 subtask 0
+chain_probe_done 118 subtask 1
+chain_probe_done 118 subtask 2
+chain 120 subtask_start 0 rotate_blue_block_right
+chain_probe_done 117 subtask 1
+chain 121 subtask_start 0 turn_off_led
+chain_probe_done 117 subtask 0
+chain 122 subtask_start 0 rotate_pink_block_left
+chain 121 subtask_end 0 turn_off_led kind=probe t_b1=40
+chain 121 subtask_start 1 close_drawer
+chain_probe_done 117 subtask 2
+chain 120 subtask_end 0 rotate_blue_block_right kind=probe t_b1=90
+chain 120 subtask_start 1 open_drawer
+chain 123 subtask_start 0 open_drawer
+chain 123 subtask_end 0 open_drawer kind=probe t_b1=60
+chain 123 subtask_start 1 lift_red_block_table
+chain 121 subtask_end 1 close_drawer kind=probe t_b1=90
+chain 121 subtask_start 2 move_slider_left
+chain 120 subtask_end 1 open_drawer kind=probe t_b1=80
+chain 120 subtask_start 2 push_into_drawer
+chain 123 subtask_end 1 lift_red_block_table kind=probe t_b1=70
+chain 123 subtask_start 2 place_in_slider
+chain 122 subtask_end 0 rotate_pink_block_left kind=probe t_b1=200
+chain 122 subtask_start 1 open_drawer
+chain 120 subtask_end 2 push_into_drawer kind=probe t_b1=80
+chain 120 subtask_start 3 lift_pink_block_slider
+chain 121 subtask_end 2 move_slider_left kind=probe t_b1=90
+chain 121 subtask_start 3 push_pink_block_right
+chain 123 subtask_end 2 place_in_slider kind=probe t_b1=30
+chain 123 subtask_start 3 move_slider_right
+chain 121 subtask_end 3 push_pink_block_right kind=probe t_b1=60
+chain 121 subtask_start 4 lift_red_block_slider
+chain 120 subtask_end 3 lift_pink_block_slider kind=probe t_b1=60
+chain 120 subtask_start 4 place_in_slider
+chain 122 subtask_end 1 open_drawer kind=probe t_b1=80
+chain 122 subtask_start 2 move_slider_left
+chain 123 subtask_end 3 move_slider_right kind=probe t_b1=90
+chain 123 subtask_start 4 turn_on_lightbulb
+chain 120 subtask_end 4 place_in_slider kind=last_task_probe t_b1=30
+chain_main_done 120 5f41a0db1a67 probes=5
+chain 121 subtask_end 4 lift_red_block_slider kind=last_task_probe t_b1=70
+chain_main_done 121 93d99527b9b9 probes=5
+chain 122 subtask_end 2 move_slider_left kind=probe t_b1=90
+chain 122 subtask_start 3 push_into_drawer
+chain 123 subtask_end 4 turn_on_lightbulb kind=last_task_probe t_b1=60
+chain_main_done 123 0ee97b9b487a probes=5
+chain 122 subtask_end 3 push_into_drawer kind=probe t_b1=60
+chain 122 subtask_start 4 turn_on_led
+chain 122 subtask_end 4 turn_on_led kind=last_task_probe t_b1=40
+chain_main_done 122 20924299cf42 probes=5
+chain_probe_done 121 subtask 3
+chain_probe_done 120 subtask 3
+chain_probe_done 123 subtask 3
+chain_probe_done 122 subtask 3
+chain_probe_done 122 subtask 0
+chain_probe_done 122 subtask 1
+chain_probe_done 122 subtask 2
+chain_probe_done 123 subtask 1
+chain_probe_done 123 subtask 0
+chain_probe_done 123 subtask 2
+chain_probe_done 121 subtask 0
+chain_probe_done 121 subtask 1
+chain_probe_done 121 subtask 2
+chain 124 subtask_start 0 lift_pink_block_table
+chain_probe_done 120 subtask 0
+chain_probe_done 120 subtask 1
+chain 125 subtask_start 0 open_drawer
+chain_probe_done 120 subtask 2
+chain 126 subtask_start 0 push_blue_block_left
+chain 127 subtask_start 0 lift_red_block_slider
+chain 124 subtask_end 0 lift_pink_block_table kind=probe t_b1=110
+chain 124 subtask_start 1 place_in_slider
+chain 125 subtask_end 0 open_drawer kind=probe t_b1=70
+chain 125 subtask_start 1 push_into_drawer
+chain 126 subtask_end 0 push_blue_block_left kind=probe t_b1=70
+chain 126 subtask_start 1 move_slider_left
+chain 127 subtask_end 0 lift_red_block_slider kind=probe t_b1=80
+chain 127 subtask_start 1 place_in_slider
+chain 124 subtask_end 1 place_in_slider kind=probe t_b1=30
+chain 124 subtask_start 2 turn_off_led
+chain 127 subtask_end 1 place_in_slider kind=probe t_b1=30
+chain 127 subtask_start 2 open_drawer
+chain 126 subtask_end 1 move_slider_left kind=probe t_b1=60
+chain 126 subtask_start 2 turn_on_lightbulb
+chain 124 subtask_end 2 turn_off_led kind=probe t_b1=50
+chain 124 subtask_start 3 move_slider_right
+chain 125 subtask_end 1 push_into_drawer kind=probe t_b1=80
+chain 125 subtask_start 2 turn_on_led
+chain 127 subtask_end 2 open_drawer kind=probe t_b1=70
+chain 127 subtask_start 3 push_blue_block_left
+chain 126 subtask_end 2 turn_on_lightbulb kind=probe t_b1=60
+chain 126 subtask_start 3 close_drawer
+chain 125 subtask_end 2 turn_on_led kind=probe t_b1=50
+chain 125 subtask_start 3 lift_blue_block_slider
+chain 124 subtask_end 3 move_slider_right kind=probe t_b1=70
+chain 124 subtask_start 4 push_into_drawer
+chain 125 subtask_end 3 lift_blue_block_slider kind=probe t_b1=70
+chain 125 subtask_start 4 place_in_slider
+chain 126 subtask_end 3 close_drawer kind=probe t_b1=90
+chain 126 subtask_start 4 lift_pink_block_table
+chain 127 subtask_end 3 push_blue_block_left kind=probe t_b1=100
+chain 127 subtask_start 4 move_slider_left
+chain 125 subtask_end 4 place_in_slider kind=last_task_probe t_b1=20
+chain_main_done 125 05ec268041ea probes=5
+chain 124 subtask_end 4 push_into_drawer kind=last_task_probe t_b1=110
+chain_main_done 124 79bed8d5f8ce probes=5
+chain 126 subtask_end 4 lift_pink_block_table kind=last_task_probe t_b1=70
+chain_main_done 126 1e9cd3b6cd40 probes=5
+chain 127 subtask_end 4 move_slider_left kind=last_task_probe t_b1=100
+chain_main_done 127 2b9533ead714 probes=5
+chain_probe_done 124 subtask 3
+chain_probe_done 125 subtask 3
+chain_probe_done 126 subtask 3
+chain_probe_done 127 subtask 3
+chain_probe_done 127 subtask 1
+chain_probe_done 127 subtask 0
+chain_probe_done 127 subtask 2
+chain_probe_done 126 subtask 0
+chain_probe_done 126 subtask 1
+chain_probe_done 126 subtask 2
+chain_probe_done 124 subtask 2
+chain_probe_done 124 subtask 0
+chain_probe_done 124 subtask 1
+chain 128 subtask_start 0 push_into_drawer
+chain_probe_done 125 subtask 0
+chain 129 subtask_start 0 rotate_pink_block_right
+chain_probe_done 125 subtask 2
+chain 128 subtask_end 0 push_into_drawer kind=probe t_b1=90
+chain 128 subtask_start 1 lift_blue_block_drawer
+chain 130 subtask_start 0 push_blue_block_left
+chain_probe_done 125 subtask 1
+chain 131 subtask_start 0 lift_pink_block_slider
+chain 128 subtask_end 1 lift_blue_block_drawer kind=probe t_b1=40
+chain 128 subtask_start 2 place_in_slider
+chain 130 subtask_end 0 push_blue_block_left kind=probe t_b1=70
+chain 130 subtask_start 1 lift_red_block_table
+chain 131 subtask_end 0 lift_pink_block_slider kind=probe t_b1=80
+chain 131 subtask_start 1 place_in_slider
+chain 129 subtask_end 0 rotate_pink_block_right kind=probe t_b1=130
+chain 129 subtask_start 1 lift_red_block_slider
+chain 128 subtask_end 2 place_in_slider kind=probe t_b1=100
+chain 128 subtask_start 3 move_slider_right
+chain 131 subtask_end 1 place_in_slider kind=probe t_b1=30
+chain 131 subtask_start 2 move_slider_left
+chain 129 subtask_end 1 lift_red_block_slider kind=probe t_b1=70
+chain 129 subtask_start 2 stack_block
+chain 130 subtask_end 1 lift_red_block_table kind=probe t_b1=110
+chain 130 subtask_start 2 place_in_slider
+chain 131 subtask_end 2 move_slider_left kind=probe t_b1=80
+chain 131 subtask_start 3 turn_on_lightbulb
+chain 128 subtask_end 3 move_slider_right kind=probe t_b1=110
+chain 128 subtask_start 4 turn_on_led
+chain 131 subtask_end 3 turn_on_lightbulb kind=probe t_b1=70
+chain 131 subtask_start 4 rotate_red_block_right
+chain 128 subtask_end 4 turn_on_led kind=last_task_probe t_b1=70
+chain_main_done 128 995f1eb566d3 probes=5
+chain 131 subtask_end 4 rotate_red_block_right kind=last_task_probe t_b1=80
+chain_main_done 131 b2c5a865dc70 probes=5
+chain 129 subtask_end 2 stack_block kind=timeout t_b1=None
+chain_main_done 129 07e2552377f7 probes=2
+chain 130 subtask_end 2 place_in_slider kind=timeout t_b1=None
+chain_main_done 130 9eccf7de02fe probes=2
+chain_probe_done 131 subtask 3
+chain_probe_done 128 subtask 3
+chain_probe_done 130 subtask 0
+chain_probe_done 129 subtask 1
+chain_probe_done 130 subtask 1
+chain_probe_done 129 subtask 0
+chain_probe_done 131 subtask 0
+chain_probe_done 131 subtask 1
+chain_probe_done 131 subtask 2
+chain 132 subtask_start 0 turn_off_lightbulb
+chain_probe_done 128 subtask 0
+chain_probe_done 128 subtask 1
+chain 133 subtask_start 0 close_drawer
+chain 134 subtask_start 0 lift_blue_block_slider
+chain 132 subtask_end 0 turn_off_lightbulb kind=probe t_b1=60
+chain 132 subtask_start 1 lift_blue_block_slider
+chain_probe_done 128 subtask 2
+chain 135 subtask_start 0 move_slider_right
+chain 134 subtask_end 0 lift_blue_block_slider kind=probe t_b1=60
+chain 134 subtask_start 1 place_in_slider
+chain 133 subtask_end 0 close_drawer kind=probe t_b1=60
+chain 133 subtask_start 1 push_red_block_left
+chain 134 subtask_end 1 place_in_slider kind=probe t_b1=20
+chain 134 subtask_start 2 push_red_block_left
+chain 132 subtask_end 1 lift_blue_block_slider kind=probe t_b1=100
+chain 132 subtask_start 2 place_in_drawer
+chain 135 subtask_end 0 move_slider_right kind=probe t_b1=70
+chain 135 subtask_start 1 rotate_pink_block_right
+chain 134 subtask_end 2 push_red_block_left kind=probe t_b1=70
+chain 134 subtask_start 3 move_slider_right
+chain 132 subtask_end 2 place_in_drawer kind=probe t_b1=50
+chain 132 subtask_start 3 lift_blue_block_drawer
+chain 132 subtask_end 3 lift_blue_block_drawer kind=probe t_b1=30
+chain 132 subtask_start 4 stack_block
+chain 134 subtask_end 3 move_slider_right kind=probe t_b1=60
+chain 134 subtask_start 4 turn_on_lightbulb
+chain 135 subtask_end 1 rotate_pink_block_right kind=probe t_b1=100
+chain 135 subtask_start 2 lift_red_block_table
+chain 132 subtask_end 4 stack_block kind=last_task_probe t_b1=30
+chain_main_done 132 7768ec155d17 probes=5
+chain 133 subtask_end 1 push_red_block_left kind=probe t_b1=180
+chain 133 subtask_start 2 lift_pink_block_slider
+chain 134 subtask_end 4 turn_on_lightbulb kind=last_task_probe t_b1=60
+chain_main_done 134 50295ddae9c1 probes=5
+chain 135 subtask_end 2 lift_red_block_table kind=probe t_b1=70
+chain 135 subtask_start 3 place_in_slider
+chain 133 subtask_end 2 lift_pink_block_slider kind=probe t_b1=70
+chain 133 subtask_start 3 stack_block
+chain 133 subtask_end 3 stack_block kind=probe t_b1=70
+chain 133 subtask_start 4 turn_on_lightbulb
+chain 133 subtask_end 4 turn_on_lightbulb kind=last_task_probe t_b1=70
+chain_main_done 133 3dd1658efbfe probes=5
+chain_probe_done 132 subtask 3
+chain_probe_done 134 subtask 3
+chain 135 subtask_end 3 place_in_slider kind=timeout t_b1=None
+chain_main_done 135 9d6bd5525c98 probes=3
+chain_probe_done 133 subtask 1
+chain_probe_done 133 subtask 2
+chain_probe_done 133 subtask 3
+chain_probe_done 135 subtask 0
+chain_probe_done 133 subtask 0
+chain_probe_done 135 subtask 1
+chain_probe_done 135 subtask 2
+chain_probe_done 134 subtask 1
+chain_probe_done 134 subtask 0
+chain_probe_done 134 subtask 2
+chain 136 subtask_start 0 turn_off_led
+chain_probe_done 132 subtask 0
+chain 137 subtask_start 0 turn_off_led
+chain 136 subtask_end 0 turn_off_led kind=probe t_b1=40
+chain 136 subtask_start 1 open_drawer
+chain 137 subtask_end 0 turn_off_led kind=probe t_b1=40
+chain 137 subtask_start 1 rotate_pink_block_left
+chain_probe_done 132 subtask 2
+chain_probe_done 132 subtask 1
+chain 138 subtask_start 0 push_blue_block_left
+chain 139 subtask_start 0 open_drawer
+chain 136 subtask_end 1 open_drawer kind=probe t_b1=80
+chain 136 subtask_start 2 rotate_red_block_right
+chain 137 subtask_end 1 rotate_pink_block_left kind=probe t_b1=90
+chain 137 subtask_start 2 lift_pink_block_table
+chain 139 subtask_end 0 open_drawer kind=probe t_b1=60
+chain 139 subtask_start 1 move_slider_left
+chain 138 subtask_end 0 push_blue_block_left kind=probe t_b1=80
+chain 138 subtask_start 1 turn_on_lightbulb
+chain 137 subtask_end 2 lift_pink_block_table kind=probe t_b1=40
+chain 137 subtask_start 3 place_in_slider
+chain 136 subtask_end 2 rotate_red_block_right kind=probe t_b1=100
+chain 136 subtask_start 3 lift_pink_block_slider
+chain 137 subtask_end 3 place_in_slider kind=probe t_b1=40
+chain 137 subtask_start 4 open_drawer
+chain 138 subtask_end 1 turn_on_lightbulb kind=probe t_b1=70
+chain 138 subtask_start 2 move_slider_right
+chain 136 subtask_end 3 lift_pink_block_slider kind=probe t_b1=60
+chain 136 subtask_start 4 stack_block
+chain 139 subtask_end 1 move_slider_left kind=probe t_b1=120
+chain 139 subtask_start 2 rotate_red_block_right
+chain 137 subtask_end 4 open_drawer kind=last_task_probe t_b1=80
+chain_main_done 137 2f268473982d probes=5
+chain 138 subtask_end 2 move_slider_right kind=probe t_b1=80
+chain 138 subtask_start 3 open_drawer
+chain 139 subtask_end 2 rotate_red_block_right kind=probe t_b1=110
+chain 139 subtask_start 3 lift_blue_block_slider
+chain 138 subtask_end 3 open_drawer kind=probe t_b1=90
+chain 138 subtask_start 4 lift_pink_block_table
+chain 139 subtask_end 3 lift_blue_block_slider kind=probe t_b1=70
+chain 139 subtask_start 4 place_in_slider
+chain 139 subtask_end 4 place_in_slider kind=last_task_probe t_b1=20
+chain_main_done 139 7acc4ad1e33d probes=5
+chain 138 subtask_end 4 lift_pink_block_table kind=last_task_probe t_b1=70
+chain_main_done 138 a996729b757d probes=5
+chain_probe_done 137 subtask 3
+chain 136 subtask_end 4 stack_block kind=timeout t_b1=None
+chain_main_done 136 a0fd80d15444 probes=4
+chain_probe_done 138 subtask 2
+chain_probe_done 139 subtask 3
+chain_probe_done 138 subtask 3
+chain_probe_done 136 subtask 0
+chain_probe_done 136 subtask 1
+chain_probe_done 136 subtask 3
+chain_probe_done 136 subtask 2
+chain_probe_done 138 subtask 0
+chain_probe_done 138 subtask 1
+chain_probe_done 139 subtask 0
+chain_probe_done 139 subtask 1
+chain_probe_done 137 subtask 0
+chain 140 subtask_start 0 lift_pink_block_table
+chain_probe_done 139 subtask 2
+chain_probe_done 137 subtask 2
+chain 141 subtask_start 0 push_blue_block_left
+chain 142 subtask_start 0 push_pink_block_right
+chain 140 subtask_end 0 lift_pink_block_table kind=probe t_b1=40
+chain 140 subtask_start 1 place_in_slider
+chain_probe_done 137 subtask 1
+chain 143 subtask_start 0 lift_pink_block_table
+chain 141 subtask_end 0 push_blue_block_left kind=probe t_b1=80
+chain 141 subtask_start 1 lift_pink_block_table
+chain 140 subtask_end 1 place_in_slider kind=probe t_b1=70
+chain 140 subtask_start 2 turn_on_lightbulb
+chain 143 subtask_end 0 lift_pink_block_table kind=probe t_b1=50
+chain 143 subtask_start 1 place_in_slider
+chain 142 subtask_end 0 push_pink_block_right kind=probe t_b1=90
+chain 142 subtask_start 1 lift_pink_block_table
+chain 143 subtask_end 1 place_in_slider kind=probe t_b1=30
+chain 143 subtask_start 2 turn_on_led
+chain 141 subtask_end 1 lift_pink_block_table kind=probe t_b1=70
+chain 141 subtask_start 2 place_in_slider
+chain 142 subtask_end 1 lift_pink_block_table kind=probe t_b1=50
+chain 142 subtask_start 2 place_in_slider
+chain 140 subtask_end 2 turn_on_lightbulb kind=probe t_b1=80
+chain 140 subtask_start 3 move_slider_left
+chain 143 subtask_end 2 turn_on_led kind=probe t_b1=60
+chain 143 subtask_start 3 move_slider_right
+chain 141 subtask_end 2 place_in_slider kind=probe t_b1=40
+chain 141 subtask_start 3 move_slider_right
+chain 142 subtask_end 2 place_in_slider kind=probe t_b1=40
+chain 142 subtask_start 3 push_into_drawer
+chain 141 subtask_end 3 move_slider_right kind=probe t_b1=70
+chain 141 subtask_start 4 turn_off_led
+chain 140 subtask_end 3 move_slider_left kind=probe t_b1=90
+chain 140 subtask_start 4 push_blue_block_left
+chain 143 subtask_end 3 move_slider_right kind=probe t_b1=100
+chain 143 subtask_start 4 open_drawer
+chain 141 subtask_end 4 turn_off_led kind=last_task_probe t_b1=60
+chain_main_done 141 abb19c767b87 probes=5
+chain 143 subtask_end 4 open_drawer kind=last_task_probe t_b1=80
+chain_main_done 143 82476e277513 probes=5
+chain 142 subtask_end 3 push_into_drawer kind=probe t_b1=160
+chain 142 subtask_start 4 close_drawer
+chain 140 subtask_end 4 push_blue_block_left kind=last_task_probe t_b1=90
+chain_main_done 140 49d1c13c154e probes=5
+chain 142 subtask_end 4 close_drawer kind=last_task_probe t_b1=60
+chain_main_done 142 74a40966836c probes=5
+chain_probe_done 141 subtask 3
+chain_probe_done 143 subtask 3
+chain_probe_done 140 subtask 3
+chain_probe_done 142 subtask 3
+chain_probe_done 142 subtask 1
+chain_probe_done 142 subtask 0
+chain_probe_done 142 subtask 2
+chain_probe_done 140 subtask 0
+chain_probe_done 140 subtask 1
+chain_probe_done 143 subtask 2
+chain_probe_done 143 subtask 1
+chain_probe_done 140 subtask 2
+chain_probe_done 143 subtask 0
+chain 144 subtask_start 0 move_slider_right
+chain_probe_done 141 subtask 0
+chain 144 subtask_end 0 move_slider_right kind=probe t_b1=70
+chain 144 subtask_start 1 open_drawer
+chain 145 subtask_start 0 turn_off_led
+chain_probe_done 141 subtask 1
+chain 146 subtask_start 0 turn_on_lightbulb
+chain 145 subtask_end 0 turn_off_led kind=probe t_b1=40
+chain 145 subtask_start 1 open_drawer
+chain_probe_done 141 subtask 2
+chain 147 subtask_start 0 move_slider_left
+chain 144 subtask_end 1 open_drawer kind=probe t_b1=80
+chain 144 subtask_start 2 rotate_blue_block_left
+chain 146 subtask_end 0 turn_on_lightbulb kind=probe t_b1=60
+chain 146 subtask_start 1 close_drawer
+chain 145 subtask_end 1 open_drawer kind=probe t_b1=80
+chain 145 subtask_start 2 push_pink_block_left
+chain 147 subtask_end 0 move_slider_left kind=probe t_b1=60
+chain 147 subtask_start 1 push_blue_block_right
+chain 146 subtask_end 1 close_drawer kind=probe t_b1=80
+chain 146 subtask_start 2 lift_red_block_slider
+chain 145 subtask_end 2 push_pink_block_left kind=probe t_b1=80
+chain 145 subtask_start 3 lift_blue_block_table
+chain 144 subtask_end 2 rotate_blue_block_left kind=probe t_b1=120
+chain 144 subtask_start 3 turn_on_led
+chain 144 subtask_end 3 turn_on_led kind=probe t_b1=50
+chain 144 subtask_start 4 lift_pink_block_slider
+chain 146 subtask_end 2 lift_red_block_slider kind=probe t_b1=90
+chain 146 subtask_start 3 place_in_slider
+chain 145 subtask_end 3 lift_blue_block_table kind=probe t_b1=80
+chain 145 subtask_start 4 place_in_slider
+chain 146 subtask_end 3 place_in_slider kind=probe t_b1=20
+chain 146 subtask_start 4 rotate_blue_block_left
+chain 147 subtask_end 1 push_blue_block_right kind=probe t_b1=170
+chain 147 subtask_start 2 turn_on_lightbulb
+chain 144 subtask_end 4 lift_pink_block_slider kind=last_task_probe t_b1=70
+chain_main_done 144 23cfd8228777 probes=5
+chain 145 subtask_end 4 place_in_slider kind=last_task_probe t_b1=50
+chain_main_done 145 0121c8f666bc probes=5
+chain 147 subtask_end 2 turn_on_lightbulb kind=probe t_b1=50
+chain 147 subtask_start 3 open_drawer
+chain 146 subtask_end 4 rotate_blue_block_left kind=last_task_probe t_b1=90
+chain_main_done 146 88877e0c8ce9 probes=5
+chain 147 subtask_end 3 open_drawer kind=probe t_b1=80
+chain 147 subtask_start 4 lift_blue_block_table
+chain 147 subtask_end 4 lift_blue_block_table kind=last_task_probe t_b1=80
+chain_main_done 147 02fb23bdf61d probes=5
+chain_probe_done 145 subtask 3
+chain_probe_done 146 subtask 3
+chain_probe_done 144 subtask 3
+chain_probe_done 147 subtask 0
+chain_probe_done 147 subtask 1
+chain_probe_done 147 subtask 2
+chain_probe_done 147 subtask 3
+chain_probe_done 146 subtask 2
+chain_probe_done 146 subtask 0
+chain_probe_done 146 subtask 1
+chain_probe_done 145 subtask 0
+chain_probe_done 145 subtask 1
+chain_probe_done 145 subtask 2
+chain 148 subtask_start 0 push_red_block_right
+chain_probe_done 144 subtask 0
+chain_probe_done 144 subtask 1
+chain 149 subtask_start 0 turn_off_led
+chain 150 subtask_start 0 push_blue_block_right
+chain 149 subtask_end 0 turn_off_led kind=probe t_b1=40
+chain 149 subtask_start 1 push_into_drawer
+chain_probe_done 144 subtask 2
+chain 151 subtask_start 0 push_into_drawer
+chain 150 subtask_end 0 push_blue_block_right kind=probe t_b1=110
+chain 150 subtask_start 1 turn_on_lightbulb
+chain 148 subtask_end 0 push_red_block_right kind=probe t_b1=200
+chain 148 subtask_start 1 close_drawer
+chain 149 subtask_end 1 push_into_drawer kind=probe t_b1=110
+chain 149 subtask_start 2 lift_blue_block_drawer
+chain 150 subtask_end 1 turn_on_lightbulb kind=probe t_b1=40
+chain 150 subtask_start 2 move_slider_right
+chain 151 subtask_end 0 push_into_drawer kind=probe t_b1=90
+chain 151 subtask_start 1 lift_red_block_slider
+chain 149 subtask_end 2 lift_blue_block_drawer kind=probe t_b1=40
+chain 149 subtask_start 3 place_in_slider
+chain 148 subtask_end 1 close_drawer kind=probe t_b1=80
+chain 148 subtask_start 2 lift_red_block_table
+chain 150 subtask_end 2 move_slider_right kind=probe t_b1=90
+chain 150 subtask_start 3 close_drawer
+chain 151 subtask_end 1 lift_red_block_slider kind=probe t_b1=90
+chain 151 subtask_start 2 place_in_drawer
+chain 148 subtask_end 2 lift_red_block_table kind=probe t_b1=100
+chain 148 subtask_start 3 place_in_slider
+chain 151 subtask_end 2 place_in_drawer kind=probe t_b1=50
+chain 151 subtask_start 3 turn_on_led
+chain 150 subtask_end 3 close_drawer kind=probe t_b1=90
+chain 150 subtask_start 4 lift_pink_block_slider
+chain 151 subtask_end 3 turn_on_led kind=probe t_b1=50
+chain 151 subtask_start 4 lift_pink_block_drawer
+chain 148 subtask_end 3 place_in_slider kind=probe t_b1=60
+chain 148 subtask_start 4 lift_pink_block_slider
+chain 148 subtask_end 4 lift_pink_block_slider kind=last_task_probe t_b1=50
+chain_main_done 148 ab3e32e7651e probes=5
+chain 151 subtask_end 4 lift_pink_block_drawer kind=last_task_probe t_b1=70
+chain_main_done 151 3a40277d8361 probes=5
+chain 149 subtask_end 3 place_in_slider kind=timeout t_b1=None
+chain_main_done 149 3895e492aa62 probes=3
+chain 150 subtask_end 4 lift_pink_block_slider kind=timeout t_b1=None
+chain_main_done 150 8ef098a71a96 probes=4
+chain_probe_done 151 subtask 3
+chain_probe_done 149 subtask 2
+chain_probe_done 148 subtask 3
+chain_probe_done 150 subtask 1
+chain_probe_done 150 subtask 2
+chain_probe_done 150 subtask 0
+chain_probe_done 149 subtask 0
+chain_probe_done 150 subtask 3
+chain_probe_done 149 subtask 1
+chain_probe_done 151 subtask 0
+chain_probe_done 151 subtask 2
+chain_probe_done 151 subtask 1
+chain 152 subtask_start 0 move_slider_right
+chain 152 subtask_end 0 move_slider_right kind=probe t_b1=70
+chain 152 subtask_start 1 lift_red_block_table
+chain_probe_done 148 subtask 0
+chain_probe_done 148 subtask 1
+chain 153 subtask_start 0 push_pink_block_right
+chain 154 subtask_start 0 move_slider_left
+chain 152 subtask_end 1 lift_red_block_table kind=probe t_b1=150
+chain 152 subtask_start 2 place_in_slider
+chain 153 subtask_end 0 push_pink_block_right kind=probe t_b1=50
+chain 153 subtask_start 1 lift_pink_block_table
+chain_probe_done 148 subtask 2
+chain 155 subtask_start 0 push_blue_block_left
+chain 153 subtask_end 1 lift_pink_block_table kind=probe t_b1=50
+chain 153 subtask_start 2 place_in_slider
+chain 154 subtask_end 0 move_slider_left kind=probe t_b1=110
+chain 154 subtask_start 1 close_drawer
+chain 155 subtask_end 0 push_blue_block_left kind=probe t_b1=70
+chain 155 subtask_start 1 move_slider_right
+chain 153 subtask_end 2 place_in_slider kind=probe t_b1=40
+chain 153 subtask_start 3 close_drawer
+chain 154 subtask_end 1 close_drawer kind=probe t_b1=90
+chain 154 subtask_start 2 turn_on_lightbulb
+chain 155 subtask_end 1 move_slider_right kind=probe t_b1=70
+chain 155 subtask_start 2 turn_off_led
+chain 153 subtask_end 3 close_drawer kind=probe t_b1=90
+chain 153 subtask_start 4 turn_on_led
+chain 155 subtask_end 2 turn_off_led kind=probe t_b1=50
+chain 155 subtask_start 3 open_drawer
+chain 154 subtask_end 2 turn_on_lightbulb kind=probe t_b1=70
+chain 154 subtask_start 3 rotate_blue_block_right
+chain 153 subtask_end 4 turn_on_led kind=last_task_probe t_b1=70
+chain_main_done 153 77b02487e003 probes=5
+chain 155 subtask_end 3 open_drawer kind=probe t_b1=80
+chain 155 subtask_start 4 lift_pink_block_table
+chain 154 subtask_end 3 rotate_blue_block_right kind=probe t_b1=120
+chain 154 subtask_start 4 lift_blue_block_table
+chain 152 subtask_end 2 place_in_slider kind=timeout t_b1=None
+chain_main_done 152 3211631bafc9 probes=2
+chain 154 subtask_end 4 lift_blue_block_table kind=last_task_probe t_b1=60
+chain_main_done 154 376000b15500 probes=5
+chain 155 subtask_end 4 lift_pink_block_table kind=last_task_probe t_b1=160
+chain_main_done 155 3c57ec38b1db probes=5
+chain_probe_done 153 subtask 3
+chain_probe_done 152 subtask 1
+chain_probe_done 155 subtask 2
+chain_probe_done 155 subtask 3
+chain_probe_done 155 subtask 1
+chain_probe_done 154 subtask 3
+chain_probe_done 155 subtask 0
+chain_probe_done 152 subtask 0
+chain_probe_done 154 subtask 0
+chain_probe_done 154 subtask 1
+chain_probe_done 154 subtask 2
+chain 156 subtask_start 0 rotate_pink_block_right
+chain_probe_done 153 subtask 1
+chain 157 subtask_start 0 turn_on_led
+chain_probe_done 153 subtask 0
+chain_probe_done 153 subtask 2
+chain 158 subtask_start 0 lift_red_block_table
+chain 159 subtask_start 0 turn_off_lightbulb
+chain 157 subtask_end 0 turn_on_led kind=probe t_b1=40
+chain 157 subtask_start 1 push_pink_block_left
+chain 158 subtask_end 0 lift_red_block_table kind=probe t_b1=50
+chain 158 subtask_start 1 place_in_slider
+chain 159 subtask_end 0 turn_off_lightbulb kind=probe t_b1=60
+chain 159 subtask_start 1 push_blue_block_left
+chain 158 subtask_end 1 place_in_slider kind=probe t_b1=30
+chain 158 subtask_start 2 close_drawer
+chain 156 subtask_end 0 rotate_pink_block_right kind=probe t_b1=170
+chain 156 subtask_start 1 turn_off_led
+chain 158 subtask_end 2 close_drawer kind=probe t_b1=80
+chain 158 subtask_start 3 rotate_blue_block_right
+chain 157 subtask_end 1 push_pink_block_left kind=probe t_b1=140
+chain 157 subtask_start 2 open_drawer
+chain 156 subtask_end 1 turn_off_led kind=probe t_b1=50
+chain 156 subtask_start 2 open_drawer
+chain 159 subtask_end 1 push_blue_block_left kind=probe t_b1=150
+chain 159 subtask_start 2 push_into_drawer
+chain 157 subtask_end 2 open_drawer kind=probe t_b1=80
+chain 157 subtask_start 3 lift_pink_block_table
+chain 158 subtask_end 3 rotate_blue_block_right kind=probe t_b1=110
+chain 158 subtask_start 4 turn_on_lightbulb
+chain 156 subtask_end 2 open_drawer kind=probe t_b1=80
+chain 156 subtask_start 3 lift_blue_block_slider
+chain 158 subtask_end 4 turn_on_lightbulb kind=last_task_probe t_b1=50
+chain_main_done 158 3fdd731d6d1f probes=5
+chain 157 subtask_end 3 lift_pink_block_table kind=probe t_b1=100
+chain 157 subtask_start 4 place_in_slider
+chain 156 subtask_end 3 lift_blue_block_slider kind=probe t_b1=110
+chain 156 subtask_start 4 place_in_slider
+chain 156 subtask_end 4 place_in_slider kind=last_task_probe t_b1=30
+chain_main_done 156 5229adcdda80 probes=5
+chain 157 subtask_end 4 place_in_slider kind=last_task_probe t_b1=90
+chain_main_done 157 90f57260337b probes=5
+chain_probe_done 158 subtask 3
+chain 159 subtask_end 2 push_into_drawer kind=timeout t_b1=None
+chain_main_done 159 acb742b2eb9d probes=2
+chain_probe_done 159 subtask 1
+chain_probe_done 157 subtask 3
+chain_probe_done 157 subtask 2
+chain_probe_done 156 subtask 3
+chain_probe_done 159 subtask 0
+chain_probe_done 157 subtask 0
+chain_probe_done 157 subtask 1
+chain_probe_done 156 subtask 0
+chain_probe_done 156 subtask 1
+chain_probe_done 156 subtask 2
+chain 160 subtask_start 0 open_drawer
+chain_probe_done 158 subtask 0
+chain_probe_done 158 subtask 1
+chain 161 subtask_start 0 rotate_pink_block_left
+chain 162 subtask_start 0 push_pink_block_left
+chain_probe_done 158 subtask 2
+chain 163 subtask_start 0 move_slider_left
+chain 160 subtask_end 0 open_drawer kind=probe t_b1=60
+chain 160 subtask_start 1 rotate_red_block_right
+chain 162 subtask_end 0 push_pink_block_left kind=probe t_b1=50
+chain 162 subtask_start 1 close_drawer
+chain 163 subtask_end 0 move_slider_left kind=probe t_b1=60
+chain 163 subtask_start 1 open_drawer
+chain 162 subtask_end 1 close_drawer kind=probe t_b1=80
+chain 162 subtask_start 2 lift_blue_block_table
+chain 163 subtask_end 1 open_drawer kind=probe t_b1=90
+chain 163 subtask_start 2 lift_pink_block_table
+chain 161 subtask_end 0 rotate_pink_block_left kind=probe t_b1=170
+chain 161 subtask_start 1 close_drawer
+chain 160 subtask_end 1 rotate_red_block_right kind=probe t_b1=160
+chain 160 subtask_start 2 push_into_drawer
+chain 162 subtask_end 2 lift_blue_block_table kind=probe t_b1=80
+chain 162 subtask_start 3 place_in_slider
+chain 163 subtask_end 2 lift_pink_block_table kind=probe t_b1=80
+chain 163 subtask_start 3 place_in_slider
+chain 161 subtask_end 1 close_drawer kind=probe t_b1=80
+chain 161 subtask_start 2 lift_blue_block_slider
+chain 160 subtask_end 2 push_into_drawer kind=probe t_b1=70
+chain 160 subtask_start 3 turn_on_led
+chain 162 subtask_end 3 place_in_slider kind=probe t_b1=100
+chain 162 subtask_start 4 turn_on_led
+chain 160 subtask_end 3 turn_on_led kind=probe t_b1=70
+chain 160 subtask_start 4 lift_red_block_drawer
+chain 161 subtask_end 2 lift_blue_block_slider kind=probe t_b1=110
+chain 161 subtask_start 3 place_in_slider
+chain 161 subtask_end 3 place_in_slider kind=probe t_b1=30
+chain 161 subtask_start 4 move_slider_left
+chain 160 subtask_end 4 lift_red_block_drawer kind=last_task_probe t_b1=80
+chain_main_done 160 1fc4a70c2e21 probes=5
+chain 161 subtask_end 4 move_slider_left kind=last_task_probe t_b1=70
+chain_main_done 161 a6385ac12df8 probes=5
+chain 163 subtask_end 3 place_in_slider kind=timeout t_b1=None
+chain_main_done 163 0ac33637188b probes=3
+chain 162 subtask_end 4 turn_on_led kind=timeout t_b1=None
+chain_main_done 162 7229887d8f6d probes=4
+chain_probe_done 160 subtask 3
+chain_probe_done 163 subtask 2
+chain_probe_done 161 subtask 3
+chain_probe_done 162 subtask 0
+chain_probe_done 162 subtask 2
+chain_probe_done 162 subtask 1
+chain_probe_done 162 subtask 3
+chain_probe_done 163 subtask 0
+chain_probe_done 163 subtask 1
+chain_probe_done 161 subtask 1
+chain_probe_done 161 subtask 0
+chain_probe_done 160 subtask 0
+chain_probe_done 161 subtask 2
+chain 164 subtask_start 0 turn_on_lightbulb
+chain 165 subtask_start 0 open_drawer
+chain_probe_done 160 subtask 2
+chain 166 subtask_start 0 push_red_block_left
+chain 164 subtask_end 0 turn_on_lightbulb kind=probe t_b1=60
+chain 164 subtask_start 1 move_slider_right
+chain 165 subtask_end 0 open_drawer kind=probe t_b1=70
+chain 165 subtask_start 1 push_pink_block_right
+chain_probe_done 160 subtask 1
+chain 167 subtask_start 0 move_slider_right
+chain 165 subtask_end 1 push_pink_block_right kind=probe t_b1=80
+chain 165 subtask_start 2 turn_on_lightbulb
+chain 164 subtask_end 1 move_slider_right kind=probe t_b1=100
+chain 164 subtask_start 2 rotate_red_block_right
+chain 167 subtask_end 0 move_slider_right kind=probe t_b1=80
+chain 167 subtask_start 1 turn_on_led
+chain 165 subtask_end 2 turn_on_lightbulb kind=probe t_b1=60
+chain 165 subtask_start 3 move_slider_left
+chain 164 subtask_end 2 rotate_red_block_right kind=probe t_b1=80
+chain 164 subtask_start 3 open_drawer
+chain 167 subtask_end 1 turn_on_led kind=probe t_b1=60
+chain 167 subtask_start 2 lift_blue_block_slider
+chain 166 subtask_end 0 push_red_block_left kind=probe t_b1=230
+chain 166 subtask_start 1 turn_on_lightbulb
+chain 164 subtask_end 3 open_drawer kind=probe t_b1=70
+chain 164 subtask_start 4 lift_pink_block_table
+chain 166 subtask_end 1 turn_on_lightbulb kind=probe t_b1=50
+chain 166 subtask_start 2 open_drawer
+chain 165 subtask_end 3 move_slider_left kind=probe t_b1=110
+chain 165 subtask_start 4 lift_pink_block_table
+chain 167 subtask_end 2 lift_blue_block_slider kind=probe t_b1=70
+chain 167 subtask_start 3 place_in_slider
+chain 167 subtask_end 3 place_in_slider kind=probe t_b1=30
+chain 167 subtask_start 4 push_red_block_left
+chain 164 subtask_end 4 lift_pink_block_table kind=last_task_probe t_b1=60
+chain_main_done 164 074822df1982 probes=5
+chain 166 subtask_end 2 open_drawer kind=probe t_b1=80
+chain 166 subtask_start 3 push_into_drawer
+chain 165 subtask_end 4 lift_pink_block_table kind=last_task_probe t_b1=90
+chain_main_done 165 0ae3b1665b2f probes=5
+chain 167 subtask_end 4 push_red_block_left kind=last_task_probe t_b1=100
+chain_main_done 167 50e1c2410297 probes=5
+chain 166 subtask_end 3 push_into_drawer kind=probe t_b1=110
+chain 166 subtask_start 4 lift_blue_block_slider
+chain 166 subtask_end 4 lift_blue_block_slider kind=last_task_probe t_b1=70
+chain_main_done 166 1da5ca2af435 probes=5
+chain_probe_done 164 subtask 3
+chain_probe_done 167 subtask 3
+chain_probe_done 165 subtask 3
+chain_probe_done 166 subtask 0
+chain_probe_done 166 subtask 1
+chain_probe_done 166 subtask 2
+chain_probe_done 166 subtask 3
+chain_probe_done 167 subtask 0
+chain_probe_done 167 subtask 1
+chain_probe_done 167 subtask 2
+chain_probe_done 165 subtask 0
+chain_probe_done 165 subtask 1
+chain_probe_done 165 subtask 2
+chain 168 subtask_start 0 rotate_blue_block_left
+chain_probe_done 164 subtask 0
+chain 169 subtask_start 0 move_slider_right
+chain 168 subtask_end 0 rotate_blue_block_left kind=probe t_b1=80
+chain 168 subtask_start 1 open_drawer
+chain_probe_done 164 subtask 1
+chain 170 subtask_start 0 rotate_blue_block_right
+chain_probe_done 164 subtask 2
+chain 168 subtask_end 1 open_drawer kind=probe t_b1=70
+chain 168 subtask_start 2 push_into_drawer
+chain 171 subtask_start 0 rotate_pink_block_left
+chain 169 subtask_end 0 move_slider_right kind=probe t_b1=110
+chain 169 subtask_start 1 turn_on_led
+chain 170 subtask_end 0 rotate_blue_block_right kind=probe t_b1=80
+chain 170 subtask_start 1 turn_off_lightbulb
+chain 169 subtask_end 1 turn_on_led kind=probe t_b1=50
+chain 169 subtask_start 2 close_drawer
+chain 171 subtask_end 0 rotate_pink_block_left kind=probe t_b1=70
+chain 171 subtask_start 1 open_drawer
+chain 168 subtask_end 2 push_into_drawer kind=probe t_b1=90
+chain 168 subtask_start 3 lift_blue_block_drawer
+chain 170 subtask_end 1 turn_off_lightbulb kind=probe t_b1=80
+chain 170 subtask_start 2 open_drawer
+chain 169 subtask_end 2 close_drawer kind=probe t_b1=80
+chain 169 subtask_start 3 push_blue_block_right
+chain 171 subtask_end 1 open_drawer kind=probe t_b1=80
+chain 171 subtask_start 2 turn_on_lightbulb
+chain 168 subtask_end 3 lift_blue_block_drawer kind=probe t_b1=100
+chain 168 subtask_start 4 place_in_drawer
+chain 168 subtask_end 4 place_in_drawer kind=last_task_probe t_b1=20
+chain_main_done 168 1916ced1d01c probes=5
+chain 171 subtask_end 2 turn_on_lightbulb kind=probe t_b1=60
+chain 171 subtask_start 3 lift_blue_block_slider
+chain 169 subtask_end 3 push_blue_block_right kind=probe t_b1=90
+chain 169 subtask_start 4 lift_red_block_table
+chain 170 subtask_end 2 open_drawer kind=probe t_b1=90
+chain 170 subtask_start 3 move_slider_left
+chain 169 subtask_end 4 lift_red_block_table kind=last_task_probe t_b1=70
+chain_main_done 169 437ffcfe984b probes=5
+chain 171 subtask_end 3 lift_blue_block_slider kind=probe t_b1=100
+chain 171 subtask_start 4 place_in_slider
+chain 171 subtask_end 4 place_in_slider kind=last_task_probe t_b1=10
+chain_main_done 171 589eea88c786 probes=5
+chain 170 subtask_end 3 move_slider_left kind=probe t_b1=100
+chain 170 subtask_start 4 lift_blue_block_table
+chain 170 subtask_end 4 lift_blue_block_table kind=last_task_probe t_b1=50
+chain_main_done 170 3dc88b4ec819 probes=5
+chain_probe_done 168 subtask 3
+chain_probe_done 169 subtask 3
+chain_probe_done 171 subtask 3
+chain_probe_done 170 subtask 0
+chain_probe_done 170 subtask 3
+chain_probe_done 170 subtask 2
+chain_probe_done 170 subtask 1
+chain_probe_done 171 subtask 0
+chain_probe_done 171 subtask 1
+chain_probe_done 171 subtask 2
+chain_probe_done 169 subtask 1
+chain_probe_done 169 subtask 2
+chain_probe_done 169 subtask 0
+chain 172 subtask_start 0 open_drawer
+chain 172 subtask_end 0 open_drawer kind=probe t_b1=70
+chain 172 subtask_start 1 push_blue_block_right
+chain_probe_done 168 subtask 0
+chain 173 subtask_start 0 lift_red_block_table
+chain_probe_done 168 subtask 2
+chain_probe_done 168 subtask 1
+chain 174 subtask_start 0 push_blue_block_right
+chain 175 subtask_start 0 push_pink_block_right
+chain 173 subtask_end 0 lift_red_block_table kind=probe t_b1=60
+chain 173 subtask_start 1 place_in_slider
+chain 172 subtask_end 1 push_blue_block_right kind=probe t_b1=120
+chain 172 subtask_start 2 move_slider_left
+chain 174 subtask_end 0 push_blue_block_right kind=probe t_b1=60
+chain 174 subtask_start 1 lift_pink_block_slider
+chain 175 subtask_end 0 push_pink_block_right kind=probe t_b1=50
+chain 175 subtask_start 1 lift_pink_block_table
+chain 173 subtask_end 1 place_in_slider kind=probe t_b1=50
+chain 173 subtask_start 2 push_blue_block_right
+chain 175 subtask_end 1 lift_pink_block_table kind=probe t_b1=40
+chain 175 subtask_start 2 place_in_slider
+chain 175 subtask_end 2 place_in_slider kind=probe t_b1=30
+chain 175 subtask_start 3 turn_on_lightbulb
+chain 172 subtask_end 2 move_slider_left kind=probe t_b1=80
+chain 172 subtask_start 3 push_into_drawer
+chain 174 subtask_end 1 lift_pink_block_slider kind=probe t_b1=80
+chain 174 subtask_start 2 stack_block
+chain 173 subtask_end 2 push_blue_block_right kind=probe t_b1=80
+chain 173 subtask_start 3 push_into_drawer
+chain 175 subtask_end 3 turn_on_lightbulb kind=probe t_b1=60
+chain 175 subtask_start 4 lift_blue_block_slider
+chain 172 subtask_end 3 push_into_drawer kind=probe t_b1=220
+chain 172 subtask_start 4 lift_blue_block_drawer
+chain 172 subtask_end 4 lift_blue_block_drawer kind=last_task_probe t_b1=50
+chain_main_done 172 4e8141c32af8 probes=5
+chain 174 subtask_end 2 stack_block kind=probe t_b1=340
+chain 174 subtask_start 3 open_drawer
+chain 173 subtask_end 3 push_into_drawer kind=timeout t_b1=None
+chain_main_done 173 5856c2a5f17c probes=3
+chain 174 subtask_end 3 open_drawer kind=probe t_b1=70
+chain 174 subtask_start 4 unstack_block
+chain 175 subtask_end 4 lift_blue_block_slider kind=timeout t_b1=None
+chain_main_done 175 163255764de3 probes=4
+chain 174 subtask_end 4 unstack_block kind=last_task_probe t_b1=80
+chain_main_done 174 0565799edcb7 probes=5
+chain_probe_done 173 subtask 2
+chain_probe_done 175 subtask 3
+chain_probe_done 172 subtask 3
+chain_probe_done 174 subtask 1
+chain_probe_done 174 subtask 0
+chain_probe_done 175 subtask 2
+chain_probe_done 175 subtask 1
+chain_probe_done 175 subtask 0
+chain_probe_done 174 subtask 2
+chain_probe_done 174 subtask 3
+chain_probe_done 173 subtask 0
+chain_probe_done 173 subtask 1
+chain 176 subtask_start 0 move_slider_left
+chain 176 subtask_end 0 move_slider_left kind=probe t_b1=60
+chain 176 subtask_start 1 turn_on_led
+chain_probe_done 172 subtask 0
+chain 177 subtask_start 0 rotate_red_block_right
+chain 176 subtask_end 1 turn_on_led kind=probe t_b1=40
+chain 176 subtask_start 2 close_drawer
+chain_probe_done 172 subtask 1
+chain 178 subtask_start 0 push_blue_block_left
+chain_probe_done 172 subtask 2
+chain 179 subtask_start 0 push_pink_block_right
+chain 176 subtask_end 2 close_drawer kind=probe t_b1=90
+chain 176 subtask_start 3 push_pink_block_left
+chain 178 subtask_end 0 push_blue_block_left kind=probe t_b1=80
+chain 178 subtask_start 1 open_drawer
+chain 177 subtask_end 0 rotate_red_block_right kind=probe t_b1=160
+chain 177 subtask_start 1 close_drawer
+chain 176 subtask_end 3 push_pink_block_left kind=probe t_b1=80
+chain 176 subtask_start 4 lift_red_block_slider
+chain 178 subtask_end 1 open_drawer kind=probe t_b1=70
+chain 178 subtask_start 2 move_slider_left
+chain 177 subtask_end 1 close_drawer kind=probe t_b1=80
+chain 177 subtask_start 2 move_slider_left
+chain 178 subtask_end 2 move_slider_left kind=probe t_b1=80
+chain 178 subtask_start 3 push_into_drawer
+chain 177 subtask_end 2 move_slider_left kind=probe t_b1=90
+chain 177 subtask_start 3 turn_off_lightbulb
+chain 178 subtask_end 3 push_into_drawer kind=probe t_b1=80
+chain 178 subtask_start 4 turn_off_lightbulb
+chain 177 subtask_end 3 turn_off_lightbulb kind=probe t_b1=60
+chain 177 subtask_start 4 lift_pink_block_slider
+chain 178 subtask_end 4 turn_off_lightbulb kind=last_task_probe t_b1=60
+chain_main_done 178 1fd62716db53 probes=5
+chain 179 subtask_end 0 push_pink_block_right kind=timeout t_b1=None
+chain_main_done 179 284f026f08db probes=0
+chain 176 subtask_end 4 lift_red_block_slider kind=timeout t_b1=None
+chain_main_done 176 23697ca99843 probes=4
+chain_probe_done 178 subtask 2
+chain 177 subtask_end 4 lift_pink_block_slider kind=last_task_probe t_b1=310
+chain_main_done 177 34315bc54de4 probes=5
+chain_probe_done 178 subtask 3
+chain_probe_done 176 subtask 3
+chain_probe_done 176 subtask 2
+chain_probe_done 177 subtask 2
+chain_probe_done 177 subtask 0
+chain_probe_done 177 subtask 1
+chain_probe_done 177 subtask 3
+chain_probe_done 176 subtask 1
+chain 180 subtask_start 0 lift_pink_block_slider
+chain_probe_done 176 subtask 0
+chain 181 subtask_start 0 open_drawer
+chain_probe_done 178 subtask 0
+chain 181 subtask_end 0 open_drawer kind=probe t_b1=50
+chain 181 subtask_start 1 lift_red_block_slider
+chain 180 subtask_end 0 lift_pink_block_slider kind=probe t_b1=70
+chain 180 subtask_start 1 stack_block
+chain 182 subtask_start 0 push_red_block_right
+chain_probe_done 178 subtask 1
+chain 183 subtask_start 0 rotate_pink_block_right
+chain 181 subtask_end 1 lift_red_block_slider kind=probe t_b1=90
+chain 181 subtask_start 2 place_in_slider
+chain 181 subtask_end 2 place_in_slider kind=probe t_b1=20
+chain 181 subtask_start 3 push_into_drawer
+chain 182 subtask_end 0 push_red_block_right kind=probe t_b1=140
+chain 182 subtask_start 1 turn_on_lightbulb
+chain 181 subtask_end 3 push_into_drawer kind=probe t_b1=50
+chain 181 subtask_start 4 lift_blue_block_drawer
+chain 182 subtask_end 1 turn_on_lightbulb kind=probe t_b1=50
+chain 182 subtask_start 2 lift_red_block_table
+chain 183 subtask_end 0 rotate_pink_block_right kind=probe t_b1=180
+chain 183 subtask_start 1 lift_red_block_table
+chain 182 subtask_end 2 lift_red_block_table kind=probe t_b1=60
+chain 182 subtask_start 3 place_in_slider
+chain 183 subtask_end 1 lift_red_block_table kind=probe t_b1=80
+chain 183 subtask_start 2 place_in_slider
+chain 181 subtask_end 4 lift_blue_block_drawer kind=last_task_probe t_b1=180
+chain_main_done 181 34602999816a probes=5
+chain 183 subtask_end 2 place_in_slider kind=probe t_b1=40
+chain 183 subtask_start 3 turn_on_led
+chain 180 subtask_end 1 stack_block kind=timeout t_b1=None
+chain_main_done 180 8d57084daba9 probes=1
+chain 183 subtask_end 3 turn_on_led kind=probe t_b1=50
+chain 183 subtask_start 4 close_drawer
+chain_probe_done 180 subtask 0
+chain 183 subtask_end 4 close_drawer kind=last_task_probe t_b1=90
+chain_main_done 183 56dda222d3ae probes=5
+chain_probe_done 181 subtask 3
+chain_probe_done 181 subtask 2
+chain 182 subtask_end 3 place_in_slider kind=timeout t_b1=None
+chain_main_done 182 64aa001e4ff4 probes=3
+chain_probe_done 183 subtask 2
+chain_probe_done 183 subtask 3
+chain_probe_done 183 subtask 1
+chain_probe_done 182 subtask 2
+chain_probe_done 182 subtask 0
+chain_probe_done 182 subtask 1
+chain 184 subtask_start 0 push_red_block_right
+chain_probe_done 183 subtask 0
+chain_probe_done 181 subtask 0
+chain 185 subtask_start 0 move_slider_right
+chain_probe_done 181 subtask 1
+chain 186 subtask_start 0 open_drawer
+chain 187 subtask_start 0 open_drawer
+chain 185 subtask_end 0 move_slider_right kind=probe t_b1=70
+chain 185 subtask_start 1 lift_red_block_table
+chain 186 subtask_end 0 open_drawer kind=probe t_b1=70
+chain 186 subtask_start 1 push_red_block_right
+chain 187 subtask_end 0 open_drawer kind=probe t_b1=70
+chain 187 subtask_start 1 lift_red_block_table
+chain 187 subtask_end 1 lift_red_block_table kind=probe t_b1=70
+chain 187 subtask_start 2 place_in_slider
+chain 187 subtask_end 2 place_in_slider kind=probe t_b1=40
+chain 187 subtask_start 3 move_slider_right
+chain 184 subtask_end 0 push_red_block_right kind=probe t_b1=230
+chain 184 subtask_start 1 turn_on_lightbulb
+chain 184 subtask_end 1 turn_on_lightbulb kind=probe t_b1=50
+chain 184 subtask_start 2 push_into_drawer
+chain 187 subtask_end 3 move_slider_right kind=probe t_b1=80
+chain 187 subtask_start 4 rotate_blue_block_right
+chain 185 subtask_end 1 lift_red_block_table kind=probe t_b1=300
+chain 185 subtask_start 2 place_in_slider
+chain 184 subtask_end 2 push_into_drawer kind=probe t_b1=120
+chain 184 subtask_start 3 move_slider_left
+chain 187 subtask_end 4 rotate_blue_block_right kind=last_task_probe t_b1=120
+chain_main_done 187 7bb5c0454a85 probes=5
+chain 186 subtask_end 1 push_red_block_right kind=timeout t_b1=None
+chain_main_done 186 1ed2cfb49eb3 probes=1
+chain 184 subtask_end 3 move_slider_left kind=probe t_b1=120
+chain 184 subtask_start 4 close_drawer
+chain_probe_done 186 subtask 0
+chain 184 subtask_end 4 close_drawer kind=last_task_probe t_b1=90
+chain_main_done 184 a7d816707812 probes=5
+chain_probe_done 187 subtask 3
+chain_probe_done 187 subtask 2
+chain 185 subtask_end 2 place_in_slider kind=timeout t_b1=None
+chain_main_done 185 18eeea706dee probes=2
+chain_probe_done 184 subtask 1
+chain_probe_done 184 subtask 2
+chain_probe_done 185 subtask 0
+chain_probe_done 184 subtask 3
+chain_probe_done 185 subtask 1
+chain 188 subtask_start 0 push_blue_block_left
+chain_probe_done 187 subtask 0
+chain 188 subtask_end 0 push_blue_block_left kind=probe t_b1=50
+chain 188 subtask_start 1 open_drawer
+chain 189 subtask_start 0 turn_off_led
+chain_probe_done 187 subtask 1
+chain 190 subtask_start 0 rotate_red_block_left
+chain 189 subtask_end 0 turn_off_led kind=probe t_b1=50
+chain 189 subtask_start 1 push_red_block_right
+chain 188 subtask_end 1 open_drawer kind=probe t_b1=80
+chain 188 subtask_start 2 push_into_drawer
+chain_probe_done 184 subtask 0
+chain 191 subtask_start 0 turn_on_lightbulb
+chain 189 subtask_end 1 push_red_block_right kind=probe t_b1=70
+chain 189 subtask_start 2 close_drawer
+chain 190 subtask_end 0 rotate_red_block_left kind=probe t_b1=80
+chain 190 subtask_start 1 lift_pink_block_slider
+chain 191 subtask_end 0 turn_on_lightbulb kind=probe t_b1=50
+chain 191 subtask_start 1 rotate_pink_block_right
+chain 190 subtask_end 1 lift_pink_block_slider kind=probe t_b1=60
+chain 190 subtask_start 2 stack_block
+chain 189 subtask_end 2 close_drawer kind=probe t_b1=80
+chain 189 subtask_start 3 lift_red_block_table
+chain 191 subtask_end 1 rotate_pink_block_right kind=probe t_b1=100
+chain 191 subtask_start 2 lift_red_block_table
+chain 189 subtask_end 3 lift_red_block_table kind=probe t_b1=80
+chain 189 subtask_start 4 place_in_slider
+chain 191 subtask_end 2 lift_red_block_table kind=probe t_b1=80
+chain 191 subtask_start 3 place_in_slider
+chain 188 subtask_end 2 push_into_drawer kind=truncated_360 t_b1=360
+chain 188 subtask_start 3 lift_pink_block_slider
+chain 188 subtask_end 3 lift_pink_block_slider kind=probe t_b1=80
+chain 188 subtask_start 4 place_in_slider
+chain 188 subtask_end 4 place_in_slider kind=last_task_probe t_b1=30
+chain_main_done 188 820b9b045721 probes=4
+chain 190 subtask_end 2 stack_block kind=timeout t_b1=None
+chain_main_done 190 46fd219b48eb probes=2
+chain 189 subtask_end 4 place_in_slider kind=timeout t_b1=None
+chain_main_done 189 120f0f4e5e86 probes=4
+chain 191 subtask_end 3 place_in_slider kind=timeout t_b1=None
+chain_main_done 191 650096e0f156 probes=3
+chain_probe_done 190 subtask 1
+chain_probe_done 191 subtask 1
+chain_probe_done 189 subtask 3
+chain_probe_done 191 subtask 2
+chain_probe_done 191 subtask 0
+chain_probe_done 189 subtask 0
+chain_probe_done 188 subtask 3
+chain_probe_done 189 subtask 1
+chain_probe_done 189 subtask 2
+chain_probe_done 190 subtask 0
+chain 192 subtask_start 0 move_slider_right
+chain 193 subtask_start 0 push_blue_block_right
+chain_probe_done 188 subtask 0
+chain 194 subtask_start 0 move_slider_right
+chain 192 subtask_end 0 move_slider_right kind=probe t_b1=70
+chain 192 subtask_start 1 push_into_drawer
+chain 193 subtask_end 0 push_blue_block_right kind=probe t_b1=60
+chain 193 subtask_start 1 turn_off_lightbulb
+chain_probe_done 188 subtask 1
+chain 195 subtask_start 0 rotate_pink_block_left
+chain 194 subtask_end 0 move_slider_right kind=probe t_b1=60
+chain 194 subtask_start 1 turn_on_led
+chain 193 subtask_end 1 turn_off_lightbulb kind=probe t_b1=60
+chain 193 subtask_start 2 move_slider_left
+chain 194 subtask_end 1 turn_on_led kind=probe t_b1=60
+chain 194 subtask_start 2 lift_pink_block_slider
+chain 192 subtask_end 1 push_into_drawer kind=probe t_b1=100
+chain 192 subtask_start 2 turn_off_led
+chain 195 subtask_end 0 rotate_pink_block_left kind=probe t_b1=120
+chain 195 subtask_start 1 turn_off_led
+chain 192 subtask_end 2 turn_off_led kind=probe t_b1=50
+chain 192 subtask_start 3 lift_pink_block_drawer
+chain 194 subtask_end 2 lift_pink_block_slider kind=probe t_b1=70
+chain 194 subtask_start 3 place_in_drawer
+chain 195 subtask_end 1 turn_off_led kind=probe t_b1=50
+chain 195 subtask_start 2 lift_blue_block_slider
+chain 194 subtask_end 3 place_in_drawer kind=probe t_b1=50
+chain 194 subtask_start 4 lift_pink_block_drawer
+chain 194 subtask_end 4 lift_pink_block_drawer kind=last_task_probe t_b1=30
+chain_main_done 194 35f8f4446541 probes=5
+chain 195 subtask_end 2 lift_blue_block_slider kind=probe t_b1=70
+chain 195 subtask_start 3 place_in_slider
+chain 195 subtask_end 3 place_in_slider kind=probe t_b1=30
+chain 195 subtask_start 4 open_drawer
+chain 193 subtask_end 2 move_slider_left kind=probe t_b1=280
+chain 193 subtask_start 3 close_drawer
+chain 195 subtask_end 4 open_drawer kind=last_task_probe t_b1=80
+chain_main_done 195 8ee039fdfa31 probes=5
+chain 193 subtask_end 3 close_drawer kind=probe t_b1=90
+chain 193 subtask_start 4 lift_red_block_table
+chain_probe_done 194 subtask 3
+chain 192 subtask_end 3 lift_pink_block_drawer kind=timeout t_b1=None
+chain_main_done 192 7711b5e0b6ba probes=3
+chain 193 subtask_end 4 lift_red_block_table kind=last_task_probe t_b1=70
+chain_main_done 193 0e2351194d71 probes=5
+chain_probe_done 195 subtask 3
+chain_probe_done 195 subtask 2
+chain_probe_done 192 subtask 2
+chain_probe_done 193 subtask 0
+chain_probe_done 193 subtask 1
+chain_probe_done 192 subtask 0
+chain_probe_done 193 subtask 3
+chain_probe_done 192 subtask 1
+chain_probe_done 193 subtask 2
+chain_probe_done 195 subtask 1
+chain_probe_done 195 subtask 0
+chain 196 subtask_start 0 lift_red_block_slider
+chain_probe_done 194 subtask 1
+chain_probe_done 194 subtask 2
+chain_probe_done 194 subtask 0
+chain 197 subtask_start 0 move_slider_left
+chain 198 subtask_start 0 push_pink_block_right
+chain 199 subtask_start 0 move_slider_left
+chain 196 subtask_end 0 lift_red_block_slider kind=probe t_b1=60
+chain 196 subtask_start 1 place_in_drawer
+chain 196 subtask_end 1 place_in_drawer kind=probe t_b1=50
+chain 196 subtask_start 2 turn_on_led
+chain 199 subtask_end 0 move_slider_left kind=probe t_b1=70
+chain 199 subtask_start 1 rotate_blue_block_right
+chain 197 subtask_end 0 move_slider_left kind=probe t_b1=80
+chain 197 subtask_start 1 rotate_red_block_right
+chain 198 subtask_end 0 push_pink_block_right kind=probe t_b1=110
+chain 198 subtask_start 1 open_drawer
+chain 196 subtask_end 2 turn_on_led kind=probe t_b1=60
+chain 196 subtask_start 3 move_slider_right
+chain 199 subtask_end 1 rotate_blue_block_right kind=probe t_b1=90
+chain 199 subtask_start 2 lift_pink_block_slider
+chain 198 subtask_end 1 open_drawer kind=probe t_b1=70
+chain 198 subtask_start 2 lift_blue_block_table
+chain 197 subtask_end 1 rotate_red_block_right kind=probe t_b1=110
+chain 197 subtask_start 2 turn_on_led
+chain 196 subtask_end 3 move_slider_right kind=probe t_b1=80
+chain 196 subtask_start 4 lift_red_block_drawer
+chain 197 subtask_end 2 turn_on_led kind=probe t_b1=60
+chain 197 subtask_start 3 lift_blue_block_slider
+chain 198 subtask_end 2 lift_blue_block_table kind=probe t_b1=80
+chain 198 subtask_start 3 place_in_slider
+chain 196 subtask_end 4 lift_red_block_drawer kind=last_task_probe t_b1=60
+chain_main_done 196 6d6e4ff46164 probes=5
+chain 199 subtask_end 2 lift_pink_block_slider kind=probe t_b1=130
+chain 199 subtask_start 3 place_in_slider
+chain 198 subtask_end 3 place_in_slider kind=probe t_b1=50
+chain 198 subtask_start 4 move_slider_right
+chain 199 subtask_end 3 place_in_slider kind=probe t_b1=30
+chain 199 subtask_start 4 open_drawer
+chain 198 subtask_end 4 move_slider_right kind=last_task_probe t_b1=80
+chain_main_done 198 9beb25469435 probes=5
+chain 199 subtask_end 4 open_drawer kind=last_task_probe t_b1=90
+chain_main_done 199 730e9b098901 probes=5
+chain_probe_done 196 subtask 3
+chain 197 subtask_end 3 lift_blue_block_slider kind=timeout t_b1=None
+chain_main_done 197 85e9d903fd94 probes=3
+chain_probe_done 198 subtask 3
+chain_probe_done 199 subtask 3
+chain_probe_done 199 subtask 2
+chain_probe_done 197 subtask 0
+chain_probe_done 197 subtask 2
+chain_probe_done 197 subtask 1
+chain_probe_done 199 subtask 0
+chain_probe_done 199 subtask 1
+chain_probe_done 198 subtask 1
+chain_probe_done 198 subtask 0
+chain_probe_done 198 subtask 2
+chain_probe_done 196 subtask 0
+chain_probe_done 196 subtask 2
+chain_probe_done 196 subtask 1
+{
+  "passed": true,
+  "n_complete": 100,
+  "elapsed_seconds": 7768.763820700347
+}
+2026-12-14T03:32:10+00:00 experiment_exit=0
+2026-12-14T03:32:10+00:00 restore_calculation free_mib=48676 restore_mib=20480
+2026-12-14T03:32:11+00:00 GPU 2 uuid=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230 pci=00000000:38:00.0
+2026-12-14T03:32:11+00:00 restored_holder pid=1264257 mib=20480 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 
+2026-12-14T03:32:11+00:00 restore_verify exit=0 holder_pid=1264257 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480  gpu=GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230,00000000:38:00.0,15,48661,0 apps=2240707, 20740;

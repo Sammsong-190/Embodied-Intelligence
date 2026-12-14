@@ -1,0 +1,61 @@
+2026-12-14T01:26:55+0000 development extension ready 0 / 60
+2026-12-14T01:28:25+0000 development extension ready 3 / 60
+2026-12-14T01:29:25+0000 development extension ready 4 / 60
+2026-12-14T01:32:55+0000 development extension ready 5 / 60
+2026-12-14T01:33:25+0000 development extension ready 6 / 60
+2026-12-14T01:34:25+0000 development extension ready 8 / 60
+2026-12-14T01:36:56+0000 development extension ready 9 / 60
+2026-12-14T01:38:56+0000 development extension ready 10 / 60
+2026-12-14T01:39:56+0000 development extension ready 11 / 60
+2026-12-14T01:40:26+0000 development extension ready 12 / 60
+2026-12-14T01:42:26+0000 development extension ready 13 / 60
+2026-12-14T01:43:26+0000 development extension ready 14 / 60
+2026-12-14T01:43:56+0000 development extension ready 15 / 60
+2026-12-14T01:44:56+0000 development extension ready 16 / 60
+2026-12-14T01:46:56+0000 development extension ready 17 / 60
+2026-12-14T01:47:56+0000 development extension ready 18 / 60
+2026-12-14T01:48:26+0000 development extension ready 19 / 60
+2026-12-14T01:48:56+0000 development extension ready 20 / 60
+2026-12-14T01:52:27+0000 development extension ready 21 / 60
+2026-12-14T01:52:57+0000 development extension ready 22 / 60
+2026-12-14T01:53:27+0000 development extension ready 23 / 60
+2026-12-14T01:53:57+0000 development extension ready 24 / 60
+2026-12-14T01:56:57+0000 development extension ready 25 / 60
+2026-12-14T01:57:27+0000 development extension ready 26 / 60
+2026-12-14T01:57:57+0000 development extension ready 27 / 60
+2026-12-14T01:58:27+0000 development extension ready 28 / 60
+2026-12-14T02:01:57+0000 development extension ready 30 / 60
+2026-12-14T02:02:27+0000 development extension ready 31 / 60
+2026-12-14T02:02:57+0000 development extension ready 32 / 60
+2026-12-14T02:06:27+0000 development extension ready 33 / 60
+2026-12-14T02:06:57+0000 development extension ready 34 / 60
+2026-12-14T02:07:27+0000 development extension ready 35 / 60
+2026-12-14T02:07:58+0000 development extension ready 36 / 60
+2026-12-14T02:11:28+0000 development extension ready 37 / 60
+2026-12-14T02:11:58+0000 development extension ready 38 / 60
+2026-12-14T02:12:28+0000 development extension ready 39 / 60
+2026-12-14T02:12:58+0000 development extension ready 40 / 60
+2026-12-14T02:15:58+0000 development extension ready 41 / 60
+2026-12-14T02:16:58+0000 development extension ready 43 / 60
+2026-12-14T02:17:28+0000 development extension ready 44 / 60
+2026-12-14T02:20:58+0000 development extension ready 45 / 60
+2026-12-14T02:21:28+0000 development extension ready 46 / 60
+2026-12-14T02:21:58+0000 development extension ready 47 / 60
+2026-12-14T02:22:58+0000 development extension ready 48 / 60
+2026-12-14T02:26:59+0000 development extension ready 50 / 60
+2026-12-14T02:27:29+0000 development extension ready 51 / 60
+2026-12-14T02:28:29+0000 development extension ready 52 / 60
+2026-12-14T02:31:59+0000 development extension ready 53 / 60
+2026-12-14T02:32:29+0000 development extension ready 54 / 60
+2026-12-14T02:32:59+0000 development extension ready 56 / 60
+2026-12-14T02:36:59+0000 development extension ready 57 / 60
+2026-12-14T02:37:29+0000 development extension ready 58 / 60
+2026-12-14T02:37:59+0000 development extension ready 60 / 60
+training 140 chains 649 segments 6453 rows
+completed fold 1 rows 1275
+completed fold 2 rows 1255
+completed fold 3 rows 1316
+completed fold 4 rows 1297
+completed fold 5 rows 1310
+locked {'C': 0.01, 'oof_log_loss': 0.1465594093371527, 'grid': {'0.001': 0.22723335764461386, '0.01': 0.1465594093371527, '0.1': 0.14680652731071953, '1.0': 0.20874665222863012, '10.0': 0.3004266441202969}} {'tier': 'primary', 'selected': {'tau': 0.79, 'm': 1, 'false_switch_numer': 31, 'false_switch_denom': 646, 'false_switch_rate': 0.047987616099071206, 'recall_numer': 495, 'recall_denom': 618, 'recall_rate': 0.8009708737864077, 'delay_median': 0.0, 'delay_p90': 10.0, 'delay_n': 495, 'untriggered': 103, 'early_false_then_positive': 20, 'reversion_segments': 9, 'reversion_false_triggers': 0, 'intra_chunk_only_segments': 1, 'truncated_360': 2, 'n_segments': 649, 'window': 'boundaries from t=10 through t_b2; a segment is scored once, at its first trigger'}}
+{"metrics": {"tau": 0.79, "m": 1, "false_switch_numer": 13, "false_switch_denom": 179, "false_switch_rate": 0.07262569832402235, "recall_numer": 132, "recall_denom": 165, "recall_rate": 0.8, "delay_median": 0.0, "delay_p90": 10.0, "delay_n": 132, "untriggered": 25, "early_false_then_positive": 8, "reversion_segments": 1, "reversion_false_triggers": 0, "intra_chunk_only_segments": 0, "truncated_360": 1, "n_segments": 180, "window": "boundaries from t=10 through t_b2; a segment is scored once, at its first trigger"}, "n_rows": 2109, "n_chains": 40, "privileged_invariance": {"n": 2109, "vector_max_abs_diff": 0.0, "score_max_abs_diff": 0.0, "max_abs_diff": 0.0, "passed": true}, "coverage": {"present": 34, "total": 34, "missing": []}, "bootstrap_95": {"n": 2000, "seed": 0, "unit": "chain", "false_switch_interval": [0.03867403314917127, 0.11351658476658476], "recall_interval": [0.7383554136484941, 0.8579911642411643], "false_switch_samples": 2000, "recall_samples": 2000}, "tier": "secondary", "gate1_started": false, "lock_sha256": "51e615166394dbcb2afc88993b129d47dd6f9a8ae541cc75031cab9217a22f10"}

@@ -1,0 +1,48 @@
+{
+  "alignment_action_equal": true,
+  "elapsed_seconds": 4648.805804409087,
+  "encode_equivalence": {
+    "action_equal": true,
+    "action_shape": [
+      1,
+      10,
+      7
+    ],
+    "feat_dtype": "float32",
+    "feat_sha256": "dfa7c7409362a3b2e27af8663ece64f71eb05d95c8cf728be99c56830cf44780",
+    "feat_shape": [
+      1024
+    ],
+    "forward_randn_calls": 1,
+    "max_abs_diff": 0.0,
+    "noise_equal": true,
+    "split_randn_calls": 1
+  },
+  "errors": [],
+  "gate1_started": false,
+  "git_dirty": false,
+  "git_revision": "1e6fd0b53f79155151613427075bdae5d8c7f9a8",
+  "lp_num_threads": "4",
+  "max_workers": 4,
+  "n_complete": 60,
+  "n_pending_at_start": 60,
+  "n_requested": 60,
+  "ordered_ids_sha256": "09baa9643028b06687c396cde3f65d9dc70ee5ecffd7e80aa9d0a12039b2cab5",
+  "passed": true,
+  "physical_gpu_pci": "00000000:5A:00.0",
+  "physical_gpu_uuid": "GPU-942a66be-30dd-0550-04cc-821da746d285",
+  "pool_max_active": 4,
+  "protocol_version": "train-calib-300-359-spatial-sealed-v1",
+  "sealed_collection": true,
+  "start_index": 300,
+  "stats": {
+    "n_complete": 60,
+    "passthrough_llvmpipe_chains": 60,
+    "probe_checks_ok": true,
+    "probes_checked": 272,
+    "sealed_payloads_parsed": false,
+    "worker_exit_ok": true
+  },
+  "torch_max_memory_allocated_mib": 3977.2490234375,
+  "torch_max_memory_reserved_mib": 4132.0
+}

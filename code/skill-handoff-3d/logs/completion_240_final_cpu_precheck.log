@@ -1,0 +1,29 @@
+/home/songhaoxuan/envs/flower_calvin/lib/python3.9/site-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+test_acceptance_requires_frozen_lock (test_completion_240_deployment.DeploymentTests) ... ok
+test_checkpoint_contract (test_completion_240_deployment.DeploymentTests) ... ok
+test_exclusive_acceptance_transaction_and_identical_recovery (test_completion_240_deployment.DeploymentTests) ... ok
+test_freeze_verification_checks_source_and_bundle (test_completion_240_deployment.DeploymentTests) ... ok
+test_full_ensemble_deployment_audit (test_completion_240_deployment.DeploymentTests) ... ok
+test_manifest_immutable_and_tampering_rejected (test_completion_240_deployment.DeploymentTests) ... ok
+test_oof_chain_disjoint_and_complete (test_completion_240_deployment.DeploymentTests) ... final_oof fold=0 seeds=[0, 1, 2] hp={'wide_wd': 0.03, 'deep_wd': 0.03, 'dropout': 0.3, 'lr': 0.0015}
+final_oof fold=1 seeds=[0, 1, 2] hp={'wide_wd': 0.03, 'deep_wd': 0.03, 'dropout': 0.3, 'lr': 0.0015}
+final_oof fold=2 seeds=[0, 1, 2] hp={'wide_wd': 0.03, 'deep_wd': 0.03, 'dropout': 0.3, 'lr': 0.0015}
+final_oof fold=3 seeds=[0, 1, 2] hp={'wide_wd': 0.03, 'deep_wd': 0.03, 'dropout': 0.3, 'lr': 0.0015}
+final_oof fold=4 seeds=[0, 1, 2] hp={'wide_wd': 0.03, 'deep_wd': 0.03, 'dropout': 0.3, 'lr': 0.0015}
+ok
+test_standardization_is_fitted_on_training_rows_only (test_completion_240_deployment.DeploymentTests) ... ok
+test_step_contract_and_reset (test_completion_240_deployment.DeploymentTests) ... ok
+test_mock_pool_resume_sealed_mode (test_phase1b_protocol.ProtocolTests) ... ok
+test_parent_unchanged_and_expanded_partition (test_phase1b_protocol.ProtocolTests) ... ok
+test_protocol_mutation_rejected (test_phase1b_protocol.ProtocolTests) ... ok
+test_reject_wrong_or_historical_output (test_phase1b_protocol.ProtocolTests) ... ok
+test_sealed_resume_hashes_without_parsing_payload (test_phase1b_protocol.ProtocolTests) ... ok
+test_sealed_stats_no_semantic_fields (test_phase1b_protocol.ProtocolTests) ... ok
+test_selection_and_fold_isolation (test_phase1b_protocol.ProtocolTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 15.914s
+
+OK
+{"passed": true, "tests_run": 16, "failures": 0, "errors": 0, "skipped": 0, "cuda_visible_devices": "", "cuda_available": false, "holders_before": [1351363], "holders_after": [1351363], "holder_unchanged": true, "elapsed_seconds": 15.92987309396267, "independent_acceptance_payloads_read": false, "sealed_160_199_touched": false, "reserve_360_412_touched": false, "gate1_started": false, "completed_at_utc": "2026-12-15T02:36:23.195820+00:00"}

@@ -1,17 +1,19 @@
 {
-  "completed_at_utc": "2026-12-15T02:36:23.195820+00:00",
+  "completed_at_utc": "2026-12-15T07:10:38.867890+00:00",
   "cuda_available": false,
   "cuda_visible_devices": "",
-  "elapsed_seconds": 15.92987309396267,
+  "elapsed_seconds": 16.239753894507885,
   "errors": 0,
   "failures": 0,
   "gate1_started": false,
   "holder_unchanged": true,
   "holders_after": [
-    1351363
+    1351363,
+    1541774
   ],
   "holders_before": [
-    1351363
+    1351363,
+    1541774
   ],
   "independent_acceptance_payloads_read": false,
   "passed": true,
@@ -21,7 +23,7 @@
   "source_sha256": {
     "configs/spatial_completion_splits.json": "7aafaa760744912d54b18e42ad691ca183b795522e4546786dd611c363bf53d4",
     "configs/spatial_completion_splits_240.json": "2e64957f83f3ed6e5f7a68b9a9367d2f429a6122561515bc4138cd3b31b29a84",
-    "docs/gate1_4_protocol_v1.md": "59f440b208fe0f22ecf1346eec82602cba68930cd9cfba3cfaa02caaed747b3c",
+    "docs/gate1_4_protocol_v1.md": "b0e50b9f201e0aa9dc1b66556683c7893bcde51b4713ae0d46b1e2f5fe55bb41",
     "env_local_gpu2.sh": "27a872ea25b3e8fa6836d63c715af84133cff9124795461597def4e178af148a",
     "scripts/audit_branch_replay.py": "0cd4f67d7ba1501077dddbad51e3ce6b92a3e8f5464d961a5e7368fee3ff8ecc",
     "scripts/audit_calvin_renderer_groundtruth.py": "96aa57a55b581a63c91ecece8778031896448e39be57c443cff3b6998e158fb7",
@@ -41,13 +43,14 @@
     "scripts/pilot_mesa_concurrency_4.py": "b26f6392dc5f0ab45a126eec7e710f035ac8db2d159bdb9edbe142bc108ad89e",
     "scripts/precheck_completion_240.py": "098517c2bc2dbf14fe0c1121ba1c30e3718c26c8e9be843fa12b2fe871ad3c4b",
     "scripts/prescreen_completion_v2_80.py": "7a2090819f23e969d6f3f7b8415df7158fe339808df25fee30f9b28ac8de1e60",
-    "scripts/prescreen_pytorch_nested_140.py": "6c3e9a45060c568b313ba339b7a9b11f042c2d94d2f0ed61bc3a2cb6cc86d904",
+    "scripts/prescreen_pytorch_nested_140.py": "835f81fbca7b2be6ac05a44b8a77f002f2180a7af2e60e9a22d9c0fa4780203d",
     "scripts/prescreen_spatial_v2_nested_80.py": "9454dbb712dd2b53586e8de207959ec71e7ad8bfa796a3249cdd618839c10162",
     "scripts/prescreen_spatial_v3_nested_140.py": "cf3c547f442aec2b0191b83fc81bae5454a276dbc95c82f3c5184bb5224957c2",
     "scripts/run_on_gpu2.sh": "b848632730b730770d68cea0654ab945bc07736e377bca562155175de9137a83",
+    "scripts/run_on_gpu3.sh": "20eccf3c3e7d709056097836bfdbc741a4695009ba9d0cd72fb5c6ebaac654da",
     "scripts/smoke_flower_calvin.py": "91e7899182e8ba4623f12945568ae1494c600984887395a8ad1a593bad19094b",
     "scripts/test_cuda_visible_unchanged.py": "9b954f26899234c00726dade7d3528644ab1fd5e1beb1fe88fe28a1d42fb56e5",
-    "scripts/train_completion_240.py": "b62923550f5ca235d8e75450f726c33403c00a521795643d78443f57c9a0c124",
+    "scripts/train_completion_240.py": "4af569a3fc0e249de43bb7b2e0a96280de5e40dc288599741aaa3560ad65fcb1",
     "scripts/train_eval_completion_detector.py": "4d5e867471018868633bf9715bb508d25b15c11b40285a2d8e4db9b4a4c274cb",
     "scripts/train_spatial_completion.py": "6382fcb8fb04d983a8947c08a1d5cecbe88f672b402e7012f00a27992800c97f",
     "src/skill_handoff_3d/__init__.py": "737311840e3a3b88c7d06ffd073a464093b876984eaa399bd73adf9d16b255f7",
@@ -69,5 +72,5 @@
     "src/skill_handoff_3d/spatial_temporal_net.py": "75dbcd5769675bbba798c0eb8d15b8110d69845492a0c1d1d91b698846cab470",
     "src/skill_handoff_3d/worker_session.py": "129d08dd3871765b5d951826c36ca0a1f4bc746060ea9157a69c3c4f6f2ff873"
   },
-  "tests_run": 16
+  "tests_run": 19
 }

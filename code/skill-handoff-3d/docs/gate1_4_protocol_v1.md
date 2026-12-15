@@ -6,6 +6,8 @@
 
 根据用户本次明确指示，当前 240 链开发训练迁移到物理 GPU 3，经 `scripts/run_on_gpu3.sh` 启动。训练结束后恢复 GPU 3 的 20480 MiB 占位（显存不足时沿用预留 4096 MiB 的计算规则），不再保留 GPU 2 占位。本补充更新下文 GPU 2 执行位置及占位恢复的要求。训练参数、数据边界和验收停止点保持不变。GPU 2 未保存的嵌套训练在 GPU 3 重新执行，原日志和训练身份文件保留归档。
 
+经用户二次确认（2026-12-15），物理 GPU 3 迁移范围同步扩展至 `300..359` 封存验收采集、`train_completion_240.py --evaluate` 一次性独立验收及结束后的 GPU 3 占位恢复（统一经 `scripts/run_on_gpu3.sh` 执行）；历史 `200..299` 的 GPU 2 采集记录保持原样不变。此次迁移仅更新采集设备校验与本协议说明，并对 `outputs/calib_200_299/detector_v2/lock.json` 的 `source_sha256` 与 `SHA256SUMS` 做设备迁移重新签定；冻结模型权重 `model_ens3.pt`（SHA256 `29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb`）、标准化参数、`best_hp` 与唯一部署阈值 `tau_final=0.88` 保持逐位不变。一次性验收输出独立结果清单 `outputs/calib_300_359/evaluation/EVALUATION_SHA256SUMS`，不修改已重签定的冻结包清单。
+
 ## 数据角色与不可访问范围
 
 - 全局 Train 700 链、Gate-Dev 150 链、Locked-Test 150 链保持原拆分。

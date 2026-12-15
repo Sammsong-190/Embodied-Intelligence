@@ -1,0 +1,314 @@
+{
+  "best_hp": {
+    "deep_wd": 0.15,
+    "dropout": 0.35,
+    "lr": 0.0015,
+    "wide_wd": 0.1
+  },
+  "evidence_role": "development model/threshold selection, not independent validation",
+  "hp_grid_records": [
+    {
+      "hp": {
+        "deep_wd": 0.03,
+        "dropout": 0.3,
+        "lr": 0.0015,
+        "wide_wd": 0.03
+      },
+      "log_loss": 0.12694261249195413,
+      "rank_key": [
+        0.8545627376425855,
+        0.8754752851711026,
+        -0.12694261249195413
+      ],
+      "strict_cap_35": {
+        "feasible": true,
+        "fs_cap": 0.035,
+        "selected": {
+          "delay_median": 0.0,
+          "delay_p90": 10.0,
+          "false_switch_denom": 1103,
+          "false_switch_numer": 38,
+          "false_switch_rate": 0.03445149592021759,
+          "m": 1,
+          "recall_denom": 1052,
+          "recall_numer": 899,
+          "recall_rate": 0.8545627376425855,
+          "tau": 0.95
+        }
+      },
+      "strict_cap_40": {
+        "feasible": true,
+        "fs_cap": 0.04,
+        "selected": {
+          "delay_median": 0.0,
+          "delay_p90": 10.0,
+          "false_switch_denom": 1103,
+          "false_switch_numer": 44,
+          "false_switch_rate": 0.03989120580235721,
+          "m": 1,
+          "recall_denom": 1052,
+          "recall_numer": 921,
+          "recall_rate": 0.8754752851711026,
+          "tau": 0.93
+        }
+      }
+    },
+    {
+      "hp": {
+        "deep_wd": 0.05,
+        "dropout": 0.3,
+        "lr": 0.0015,
+        "wide_wd": 0.1
+      },
+      "log_loss": 0.12820772149879106,
+      "rank_key": [
+        0.841254752851711,
+        0.876425855513308,
+        -0.12820772149879106
+      ],
+      "strict_cap_35": {
+        "feasible": true,
+        "fs_cap": 0.035,
+        "selected": {
+          "delay_median": 0.0,
+          "delay_p90": 10.0,
+          "false_switch_denom": 1103,
+          "false_switch_numer": 31,
+          "false_switch_rate": 0.028105167724388033,
+          "m": 1,
+          "recall_denom": 1052,
+          "recall_numer": 885,
+          "recall_rate": 0.841254752851711,
+          "tau": 0.96
+        }
+      },
+      "strict_cap_40": {
+        "feasible": true,
+        "fs_cap": 0.04,
+        "selected": {
+          "delay_median": 0.0,
+          "delay_p90": 10.0,
+          "false_switch_denom": 1103,
+          "false_switch_numer": 40,
+          "false_switch_rate": 0.03626473254759746,
+          "m": 1,
+          "recall_denom": 1052,
+          "recall_numer": 922,
+          "recall_rate": 0.876425855513308,
+          "tau": 0.93
+        }
+      }
+    },
+    {
+      "hp": {
+        "deep_wd": 0.15,
+        "dropout": 0.35,
+        "lr": 0.0015,
+        "wide_wd": 0.1
+      },
+      "log_loss": 0.12487232230418042,
+      "rank_key": [
+        0.8564638783269962,
+        0.8688212927756654,
+        -0.12487232230418042
+      ],
+      "strict_cap_35": {
+        "feasible": true,
+        "fs_cap": 0.035,
+        "selected": {
+          "delay_median": 0.0,
+          "delay_p90": 10.0,
+          "false_switch_denom": 1103,
+          "false_switch_numer": 36,
+          "false_switch_rate": 0.032638259292837715,
+          "m": 1,
+          "recall_denom": 1052,
+          "recall_numer": 901,
+          "recall_rate": 0.8564638783269962,
+          "tau": 0.95
+        }
+      },
+      "strict_cap_40": {
+        "feasible": true,
+        "fs_cap": 0.04,
+        "selected": {
+          "delay_median": 0.0,
+          "delay_p90": 10.0,
+          "false_switch_denom": 1103,
+          "false_switch_numer": 40,
+          "false_switch_rate": 0.03626473254759746,
+          "m": 1,
+          "recall_denom": 1052,
+          "recall_numer": 914,
+          "recall_rate": 0.8688212927756654,
+          "tau": 0.94
+        }
+      }
+    }
+  ],
+  "m": 1,
+  "oof_metrics": {
+    "by_family": {
+      "close_drawer": {
+        "fs_denom": 48,
+        "fs_numer": 0,
+        "fs_rate": 0.0,
+        "rec_denom": 48,
+        "rec_numer": 48,
+        "rec_rate": 1.0,
+        "segments": 48
+      },
+      "lift": {
+        "fs_denom": 246,
+        "fs_numer": 8,
+        "fs_rate": 0.032520325203252036,
+        "rec_denom": 240,
+        "rec_numer": 223,
+        "rec_rate": 0.9291666666666667,
+        "segments": 246
+      },
+      "move_slider": {
+        "fs_denom": 126,
+        "fs_numer": 5,
+        "fs_rate": 0.03968253968253968,
+        "rec_denom": 125,
+        "rec_numer": 113,
+        "rec_rate": 0.904,
+        "segments": 126
+      },
+      "open_drawer": {
+        "fs_denom": 94,
+        "fs_numer": 0,
+        "fs_rate": 0.0,
+        "rec_denom": 94,
+        "rec_numer": 94,
+        "rec_rate": 1.0,
+        "segments": 94
+      },
+      "place": {
+        "fs_denom": 145,
+        "fs_numer": 6,
+        "fs_rate": 0.041379310344827586,
+        "rec_denom": 131,
+        "rec_numer": 119,
+        "rec_rate": 0.9083969465648855,
+        "segments": 149
+      },
+      "push": {
+        "fs_denom": 102,
+        "fs_numer": 3,
+        "fs_rate": 0.029411764705882353,
+        "rec_denom": 94,
+        "rec_numer": 62,
+        "rec_rate": 0.6595744680851063,
+        "segments": 102
+      },
+      "push_into": {
+        "fs_denom": 45,
+        "fs_numer": 5,
+        "fs_rate": 0.1111111111111111,
+        "rec_denom": 36,
+        "rec_numer": 24,
+        "rec_rate": 0.6666666666666666,
+        "segments": 45
+      },
+      "rotate": {
+        "fs_denom": 96,
+        "fs_numer": 4,
+        "fs_rate": 0.041666666666666664,
+        "rec_denom": 92,
+        "rec_numer": 85,
+        "rec_rate": 0.9239130434782609,
+        "segments": 96
+      },
+      "stack": {
+        "fs_denom": 26,
+        "fs_numer": 3,
+        "fs_rate": 0.11538461538461539,
+        "rec_denom": 20,
+        "rec_numer": 12,
+        "rec_rate": 0.6,
+        "segments": 26
+      },
+      "turn_off_led": {
+        "fs_denom": 51,
+        "fs_numer": 1,
+        "fs_rate": 0.0196078431372549,
+        "rec_denom": 50,
+        "rec_numer": 49,
+        "rec_rate": 0.98,
+        "segments": 51
+      },
+      "turn_off_lightbulb": {
+        "fs_denom": 29,
+        "fs_numer": 0,
+        "fs_rate": 0.0,
+        "rec_denom": 29,
+        "rec_numer": 27,
+        "rec_rate": 0.9310344827586207,
+        "segments": 29
+      },
+      "turn_on_led": {
+        "fs_denom": 36,
+        "fs_numer": 0,
+        "fs_rate": 0.0,
+        "rec_denom": 36,
+        "rec_numer": 35,
+        "rec_rate": 0.9722222222222222,
+        "segments": 36
+      },
+      "turn_on_lightbulb": {
+        "fs_denom": 49,
+        "fs_numer": 1,
+        "fs_rate": 0.02040816326530612,
+        "rec_denom": 46,
+        "rec_numer": 46,
+        "rec_rate": 1.0,
+        "segments": 49
+      },
+      "unstack": {
+        "fs_denom": 10,
+        "fs_numer": 2,
+        "fs_rate": 0.2,
+        "rec_denom": 11,
+        "rec_numer": 4,
+        "rec_rate": 0.36363636363636365,
+        "segments": 11
+      }
+    },
+    "delay_median": 0.0,
+    "delay_n": 941,
+    "delay_p90": 10.0,
+    "early_false_then_positive": 24,
+    "false_switch_denom": 1103,
+    "false_switch_numer": 38,
+    "false_switch_rate": 0.03445149592021759,
+    "intra_chunk_only_segments": 3,
+    "n_segments": 1108,
+    "nested_tier": "primary",
+    "recall_denom": 1052,
+    "recall_numer": 941,
+    "recall_rate": 0.8944866920152091,
+    "reversion_false_triggers": 2,
+    "reversion_segments": 15,
+    "truncated_360": 3,
+    "untriggered": 85
+  },
+  "tau_final": 0.88,
+  "threshold_selection": {
+    "feasible": true,
+    "fs_cap": 0.035,
+    "selected": {
+      "delay_median": 0.0,
+      "delay_p90": 10.0,
+      "false_switch_denom": 1103,
+      "false_switch_numer": 38,
+      "false_switch_rate": 0.03445149592021759,
+      "m": 1,
+      "recall_denom": 1052,
+      "recall_numer": 941,
+      "recall_rate": 0.8944866920152091,
+      "tau": 0.88
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "causal_checks": 1108,
+  "causal_future_max_abs_diff": 0.0,
+  "cpu_latency": {
+    "max_ms": 61.400934,
+    "mean_ms": 18.158271140625,
+    "min_ms": 5.285056,
+    "n": 128,
+    "p95_ms": 50.544428899999964
+  },
+  "cpu_latency_sampling": "128 evenly spaced observed development prefixes, at most",
+  "gpu_latency": {
+    "max_ms": 71.046716,
+    "mean_ms": 19.71065835920594,
+    "min_ms": 10.641247,
+    "n": 11183,
+    "p95_ms": 43.0667297
+  },
+  "latency_contract": {
+    "cpu_threads": 1,
+    "excludes_environment_steps": true,
+    "includes_host_device_transfer": true,
+    "includes_prefix_replay": true,
+    "includes_public_feature_extraction": true,
+    "synchronized": true,
+    "warmup_boundaries": 12
+  },
+  "n_prefixes": 11183,
+  "n_segments": 1108,
+  "online_prefix_max_abs_diff": 5.960464477539063e-08,
+  "passed": true,
+  "privileged_max_abs_diff": 0.0,
+  "reload_max_abs_diff": 0.0
+}

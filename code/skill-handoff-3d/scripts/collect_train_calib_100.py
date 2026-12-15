@@ -1415,9 +1415,13 @@ def run_gpu() -> int:
     _enable_deterministic()
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise RuntimeError("cuda:0 is not the single visible device")
-    identity = nvml_snapshot()
-    if identity["uuid"] != "GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230" or identity["pci_bus_id"] != "00000000:38:00.0":
-        raise RuntimeError(f"unexpected GPU {identity}")
+    from prescreen_pytorch_nested_140 import _gpu_identity_check
+    gpu_info = _gpu_identity_check()
+    identity = {
+        "uuid": gpu_info["physical_gpu_uuid"],
+        "pci_bus_id": gpu_info["physical_gpu_pci"],
+        "cuda_visible_devices": gpu_info["cuda_visible_devices"],
+    }
     calls = []
     paths = load_local_paths()
     _force_local_from_pretrained(AutoProcessor, calls)

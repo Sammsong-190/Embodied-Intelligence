@@ -1,0 +1,157 @@
+{
+  "gate1_started": false,
+  "holdout_opened": false,
+  "inner_caps_respected": true,
+  "metrics": {
+    "by_family": {
+      "close_drawer": {
+        "fs_denom": 48,
+        "fs_numer": 0,
+        "fs_rate": 0.0,
+        "rec_denom": 48,
+        "rec_numer": 47,
+        "rec_rate": 0.9791666666666666,
+        "segments": 48
+      },
+      "lift": {
+        "fs_denom": 246,
+        "fs_numer": 8,
+        "fs_rate": 0.032520325203252036,
+        "rec_denom": 240,
+        "rec_numer": 219,
+        "rec_rate": 0.9125,
+        "segments": 246
+      },
+      "move_slider": {
+        "fs_denom": 126,
+        "fs_numer": 4,
+        "fs_rate": 0.031746031746031744,
+        "rec_denom": 125,
+        "rec_numer": 112,
+        "rec_rate": 0.896,
+        "segments": 126
+      },
+      "open_drawer": {
+        "fs_denom": 94,
+        "fs_numer": 0,
+        "fs_rate": 0.0,
+        "rec_denom": 94,
+        "rec_numer": 93,
+        "rec_rate": 0.9893617021276596,
+        "segments": 94
+      },
+      "place": {
+        "fs_denom": 145,
+        "fs_numer": 5,
+        "fs_rate": 0.034482758620689655,
+        "rec_denom": 131,
+        "rec_numer": 118,
+        "rec_rate": 0.9007633587786259,
+        "segments": 149
+      },
+      "push": {
+        "fs_denom": 102,
+        "fs_numer": 2,
+        "fs_rate": 0.0196078431372549,
+        "rec_denom": 94,
+        "rec_numer": 59,
+        "rec_rate": 0.6276595744680851,
+        "segments": 102
+      },
+      "push_into": {
+        "fs_denom": 45,
+        "fs_numer": 5,
+        "fs_rate": 0.1111111111111111,
+        "rec_denom": 36,
+        "rec_numer": 21,
+        "rec_rate": 0.5833333333333334,
+        "segments": 45
+      },
+      "rotate": {
+        "fs_denom": 96,
+        "fs_numer": 3,
+        "fs_rate": 0.03125,
+        "rec_denom": 92,
+        "rec_numer": 82,
+        "rec_rate": 0.8913043478260869,
+        "segments": 96
+      },
+      "stack": {
+        "fs_denom": 26,
+        "fs_numer": 3,
+        "fs_rate": 0.11538461538461539,
+        "rec_denom": 20,
+        "rec_numer": 11,
+        "rec_rate": 0.55,
+        "segments": 26
+      },
+      "turn_off_led": {
+        "fs_denom": 51,
+        "fs_numer": 1,
+        "fs_rate": 0.0196078431372549,
+        "rec_denom": 50,
+        "rec_numer": 49,
+        "rec_rate": 0.98,
+        "segments": 51
+      },
+      "turn_off_lightbulb": {
+        "fs_denom": 29,
+        "fs_numer": 0,
+        "fs_rate": 0.0,
+        "rec_denom": 29,
+        "rec_numer": 27,
+        "rec_rate": 0.9310344827586207,
+        "segments": 29
+      },
+      "turn_on_led": {
+        "fs_denom": 36,
+        "fs_numer": 0,
+        "fs_rate": 0.0,
+        "rec_denom": 36,
+        "rec_numer": 35,
+        "rec_rate": 0.9722222222222222,
+        "segments": 36
+      },
+      "turn_on_lightbulb": {
+        "fs_denom": 49,
+        "fs_numer": 1,
+        "fs_rate": 0.02040816326530612,
+        "rec_denom": 46,
+        "rec_numer": 46,
+        "rec_rate": 1.0,
+        "segments": 49
+      },
+      "unstack": {
+        "fs_denom": 10,
+        "fs_numer": 2,
+        "fs_rate": 0.2,
+        "rec_denom": 11,
+        "rec_numer": 1,
+        "rec_rate": 0.09090909090909091,
+        "segments": 11
+      }
+    },
+    "delay_median": 0.0,
+    "delay_n": 920,
+    "delay_p90": 10.0,
+    "early_false_then_positive": 20,
+    "false_switch_denom": 1103,
+    "false_switch_numer": 34,
+    "false_switch_rate": 0.030825022665457842,
+    "intra_chunk_only_segments": 3,
+    "n_segments": 1108,
+    "nested_tier": "primary",
+    "recall_denom": 1052,
+    "recall_numer": 920,
+    "recall_rate": 0.8745247148288974,
+    "reversion_false_triggers": 2,
+    "reversion_segments": 15,
+    "truncated_360": 3,
+    "untriggered": 110
+  },
+  "passed": true,
+  "required": {
+    "false_switch_max": 0.035,
+    "recall_min": 0.83
+  }
+}

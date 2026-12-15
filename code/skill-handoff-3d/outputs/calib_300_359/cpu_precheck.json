@@ -70,7 +70,7 @@
       7
     ],
     "feat_dtype": "float32",
-    "feat_sha256": "df555c7afef981f10fcd8be3fca3ab164a3d7f3dd2058583681f1d8905a84566",
+    "feat_sha256": "66e2331c8b57cf460c77747347f72d79d301e951b466e5324ad3e7dacbb69144",
     "feat_shape": [
       1024
     ],
@@ -82,13 +82,11 @@
   "holder_unchanged": true,
   "holders_after": [
     1351363,
-    1470313,
-    1470317
+    1553056
   ],
   "holders_before": [
     1351363,
-    1470313,
-    1470317
+    1553056
   ],
   "invariance": {
     "max_abs_diff": 0.0,

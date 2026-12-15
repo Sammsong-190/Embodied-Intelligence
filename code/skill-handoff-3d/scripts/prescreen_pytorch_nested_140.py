@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Strict nested chain-grouped 5-fold CV on 140 development chains (0..79 + 100..159)
-for GPU 2 PyTorch nonlinear spatial + causal temporal completion detectors.
+for GPU 2 PyTorch Wide & Deep nonlinear spatial + causal temporal completion detectors.
 
 - Exact same 140 development chains and 5 outer folds (dev[i::5]) as
   scripts/prescreen_spatial_v3_nested_140.py for apples-to-apples comparison.
@@ -36,11 +36,18 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(FLOWER_ROOT))
 
-HP_GRID = (
-    {"weight_decay": 1e-2, "dropout": 0.25, "lr": 1.5e-3},
-    {"weight_decay": 3e-2, "dropout": 0.25, "lr": 1.5e-3},
-    {"weight_decay": 1e-2, "dropout": 0.35, "lr": 1.5e-3},
-    {"weight_decay": 3e-2, "dropout": 0.35, "lr": 1.5e-3},
+WIDE_LINEAR_HP_GRID = (
+    {"wide_wd": 0.1, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
+    {"wide_wd": 0.5, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
+    {"wide_wd": 2.0, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
+    {"wide_wd": 8.0, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
+)
+
+WIDEDEEP_HP_GRID = (
+    {"wide_wd": 0.5, "deep_wd": 0.03, "dropout": 0.30, "lr": 1.5e-3},
+    {"wide_wd": 2.0, "deep_wd": 0.03, "dropout": 0.30, "lr": 1.5e-3},
+    {"wide_wd": 0.5, "deep_wd": 0.15, "dropout": 0.35, "lr": 1.5e-3},
+    {"wide_wd": 2.0, "deep_wd": 0.15, "dropout": 0.35, "lr": 1.5e-3},
 )
 
 TAU_GRID = [round(i / 100.0, 2) for i in range(1, 100)] + [0.992, 0.995, 0.998]
@@ -91,11 +98,79 @@ def _gpu_identity_check() -> dict:
     }
 
 
-def _select_strict_cap_m1(segments, probs_map: dict, fs_cap: float) -> dict:
-    """Select tau (m=1) strictly respecting fs <= fs_cap (never falls back to 10%)."""
-    from train_eval_completion_detector import _score_with_probs
+def _fast_score_m1_all_taus(segments: list[dict], probs_map: dict, taus: list[float]) -> list[dict]:
+    """Vectorized exact m=1 first-trigger scoring across all taus (100x faster than Python loop)."""
+    S = len(segments)
+    max_len = max(len(s["rows"]) for s in segments)
+    scores = np.full((S, max_len), -1.0, dtype=np.float64)
+    ys = np.zeros((S, max_len), dtype=np.int32)
+    ts = np.zeros((S, max_len), dtype=np.int32)
+    valid = np.zeros((S, max_len), dtype=bool)
+    has_neg = np.zeros(S, dtype=bool)
+    has_pos = np.zeros(S, dtype=bool)
+    first_pos_t = np.zeros(S, dtype=np.int32)
 
-    cands = [_score_with_probs(segments, probs_map, tau, 1) for tau in TAU_GRID]
+    for i, seg in enumerate(segments):
+        rows = seg["rows"]
+        L = len(rows)
+        valid[i, :L] = True
+        for j, r in enumerate(rows):
+            scores[i, j] = float(probs_map[(r["chain_id"], r["id"])])
+            yv = int(r["y"])
+            tv = int(r["t"])
+            ys[i, j] = yv
+            ts[i, j] = tv
+            if yv == 0:
+                has_neg[i] = True
+            else:
+                if not has_pos[i]:
+                    first_pos_t[i] = tv
+                has_pos[i] = True
+
+    fs_denom = int(has_neg.sum())
+    rec_denom = int(has_pos.sum())
+    seg_idx = np.arange(S)
+
+    out = []
+    for tau in taus:
+        fired = valid & (scores >= tau)
+        any_fired = fired.any(axis=1)
+        first_idx = np.argmax(fired, axis=1)
+        trig_y = ys[seg_idx, first_idx]
+        trig_t = ts[seg_idx, first_idx]
+
+        fs_mask = any_fired & (trig_y == 0)
+        rec_mask = any_fired & (trig_y == 1) & has_pos
+        fs_num = int(fs_mask.sum())
+        rec_num = int(rec_mask.sum())
+        if rec_num > 0:
+            delays = (trig_t[rec_mask] - first_pos_t[rec_mask]).astype(np.float64)
+            d_med = float(np.median(delays))
+            d_p90 = float(np.percentile(delays, 90))
+        else:
+            d_med = None
+            d_p90 = None
+
+        out.append(
+            {
+                "tau": float(tau),
+                "m": 1,
+                "false_switch_numer": fs_num,
+                "false_switch_denom": fs_denom,
+                "false_switch_rate": float(fs_num / fs_denom) if fs_denom else 0.0,
+                "recall_numer": rec_num,
+                "recall_denom": rec_denom,
+                "recall_rate": float(rec_num / rec_denom) if rec_denom else 0.0,
+                "delay_median": d_med,
+                "delay_p90": d_p90,
+            }
+        )
+    return out
+
+
+def _select_strict_cap_m1(segments: list[dict], probs_map: dict, fs_cap: float) -> dict:
+    """Select tau (m=1) strictly respecting fs <= fs_cap (never falls back to 10%)."""
+    cands = _fast_score_m1_all_taus(segments, probs_map, TAU_GRID)
     feas = [c for c in cands if c["false_switch_rate"] <= fs_cap]
     if feas:
         best = max(
@@ -117,7 +192,7 @@ def _diagnostic_pareto_fine(segments, probs_map: dict) -> dict:
 
     out = {}
     for m in (1, 2):
-        cands = [_score_with_probs(segments, probs_map, tau, m) for tau in TAU_GRID]
+        cands = _fast_score_m1_all_taus(segments, probs_map, TAU_GRID) if m == 1 else [_score_with_probs(segments, probs_map, tau, 2) for tau in TAU_GRID]
         rows = {}
         for lim in (0.025, 0.030, 0.035, 0.040, 0.050, 0.080):
             feas = [c for c in cands if c["false_switch_rate"] <= lim]
@@ -150,16 +225,17 @@ def _diagnostic_pareto_fine(segments, probs_map: dict) -> dict:
     return out
 
 
-def _fit_predict_one_seed(
-    fit_feats: list[dict[str, np.ndarray]],
-    fit_targets: list[np.ndarray],
-    val_feats: list[dict[str, np.ndarray]],
+def _fit_predict_one_seed_cached(
+    all_batch: dict[str, torch.Tensor],
+    fit_seg_idx: torch.Tensor,
+    val_seg_idx: torch.Tensor,
     val_segs: list[dict],
     *,
-    temporal_mode: str,
+    arch_mode: str,
     loss_mode: str,
     neg_max_weight: float,
     pos_max_weight: float,
+    label_smoothing: float,
     hp: dict,
     seed: int,
     epochs: int,
@@ -167,42 +243,37 @@ def _fit_predict_one_seed(
     device: torch.device,
 ) -> tuple[dict, object, object]:
     from skill_handoff_3d.spatial_temporal_net import (
-        FeatureStandardizer,
-        SpatialTemporalCompletionNet,
-        collate_segments,
+        TorchFeatureStandardizer,
+        WideDeepSpatialTemporalNet,
         compute_segment_loss,
     )
 
     _seed_everything_strict(seed)
-    std = FeatureStandardizer.fit(fit_feats)
-    fit_norm = [std.transform_segment(f) for f in fit_feats]
-    val_norm = [std.transform_segment(f) for f in val_feats]
+    std = TorchFeatureStandardizer.fit_from_padded(all_batch, fit_seg_idx)
+    fit_b = std.transform_padded(all_batch, fit_seg_idx)
+    val_b = std.transform_padded(all_batch, val_seg_idx)
 
-    low_dim = fit_norm[0]["low_dim"].shape[1]
-    vis_dim = fit_norm[0]["visual"].shape[1]
-    lang_dim = fit_norm[0]["lang"].shape[0]
+    low_dim = int(fit_b["low_dim"].shape[-1])
+    vis_dim = int(fit_b["visual"].shape[-1])
+    lang_dim = int(fit_b["lang"].shape[-1])
 
-    model = SpatialTemporalCompletionNet(
+    model = WideDeepSpatialTemporalNet(
         low_dim=low_dim,
         vis_dim=vis_dim,
         lang_dim=lang_dim,
-        hidden_dim=128,
+        hidden_dim=64,
         dropout=float(hp["dropout"]),
-        vis_dropout=0.45,
-        temporal_mode=temporal_mode,
+        vis_dropout=0.50,
+        arch_mode=arch_mode,
     ).to(device)
 
-    train_batch_all = collate_segments(fit_norm, fit_targets, device)
-    val_batch = collate_segments(val_norm, None, device)
-    n_fit = len(fit_norm)
-
     optimizer = torch.optim.AdamW(
-        model.parameters(),
+        model.param_groups(wide_wd=float(hp["wide_wd"]), deep_wd=float(hp["deep_wd"])),
         lr=float(hp["lr"]),
-        weight_decay=float(hp["weight_decay"]),
     )
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)
 
+    n_fit = int(fit_seg_idx.numel())
     g = torch.Generator(device="cpu")
     g.manual_seed(seed * 997 + 17)
 
@@ -215,19 +286,20 @@ def _fit_predict_one_seed(
                 continue
             optimizer.zero_grad(set_to_none=True)
             logits = model(
-                train_batch_all["visual"][idx],
-                train_batch_all["static_map"][idx],
-                train_batch_all["gripper_map"][idx],
-                train_batch_all["low_dim"][idx],
-                train_batch_all["lang"][idx],
+                fit_b["visual"][idx],
+                fit_b["static_map"][idx],
+                fit_b["gripper_map"][idx],
+                fit_b["low_dim"][idx],
+                fit_b["lang"][idx],
             )
             loss = compute_segment_loss(
                 logits,
-                train_batch_all["targets"][idx],
-                train_batch_all["mask"][idx],
+                fit_b["targets"][idx],
+                fit_b["mask"][idx],
                 loss_mode=loss_mode,
                 neg_max_weight=neg_max_weight,
                 pos_max_weight=pos_max_weight,
+                label_smoothing=label_smoothing,
             )
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -237,11 +309,11 @@ def _fit_predict_one_seed(
     model.eval()
     with torch.no_grad():
         val_logits = model(
-            val_batch["visual"],
-            val_batch["static_map"],
-            val_batch["gripper_map"],
-            val_batch["low_dim"],
-            val_batch["lang"],
+            val_b["visual"],
+            val_b["static_map"],
+            val_b["gripper_map"],
+            val_b["low_dim"],
+            val_b["lang"],
         )
         val_probs = torch.sigmoid(val_logits).cpu().numpy()
 
@@ -255,10 +327,10 @@ def _fit_predict_one_seed(
     return probs_map, model, std
 
 
-def _fit_predict_ensemble(
-    fit_feats,
-    fit_targets,
-    val_feats,
+def _fit_predict_ensemble_cached(
+    all_batch,
+    fit_seg_idx,
+    val_seg_idx,
     val_segs,
     *,
     seeds: tuple[int, ...],
@@ -267,7 +339,9 @@ def _fit_predict_ensemble(
     acc = defaultdict(float)
     models, stds = [], []
     for sd in seeds:
-        pmap, model, std = _fit_predict_one_seed(fit_feats, fit_targets, val_feats, val_segs, seed=sd, **kwargs)
+        pmap, model, std = _fit_predict_one_seed_cached(
+            all_batch, fit_seg_idx, val_seg_idx, val_segs, seed=sd, **kwargs
+        )
         for k, v in pmap.items():
             acc[k] += v / float(len(seeds))
         models.append(model)
@@ -278,8 +352,8 @@ def _fit_predict_ensemble(
 def _run_nested_candidate(
     spec: dict,
     segments: list[dict],
-    seg_feats: list[dict[str, np.ndarray]],
-    seg_targets: list[np.ndarray],
+    all_batch: dict[str, torch.Tensor],
+    seg_chain_indices: np.ndarray,
     folds: list[list[int]],
     device: torch.device,
     epochs: int,
@@ -292,22 +366,19 @@ def _run_nested_candidate(
 
     t0 = time.perf_counter()
     name = spec["name"]
-    temporal_mode = spec["temporal_mode"]
+    arch_mode = spec["arch_mode"]
     loss_mode = spec["loss_mode"]
     neg_w = float(spec["neg_max_weight"])
     pos_w = float(spec["pos_max_weight"])
+    ls_eps = float(spec["label_smoothing"])
     eval_seeds = tuple(spec["eval_seeds"])
     select_by = spec["select_by"]
+    hp_grid = WIDE_LINEAR_HP_GRID if arch_mode == "wide_linear" else WIDEDEEP_HP_GRID
 
-    def _subset(chain_indices):
-        chosen = set(chain_indices)
-        s_sub, f_sub, t_sub = [], [], []
-        for s, f, tg in zip(segments, seg_feats, seg_targets):
-            if s["chain_index"] in chosen:
-                s_sub.append(s)
-                f_sub.append(f)
-                t_sub.append(tg)
-        return s_sub, f_sub, t_sub
+    def _idx_and_segs(chain_indices: list[int]):
+        mask = np.isin(seg_chain_indices, chain_indices)
+        pos = np.flatnonzero(mask)
+        return torch.from_numpy(pos).long().to(device), [segments[int(i)] for i in pos]
 
     outer_probs = {}
     policy_names = ("strict_cap_3.0", "strict_cap_3.5", "strict_cap_4.0", "strict_cap_5.0", "legacy_op")
@@ -317,29 +388,34 @@ def _run_nested_candidate(
     for outer_k, outer_test_idx in enumerate(folds):
         inner_folds = [folds[j] for j in range(len(folds)) if j != outer_k]
         outer_train_idx = [i for f in inner_folds for i in f]
-        ot_segs, ot_feats, ot_targets = _subset(outer_train_idx)
-        ov_segs, ov_feats, _ = _subset(outer_test_idx)
+        ot_tidx, ot_segs = _idx_and_segs(outer_train_idx)
+        ov_tidx, ov_segs = _idx_and_segs(outer_test_idx)
+
+        inner_splits = []
+        for ifold_idx in inner_folds:
+            ifit_idx = [i for f in inner_folds if f is not ifold_idx for i in f]
+            f_tidx, _ = _idx_and_segs(ifit_idx)
+            v_tidx, v_segs = _idx_and_segs(ifold_idx)
+            inner_splits.append((f_tidx, v_tidx, v_segs))
 
         best_hp = None
         best_score = None
         best_inner_probs_1seed = None
         hp_records = []
 
-        for hp in HP_GRID:
+        for hp in hp_grid:
             pmap = {}
-            for ifold_idx in inner_folds:
-                ifit_idx = [i for f in inner_folds if f is not ifold_idx for i in f]
-                _, f_if, t_if = _subset(ifit_idx)
-                s_iv, f_iv, _ = _subset(ifold_idx)
-                p_iv, _, _ = _fit_predict_one_seed(
-                    f_if,
-                    t_if,
-                    f_iv,
-                    s_iv,
-                    temporal_mode=temporal_mode,
+            for f_tidx, v_tidx, v_segs in inner_splits:
+                p_iv, _, _ = _fit_predict_one_seed_cached(
+                    all_batch,
+                    f_tidx,
+                    v_tidx,
+                    v_segs,
+                    arch_mode=arch_mode,
                     loss_mode=loss_mode,
                     neg_max_weight=neg_w,
                     pos_max_weight=pos_w,
+                    label_smoothing=ls_eps,
                     hp=hp,
                     seed=0,
                     epochs=epochs,
@@ -348,12 +424,20 @@ def _run_nested_candidate(
                 )
                 pmap.update(p_iv)
             ll = _segment_log_loss(ot_segs, pmap)
+            op35 = _select_strict_cap_m1(ot_segs, pmap, 0.035)["selected"]
             op40 = _select_strict_cap_m1(ot_segs, pmap, 0.040)["selected"]
-            hp_records.append({"hp": hp, "inner_ll": round(ll, 5), "inner_rec40": round(op40["recall_rate"], 4)})
+            hp_records.append(
+                {
+                    "hp": hp,
+                    "inner_ll": round(ll, 5),
+                    "inner_rec35": round(op35["recall_rate"], 4),
+                    "inner_rec40": round(op40["recall_rate"], 4),
+                }
+            )
             if select_by == "log_loss":
                 key = (-ll, op40["recall_rate"])
             else:
-                key = (op40["recall_rate"], -op40["false_switch_rate"], -ll)
+                key = (op35["recall_rate"], op40["recall_rate"], -ll)
             if best_score is None or key > best_score:
                 best_score = key
                 best_hp = hp
@@ -361,20 +445,18 @@ def _run_nested_candidate(
 
         if len(eval_seeds) > 1:
             best_inner_probs = {}
-            for ifold_idx in inner_folds:
-                ifit_idx = [i for f in inner_folds if f is not ifold_idx for i in f]
-                _, f_if, t_if = _subset(ifit_idx)
-                s_iv, f_iv, _ = _subset(ifold_idx)
-                p_iv, _, _ = _fit_predict_ensemble(
-                    f_if,
-                    t_if,
-                    f_iv,
-                    s_iv,
+            for f_tidx, v_tidx, v_segs in inner_splits:
+                p_iv, _, _ = _fit_predict_ensemble_cached(
+                    all_batch,
+                    f_tidx,
+                    v_tidx,
+                    v_segs,
                     seeds=eval_seeds,
-                    temporal_mode=temporal_mode,
+                    arch_mode=arch_mode,
                     loss_mode=loss_mode,
                     neg_max_weight=neg_w,
                     pos_max_weight=pos_w,
+                    label_smoothing=ls_eps,
                     hp=best_hp,
                     epochs=epochs,
                     batch_size=batch_size,
@@ -394,7 +476,9 @@ def _run_nested_candidate(
             sel = _select_strict_cap_m1(ot_segs, best_inner_probs, cap)["selected"]
             picks[pname] = (float(sel["tau"]), 1, sel["false_switch_rate"], sel["recall_rate"])
 
-        leg_cands = [_score_with_probs(ot_segs, best_inner_probs, tau, m) for m in (1, 2) for tau in iter_tau()]
+        leg_cands = _fast_score_m1_all_taus(ot_segs, best_inner_probs, list(iter_tau())) + [
+            _score_with_probs(ot_segs, best_inner_probs, tau, 2) for tau in iter_tau()
+        ]
         leg_op = select_operating_point(leg_cands)
         leg_sel = leg_op["selected"]
         picks["legacy_op"] = (
@@ -404,16 +488,17 @@ def _run_nested_candidate(
             leg_sel["recall_rate"],
         )
 
-        fold_probs, _, _ = _fit_predict_ensemble(
-            ot_feats,
-            ot_targets,
-            ov_feats,
+        fold_probs, _, _ = _fit_predict_ensemble_cached(
+            all_batch,
+            ot_tidx,
+            ov_tidx,
             ov_segs,
             seeds=eval_seeds,
-            temporal_mode=temporal_mode,
+            arch_mode=arch_mode,
             loss_mode=loss_mode,
             neg_max_weight=neg_w,
             pos_max_weight=pos_w,
+            label_smoothing=ls_eps,
             hp=best_hp,
             epochs=epochs,
             batch_size=batch_size,
@@ -438,10 +523,10 @@ def _run_nested_candidate(
         outer_fold_logs.append(fold_log)
         p35 = picks["strict_cap_3.5"]
         p40 = picks["strict_cap_4.0"]
-        wd_val = best_hp["weight_decay"]
-        dp_val = best_hp["dropout"]
+        wwd = best_hp["wide_wd"]
+        dwd = best_hp["deep_wd"]
         print(
-            f"[{name}] fold={outer_k} wd={wd_val} dp={dp_val} "
+            f"[{name}] fold={outer_k} w_wd={wwd} d_wd={dwd} "
             f"cap3.5(tau={p35[0]:.2f} in_fs={p35[2]*100:.1f}% in_rec={p35[3]*100:.1f}%) "
             f"cap4.0(tau={p40[0]:.2f} in_fs={p40[2]*100:.1f}% in_rec={p40[3]*100:.1f}%)",
             flush=True,
@@ -451,19 +536,21 @@ def _run_nested_candidate(
     nested_by_policy = {p: _score_per_segment_triggers(segments, seg_decisions[p]) for p in policy_names}
     diag_pareto = _diagnostic_pareto_fine(segments, outer_probs)
 
+    all_tidx = torch.arange(len(segments), device=device)
     ref_hp = outer_fold_logs[0]["selected_hp"]
-    _, ref_model, ref_std = _fit_predict_one_seed(
-        seg_feats,
-        seg_targets,
-        seg_feats[:16],
+    _, ref_model, ref_std = _fit_predict_one_seed_cached(
+        all_batch,
+        all_tidx,
+        all_tidx[:16],
         segments[:16],
-        temporal_mode=temporal_mode,
+        arch_mode=arch_mode,
         loss_mode=loss_mode,
         neg_max_weight=neg_w,
         pos_max_weight=pos_w,
+        label_smoothing=ls_eps,
         hp=ref_hp,
         seed=0,
-        epochs=max(5, epochs // 4),
+        epochs=max(6, epochs // 3),
         batch_size=batch_size,
         device=device,
     )
@@ -505,12 +592,13 @@ def _load_dev_data():
 
 def run_cpu_precheck() -> int:
     from skill_handoff_3d.spatial_temporal_net import (
-        FeatureStandardizer,
-        SpatialTemporalCompletionNet,
+        TorchFeatureStandardizer,
+        WideDeepSpatialTemporalNet,
         collate_segments,
         verify_causality_and_invariance,
     )
     from smoke_flower_calvin import _holder_pids
+    from train_eval_completion_detector import _score_with_probs
 
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise RuntimeError("CPU precheck must run with CUDA_VISIBLE_DEVICES=''")
@@ -521,47 +609,64 @@ def run_cpu_precheck() -> int:
     t0 = time.perf_counter()
     protocol, split_sha, segments, seg_feats, seg_targets, folds = _load_dev_data()
     device = torch.device("cpu")
+    sub_batch = collate_segments(seg_feats[:32], seg_targets[:32], device)
+    fit_idx = torch.arange(0, 24, dtype=torch.long)
+    val_idx = torch.arange(24, 32, dtype=torch.long)
 
     checks = {}
-    for mode, loss_m, nw, pw in (("mlp", "bce", 0.0, 0.0), ("gru", "minimax", 1.0, 0.5)):
-        pmap, model, std = _fit_predict_one_seed(
-            seg_feats[:24],
-            seg_targets[:24],
-            seg_feats[24:32],
+    for arch_m, loss_m, nw, pw, hp in (
+        ("wide_linear", "bce", 0.0, 0.0, WIDE_LINEAR_HP_GRID[1]),
+        ("widedeep_mlp", "bce", 0.0, 0.0, WIDEDEEP_HP_GRID[0]),
+        ("widedeep_gru", "minimax", 0.8, 0.4, WIDEDEEP_HP_GRID[0]),
+    ):
+        pmap, model, std = _fit_predict_one_seed_cached(
+            sub_batch,
+            fit_idx,
+            val_idx,
             segments[24:32],
-            temporal_mode=mode,
+            arch_mode=arch_m,
             loss_mode=loss_m,
             neg_max_weight=nw,
             pos_max_weight=pw,
-            hp=HP_GRID[0],
+            label_smoothing=0.02,
+            hp=hp,
             seed=0,
             epochs=3,
-            batch_size=8,
+            batch_size=12,
             device=device,
         )
         audit = verify_causality_and_invariance(model, std, [s["rows"] for s in segments[24:32]], device)
         if not audit["passed"]:
-            raise RuntimeError(f"CPU precheck audit failed ({mode}): {audit}")
+            raise RuntimeError(f"CPU precheck audit failed ({arch_m}): {audit}")
 
-        tmp_ckpt = OUT_DIR / f"_precheck_{mode}.pt"
+        # Verify fast vectorized m=1 scorer matches legacy _score_with_probs bit-for-bit
+        fast_grid = _fast_score_m1_all_taus(segments[24:32], pmap, [0.2, 0.5, 0.8])
+        for fg in fast_grid:
+            ref = _score_with_probs(segments[24:32], pmap, fg["tau"], 1)
+            for k in ("false_switch_numer", "false_switch_denom", "recall_numer", "recall_denom", "delay_median"):
+                if fg[k] != ref[k]:
+                    raise RuntimeError(f"fast scorer mismatch on {k} at tau={fg['tau']}: {fg[k]} != {ref[k]}")
+
+        # Checkpoint save/reload bit-exactness check
+        tmp_ckpt = OUT_DIR / f"_precheck_{arch_m}.pt"
         OUT_DIR.mkdir(parents=True, exist_ok=True)
-        torch.save({"state_dict": model.state_dict(), "std": std.stats}, tmp_ckpt)
-        reloaded_blob = torch.load(tmp_ckpt, map_location="cpu", weights_only=False)
-        model2 = SpatialTemporalCompletionNet(
+        torch.save({"state_dict": model.state_dict(), "std": std.state_dict_cpu()}, tmp_ckpt)
+        blob = torch.load(tmp_ckpt, map_location="cpu", weights_only=False)
+        model2 = WideDeepSpatialTemporalNet(
             low_dim=seg_feats[0]["low_dim"].shape[1],
             vis_dim=seg_feats[0]["visual"].shape[1],
             lang_dim=seg_feats[0]["lang"].shape[0],
-            hidden_dim=128,
-            dropout=HP_GRID[0]["dropout"],
-            vis_dropout=0.45,
-            temporal_mode=mode,
+            hidden_dim=64,
+            dropout=float(hp["dropout"]),
+            vis_dropout=0.50,
+            arch_mode=arch_m,
         )
-        model2.load_state_dict(reloaded_blob["state_dict"])
+        model2.load_state_dict(blob["state_dict"])
         model2.eval()
-        std2 = FeatureStandardizer(reloaded_blob["std"])
-        b_val = collate_segments([std2.transform_segment(f) for f in seg_feats[24:32]], None, device)
+        std2 = TorchFeatureStandardizer.from_state_dict(blob["std"], device)
+        vb2 = std2.transform_padded(sub_batch, val_idx)
         with torch.no_grad():
-            p2 = torch.sigmoid(model2(b_val["visual"], b_val["static_map"], b_val["gripper_map"], b_val["low_dim"], b_val["lang"])).numpy()
+            p2 = torch.sigmoid(model2(vb2["visual"], vb2["static_map"], vb2["gripper_map"], vb2["low_dim"], vb2["lang"])).numpy()
         max_reload_diff = 0.0
         for seg, arr in zip(segments[24:32], p2):
             for i, row in enumerate(seg["rows"]):
@@ -570,9 +675,10 @@ def run_cpu_precheck() -> int:
         if max_reload_diff > 1e-7:
             raise RuntimeError(f"checkpoint reload drift {max_reload_diff}")
 
-        checks[f"{mode}_{loss_m}"] = {
+        checks[f"{arch_m}_{loss_m}"] = {
             "param_count": int(sum(p.numel() for p in model.parameters())),
             "audit": audit,
+            "fast_scorer_exact": True,
             "reload_max_abs_diff": float(max_reload_diff),
         }
 
@@ -602,6 +708,7 @@ def run_cpu_precheck() -> int:
 
 
 def run_gpu_benchmark(epochs: int, batch_size: int) -> int:
+    from skill_handoff_3d.spatial_temporal_net import collate_segments
     from smoke_flower_calvin import code_dirty
 
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
@@ -612,72 +719,70 @@ def run_gpu_benchmark(epochs: int, batch_size: int) -> int:
 
     t_all = time.perf_counter()
     protocol, split_sha, segments, seg_feats, seg_targets, folds = _load_dev_data()
+    all_batch = collate_segments(seg_feats, seg_targets, device)
+    seg_chain_indices = np.asarray([int(s["chain_index"]) for s in segments], dtype=np.int64)
+
     n_rows = sum(len(s["rows"]) for s in segments)
     n_dev = len(protocol["development"])
     low_d = seg_feats[0]["low_dim"].shape[1]
     dev_name = gpu_info["device_name"]
     print(
         f"Loaded {len(segments)} segments ({n_rows} rows) from {n_dev} dev chains | "
-        f"low_dim={low_d} | device={dev_name} git={git_rev[:7]} dirty={bool(dirty)}",
+        f"low_dim={low_d} | device={dev_name} git={git_rev[:7]} dirty={bool(dirty)} | epochs={epochs} bs={batch_size}",
         flush=True,
     )
 
     specs = [
         {
-            "name": "pt_spatial_mlp_bce",
-            "temporal_mode": "mlp",
+            "name": "pt_wide_linear",
+            "arch_mode": "wide_linear",
             "loss_mode": "bce",
             "neg_max_weight": 0.0,
             "pos_max_weight": 0.0,
+            "label_smoothing": 0.02,
             "eval_seeds": (0,),
             "select_by": "log_loss",
         },
         {
-            "name": "pt_spatial_gru_bce",
-            "temporal_mode": "gru",
+            "name": "pt_widedeep_mlp_bce",
+            "arch_mode": "widedeep_mlp",
             "loss_mode": "bce",
             "neg_max_weight": 0.0,
             "pos_max_weight": 0.0,
+            "label_smoothing": 0.02,
             "eval_seeds": (0,),
             "select_by": "log_loss",
         },
         {
-            "name": "pt_spatial_gru_minimax",
-            "temporal_mode": "gru",
-            "loss_mode": "minimax",
-            "neg_max_weight": 1.0,
-            "pos_max_weight": 0.5,
-            "eval_seeds": (0,),
-            "select_by": "rec_at_fs40",
-        },
-        {
-            "name": "pt_spatial_gru_minimax_ens3",
-            "temporal_mode": "gru",
-            "loss_mode": "minimax",
-            "neg_max_weight": 1.0,
-            "pos_max_weight": 0.5,
-            "eval_seeds": (0, 1, 2),
-            "select_by": "rec_at_fs40",
-        },
-        {
-            "name": "pt_spatial_gru_bce_ens3",
-            "temporal_mode": "gru",
+            "name": "pt_widedeep_gru_bce_ens3",
+            "arch_mode": "widedeep_gru",
             "loss_mode": "bce",
             "neg_max_weight": 0.0,
             "pos_max_weight": 0.0,
+            "label_smoothing": 0.02,
             "eval_seeds": (0, 1, 2),
             "select_by": "log_loss",
+        },
+        {
+            "name": "pt_widedeep_gru_minimax_ens3",
+            "arch_mode": "widedeep_gru",
+            "loss_mode": "minimax",
+            "neg_max_weight": 0.8,
+            "pos_max_weight": 0.4,
+            "label_smoothing": 0.02,
+            "eval_seeds": (0, 1, 2),
+            "select_by": "rec_at_fs35",
         },
     ]
 
     results = {}
     for spec in specs:
-        res = _run_nested_candidate(spec, segments, seg_feats, seg_targets, folds, device, epochs, batch_size)
+        res = _run_nested_candidate(spec, segments, all_batch, seg_chain_indices, folds, device, epochs, batch_size)
         _write(OUT_DIR / f"{spec['name']}_outer_probs.json", res["outer_probs"])
         results[spec["name"]] = {k: v for k, v in res.items() if k != "outer_probs"}
 
     summary = {
-        "protocol": "spatial-pt-nested-140-v1",
+        "protocol": "spatial-pt-widedeep-nested-140-v2",
         "git_revision": git_rev,
         "git_dirty": bool(dirty),
         "dirty_files": dirty,
@@ -703,7 +808,7 @@ def run_gpu_benchmark(epochs: int, batch_size: int) -> int:
     }
     _write(OUT_DIR / "nested_summary.json", summary)
 
-    print("\n=== GPU 2 PYTORCH STRICT NESTED 5-FOLD CV SUMMARY (140 DEV CHAINS) ===", flush=True)
+    print("\n=== GPU 2 PYTORCH WIDE&DEEP STRICT NESTED 5-FOLD CV SUMMARY (140 DEV CHAINS) ===", flush=True)
     for cname, c in results.items():
         pcount = c["param_count"]
         nll = c["nested_oof_log_loss"]
@@ -746,8 +851,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cpu-precheck", action="store_true")
     parser.add_argument("--run-gpu", action="store_true")
-    parser.add_argument("--epochs", type=int, default=60)
-    parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--epochs", type=int, default=32)
+    parser.add_argument("--batch-size", type=int, default=128)
     args = parser.parse_args()
     if args.cpu_precheck == args.run_gpu:
         raise RuntimeError("specify exactly one of --cpu-precheck or --run-gpu")

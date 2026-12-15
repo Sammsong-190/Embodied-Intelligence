@@ -121,9 +121,9 @@ restore_holder() {
   local hold_cmd
   hold_cmd="CUDA_VISIBLE_DEVICES=2 CUDA_DEVICE_ORDER=PCI_BUS_ID ${PYTHON} ${HOLD_SCRIPT} ${mib} >> ${HOLD_LOG} 2>&1"
   if tmux has-session -t hold_gpu2 2>/dev/null; then
-    tmux new-window -d -t hold_gpu2 -n holder "${hold_cmd}"
+    tmux new-window -d -t hold_gpu2 -n holder "${hold_cmd}" 9>&-
   else
-    tmux new-session -d -s hold_gpu2 "${hold_cmd}"
+    tmux new-session -d -s hold_gpu2 "${hold_cmd}" 9>&-
   fi
   local restored="" deadline=$((SECONDS + 20))
   while (( SECONDS <= deadline )); do

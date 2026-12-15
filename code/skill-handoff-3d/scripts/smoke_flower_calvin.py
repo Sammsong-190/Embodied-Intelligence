@@ -438,6 +438,8 @@ DIRTY_PREFIXES = (
     "code/skill-handoff-3d/outputs/smoke/ref24_mesa",
     "code/skill-handoff-3d/outputs/audits/branch_replay_mesa_4",
     "code/skill-handoff-3d/outputs/calib_100",
+    "code/skill-handoff-3d/outputs/calib_200_299/",
+    "code/skill-handoff-3d/outputs/calib_300_359/",
 )
 
 

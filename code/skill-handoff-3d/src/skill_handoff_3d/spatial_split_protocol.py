@@ -54,8 +54,14 @@ def load_split_protocol(path: Path = SPLIT_PATH) -> tuple[dict, str]:
 def validate_order(order: list[str], protocol: dict) -> None:
     if len(order) != 413 or len(set(order)) != len(order):
         raise RuntimeError("chain order must contain 413 unique IDs")
-    if protocol["development"] != list(range(80)) + list(range(100, 160)):
+    development = protocol.get("development_240", protocol.get("development"))
+    expected = list(range(80)) + list(range(100, 160))
+    if "development_240" in protocol:
+        expected += list(range(200, 300))
+    if development != expected:
         raise RuntimeError("current development split drifted")
+    if hashlib.sha256("\n".join(order).encode("utf-8")).hexdigest() != protocol["order_hash"]:
+        raise RuntimeError("actual chain order hash drifted")
     for index, chain_id in enumerate(order):
         if not isinstance(chain_id, str) or len(chain_id) != 64:
             raise RuntimeError(f"invalid chain ID at index {index}")
@@ -68,3 +74,39 @@ def validate_actual_ids(actual: list[int], expected: list[int], name: str) -> No
         raise RuntimeError(f"duplicate chain index in actual {name} IDs")
     if sorted(actual) != expected:
         raise RuntimeError(f"actual {name} IDs do not match explicit split")
+
+
+EXPANDED_SPLIT_PATH = SPLIT_PATH.with_name("spatial_completion_splits_240.json")
+
+def load_expanded_split_protocol(path: Path = EXPANDED_SPLIT_PATH) -> tuple[dict, str]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    parent, parent_sha = load_split_protocol(SPLIT_PATH)
+    if payload.get("protocol") != "spatial-completion-splits-240-v1":
+        raise RuntimeError("unsupported expanded split protocol")
+    if payload.get("parent_config") != "configs/spatial_completion_splits.json" or payload.get("parent_config_sha256") != parent_sha:
+        raise RuntimeError("expanded split parent hash mismatch")
+    expected = {
+        "development_240": parent["development"] + parent["future_development"],
+        "independent_holdout_60": parent["future_independent_holdout"],
+        "historical_used": parent["historical_used"],
+        "sealed": parent["sealed"], "reserve": parent["reserve"],
+    }
+    used = set()
+    for name, indices in expected.items():
+        actual = payload.get(name)
+        if actual != indices or any(type(i) is not int for i in actual):
+            raise RuntimeError(f"expanded split drifted: {name}")
+        if used & set(actual):
+            raise RuntimeError(f"expanded split overlap: {name}")
+        used.update(actual)
+    if used != set(range(413)) or payload.get("order_hash") != parent["order_hash"]:
+        raise RuntimeError("expanded split partition/order hash mismatch")
+    for role, start, n, version in (
+        ("development", 200, 100, "train-calib-200-299-spatial-v1"),
+        ("acceptance", 300, 60, "train-calib-300-359-spatial-sealed-v1"),
+    ):
+        wanted = {"start_index": start, "n_chains": n,
+                  "out_dir": f"outputs/calib_{start}_{start+n-1}", "protocol_version": version}
+        if payload.get("collection", {}).get(role) != wanted:
+            raise RuntimeError(f"expanded collection contract drifted: {role}")
+    return payload, hashlib.sha256(_canonical(payload).encode("utf-8")).hexdigest()

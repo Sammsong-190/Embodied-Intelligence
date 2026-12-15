@@ -9,6 +9,7 @@ piece has been fsynced.
 
 from __future__ import annotations
 
+import argparse
 import copy
 import hashlib
 import json
@@ -40,6 +41,7 @@ MAX_WORKERS = 4
 LP = "4"
 MESA_LOCK = threading.Lock()
 MESA_OPEN = 0
+SEALED_COLLECTION = False
 
 
 def use_spatial_extension():
@@ -52,6 +54,24 @@ def use_spatial_extension():
     SUMMARY_PATH = OUT_DIR / "collection_summary.json"
     EQUIV_PATH = OUT_DIR / "encode_equivalence.json"
     PROTOCOL_VERSION = "train-calib-100-199-spatial-v1"
+
+
+def configure_collection(start_index: int, n_chains: int, out_dir: Path, protocol_version: str) -> None:
+    """Explicit new batches only. Historical defaults remain available unchanged."""
+    global START_INDEX, N_CHAINS, OUT_DIR, CHAINS, PRECHECK_PATH, SUMMARY_PATH, EQUIV_PATH, PROTOCOL_VERSION, SEALED_COLLECTION
+    from skill_handoff_3d.spatial_split_protocol import load_expanded_split_protocol
+    protocol, _ = load_expanded_split_protocol()
+    out_dir = out_dir.resolve()
+    matching = [role for role, cfg in protocol["collection"].items() if
+                (start_index, n_chains, out_dir, protocol_version) ==
+                (cfg["start_index"], cfg["n_chains"], (ROOT / cfg["out_dir"]).resolve(), cfg["protocol_version"])]
+    if len(matching) != 1:
+        raise RuntimeError("collection range/directory/version must match expanded protocol exactly")
+    START_INDEX, N_CHAINS, OUT_DIR = start_index, n_chains, out_dir
+    PROTOCOL_VERSION = protocol_version
+    SEALED_COLLECTION = matching[0] == "acceptance"
+    CHAINS, PRECHECK_PATH = OUT_DIR / "chains", OUT_DIR / "cpu_precheck.json"
+    SUMMARY_PATH, EQUIV_PATH = OUT_DIR / "collection_summary.json", OUT_DIR / "encode_equivalence.json"
 
 
 def _dumps(payload) -> str:
@@ -104,7 +124,7 @@ def required_names(main: dict) -> list:
     return names
 
 
-def write_complete(directory: Path, chain_id: str, files: dict) -> dict:
+def write_complete(directory: Path, chain_id: str, files: dict, engineering: dict | None = None) -> dict:
     """Fsync every payload, then the completion marker. The marker is last."""
     directory.mkdir(parents=True, exist_ok=True)
     written = {}
@@ -119,6 +139,8 @@ def write_complete(directory: Path, chain_id: str, files: dict) -> dict:
         "complete": True,
         "files": written,
     }
+    if engineering is not None:
+        marker["engineering"] = engineering
     _atomic_write(directory / "COMPLETE", _dumps(marker))
     _fsync_dir(directory)
     return marker
@@ -135,6 +157,15 @@ def read_complete(directory: Path, chain_id: str):
         if marker.get("complete") is not True:
             return None
         files = marker.get("files") or {}
+        if SEALED_COLLECTION:
+            # Collection/resume checks hashes only. No label or task payload is parsed.
+            required = {"main.json", "features.json", "labels.json"}
+            if not required.issubset(files) or not marker.get("engineering", {}).get("passed"):
+                return None
+            for name, digest in files.items():
+                if Path(name).name != name or not (directory / name).is_file() or _file_sha(directory / name) != digest:
+                    return None
+            return marker
         main = json.loads((directory / "main.json").read_text(encoding="utf-8"))
         expected = required_names(main)
         if sorted(files) != sorted(expected):
@@ -294,8 +325,9 @@ def _mock_pool() -> dict:
 
 
 def _mock_resume(root: Path) -> dict:
-    global CHAINS
-    original = CHAINS
+    global CHAINS, SEALED_COLLECTION
+    original, original_sealed = CHAINS, SEALED_COLLECTION
+    SEALED_COLLECTION = False
     CHAINS = root / "chains"
     try:
         done = "a" * 64
@@ -346,7 +378,7 @@ def _mock_resume(root: Path) -> dict:
         if chain_dir(done).exists():
             raise RuntimeError("mutated chain directory was left in place")
     finally:
-        CHAINS = original
+        CHAINS, SEALED_COLLECTION = original, original_sealed
     return {"passed": True}
 
 
@@ -485,7 +517,13 @@ def run_cpu_precheck() -> int:
             raise RuntimeError("import test changed the parent CUDA_VISIBLE_DEVICES")
         selection, ids = calib_ids()
         report["ordered_ids_sha256"] = selection["ordered_ids_sha256"]
-        report["calib_100_199_sha256" if START_INDEX else "calib_100_sha256"] = _sha_text("\n".join(ids))
+        report["selected_chain_ids_sha256"] = _sha_text("\n".join(ids))
+        report["start_index"], report["n_chains"] = START_INDEX, N_CHAINS
+        if START_INDEX >= 200:
+            from skill_handoff_3d.spatial_split_protocol import load_expanded_split_protocol, validate_order
+            expanded, split_sha = load_expanded_split_protocol()
+            validate_order(selection["chain_ids"], expanded)
+            report["expanded_split_sha256"] = split_sha
         report["chain_ids"] = ids
         report["metrics"] = self_check_metrics()
         report["sklearn_head"] = _sklearn_smoke()
@@ -547,6 +585,17 @@ def _sklearn_smoke() -> dict:
 
 
 def _collection_stats(chain_ids) -> dict:
+    if SEALED_COLLECTION:
+        markers = [read_complete(chain_dir(cid), cid) for cid in chain_ids]
+        engineering = [m["engineering"] for m in markers if m is not None]
+        return {
+            "n_complete": len(engineering),
+            "worker_exit_ok": bool(engineering) and all(x["worker_exit_ok"] for x in engineering),
+            "passthrough_llvmpipe_chains": sum(x["renderer_ok"] for x in engineering),
+            "probes_checked": sum(x["probes_checked"] for x in engineering),
+            "probe_checks_ok": bool(engineering) and all(x["probe_checks_ok"] for x in engineering),
+            "sealed_payloads_parsed": False,
+        }
     reencode = []
     probe_endpoints = []
     kinds = []
@@ -1163,18 +1212,20 @@ def run_main(service, official, annotations, chain) -> dict:
         sealed = None
         for subtask_idx, name in enumerate(chain["sequence"]):
             lang = annotations[name][0]
-            print(f"chain {chain['chain_index']} subtask_start {subtask_idx} {name}", flush=True)
+            if not SEALED_COLLECTION:
+                print(f"chain {chain['chain_index']} subtask_start {subtask_idx} {name}", flush=True)
             result = _run_subtask(
                 session, service, official, chain, slot, subtask_idx, name, lang, replay_groups, chunks
             )
             subtasks.append(result["summary"])
             features.extend(result["features"])
             labels.extend(result["labels"])
-            print(
-                f"chain {chain['chain_index']} subtask_end {subtask_idx} {name} "
-                f"kind={result['summary']['second_boundary']} t_b1={result['summary']['t_b1']}",
-                flush=True,
-            )
+            if not SEALED_COLLECTION:
+                print(
+                    f"chain {chain['chain_index']} subtask_end {subtask_idx} {name} "
+                    f"kind={result['summary']['second_boundary']} t_b1={result['summary']['t_b1']}",
+                    flush=True,
+                )
             if result["probe"] is not None and result["summary"]["second_boundary"] == "probe":
                 probes.append(result["probe"])
             if result["probe"] is not None and result["summary"]["second_boundary"] == "last_task_probe":
@@ -1279,7 +1330,24 @@ def finalize_chain(main: dict, probe_records: dict) -> None:
         "rows": labels,
     }
     files.update(probe_files)
-    write_complete(chain_dir(main["chain_id"]), main["chain_id"], files)
+    boot = main.get("boot") or {}
+    renderer = str((boot.get("gl") or {}).get("GL_RENDERER") or "")
+    renderer_ok = ((boot.get("image_path") or {}).get("mode") == "passthrough"
+                   and "llvmpipe" in renderer.lower() and main.get("worker_cid") == 0
+                   and str(main.get("lp_num_threads")) == LP
+                   and 4 in [x.get("return") for x in boot.get("plugins") or []])
+    probe_ok = all(
+        p.get("checks", {}).get("state") == "same_process" or
+        (p.get("checks", {}).get("matched") is True and p.get("worker_exit") == 0
+         and p.get("worker_cid") == 0 and str(p.get("lp_num_threads")) == LP)
+        for p in probe_records.values())
+    engineering = {"worker_exit_ok": main.get("worker_exit") == 0,
+                   "renderer_ok": renderer_ok, "probes_checked": len(probe_records),
+                   "probe_checks_ok": probe_ok}
+    engineering["passed"] = all(engineering[k] for k in ("worker_exit_ok", "renderer_ok", "probe_checks_ok"))
+    if not engineering["passed"]:
+        raise RuntimeError("chain engineering integrity check failed")
+    write_complete(chain_dir(main["chain_id"]), main["chain_id"], files, engineering)
 
 
 class Assembly:
@@ -1424,13 +1492,17 @@ def run_gpu() -> int:
     complete = [chain_id for chain_id in ids if read_complete(chain_dir(chain_id), chain_id)]
     stats = _collection_stats(ids)
     summary = {
-        "passed": len(complete) == N_CHAINS and not pool.errors,
+        "passed": (len(complete) == N_CHAINS and not pool.errors and stats["worker_exit_ok"]
+                   and stats["passthrough_llvmpipe_chains"] == N_CHAINS
+                   and stats.get("probe_checks_ok", True)),
         "protocol_version": PROTOCOL_VERSION,
         "git_revision": revision,
         "git_dirty": False,
         "ordered_ids_sha256": selection["ordered_ids_sha256"],
         "start_index": START_INDEX,
         "n_requested": N_CHAINS,
+        "sealed_collection": SEALED_COLLECTION,
+        "gate1_started": False,
         "n_complete": len(complete),
         "stats": stats,
         "n_pending_at_start": len(pending),
@@ -1455,9 +1527,21 @@ def main():
     sys.path.insert(0, str(ROOT / "scripts"))
     sys.path.insert(0, str(ROOT / "src"))
     sys.path.insert(0, str(FLOWER_ROOT))
-    if len(sys.argv) != 2 or sys.argv[1] not in ("--cpu-precheck", "--gpu"):
-        raise SystemExit("pass --cpu-precheck or --gpu")
-    if sys.argv[1] == "--cpu-precheck":
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--cpu-precheck", action="store_true")
+    mode.add_argument("--gpu", action="store_true")
+    parser.add_argument("--start-index", type=int)
+    parser.add_argument("--n-chains", type=int)
+    parser.add_argument("--out-dir", type=Path)
+    parser.add_argument("--protocol-version")
+    args = parser.parse_args()
+    explicit = (args.start_index, args.n_chains, args.out_dir, args.protocol_version)
+    if any(x is not None for x in explicit):
+        if any(x is None for x in explicit):
+            parser.error("all four collection selection arguments are required together")
+        configure_collection(*explicit)
+    if args.cpu_precheck:
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
         raise SystemExit(run_cpu_precheck())
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"

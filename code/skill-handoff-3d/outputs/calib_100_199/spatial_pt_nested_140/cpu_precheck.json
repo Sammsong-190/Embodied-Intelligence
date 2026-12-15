@@ -5,7 +5,7 @@
     "wide_linear_bce": {
       "audit": {
         "causal_checks": 8,
-        "causal_max_abs_diff": 8.940696716308594e-08,
+        "causal_max_abs_diff": 5.960464477539063e-08,
         "n_rows": 64,
         "n_segments": 8,
         "passed": true,
@@ -18,7 +18,7 @@
     "widedeep_gru_minimax": {
       "audit": {
         "causal_checks": 8,
-        "causal_max_abs_diff": 5.960464477539063e-08,
+        "causal_max_abs_diff": 2.9802322387695312e-08,
         "n_rows": 64,
         "n_segments": 8,
         "passed": true,
@@ -31,7 +31,7 @@
     "widedeep_mlp_bce": {
       "audit": {
         "causal_checks": 8,
-        "causal_max_abs_diff": 5.960464477539063e-08,
+        "causal_max_abs_diff": 2.9802322387695312e-08,
         "n_rows": 64,
         "n_segments": 8,
         "passed": true,
@@ -42,7 +42,7 @@
       "reload_max_abs_diff": 0.0
     }
   },
-  "elapsed_seconds": 45.04,
+  "elapsed_seconds": 45.93,
   "fold_sizes": [
     28,
     28,
@@ -52,13 +52,13 @@
   ],
   "holders_after": [
     1351363,
-    1351364,
-    1351367
+    1458351,
+    1458354
   ],
   "holders_before": [
     1351363,
-    1351364,
-    1351367
+    1458351,
+    1458354
   ],
   "low_dim": 179,
   "n_chains": 140,

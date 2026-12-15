@@ -664,13 +664,14 @@ def verify_causality_and_invariance(
 
     causal_max_diff = 0.0
     causal_checks = 0
-    for rows, ref_p in zip(orig_segs, p_orig):
+    for rows in orig_segs:
         L = len(rows)
         if L < 3:
             continue
         cut = L // 2
+        ref_single = _predict_rows([rows])[0]
         prefix_p = _predict_rows([rows[:cut]])[0]
-        diff_trunc = float(np.max(np.abs(ref_p[:cut] - prefix_p)))
+        diff_trunc = float(np.max(np.abs(ref_single[:cut] - prefix_p)))
         corrupted = copy.deepcopy(rows)
         for j in range(cut, L):
             corrupted[j]["robot_obs"] = pack_array(rng.normal(size=15), np.float32)
@@ -679,7 +680,7 @@ def verify_causality_and_invariance(
             corrupted[j]["static_grid_t"] = pack_array(rng.uniform(size=STATIC_DIM), np.float32)
             corrupted[j]["gripper_grid_t"] = pack_array(rng.uniform(size=GRIPPER_DIM), np.float32)
         corrupt_p = _predict_rows([corrupted])[0]
-        diff_corrupt = float(np.max(np.abs(ref_p[:cut] - corrupt_p[:cut])))
+        diff_corrupt = float(np.max(np.abs(ref_single[:cut] - corrupt_p[:cut])))
         causal_max_diff = max(causal_max_diff, diff_trunc, diff_corrupt)
         causal_checks += 1
 

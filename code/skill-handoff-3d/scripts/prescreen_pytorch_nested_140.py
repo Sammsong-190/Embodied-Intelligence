@@ -37,17 +37,15 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(FLOWER_ROOT))
 
 WIDE_LINEAR_HP_GRID = (
-    {"wide_wd": 0.1, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
-    {"wide_wd": 0.5, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
-    {"wide_wd": 2.0, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
-    {"wide_wd": 8.0, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
+    {"wide_wd": 0.02, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
+    {"wide_wd": 0.06, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
+    {"wide_wd": 0.20, "deep_wd": 0.0, "dropout": 0.0, "lr": 2.0e-3},
 )
 
 WIDEDEEP_HP_GRID = (
-    {"wide_wd": 0.5, "deep_wd": 0.03, "dropout": 0.30, "lr": 1.5e-3},
-    {"wide_wd": 2.0, "deep_wd": 0.03, "dropout": 0.30, "lr": 1.5e-3},
-    {"wide_wd": 0.5, "deep_wd": 0.15, "dropout": 0.35, "lr": 1.5e-3},
-    {"wide_wd": 2.0, "deep_wd": 0.15, "dropout": 0.35, "lr": 1.5e-3},
+    {"wide_wd": 0.03, "deep_wd": 0.03, "dropout": 0.30, "lr": 1.5e-3},
+    {"wide_wd": 0.10, "deep_wd": 0.05, "dropout": 0.30, "lr": 1.5e-3},
+    {"wide_wd": 0.10, "deep_wd": 0.15, "dropout": 0.35, "lr": 1.5e-3},
 )
 
 TAU_GRID = [round(i / 100.0, 2) for i in range(1, 100)] + [0.992, 0.995, 0.998]
@@ -73,6 +71,8 @@ def _seed_everything_strict(seed: int) -> None:
         torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
     torch.use_deterministic_algorithms(True, warn_only=False)
 
 

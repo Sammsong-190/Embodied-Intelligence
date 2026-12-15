@@ -1399,8 +1399,9 @@ def run_gpu() -> int:
 
     from pilot_mesa_concurrency_2 import TRAIN_MANIFEST
 
-    if os.environ.get("CUDA_VISIBLE_DEVICES") != "2":
-        raise RuntimeError("Train-Calib collection must see only physical GPU 2")
+    expected_gpu = os.environ.get("SKILL3D_GPU_INDEX", "2")
+    if expected_gpu not in ("2", "3") or os.environ.get("CUDA_VISIBLE_DEVICES") != expected_gpu:
+        raise RuntimeError(f"Train-Calib collection must see only physical GPU {expected_gpu}")
     if "pybullet" in sys.modules:
         raise RuntimeError("parent imported pybullet")
     revision, dirty = code_dirty()

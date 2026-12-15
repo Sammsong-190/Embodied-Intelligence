@@ -18,6 +18,34 @@ from skill_handoff_3d.spatial_temporal_detector import OnlineSpatialTemporalDete
 from skill_handoff_3d.spatial_temporal_net import TorchFeatureStandardizer
 
 
+class GPUSelectionTests(unittest.TestCase):
+    def test_gpu3_identity(self):
+        import prescreen_pytorch_nested_140 as trainer
+        from types import SimpleNamespace
+        with patch.dict(os.environ, {'SKILL3D_GPU_INDEX': '3', 'CUDA_VISIBLE_DEVICES': '3'}), \
+             patch.object(trainer.torch.cuda, 'is_available', return_value=True), \
+             patch.object(trainer.torch.cuda, 'get_device_properties', return_value=SimpleNamespace(name='test')), \
+             patch.object(trainer.subprocess, 'check_output', return_value=f"{trainer.GPU_IDENTITIES['3'][0]}, 00000000:5A:00.0, 0, 48676") as query:
+            result = trainer._gpu_identity_check()
+            self.assertEqual(result['physical_gpu_pci'], '00000000:5A:00.0')
+            self.assertIn('--id=3', query.call_args.args[0])
+
+    def test_mismatched_visible_device_rejected(self):
+        import prescreen_pytorch_nested_140 as trainer
+        with patch.dict(os.environ, {'SKILL3D_GPU_INDEX': '3', 'CUDA_VISIBLE_DEVICES': '2'}), \
+             patch.object(trainer.torch.cuda, 'is_available', return_value=True):
+            with self.assertRaises(RuntimeError):
+                trainer._gpu_identity_check()
+
+    def test_wrong_physical_gpu_rejected(self):
+        import prescreen_pytorch_nested_140 as trainer
+        with patch.dict(os.environ, {'SKILL3D_GPU_INDEX': '3', 'CUDA_VISIBLE_DEVICES': '3'}), \
+             patch.object(trainer.torch.cuda, 'is_available', return_value=True), \
+             patch.object(trainer.subprocess, 'check_output', return_value='GPU-00000000-0000-0000-0000-000000000000, 00000000:38:00.0, 0, 48676'):
+            with self.assertRaises(RuntimeError):
+                trainer._gpu_identity_check()
+
+
 class DeploymentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

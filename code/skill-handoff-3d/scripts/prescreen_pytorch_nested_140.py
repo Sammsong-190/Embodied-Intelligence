@@ -29,8 +29,10 @@ import torch
 ROOT = Path("/home/songhaoxuan/embodied-nav/code/skill-handoff-3d")
 FLOWER_ROOT = Path("/home/songhaoxuan/embodied-nav/third_party/flower_vla_calvin")
 OUT_DIR = ROOT / "outputs" / "calib_100_199" / "spatial_pt_nested_140"
-EXPECTED_GPU_UUID = "GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230"
-EXPECTED_GPU_PCI = "00000000:38:00.0"
+GPU_IDENTITIES = {
+    "2": ("GPU-3da2d8bd-25d0-349b-f88c-da4e93c7b230", "00000000:38:00.0"),
+    "3": ("GPU-942a66be-30dd-0550-04cc-821da746d285", "00000000:5A:00.0"),
+}
 
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
@@ -79,14 +81,20 @@ def _seed_everything_strict(seed: int) -> None:
 def _gpu_identity_check() -> dict:
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is not available in --run-gpu mode")
+    gpu_index = os.environ.get("SKILL3D_GPU_INDEX", "2")
+    if gpu_index not in GPU_IDENTITIES:
+        raise RuntimeError(f"unsupported physical GPU index: {gpu_index}")
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != gpu_index:
+        raise RuntimeError("CUDA_VISIBLE_DEVICES must match the selected physical GPU")
+    expected_uuid, expected_pci = GPU_IDENTITIES[gpu_index]
     out = subprocess.check_output(
-        ["nvidia-smi", "--id=2", "--query-gpu=uuid,pci.bus_id,memory.used,memory.free", "--format=csv,noheader,nounits"],
+        ["nvidia-smi", f"--id={gpu_index}", "--query-gpu=uuid,pci.bus_id,memory.used,memory.free", "--format=csv,noheader,nounits"],
         text=True,
     ).strip()
     parts = [p.strip() for p in out.split(",")]
     uuid, pci = parts[0], parts[1]
-    if uuid != EXPECTED_GPU_UUID or pci != EXPECTED_GPU_PCI:
-        raise RuntimeError(f"GPU 2 mismatch: {uuid} / {pci}")
+    if uuid != expected_uuid or pci != expected_pci:
+        raise RuntimeError(f"GPU {gpu_index} mismatch: {uuid} / {pci}")
     props = torch.cuda.get_device_properties(0)
     return {
         "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),

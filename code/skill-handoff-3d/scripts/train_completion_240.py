@@ -57,7 +57,7 @@ def sha(path):
 def source_hashes():
     paths = sorted(set((ROOT/'scripts').rglob('*.py')) | set((ROOT/'src').rglob('*.py')))
     paths += [ROOT/'configs/spatial_completion_splits.json', ROOT/'configs/spatial_completion_splits_240.json',
-              ROOT/'docs/gate1_4_protocol_v1.md', ROOT/'scripts/run_on_gpu2.sh', ROOT/'env_local_gpu2.sh']
+              ROOT/'docs/gate1_4_protocol_v1.md', ROOT/'scripts/run_on_gpu2.sh', ROOT/'scripts/run_on_gpu3.sh', ROOT/'env_local_gpu2.sh']
     return {str(p.relative_to(ROOT)): sha(p) for p in paths}
 
 

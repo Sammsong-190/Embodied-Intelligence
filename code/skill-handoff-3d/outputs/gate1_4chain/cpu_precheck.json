@@ -1,0 +1,27 @@
+{
+  "acceptance_payload_accessed": false,
+  "clock": {
+    "t_det": 20,
+    "t_phys": 20
+  },
+  "detector_rows_tested": 2,
+  "detector_scores": [
+    0.015548219593862692,
+    0.01915293497343858
+  ],
+  "frozen_model_sha256": "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb",
+  "gate1_started": false,
+  "gate1a_started": false,
+  "gate1b_started": false,
+  "holder_unchanged": true,
+  "holders_after": [
+    1629775,
+    2109626
+  ],
+  "holders_before": [
+    1629775,
+    2109626
+  ],
+  "passed": true,
+  "reasons": []
+}

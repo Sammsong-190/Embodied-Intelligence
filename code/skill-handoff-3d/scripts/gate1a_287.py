@@ -36,8 +36,16 @@ GPU_UUID = "GPU-942a66be-30dd-0550-04cc-821da746d285"
 GPU_PCI = "00000000:5A:00.0"
 
 
+def _json_default(value):
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def dumps(value):
-    return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False, default=_json_default) + "\n"
 
 
 def atomic_write(path: Path, value):

@@ -742,12 +742,12 @@
         "cuda_initialized": false,
         "cuda_visible_devices": "",
         "holders_after": [
-          2347115,
-          2498634
+          124494,
+          136121
         ],
         "holders_before": [
-          2347115,
-          2498634
+          124494,
+          136121
         ]
       },
       "error": null,
@@ -776,7 +776,7 @@
           "src/skill_handoff_3d/worker_session.py"
         ],
         "n_files": 7,
-        "source_digest_sha256": "84ad1243c3a4edafdc9214b8103d56d914cf3489820fb4a4ad1927d334b8906b"
+        "source_digest_sha256": "effe81fdafc8fafb71539502abb6b2c1f84f482c23f62e5e20143ca91153f11b"
       },
       "error": null,
       "name": "source_digest_bound",
@@ -784,7 +784,7 @@
     }
   ],
   "code_dirty": false,
-  "code_dirty_helper_revision": "a69826779fc73d8f6d6a00aae6f7b9eaa7826678",
+  "code_dirty_helper_revision": "7e941e0202a3efd6376f5fbb81448840bd3a9740",
   "code_dirty_lines": [],
   "cpu_only": true,
   "cross_subtask": {
@@ -970,16 +970,16 @@
   "gate1_started": false,
   "gate1a_started": false,
   "gate1b_started": false,
-  "git_revision": "a69826779fc73d8f6d6a00aae6f7b9eaa7826678",
+  "git_revision": "7e941e0202a3efd6376f5fbb81448840bd3a9740",
   "gpu_experiment_run": false,
   "gpu_touched": false,
   "holders_after": [
-    2347115,
-    2498634
+    124494,
+    136121
   ],
   "holders_before": [
-    2347115,
-    2498634
+    124494,
+    136121
   ],
   "output_dir": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_4chain_gpu",
   "passed": true,
@@ -988,14 +988,14 @@
   "repo_dirty": true,
   "sealed_match_pending_gpu_device": "GPU-authorized batch must call verify_sealed_match_on_gpu() before any seven-arm expand; hard-assert sealed command_bits / RGB / detector_score (tol<=1e-6). CPU precheck only records self-consistency.",
   "simulator_gpu_touched": false,
-  "source_digest_sha256": "84ad1243c3a4edafdc9214b8103d56d914cf3489820fb4a4ad1927d334b8906b",
+  "source_digest_sha256": "effe81fdafc8fafb71539502abb6b2c1f84f482c23f62e5e20143ca91153f11b",
   "source_files_sha256": {
     "configs/gate1b_frozen_spec.json": "d2d403901b1d46b4e4bde8afd158d7b47434275083a191c667c2b6aab14905ec",
     "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
     "scripts/gate1b_4chain_gpu_batch.py": "486039958e868011a017dfd253e92863997541b3145ce2880d08018c34e96948",
     "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
     "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
-    "scripts/gate1b_real_loop.py": "4d72d217314b41b4d301279327f35f6ae524a27802d3107069aae71af62c9deb",
+    "scripts/gate1b_real_loop.py": "00253db4be66d2f56eed9e45b042c03da12697443612236f987f332cc82bc8ee",
     "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
   },
   "stop_point": "gate1b_gpu_path_cpu_prep_complete",

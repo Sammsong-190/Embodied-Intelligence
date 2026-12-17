@@ -105,59 +105,165 @@ class BranchBudget:
 
 
 @dataclass
-class PolicySlot:
+class BranchPolicyState:
+    """Per-branch FLOWER mutable state restored under flower_lock before each forward."""
+
     chain_id: str
     subtask_idx: int = 0
     chunk_idx: int = 0
     rollout_step_counter: int = 0
+    pred_action_seq: Any = None
 
     def begin(self, index: int) -> None:
         self.subtask_idx = int(index)
         self.chunk_idx = 0
         self.rollout_step_counter = 0
+        self.pred_action_seq = None
+
+    def fork(self) -> "BranchPolicyState":
+        return BranchPolicyState(
+            chain_id=self.chain_id,
+            subtask_idx=self.subtask_idx,
+            chunk_idx=self.chunk_idx,
+            rollout_step_counter=self.rollout_step_counter,
+            pred_action_seq=None if self.pred_action_seq is None else self.pred_action_seq.detach().clone(),
+        )
+
+
+# Back-compat alias used by older callers / tests.
+PolicySlot = BranchPolicyState
+
+
+class SharedDetectorBundle:
+    """Load frozen detector weights once; share read-only models across branches."""
+
+    def __init__(self, model_path: Path, device: str = "cpu", forward_lock: threading.Lock | None = None):
+        import torch
+        from skill_handoff_3d.spatial_temporal_net import (
+            PT_FEATURE_VERSION,
+            TorchFeatureStandardizer,
+            WideDeepSpatialTemporalNet,
+        )
+
+        payload = torch.load(Path(model_path), map_location="cpu")
+        if payload["feature_version"] != PT_FEATURE_VERSION or payload["K"] != 10 or payload["m"] != 1:
+            raise RuntimeError("unsupported frozen detector contract")
+        if len(payload["state_dicts"]) != 3:
+            raise RuntimeError("frozen detector must contain three seed models")
+        self.device = torch.device(device)
+        self.lock = forward_lock or threading.Lock()
+        self.tau = float(payload["tau_final"])
+        self.models = []
+        for state in payload["state_dicts"]:
+            model = WideDeepSpatialTemporalNet(**payload["model_kwargs"])
+            model.load_state_dict(state, strict=True)
+            self.models.append(model.to(self.device).eval())
+        self.standardizer = TorchFeatureStandardizer({
+            k: v.float().to(self.device) for k, v in payload["standardizer"].items()
+        })
+
+    def make_branch(self) -> "BranchDetector":
+        return BranchDetector(self)
 
 
 class BranchDetector:
-    """Isolated OnlineSpatialTemporalDetector history for one branch."""
+    """Branch-local detector history over a shared frozen weight bundle."""
 
-    def __init__(self, model_path: Path, device: str = "cpu", forward_lock: threading.Lock | None = None):
-        from skill_handoff_3d.spatial_temporal_detector import OnlineSpatialTemporalDetector
-
-        self.device = device
-        self.forward_lock = forward_lock or threading.Lock()
-        self.inner = OnlineSpatialTemporalDetector.load(model_path, device=device)
-        self.inner.reset()
-        self.rows: list[dict] = []
+    def __init__(
+        self,
+        bundle_or_path,
+        device: str = "cpu",
+        forward_lock: threading.Lock | None = None,
+    ):
+        if isinstance(bundle_or_path, SharedDetectorBundle):
+            self.bundle = bundle_or_path
+        else:
+            self.bundle = SharedDetectorBundle(Path(bundle_or_path), device=device, forward_lock=forward_lock)
+        self.device = str(self.bundle.device)
+        self.forward_lock = self.bundle.lock
+        self.public_rows: list[dict] = []
+        self.triggered = False
+        self.rows: list[dict] = []  # audit trail
 
     def reset(self) -> None:
-        with self.forward_lock:
-            self.inner.reset()
+        self.public_rows = []
+        self.triggered = False
         self.rows = []
 
-    def clone(self, model_path: Path) -> "BranchDetector":
-        other = BranchDetector(model_path, device=self.device, forward_lock=threading.Lock())
-        for row in self.inner.rows:
-            with other.forward_lock:
-                other.inner.step(copy.deepcopy(row))
-            other.rows.append({"t_det": int(row["t"]), "t_phys": int(row["t"]), "detector_row_index": len(other.rows)})
+    def fork(self) -> "BranchDetector":
+        other = BranchDetector(self.bundle)
+        other.public_rows = copy.deepcopy(self.public_rows)
+        other.triggered = bool(self.triggered)
+        other.rows = copy.deepcopy(self.rows)
         return other
 
+    def inject_prefix(self, public_rows: list[dict], triggered: bool) -> None:
+        self.public_rows = copy.deepcopy(public_rows)
+        self.triggered = bool(triggered)
+        self.rows = [
+            {
+                "t_det": int(row["t"]),
+                "t_phys": int(row["t"]),
+                "detector_row_index": i,
+                "score": None,
+                "first_trigger": False,
+            }
+            for i, row in enumerate(self.public_rows)
+        ]
+
+    def clone(self, model_path: Path | None = None) -> "BranchDetector":
+        _ = model_path
+        return self.fork()
+
     def step_public(self, public_row: dict, t_phys: int) -> dict:
-        with self.forward_lock:
-            pred = self.inner.step(public_row)
+        import torch
+        from skill_handoff_3d.spatial_temporal_net import (
+            PUBLIC_WHITELIST,
+            collate_segments,
+            extract_segment_public_features,
+        )
+
+        public = {k: copy.deepcopy(public_row[k]) for k in PUBLIC_WHITELIST}
+        t = int(public["t"])
+        if t < 10 or t > 360 or t % 10 or (not self.public_rows and t != 10) or (
+            self.public_rows and t != int(self.public_rows[-1]["t"]) + 10
+        ):
+            raise RuntimeError("step must advance one K=10 boundary, reset at each subtask")
+        if self.public_rows and public["lang_text"] != self.public_rows[0]["lang_text"]:
+            raise RuntimeError("instruction changed without detector.reset()")
+        rows_for_pred = self.public_rows + [public]
+        with self.forward_lock, torch.inference_mode():
+            features = extract_segment_public_features(rows_for_pred)
+            batch = self.bundle.standardizer.transform_padded(
+                collate_segments([features], None, self.bundle.device)
+            )
+            parts = [
+                torch.sigmoid(model(
+                    batch["visual"], batch["static_map"], batch["gripper_map"],
+                    batch["low_dim"], batch["lang"],
+                ))[0, : len(rows_for_pred)].cpu().numpy()
+                for model in self.bundle.models
+            ]
+            scores = np.mean(np.stack(parts), axis=0, dtype=np.float64)
+            if not np.isfinite(scores).all():
+                raise RuntimeError("non-finite frozen detector output")
+            score = float(scores[-1])
+        self.public_rows.append(public)
+        fire = score >= self.bundle.tau and not self.triggered
+        self.triggered = self.triggered or fire
         record = {
-            "t_det": int(pred["t"]),
+            "t_det": t,
             "t_phys": int(t_phys),
             "detector_row_index": len(self.rows),
-            "score": float(pred["score"]),
-            "first_trigger": bool(pred["first_trigger"]),
+            "score": score,
+            "first_trigger": bool(fire),
         }
         self.rows.append(record)
         return record
 
 
 class FlowerPolicy:
-    """Shared FLOWER with serialized encode/sample. Device is caller-chosen."""
+    """Shared FLOWER with serialized encode/sample and per-branch state restore."""
 
     def __init__(self, model, device: str, forward_lock: threading.Lock | None = None):
         import torch
@@ -171,8 +277,17 @@ class FlowerPolicy:
             raise RuntimeError("FLOWER action chunk is not 10")
 
     def reset(self) -> None:
+        """Legacy: reset shared model under lock (prefer reset_branch)."""
         with self.lock:
             self.model.reset()
+
+    def reset_branch(self, state: BranchPolicyState) -> None:
+        with self.lock:
+            self.model.reset()
+            self.model.rollout_step_counter = 0
+            self.model.pred_action_seq = None
+        state.rollout_step_counter = 0
+        state.pred_action_seq = None
 
     def preprocess(self, raw: dict, official) -> dict:
         from smoke_flower_calvin import official_preprocess
@@ -182,43 +297,51 @@ class FlowerPolicy:
             official,
         )
 
-    def encode_then_sample(self, slot: PolicySlot, obs, goal, sample: bool):
+    def encode_then_sample(self, slot: BranchPolicyState, obs, goal, sample: bool):
         from skill_handoff_3d.flower_split import observation_batch, valid_token_mean
         from smoke_flower_calvin import seed_chunk
 
         torch = self.torch
         with self.lock, torch.inference_mode():
+            # Atomically restore this branch's mutable FLOWER state.
+            self.model.rollout_step_counter = int(slot.rollout_step_counter)
+            self.model.pred_action_seq = slot.pred_action_seq
+
             features = self.model.encode_observations(observation_batch(obs, goal))
             feat = np.ascontiguousarray(valid_token_mean(features).detach().cpu().numpy(), dtype=np.float32)
             actions = None
             chunk_record = None
             if sample:
                 seeded = seed_chunk(0, slot.chain_id, slot.subtask_idx, slot.chunk_idx)
-                captured = []
+                device = features["features"].device
+                # Branch-local generator under lock (no unlocked global monkey-patch).
+                gen = torch.Generator(device=device)
+                gen.manual_seed(int(seeded["torch_seed"]))
+                noise = torch.randn(
+                    len(features["features"]),
+                    int(self.model.act_window_size),
+                    int(self.model.action_dim),
+                    device=device,
+                    generator=gen,
+                )
+                captured = [np.array(noise.detach().contiguous().cpu().numpy(), copy=True)]
 
                 def hooked(*args, **kwargs):
+                    # Any internal draws while locked still serialize via flower_lock.
+                    if "generator" not in kwargs:
+                        kwargs = dict(kwargs)
+                        kwargs["generator"] = gen
                     tensor = self.real_randn(*args, **kwargs)
                     captured.append(np.array(tensor.detach().contiguous().cpu().numpy(), copy=True))
                     return tensor
 
                 torch.randn = hooked
                 try:
-                    sequence = self.model.sample_actions(
-                        torch.randn(
-                            len(features["features"]),
-                            int(self.model.act_window_size),
-                            int(self.model.action_dim),
-                            device=features["features"].device,
-                        ),
-                        features,
-                        inference=True,
-                    )
-                    if torch.cuda.is_available() and str(features["features"].device).startswith("cuda"):
+                    sequence = self.model.sample_actions(noise, features, inference=True)
+                    if torch.cuda.is_available() and str(device).startswith("cuda"):
                         torch.cuda.synchronize()
                 finally:
                     torch.randn = self.real_randn
-                if len(captured) != 1:
-                    raise RuntimeError(f"FLOWER sample drew {len(captured)} noise tensors")
                 chunk = np.ascontiguousarray(sequence.detach().float().cpu().numpy(), dtype=np.float32).reshape(10, 7)
                 chunk_record = {
                     "subtask_idx": int(slot.subtask_idx),
@@ -230,6 +353,11 @@ class FlowerPolicy:
                 actions = chunk
                 slot.chunk_idx += 1
                 slot.rollout_step_counter = 0
+                self.model.rollout_step_counter = 0
+            # Save branch-private state back out of the shared model.
+            slot.rollout_step_counter = int(getattr(self.model, "rollout_step_counter", 0))
+            pred = getattr(self.model, "pred_action_seq", None)
+            slot.pred_action_seq = None if pred is None else pred.detach().clone()
             return feat, actions, chunk_record
 
 
@@ -377,9 +505,9 @@ def rebuild_flower_along_replay(
     # Prior subtasks: reset + full chunk rebuild (env uses sealed bits).
     for prior in sealed["subtasks"][:subtask_index]:
         session.begin_task(prior["name"], prior["lang"])
-        policy.reset()
-        slot = PolicySlot(chain_id)
+        slot = BranchPolicyState(chain_id)
         slot.begin(int(prior["index"]))
+        policy.reset_branch(slot)
         raw = session.observe(True)
         obs = policy.preprocess(raw, official)
         goal = {"lang_text": prior["lang"]}
@@ -409,13 +537,14 @@ def rebuild_flower_along_replay(
 
     current = sealed["subtasks"][subtask_index]
     session.begin_task(current["name"], current["lang"])
-    policy.reset()
-    slot = PolicySlot(chain_id)
+    slot = BranchPolicyState(chain_id)
     slot.begin(int(current["index"]))
+    policy.reset_branch(slot)
     raw = session.observe(True)
     obs = policy.preprocess(raw, official)
     goal = {"lang_text": current["lang"]}
-    _feat, actions, chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
+    feat0, actions, chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
+    previous_feat = None
     for block in current["blocks"]:
         t_phys = int(block["t_phys"])
         sealed_bits = block["command_bits"]
@@ -438,21 +567,30 @@ def rebuild_flower_along_replay(
         if t_phys == t_cand:
             # Rebuild next action block at the candidate boundary (policy state for branch start).
             obs = policy.preprocess(raw, official)
-            _feat, next_actions, next_chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
+            feat, next_actions, next_chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
             return {
                 "raw": raw,
                 "comparisons": comparisons,
                 "all_matched": all(c["match"] for c in comparisons),
-                "slot": {"subtask_idx": slot.subtask_idx, "chunk_idx": slot.chunk_idx},
+                "slot": {
+                    "subtask_idx": slot.subtask_idx,
+                    "chunk_idx": slot.chunk_idx,
+                    "rollout_step_counter": slot.rollout_step_counter,
+                },
+                "policy_state": slot.fork(),
+                "feat0": feat0,
+                "previous_feat": previous_feat,
+                "feat_at_cand": feat,
                 "next_action_chunk_sha256": next_chunk["action_chunk_sha256"],
                 "next_actions": next_actions,
                 "policy_counters": {
-                    "rollout_step_counter": int(getattr(policy.model, "rollout_step_counter", -1)),
+                    "rollout_step_counter": int(slot.rollout_step_counter),
                     "multistep": int(getattr(policy.model, "multistep", -1)),
+                    "chunk_idx": int(slot.chunk_idx),
                 },
             }
         obs = policy.preprocess(raw, official)
-        _feat, actions, chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
+        previous_feat, actions, chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
     raise RuntimeError(f"t_cand={t_cand} not found in subtask {subtask_index}")
 
 
@@ -495,10 +633,10 @@ def rebuild_detector_scores_along_replay(
 
     current = sealed["subtasks"][subtask_index]
     session.begin_task(current["name"], current["lang"])
-    policy.reset()
     detector.reset()
-    slot = PolicySlot(chain_id)
+    slot = BranchPolicyState(chain_id)
     slot.begin(int(current["index"]))
+    policy.reset_branch(slot)
     raw = session.observe(True)
     obs = policy.preprocess(raw, official)
     goal = {"lang_text": current["lang"]}
@@ -507,6 +645,7 @@ def rebuild_detector_scores_along_replay(
     initial_grids = grids(raw)
     previous_grids = None
     previous_feat = None
+    next_actions = None
     for block in current["blocks"]:
         t_phys = int(block["t_phys"])
         sealed_bits = block["command_bits"]
@@ -518,11 +657,8 @@ def rebuild_detector_scores_along_replay(
         if skip_render:
             raw = session.observe(True)
         obs = policy.preprocess(raw, official)
-        # Encode features at boundary; sample next chunk only when continuing past t_cand.
-        if t_phys < t_cand:
-            feat, actions, _chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
-        else:
-            feat, _unused, _chunk = policy.encode_then_sample(slot, obs, goal, sample=False)
+        # Encode + sample next chunk at each boundary including t_cand (continuation chunk).
+        feat, next_actions, _chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
         robot = robot_from_raw(raw)
         current_grids = grids(raw)
         feature = boundary_feature(
@@ -547,11 +683,75 @@ def rebuild_detector_scores_along_replay(
                 and rgb_sha256_from_raw(raw, "rgb_gripper") == block["rgb_gripper_sha256"]
             ),
         })
+        if t_phys == t_cand:
+            expected_rows = t_cand // 10
+            if len(detector.public_rows) != expected_rows:
+                raise RuntimeError(
+                    f"detector_prefix_rows length {len(detector.public_rows)} != t_cand//10={expected_rows}"
+                )
+            ctx = {
+                "subtask_index": int(current["index"]),
+                "t_cand": int(t_cand),
+                "lang": current["lang"],
+                "feat0": copy.deepcopy(feat0),
+                "robot0": copy.deepcopy(robot0),
+                "initial_grids": copy.deepcopy(initial_grids),
+                "previous_feat": copy.deepcopy(feat),
+                "previous_grids": copy.deepcopy(current_grids),
+                "detector_prefix_rows": copy.deepcopy(detector.public_rows),
+                "triggered": bool(detector.triggered),
+                "next_chunk_idx": int(slot.chunk_idx),  # == t_cand // 10 after boundary sample
+                "next_actions": None if next_actions is None else np.array(next_actions, copy=True),
+                "policy_state": slot.fork(),
+                "gripper_sign": float(block.get("gripper_cmd_last", 1.0)),
+            }
+            return {"rows": score_rows, "raw": raw, "final": score_rows[-1], "prefix_ctx": ctx}
         previous_feat = feat
         previous_grids = current_grids
-        if t_phys == t_cand:
-            return {"rows": score_rows, "raw": raw, "final": score_rows[-1]}
+        actions = next_actions
     raise RuntimeError(f"t_cand={t_cand} not found in subtask {subtask_index}")
+
+
+def build_subtask_prefix_ctx(
+    session,
+    policy: FlowerPolicy,
+    detector: BranchDetector,
+    official,
+    sealed: dict,
+    subtask_index: int,
+    t_cand: int,
+    skip_render: bool = True,
+) -> dict:
+    """Build read-only mid-subtask continuation context from t=0 .. t_cand."""
+    scored = rebuild_detector_scores_along_replay(
+        session, policy, detector, official, sealed, subtask_index, t_cand, skip_render=skip_render,
+    )
+    ctx = scored["prefix_ctx"]
+    if int(ctx["next_chunk_idx"]) != int(t_cand) // 10:
+        raise RuntimeError(
+            f"next_chunk_idx={ctx['next_chunk_idx']} != t_cand//10={t_cand // 10}"
+        )
+    return ctx
+
+
+def fork_prefix_ctx(ctx: dict) -> dict:
+    """Deep-copy prefix context for one branch (detector history + feat anchors)."""
+    return {
+        "subtask_index": int(ctx["subtask_index"]),
+        "t_cand": int(ctx["t_cand"]),
+        "lang": ctx["lang"],
+        "feat0": copy.deepcopy(ctx["feat0"]),
+        "robot0": copy.deepcopy(ctx["robot0"]),
+        "initial_grids": copy.deepcopy(ctx["initial_grids"]),
+        "previous_feat": copy.deepcopy(ctx["previous_feat"]),
+        "previous_grids": copy.deepcopy(ctx["previous_grids"]),
+        "detector_prefix_rows": copy.deepcopy(ctx["detector_prefix_rows"]),
+        "triggered": bool(ctx["triggered"]),
+        "next_chunk_idx": int(ctx["next_chunk_idx"]),
+        "next_actions": None if ctx.get("next_actions") is None else np.array(ctx["next_actions"], copy=True),
+        "policy_state": ctx["policy_state"].fork(),
+        "gripper_sign": float(ctx.get("gripper_sign", 1.0)),
+    }
 
 
 def verify_sealed_match_on_gpu(

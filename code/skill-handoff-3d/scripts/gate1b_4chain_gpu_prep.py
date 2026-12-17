@@ -45,6 +45,16 @@ OUT = ROOT / "outputs/gate1b_4chain_gpu"
 CPU_PRECHECK = OUT / "cpu_precheck.json"
 LP = "4"
 
+SOURCE_BIND_FILES = (
+    ROOT / "scripts/gate1b_4chain_gpu_prep.py",
+    ROOT / "scripts/gate1b_4chain_gpu_batch.py",
+    ROOT / "scripts/gate1b_real_loop.py",
+    ROOT / "scripts/gate1b_engineering_batch.py",
+    ROOT / "scripts/bullet_worker.py",
+    ROOT / "src/skill_handoff_3d/worker_session.py",
+    ROOT / "configs/gate1b_frozen_spec.json",
+)
+
 from gate1b_engineering_batch import (  # noqa: E402
     SEVEN_ARMS,
     DIAGNOSTIC_ARM,
@@ -74,6 +84,21 @@ def sha256_file(path: Path) -> str:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def compute_source_digest(files: tuple[Path, ...] | list[Path] | None = None) -> dict:
+    """Per-file SHA-256 bind list + aggregate digest of sorted path=hash lines."""
+    paths = list(files) if files is not None else list(SOURCE_BIND_FILES)
+    file_map = {}
+    for path in paths:
+        rel = str(path.relative_to(ROOT))
+        file_map[rel] = sha256_file(path)
+    material = "\n".join(f"{k}={file_map[k]}" for k in sorted(file_map)) + "\n"
+    return {
+        "source_files_sha256": file_map,
+        "source_digest_sha256": hashlib.sha256(material.encode("utf-8")).hexdigest(),
+        "source_digest_material": material,
+    }
 
 
 def write_json(path: Path, payload: dict) -> None:
@@ -474,6 +499,12 @@ def run_cpu_precheck() -> int:
 
     from smoke_flower_calvin import code_dirty as _code_dirty
     revision, dirty_lines = _code_dirty()
+    source_bind = compute_source_digest()
+    add("source_digest_bound", True, {
+        "source_digest_sha256": source_bind["source_digest_sha256"],
+        "n_files": len(source_bind["source_files_sha256"]),
+        "files": sorted(source_bind["source_files_sha256"]),
+    })
     passed = sum(1 for c in checks if c["passed"])
     total = len(checks)
     report = {
@@ -491,6 +522,8 @@ def run_cpu_precheck() -> int:
         "code_dirty": bool(dirty_lines),
         "code_dirty_lines": dirty_lines,
         "code_dirty_helper_revision": revision,
+        "source_files_sha256": source_bind["source_files_sha256"],
+        "source_digest_sha256": source_bind["source_digest_sha256"],
         "tests_total": total,
         "tests_passed": passed,
         "checks": checks,
@@ -571,7 +604,7 @@ def check_gpu3_env_or_raise() -> dict:
 
 
 def check_preflight_or_raise(assets: dict) -> dict:
-    """Require clean source tree + passed CPU precheck on the same git revision."""
+    """Require clean source tree + passed CPU precheck bound to source_digest_sha256."""
     from smoke_flower_calvin import code_dirty as _code_dirty
 
     revision, dirty_lines = _code_dirty()
@@ -584,11 +617,19 @@ def check_preflight_or_raise(assets: dict) -> dict:
         raise GpuAuthError("cpu_precheck.json passed != true")
     if pre.get("code_dirty"):
         raise GpuAuthError("cpu_precheck.json records code_dirty=true")
-    if pre.get("git_revision") != revision or pre.get("code_dirty_helper_revision") != revision:
+    # Bind to source file bytes, NOT HEAD equality (report-only commits may advance HEAD).
+    current = compute_source_digest()
+    expected = pre.get("source_digest_sha256")
+    if not expected:
+        raise GpuAuthError("cpu_precheck.json missing source_digest_sha256")
+    if current["source_digest_sha256"] != expected:
         raise GpuAuthError(
-            f"cpu_precheck revision mismatch: report={pre.get('git_revision')} "
-            f"helper={pre.get('code_dirty_helper_revision')} now={revision}"
+            f"source_digest_sha256 mismatch: precheck={expected} now={current['source_digest_sha256']}"
         )
+    expected_files = pre.get("source_files_sha256") or {}
+    for rel, digest in current["source_files_sha256"].items():
+        if expected_files.get(rel) != digest:
+            raise GpuAuthError(f"source file hash mismatch: {rel}")
     # Frozen package + 287 manifest hashes
     if sha256_file(FROZEN_MODEL) != "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb":
         raise GpuAuthError("frozen model hash drifted")
@@ -599,7 +640,12 @@ def check_preflight_or_raise(assets: dict) -> dict:
             raise GpuAuthError(f"chain hash mismatch {entry['chain_id']}")
     if assets["cfg"]["status"].get("gate1b_started") or assets["cfg"]["status"].get("gate1_started"):
         raise GpuAuthError("gate flags true in config")
-    return {"git_revision": revision, "code_dirty_lines": [], "cpu_precheck": str(CPU_PRECHECK)}
+    return {
+        "git_revision": revision,
+        "code_dirty_lines": [],
+        "cpu_precheck": str(CPU_PRECHECK),
+        "source_digest_sha256": expected,
+    }
 
 
 def authorize_gpu_entry(confirm: bool) -> dict:

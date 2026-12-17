@@ -662,7 +662,8 @@ def expand_candidate_real(
     arms = {}
     ledger = _empty_ledger()
     diagnostic_ledger = _empty_ledger()
-    n_sub = len(sealed["sequence"])
+    # Use sealed subtask count — sequence length can be longer when later skills were not executed.
+    n_sub = len(sealed["subtasks"])
     sub_i = int(cand["subtask_index"])
     t_cand = int(cand["t_phys"])
     current = sealed["subtasks"][sub_i]

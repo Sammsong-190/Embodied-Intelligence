@@ -29,6 +29,7 @@ CHAIN_MANIFEST = ROOT / "outputs/gate1a_287/chain_sha256_manifest.json"
 OUT = ROOT / "outputs/gate1b_natural_100"
 CAND_OUT = OUT / "candidates"
 PEEK_OBS_OUT = OUT / "peek_obs"
+ERR_OUT = OUT / "errors"
 CPU_PRECHECK = OUT / "cpu_precheck.json"
 SUMMARY = OUT / "summary.json"
 SEALED_GATE = OUT / "sealed_match_gate.json"
@@ -578,6 +579,11 @@ def run_gpu() -> int:
                     "error": f"{type(exc).__name__}: {exc}",
                     "traceback": traceback.format_exc(),
                 }
+                ERR_OUT.mkdir(parents=True, exist_ok=True)
+                write_json(
+                    ERR_OUT / f"{cand['chain_id']}_s{cand['subtask_index']}_t{cand['t_phys']}.json",
+                    err,
+                )
                 with done_lock:
                     errors.append(err)
                     n_done = len(done)
@@ -586,7 +592,7 @@ def run_gpu() -> int:
                 print(
                     f"nat100_error {n_done}/{len(pending)} chain={cand['chain_id'][:12]} "
                     f"s{cand['subtask_index']} t{cand['t_phys']} wall={wall:.1f}s errors={n_err} "
-                    f"err={type(exc).__name__}",
+                    f"err={type(exc).__name__}: {exc}",
                     flush=True,
                 )
                 if "out of memory" in str(exc).lower():

@@ -762,6 +762,21 @@ class Gate1BRealLoopUnit(unittest.TestCase):
         self.assertEqual(out["flower_inferences"], 0)
         self.assertEqual(out["chunk_idx_end"], 35)
 
+    def test_terminate_uses_sealed_subtask_count_not_sequence(self):
+        """Last sealed subtask must not claim ran_next when sequence is longer."""
+        _assert_no_cuda()
+        # sequence-length style (wrong): would set ran_next True
+        wrong = self.loop.terminate_local_two_stage("direct_continue", 3, 5, True, 100, False)
+        self.assertTrue(wrong["ran_next_subtask"])
+        # sealed subtask count (correct): last index has no next
+        right = self.loop.terminate_local_two_stage("direct_continue", 3, 4, True, 100, False)
+        self.assertFalse(right["ran_next_subtask"])
+        self.assertEqual(right["termination_reason"], "last_subtask_handoff_stop")
+        # expand_candidate_real must bind n_sub to len(subtasks)
+        src = (ROOT / "scripts/gate1b_4chain_gpu_batch.py").read_text()
+        self.assertIn('n_sub = len(sealed["subtasks"])', src)
+        self.assertNotIn('n_sub = len(sealed["sequence"])', src)
+
     def test_natural_preflight_digest_gate(self):
         _assert_no_cuda()
         # On a dirty tree this may refuse; bind against current cpu_precheck if present and clean digest.

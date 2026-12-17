@@ -727,11 +727,12 @@
     },
     {
       "detail": {
-        "GATE1B_GPU_RELEASED": null,
-        "note": "gpu batch not invoked"
+        "confirm_flag": "--confirm-gpu3-4chain",
+        "note": "gpu batch not invoked during cpu-precheck",
+        "sealed_gate": "verify_sealed_match_on_gpu"
       },
       "error": null,
-      "name": "gpu_path_refused",
+      "name": "gpu_entry_present",
       "passed": true
     },
     {
@@ -762,15 +763,9 @@
       "passed": true
     }
   ],
-  "code_dirty": true,
-  "code_dirty_helper_revision": "57339c9d131dcf5938bc516e1554135f2fe8d3e4",
-  "code_dirty_lines": [
-    " M code/skill-handoff-3d/docs/gate1b_execution_spec_v1.md",
-    " M code/skill-handoff-3d/scripts/smoke_flower_calvin.py",
-    "?? code/skill-handoff-3d/scripts/gate1b_4chain_gpu_prep.py",
-    "?? code/skill-handoff-3d/scripts/gate1b_real_loop.py",
-    "?? code/skill-handoff-3d/tests/test_gate1b_real_loop_unit.py"
-  ],
+  "code_dirty": false,
+  "code_dirty_helper_revision": "b3ab40d6e520899fbcd5bbe2df5141d06dac6b98",
+  "code_dirty_lines": [],
   "cpu_only": true,
   "cross_subtask": {
     "bitwise_rgb_match": true,
@@ -954,7 +949,7 @@
   "gate1_started": false,
   "gate1a_started": false,
   "gate1b_started": false,
-  "git_revision": "57339c9d131dcf5938bc516e1554135f2fe8d3e4",
+  "git_revision": "b3ab40d6e520899fbcd5bbe2df5141d06dac6b98",
   "gpu_experiment_run": false,
   "gpu_touched": false,
   "holders_after": [
@@ -970,7 +965,7 @@
   "protocol": "gate1b-4chain-gpu-path-cpu-precheck-v1",
   "real_closed_loop_status": "code_ready_cpu_self_consistent",
   "repo_dirty": true,
-  "sealed_match_pending_gpu_device": true,
+  "sealed_match_pending_gpu_device": "GPU-authorized batch must call verify_sealed_match_on_gpu() before any seven-arm expand; hard-assert sealed command_bits / RGB / detector_score (tol<=1e-6). CPU precheck only records self-consistency.",
   "simulator_gpu_touched": false,
   "stop_point": "gate1b_gpu_path_cpu_prep_complete",
   "tests_passed": 16,

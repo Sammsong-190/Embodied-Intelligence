@@ -241,7 +241,7 @@ def run_cpu_precheck() -> int:
         for row in rows:
             public = {k: copy.deepcopy(row[k]) for k in PUBLIC_WHITELIST}
             det.step_public(public, t_phys=int(public["t"]))
-        add("detector_cpu", True, {"rows": len(det.rows), "tau": det.inner.tau})
+        add("detector_cpu", True, {"rows": len(det.rows), "tau": det.bundle.tau})
     except Exception as exc:
         add("detector_cpu", False, error=str(exc))
 

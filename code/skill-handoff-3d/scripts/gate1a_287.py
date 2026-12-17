@@ -341,14 +341,15 @@ def classify(subtasks, worker_error=False):
     if len(subtasks) == 5 and all(item["oracle_any"] and item["handoff"] and item["oracle_at_handoff"] for item in subtasks):
         return None, "completed_all_5"
     for item in subtasks:
-        if not item["oracle_any"]:
-            if item["handoff"]:
+        if item["handoff"] is not None:
+            if not item["oracle_any"]:
                 return item["index"], "false_switch_never_succeeded"
+            if not item["oracle_at_handoff"]:
+                return item["index"], "late_switch_reversion"
+        elif item["oracle_any"]:
             return item["index"], "missed_completion_timeout"
-        if not item["handoff"]:
-            return item["index"], "late_switch_reversion"
-        if not item["oracle_at_handoff"]:
-            return item["index"], "late_switch_reversion"
+        else:
+            return item["index"], "execution_failure_timeout"
     return len(subtasks), "execution_failure_timeout"
 
 

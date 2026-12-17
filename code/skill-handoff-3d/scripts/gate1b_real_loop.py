@@ -657,10 +657,19 @@ def rebuild_detector_scores_along_replay(
         if skip_render:
             raw = session.observe(True)
         obs = policy.preprocess(raw, official)
-        # Encode + sample next chunk at each boundary including t_cand (continuation chunk).
-        feat, next_actions, _chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
         robot = robot_from_raw(raw)
         current_grids = grids(raw)
+        # Encode features at every boundary; sample the *next* chunk for continuation.
+        # At t_cand, next_chunk_idx (pre-sample) must equal t_cand // 10.
+        if t_phys < t_cand:
+            feat, next_actions, _chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
+        else:
+            expected_next = int(t_cand) // 10
+            if int(slot.chunk_idx) != expected_next:
+                raise RuntimeError(
+                    f"pre-sample chunk_idx={slot.chunk_idx} != t_cand//10={expected_next}"
+                )
+            feat, next_actions, _chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
         feature = boundary_feature(
             int(current["index"]), t_phys, feat, feat0, previous_feat,
             robot, robot0, sealed_bits, 0.0, current["lang"], raw,
@@ -689,6 +698,8 @@ def rebuild_detector_scores_along_replay(
                 raise RuntimeError(
                     f"detector_prefix_rows length {len(detector.public_rows)} != t_cand//10={expected_rows}"
                 )
+            # next_chunk_idx is the index that was used to sample continuation actions (= t_cand//10).
+            next_chunk_idx = int(t_cand) // 10
             ctx = {
                 "subtask_index": int(current["index"]),
                 "t_cand": int(t_cand),
@@ -700,8 +711,9 @@ def rebuild_detector_scores_along_replay(
                 "previous_grids": copy.deepcopy(current_grids),
                 "detector_prefix_rows": copy.deepcopy(detector.public_rows),
                 "triggered": bool(detector.triggered),
-                "next_chunk_idx": int(slot.chunk_idx),  # == t_cand // 10 after boundary sample
+                "next_chunk_idx": next_chunk_idx,
                 "next_actions": None if next_actions is None else np.array(next_actions, copy=True),
+                # policy_state after sampling continuation chunk (chunk_idx == next_chunk_idx + 1)
                 "policy_state": slot.fork(),
                 "gripper_sign": float(block.get("gripper_cmd_last", 1.0)),
             }

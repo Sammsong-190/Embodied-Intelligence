@@ -211,6 +211,10 @@ class BranchDetector:
             for i, row in enumerate(self.public_rows)
         ]
 
+    def rearm_trigger(self) -> None:
+        """Keep causal feature prefix; allow a new first_trigger after meta override."""
+        self.triggered = False
+
     def clone(self, model_path: Path | None = None) -> "BranchDetector":
         _ = model_path
         return self.fork()

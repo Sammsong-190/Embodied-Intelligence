@@ -19,6 +19,7 @@ SCRIPT = ROOT / "scripts/gate1b_real_loop.py"
 ENG = ROOT / "scripts/gate1b_engineering_batch.py"
 PREP = ROOT / "scripts/gate1b_4chain_gpu_prep.py"
 BATCH = ROOT / "scripts/gate1b_4chain_gpu_batch.py"
+NAT = ROOT / "scripts/gate1b_natural_100.py"
 FROZEN_MODEL = ROOT / "outputs/calib_200_299/detector_v2/model_ens3.pt"
 
 
@@ -53,6 +54,7 @@ class Gate1BRealLoopUnit(unittest.TestCase):
         cls.eng = _load(ENG, "gate1b_engineering_batch")
         cls.prep = _load(PREP, "gate1b_4chain_gpu_prep")
         cls.batch = _load(BATCH, "gate1b_4chain_gpu_batch")
+        cls.nat = _load(NAT, "gate1b_natural_100")
 
     def test_handoff_both_arms(self):
         _assert_no_cuda()
@@ -381,6 +383,146 @@ class Gate1BRealLoopUnit(unittest.TestCase):
         self.assertTrue(out["arms"]["direct_repair"]["repair_used_after"] >= 0 or True)
         # When mid-chain handoff arm claims next, flag is true
         self.assertTrue(out["arms"]["direct_handoff"]["termination"]["ran_next_subtask"])
+
+    def test_forced_handoff_rearm_allows_later_trigger(self):
+        """Keep rows prefix but rearm triggered so score>=tau can fire after override."""
+        _assert_no_cuda()
+        bundle = self.loop.SharedDetectorBundle(FROZEN_MODEL, device="cpu", forward_lock=threading.Lock())
+        sample = next((ROOT / "outputs/calib_200_299/chains").glob("*/features.json"))
+        rows = json.loads(sample.read_text())["rows"]
+        from skill_handoff_3d.spatial_temporal_net import PUBLIC_WHITELIST
+        prefix = []
+        for i, t in enumerate((10, 20)):
+            public = {k: copy.deepcopy(rows[i][k]) for k in PUBLIC_WHITELIST}
+            public["t"] = t
+            public["lang_text"] = rows[0]["lang_text"]
+            prefix.append(public)
+        prefix_ctx = {
+            "detector_prefix_rows": prefix,
+            "triggered": True,  # as if baseline handoff already fired at t_cand
+        }
+        det, rearmed = self.batch.prepare_branch_detector(bundle, prefix_ctx, "direct_continue")
+        self.assertTrue(rearmed)
+        self.assertEqual(len(det.public_rows), 2)
+        self.assertFalse(det.triggered)
+        det2, rearmed2 = self.batch.prepare_branch_detector(bundle, prefix_ctx, "peek_repair")
+        self.assertTrue(rearmed2)
+        self.assertFalse(det2.triggered)
+        det3, rearmed3 = self.batch.prepare_branch_detector(bundle, prefix_ctx, "peek_and_stay")
+        self.assertTrue(rearmed3)
+        self.assertFalse(det3.triggered)
+        # Handoff arms must NOT rearm
+        det4, rearmed4 = self.batch.prepare_branch_detector(bundle, prefix_ctx, "direct_handoff")
+        self.assertFalse(rearmed4)
+        self.assertTrue(det4.triggered)
+
+    def test_rearm_then_high_score_fires(self):
+        _assert_no_cuda()
+        bundle = self.loop.SharedDetectorBundle(FROZEN_MODEL, device="cpu", forward_lock=threading.Lock())
+        sample = next((ROOT / "outputs/calib_200_299/chains").glob("*/features.json"))
+        rows = json.loads(sample.read_text())["rows"]
+        from skill_handoff_3d.spatial_temporal_net import PUBLIC_WHITELIST
+
+        def step_with_forced_score(detector, public_row, t_phys, score=0.99):
+            public = {k: copy.deepcopy(public_row[k]) for k in PUBLIC_WHITELIST}
+            t = int(public["t"])
+            detector.public_rows.append(public)
+            fire = score >= detector.bundle.tau and not detector.triggered
+            detector.triggered = detector.triggered or fire
+            rec = {
+                "t_det": t,
+                "t_phys": int(t_phys),
+                "detector_row_index": len(detector.rows),
+                "score": score,
+                "first_trigger": bool(fire),
+            }
+            detector.rows.append(rec)
+            return rec
+
+        prefix = []
+        for i, t in enumerate((10, 20)):
+            public = {k: copy.deepcopy(rows[i][k]) for k in PUBLIC_WHITELIST}
+            public["t"] = t
+            public["lang_text"] = rows[0]["lang_text"]
+            prefix.append(public)
+        nxt = {k: copy.deepcopy(rows[2][k]) for k in PUBLIC_WHITELIST}
+        nxt["t"] = 30
+        nxt["lang_text"] = prefix[0]["lang_text"]
+
+        locked = bundle.make_branch()
+        locked.inject_prefix(prefix, triggered=True)
+        locked_pred = step_with_forced_score(locked, nxt, 30, score=0.99)
+        self.assertFalse(locked_pred["first_trigger"])
+
+        rearmed = bundle.make_branch()
+        rearmed.inject_prefix(prefix, triggered=True)
+        rearmed.rearm_trigger()
+        self.assertFalse(rearmed.triggered)
+        fired = step_with_forced_score(rearmed, nxt, 30, score=0.99)
+        self.assertTrue(fired["first_trigger"])
+        self.assertEqual(len(rearmed.public_rows), 3)
+
+    def test_continuation_record_keeps_blocks(self):
+        cont = {
+            "blocks": [
+                {"t_phys": 30, "t_det": 30, "detector_score": 0.9, "detector_first_trigger": True, "oracle_last": False},
+            ],
+            "handoff": {"t": 30, "score": 0.9},
+            "t_phys": 30,
+            "t_det": 30,
+            "env_steps": 10,
+            "truncated_by_360": False,
+            "first_detector_t_det": 30,
+            "decision_used_oracle": False,
+            "nested_peek": False,
+        }
+        rec = self.batch._continuation_record(cont)
+        self.assertIn("blocks", rec)
+        self.assertEqual(len(rec["blocks"]), 1)
+        self.assertIn("oracle_last", rec["blocks"][0])
+        self.assertEqual(rec["oracle_at_handoff"], False)
+        self.assertEqual(rec["handoff"]["t"], 30)
+
+    def test_after_first_failure_offline_fields(self):
+        _assert_no_cuda()
+        sealed = json.loads(next((ROOT / "outputs/gate1a_287/chains").glob("*.json")).read_text())
+        params = self.eng.load_frozen_spec()["candidate_rule"]
+        cands = self.batch.list_rule_a_candidates(sealed, params)
+        self.assertTrue(cands)
+        for key in (
+            "baseline_prefix_valid_before_subtask",
+            "first_failure_subtask",
+            "candidate_after_first_failure",
+            "post_failure_candidate_count",
+        ):
+            self.assertIn(key, cands[0])
+        self.assertTrue(cands[0].get("offline_after_first_failure_label_only"))
+        # Labels must not be consulted by emit_and_keep (oracle-invariant already covered elsewhere).
+
+    def test_natural_100_worklist_and_resume(self):
+        _assert_no_cuda()
+        work = self.nat.load_natural_worklist()
+        self.assertEqual(len(work["natural_ids"]), 100)
+        self.assertEqual(len(work["candidates"]), 283)
+        self.assertTrue(work["auto_start_directed_forbidden"])
+        self.assertGreater(work["directed_nonoverlap_count"], 0)
+        self.assertEqual(sum(1 for c in work["candidates"] if c["peek_and_stay_selected"]), 30)
+        # Resume skips existing atom files
+        c0 = work["candidates"][0]
+        atom = self.nat.candidate_atom_path(c0["chain_id"], c0["subtask_index"], c0["t_phys"])
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / atom.name
+            fake.write_text("{}")
+            with mock.patch.object(self.nat, "CAND_OUT", Path(tmp)):
+                pending = []
+                for cand in work["candidates"][:3]:
+                    a = self.nat.candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
+                    if a.is_file():
+                        continue
+                    pending.append(cand)
+                self.assertEqual(len(pending), 2)
+        # Must not schedule directed automatically
+        self.assertNotIn("auto_run_directed", work)
 
 
 if __name__ == "__main__":

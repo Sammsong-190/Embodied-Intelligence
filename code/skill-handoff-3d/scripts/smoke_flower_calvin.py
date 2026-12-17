@@ -445,6 +445,8 @@ DIRTY_PREFIXES = (
     "code/skill-handoff-3d/outputs/gate1a_287/cpu_precheck.json",
     # Gate 1B four-chain GPU pilot outputs (reports / chain ledgers).
     "code/skill-handoff-3d/outputs/gate1b_4chain_gpu/",
+    # Gate 1B Natural 100 outputs.
+    "code/skill-handoff-3d/outputs/gate1b_natural_100/",
 )
 
 

@@ -27,7 +27,17 @@ EXPECTED_UUID = "GPU-942a66be-30dd-0550-04cc-821da746d285"
 EXPECTED_PCI = "00000000:5A:00.0"
 LP = "4"
 
-from gate1b_engineering_batch import DIAGNOSTIC_ARM, SEVEN_ARMS, emit_and_keep_candidates
+from gate1b_engineering_batch import (
+    DIAGNOSTIC_ARM,
+    SEVEN_ARMS,
+    annotate_after_first_failure,
+    emit_and_keep_candidates,
+)
+
+# Arms that override a baseline handoff at t_cand and continue the current subtask.
+REARM_AFTER_OVERRIDE_ARMS = frozenset({
+    "direct_continue", "peek_continue", "direct_repair", "peek_repair", "peek_and_stay",
+})
 from gate1b_real_loop import (
     BranchBudget,
     BranchDetector,
@@ -100,8 +110,30 @@ def assert_gpu3_identity() -> dict:
     return identity
 
 
+def _subtask_meta_for_annotation(sealed: dict) -> list[dict]:
+    """Offline-only failure stratification labels derived from Gate 1A sealed fields."""
+    first_failure = sealed.get("first_failure_subtask")
+    metas = []
+    for subtask in sealed["subtasks"]:
+        idx = int(subtask["index"])
+        if first_failure is None:
+            baseline_valid = True
+            failed = False
+        else:
+            ff = int(first_failure)
+            baseline_valid = idx <= ff
+            failed = idx == ff
+        metas.append({
+            "index": idx,
+            "baseline_prefix_valid_before_subtask": bool(baseline_valid),
+            "failed": bool(failed),
+        })
+    return metas
+
+
 def list_rule_a_candidates(sealed: dict, params: dict) -> list[dict]:
-    out = []
+    """Rule A + hard_cap_2_causal keeps, with offline after_first_failure labels only."""
+    kept_by_subtask = []
     for subtask in sealed["subtasks"]:
         features = []
         for block in subtask["blocks"]:
@@ -118,11 +150,66 @@ def list_rule_a_candidates(sealed: dict, params: dict) -> list[dict]:
             })
         handoff_t = None if subtask.get("handoff") is None else int(subtask["handoff"]["t"])
         kept = emit_and_keep_candidates(features, params, handoff_t)["candidate_kept"]
+        rows = []
         for cand in kept:
             item = dict(cand)
             item["subtask_index"] = int(subtask["index"])
-            out.append(item)
+            rows.append(item)
+        kept_by_subtask.append(rows)
+    annotated = annotate_after_first_failure(_subtask_meta_for_annotation(sealed), kept_by_subtask)
+    post_n = int(annotated["post_failure_candidate_count"])
+    out = []
+    for cand in annotated["candidates"]:
+        item = dict(cand)
+        item["post_failure_candidate_count"] = post_n
+        # Explicit offline-only marker: these fields must never enter runtime decisions.
+        item["offline_after_first_failure_label_only"] = True
+        out.append(item)
     return out
+
+
+def _oracle_at_handoff(cont: dict) -> bool | None:
+    if not cont or not cont.get("handoff"):
+        return None
+    for block in reversed(cont.get("blocks") or []):
+        if block.get("detector_first_trigger"):
+            return bool(block.get("oracle_last"))
+    blocks = cont.get("blocks") or []
+    if not blocks:
+        return None
+    return bool(blocks[-1].get("oracle_last"))
+
+
+def _continuation_record(cont: dict) -> dict:
+    """Preserve full blocks/handoff for offline completion audits."""
+    out = {
+        "blocks": cont.get("blocks") or [],
+        "handoff": cont.get("handoff"),
+        "oracle_at_handoff": _oracle_at_handoff(cont),
+        "t_phys": cont.get("t_phys"),
+        "t_det": cont.get("t_det"),
+        "env_steps": cont.get("env_steps"),
+        "flower_inferences": cont.get("flower_inferences"),
+        "detector_inferences": cont.get("detector_inferences"),
+        "truncated_by_360": cont.get("truncated_by_360"),
+        "tail_physical_steps": cont.get("tail_physical_steps"),
+        "first_detector_t_det": cont.get("first_detector_t_det"),
+        "decision_used_oracle": cont.get("decision_used_oracle", False),
+        "nested_peek": cont.get("nested_peek", False),
+        "env_step_bucket": cont.get("env_step_bucket"),
+    }
+    return out
+
+
+def prepare_branch_detector(detector_bundle: SharedDetectorBundle, prefix: dict, arm: str) -> tuple[BranchDetector, bool]:
+    """Inject prefix rows; rearm triggered for continue/repair/stay override arms."""
+    detector = detector_bundle.make_branch()
+    detector.inject_prefix(prefix["detector_prefix_rows"], prefix["triggered"])
+    rearmed = False
+    if arm in REARM_AFTER_OVERRIDE_ARMS:
+        detector.rearm_trigger()
+        rearmed = True
+    return detector, rearmed
 
 
 def expand_seven_arms_stub(cand: dict, n_subtasks: int = 5) -> dict:
@@ -511,8 +598,7 @@ def expand_candidate_real(
             clock = DualClock(t_phys=t_cand, t_det=t_cand)
             budget = BranchBudget()
             prefix = fork_prefix_ctx(prefix_template)
-            detector = detector_bundle.make_branch()
-            detector.inject_prefix(prefix["detector_prefix_rows"], prefix["triggered"])
+            detector, rearmed = prepare_branch_detector(detector_bundle, prefix, arm)
             gripper_sign = float(prefix["gripper_sign"])
             record = {
                 "arm": arm,
@@ -523,6 +609,9 @@ def expand_candidate_real(
                 "decision_used_oracle": False,
                 "prefix_next_chunk_idx": prefix["next_chunk_idx"],
                 "prefix_detector_rows": len(prefix["detector_prefix_rows"]),
+                "prefix_triggered_before_rearm": bool(prefix["triggered"]),
+                "rearmed_after_override": bool(rearmed),
+                "detector_triggered_at_branch_start": bool(detector.triggered),
             }
             if arm == "shared_peek_prefix":
                 peek = run_peek_prefix(session, clock, budget, gripper_sign, stay=False)
@@ -560,9 +649,7 @@ def expand_candidate_real(
                             f"peek_and_stay first detector t_det={cont.get('first_detector_t_det')} "
                             f"expected {t_cand + 10}"
                         )
-                    record["continuation"] = {
-                        k: cont[k] for k in ("handoff", "t_phys", "t_det", "env_steps", "truncated_by_360", "first_detector_t_det")
-                    }
+                    record["continuation"] = _continuation_record(cont)
                     _add_ledger(ledger, cont)
                 record["termination"] = {
                     "termination_reason": "peek_and_stay_continued",
@@ -586,7 +673,7 @@ def expand_candidate_real(
                 if term["ran_next_subtask"] and nxt is None:
                     raise RuntimeError(f"{arm}: ran_next_subtask True but next_subtask missing")
                 if nxt is not None:
-                    record["next_subtask"] = nxt
+                    record["next_subtask"] = _continuation_record(nxt)
                 record["termination"] = term
             elif arm in {"direct_continue", "peek_continue"}:
                 if arm == "peek_continue":
@@ -602,7 +689,7 @@ def expand_candidate_real(
                         f"direct_continue first detector t_det={cont.get('first_detector_t_det')} "
                         f"expected {t_cand + 10}"
                     )
-                record["continuation"] = cont
+                record["continuation"] = _continuation_record(cont)
                 _add_ledger(ledger, cont)
                 term = terminate_local_two_stage(
                     arm, sub_i, n_sub, cont["handoff"] is not None, clock.t_phys, clock.truncated_by_360,
@@ -611,7 +698,7 @@ def expand_candidate_real(
                 if term["ran_next_subtask"] and nxt is None:
                     raise RuntimeError(f"{arm}: ran_next_subtask True but next_subtask missing")
                 if nxt is not None:
-                    record["next_subtask"] = nxt
+                    record["next_subtask"] = _continuation_record(nxt)
                 record["termination"] = term
             elif arm in {"direct_repair", "peek_repair"}:
                 if arm == "peek_repair":
@@ -641,7 +728,8 @@ def expand_candidate_real(
                     env_step_bucket="repair_recovery",
                     reset_action_cache=True,
                 )
-                record["repair_recovery"] = recover
+                record["repair_recovery"] = _continuation_record(recover)
+                record["repair_continuation"] = record["repair_recovery"]
                 _add_ledger(ledger, recover)
                 cont = recover
                 # If no handoff after recovery budget, continue current subtask normally.
@@ -651,7 +739,7 @@ def expand_candidate_real(
                         stop_on_handoff=True,
                         reset_action_cache=True,
                     )
-                    record["repair_post_recovery_continue"] = cont2
+                    record["repair_post_recovery_continue"] = _continuation_record(cont2)
                     _add_ledger(ledger, cont2)
                     cont = cont2
                 term = terminate_local_two_stage(
@@ -661,8 +749,14 @@ def expand_candidate_real(
                 if term["ran_next_subtask"] and nxt is None:
                     raise RuntimeError(f"{arm}: ran_next_subtask True but next_subtask missing")
                 if nxt is not None:
-                    record["next_subtask"] = nxt
+                    record["next_subtask"] = _continuation_record(nxt)
                 record["termination"] = term
+                record["ledger_quarters"] = {
+                    "env_steps_normal": ledger["env_steps_normal"],
+                    "env_steps_peek": ledger["env_steps_peek"],
+                    "env_steps_repair_retreat": ledger["env_steps_repair_retreat"],
+                    "env_steps_repair_recovery": ledger["env_steps_repair_recovery"],
+                }
             record["wall_seconds"] = time.perf_counter() - started
             record["t_phys"] = clock.t_phys
             record["t_det"] = clock.t_det
@@ -678,8 +772,7 @@ def expand_candidate_real(
         try:
             started = time.perf_counter()
             prefix = fork_prefix_ctx(prefix_template)
-            detector = detector_bundle.make_branch()
-            detector.inject_prefix(prefix["detector_prefix_rows"], prefix["triggered"])
+            detector, _rearmed = prepare_branch_detector(detector_bundle, prefix, "direct_continue")
             clock = DualClock(t_phys=t_cand, t_det=t_cand)
             subtask_runs = []
             # Continue current subtask from t_cand — do NOT begin_task / zero clocks.

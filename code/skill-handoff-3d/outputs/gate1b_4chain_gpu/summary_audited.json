@@ -1,0 +1,722 @@
+{
+  "blind_audits": [
+    {
+      "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 1,
+      "t_cand": 100
+    },
+    {
+      "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 3,
+      "t_cand": 40
+    },
+    {
+      "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 4,
+      "t_cand": 80
+    },
+    {
+      "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 2,
+      "t_cand": 80
+    },
+    {
+      "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 3,
+      "t_cand": 90
+    },
+    {
+      "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 3,
+      "t_cand": 100
+    },
+    {
+      "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 0,
+      "t_cand": 70
+    },
+    {
+      "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 1,
+      "t_cand": 80
+    },
+    {
+      "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 2,
+      "t_cand": 40
+    },
+    {
+      "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 4,
+      "t_cand": 70
+    },
+    {
+      "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 2,
+      "t_cand": 80
+    },
+    {
+      "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+      "decision_used_oracle": false,
+      "max_abs_diff": 0.0,
+      "nested_peek": false,
+      "subtask_index": 2,
+      "t_cand": 90
+    }
+  ],
+  "counts": {
+    "blind_audits_n": 12,
+    "forced_handoff_candidates_n": 8,
+    "independent_candidates": 12,
+    "note_on_prior_summary_bugs": "Original summary.json pilot_metrics incorrectly reported peek_and_stay_n=0 (filtered on tcp_return_error_mm which is null for stay), blind_audits=[], and counted peek rows 48 times (12 candidates x 4 peek arms) instead of 12 snapshots.",
+    "peek_and_stay_n": 12,
+    "peek_snapshots_deduped_n": 12
+  },
+  "forced_handoff_triggered_latch_baseline": {
+    "count": "8/12",
+    "fix_required": "Continue/Repair/Peek-and-Stay must keep detector.rows prefix but rearm triggered=False after overriding a baseline handoff at t_cand.",
+    "rows": [
+      {
+        "arm_outcomes": {
+          "direct_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "direct_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          },
+          "peek_and_stay": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "peek_and_stay_continued",
+            "timed_out_without_handoff": true
+          },
+          "peek_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "peek_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          }
+        },
+        "arms_timed_out_without_handoff": [
+          "direct_continue",
+          "peek_continue",
+          "direct_repair",
+          "peek_repair",
+          "peek_and_stay"
+        ],
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "forced_handoff": true,
+        "historical_bug": "detector.triggered=True was cloned into continue/repair/stay branches at t_cand, so fire=score>=tau and not triggered stayed False even for scores ~0.99; branches ran to t=360 without handoff.",
+        "reason": "uncertain_baseline_handoff",
+        "subtask_index": 3,
+        "t_cand": 40
+      },
+      {
+        "arm_outcomes": {
+          "direct_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "direct_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          },
+          "peek_and_stay": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "peek_and_stay_continued",
+            "timed_out_without_handoff": true
+          },
+          "peek_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "peek_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          }
+        },
+        "arms_timed_out_without_handoff": [
+          "direct_continue",
+          "peek_continue",
+          "direct_repair",
+          "peek_repair",
+          "peek_and_stay"
+        ],
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "forced_handoff": true,
+        "historical_bug": "detector.triggered=True was cloned into continue/repair/stay branches at t_cand, so fire=score>=tau and not triggered stayed False even for scores ~0.99; branches ran to t=360 without handoff.",
+        "reason": "uncertain_baseline_handoff",
+        "subtask_index": 4,
+        "t_cand": 80
+      },
+      {
+        "arm_outcomes": {
+          "direct_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "direct_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          },
+          "peek_and_stay": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "peek_and_stay_continued",
+            "timed_out_without_handoff": true
+          },
+          "peek_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "peek_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          }
+        },
+        "arms_timed_out_without_handoff": [
+          "direct_continue",
+          "peek_continue",
+          "direct_repair",
+          "peek_repair",
+          "peek_and_stay"
+        ],
+        "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+        "forced_handoff": true,
+        "historical_bug": "detector.triggered=True was cloned into continue/repair/stay branches at t_cand, so fire=score>=tau and not triggered stayed False even for scores ~0.99; branches ran to t=360 without handoff.",
+        "reason": "uncertain_baseline_handoff",
+        "subtask_index": 2,
+        "t_cand": 80
+      },
+      {
+        "arm_outcomes": {
+          "direct_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "direct_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          },
+          "peek_and_stay": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "peek_and_stay_continued",
+            "timed_out_without_handoff": true
+          },
+          "peek_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "peek_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          }
+        },
+        "arms_timed_out_without_handoff": [
+          "direct_continue",
+          "peek_continue",
+          "direct_repair",
+          "peek_repair",
+          "peek_and_stay"
+        ],
+        "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+        "forced_handoff": true,
+        "historical_bug": "detector.triggered=True was cloned into continue/repair/stay branches at t_cand, so fire=score>=tau and not triggered stayed False even for scores ~0.99; branches ran to t=360 without handoff.",
+        "reason": "uncertain_baseline_handoff",
+        "subtask_index": 3,
+        "t_cand": 100
+      },
+      {
+        "arm_outcomes": {
+          "direct_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "direct_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          },
+          "peek_and_stay": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "peek_and_stay_continued",
+            "timed_out_without_handoff": true
+          },
+          "peek_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "peek_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          }
+        },
+        "arms_timed_out_without_handoff": [
+          "direct_continue",
+          "peek_continue",
+          "direct_repair",
+          "peek_repair",
+          "peek_and_stay"
+        ],
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "forced_handoff": true,
+        "historical_bug": "detector.triggered=True was cloned into continue/repair/stay branches at t_cand, so fire=score>=tau and not triggered stayed False even for scores ~0.99; branches ran to t=360 without handoff.",
+        "reason": "uncertain_baseline_handoff",
+        "subtask_index": 0,
+        "t_cand": 70
+      },
+      {
+        "arm_outcomes": {
+          "direct_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "direct_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          },
+          "peek_and_stay": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "peek_and_stay_continued",
+            "timed_out_without_handoff": true
+          },
+          "peek_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "peek_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          }
+        },
+        "arms_timed_out_without_handoff": [
+          "direct_continue",
+          "peek_continue",
+          "direct_repair",
+          "peek_repair",
+          "peek_and_stay"
+        ],
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "forced_handoff": true,
+        "historical_bug": "detector.triggered=True was cloned into continue/repair/stay branches at t_cand, so fire=score>=tau and not triggered stayed False even for scores ~0.99; branches ran to t=360 without handoff.",
+        "reason": "uncertain_baseline_handoff",
+        "subtask_index": 2,
+        "t_cand": 40
+      },
+      {
+        "arm_outcomes": {
+          "direct_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "direct_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          },
+          "peek_and_stay": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "peek_and_stay_continued",
+            "timed_out_without_handoff": true
+          },
+          "peek_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "peek_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          }
+        },
+        "arms_timed_out_without_handoff": [
+          "direct_continue",
+          "peek_continue",
+          "direct_repair",
+          "peek_repair",
+          "peek_and_stay"
+        ],
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "forced_handoff": true,
+        "historical_bug": "detector.triggered=True was cloned into continue/repair/stay branches at t_cand, so fire=score>=tau and not triggered stayed False even for scores ~0.99; branches ran to t=360 without handoff.",
+        "reason": "uncertain_baseline_handoff",
+        "subtask_index": 4,
+        "t_cand": 70
+      },
+      {
+        "arm_outcomes": {
+          "direct_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "direct_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          },
+          "peek_and_stay": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "peek_and_stay_continued",
+            "timed_out_without_handoff": true
+          },
+          "peek_continue": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "current_subtask_finished",
+            "timed_out_without_handoff": true
+          },
+          "peek_repair": {
+            "handoff": null,
+            "t_phys": 360,
+            "termination_reason": "truncated_at_360",
+            "timed_out_without_handoff": true
+          }
+        },
+        "arms_timed_out_without_handoff": [
+          "direct_continue",
+          "peek_continue",
+          "direct_repair",
+          "peek_repair",
+          "peek_and_stay"
+        ],
+        "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+        "forced_handoff": true,
+        "historical_bug": "detector.triggered=True was cloned into continue/repair/stay branches at t_cand, so fire=score>=tau and not triggered stayed False even for scores ~0.99; branches ran to t=360 without handoff.",
+        "reason": "uncertain_baseline_handoff",
+        "subtask_index": 2,
+        "t_cand": 90
+      }
+    ]
+  },
+  "four_chain_pilot_only": true,
+  "gate1_started": false,
+  "gate1a_started": false,
+  "gate1b_started": false,
+  "git_revision": "092d7001b0138aa248d00f4b6505d5f46979b96f",
+  "original_summary_preserved": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_4chain_gpu/summary.json",
+  "original_summary_sha256": "c2f7f611aa190710fc3e06fd4f3ec129297822683b1624cdd1cbc2b47c6b8daf",
+  "peek_perturbation_deduped": {
+    "contact_changed": "6/12",
+    "grasp_retained": "12/12",
+    "max_block_drift_mm": {
+      "max": 25.65807551320653,
+      "mean": 4.432517130922393,
+      "median": 0.5638882604430048,
+      "min": 0.0009210372303037824
+    },
+    "n": 12,
+    "oracle_flip_during_peek": {
+      "count": "1/12",
+      "note": "Active peek incurs real physical disturbance (TCP return residual and optional contact/oracle flips). Peek-and-Return is NOT lossless physical restore.",
+      "rows": [
+        {
+          "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+          "contact_changed": true,
+          "grasp_retained": true,
+          "max_block_drift_mm": 6.582632632479091,
+          "oracle_after_return": true,
+          "oracle_at_apex": true,
+          "oracle_before_peek": false,
+          "oracle_flip_during_peek": true,
+          "source_arm": "shared_peek_prefix",
+          "subtask_index": 2,
+          "t_cand": 90,
+          "tcp_return_error_mm": 17.786259451547174
+        }
+      ]
+    },
+    "rows": [
+      {
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.42435174129597203,
+        "oracle_after_return": false,
+        "oracle_at_apex": false,
+        "oracle_before_peek": false,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 1,
+        "t_cand": 100,
+        "tcp_return_error_mm": 14.675847812177727
+      },
+      {
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.6107566655084438,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 3,
+        "t_cand": 40,
+        "tcp_return_error_mm": 15.353512838501706
+      },
+      {
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.06725555316083821,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 4,
+        "t_cand": 80,
+        "tcp_return_error_mm": 13.600459617956178
+      },
+      {
+        "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.0009210372303037824,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 2,
+        "t_cand": 80,
+        "tcp_return_error_mm": 13.85255608610436
+      },
+      {
+        "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 3.5439897783860097,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 3,
+        "t_cand": 90,
+        "tcp_return_error_mm": 14.725608757316255
+      },
+      {
+        "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.5170198553775658,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 3,
+        "t_cand": 100,
+        "tcp_return_error_mm": 14.401773533610879
+      },
+      {
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.008168660690977662,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 0,
+        "t_cand": 70,
+        "tcp_return_error_mm": 17.32235955524843
+      },
+      {
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 25.65807551320653,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 1,
+        "t_cand": 80,
+        "tcp_return_error_mm": 27.60170023085476
+      },
+      {
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.12867192544997302,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 2,
+        "t_cand": 40,
+        "tcp_return_error_mm": 13.975329795676766
+      },
+      {
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 9.821156529802014,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 4,
+        "t_cand": 70,
+        "tcp_return_error_mm": 21.110548773757273
+      },
+      {
+        "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 5.827205678481,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "oracle_flip_during_peek": false,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 2,
+        "t_cand": 80,
+        "tcp_return_error_mm": 20.318135274639438
+      },
+      {
+        "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 6.582632632479091,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": false,
+        "oracle_flip_during_peek": true,
+        "source_arm": "shared_peek_prefix",
+        "subtask_index": 2,
+        "t_cand": 90,
+        "tcp_return_error_mm": 17.786259451547174
+      }
+    ],
+    "tcp_return_error_mm": {
+      "max": 27.60170023085476,
+      "mean": 17.06034097728258,
+      "median": 15.03956079790898,
+      "min": 13.600459617956178
+    }
+  },
+  "protocol": "gate1b-4chain-gpu-pilot-summary-audited-v1",
+  "provenance": {
+    "audit_script": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/audit_gate1b_4chain_summary.py",
+    "audit_script_sha256": "e487949e8d2e33f287a667b6eedbb30ba4258f4274f53bfa62143b6a0c06fdf4",
+    "chain_files_sha256": {
+      "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1.json": "b66a837d9bd91c28ec730c534608e28c732b25f4baa71f3fb74bd9dd30dd1d60",
+      "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269.json": "77293b7687f90161a1ded021cee80c14ac3ec154488ec93b53882ec0c3fd4315",
+      "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233.json": "f74d93cca6f0d7a589a679f8e9fd24a3239b70b26a2c2aaa683d7af872fd31db",
+      "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae.json": "763919374fac2895a255af76ef37ccf3dfab2901d9548c2baa304ddfd6a88938"
+    },
+    "sealed_match_gate_sha256": "55178233f4150d23c14448a0557c6aa771cdc505fa8753427a9f989ef03878c8"
+  },
+  "sealed_match_gate": {
+    "candidate_count": 12,
+    "expand_calls_during_gate": 0,
+    "passed": true
+  },
+  "stop_point": "four_chain_summary_audited_only"
+}

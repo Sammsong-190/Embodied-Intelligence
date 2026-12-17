@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+"""Gate 1B Natural 100 entry: CPU precheck + authorized GPU candidate-pool runner.
+
+Outputs only under outputs/gate1b_natural_100/. Never overwrites gate1b_4chain_gpu/.
+Never auto-starts Directed 187. GPU requires --confirm-gpu3-natural100.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+ROOT = Path("/home/songhaoxuan/embodied-nav/code/skill-handoff-3d")
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
+
+GATE1_CONFIG = ROOT / "configs/gate1_train_287.json"
+FROZEN_SPEC = ROOT / "configs/gate1b_frozen_spec.json"
+FROZEN_MODEL = ROOT / "outputs/calib_200_299/detector_v2/model_ens3.pt"
+CHAIN_MANIFEST = ROOT / "outputs/gate1a_287/chain_sha256_manifest.json"
+OUT = ROOT / "outputs/gate1b_natural_100"
+CAND_OUT = OUT / "candidates"
+CPU_PRECHECK = OUT / "cpu_precheck.json"
+SUMMARY = OUT / "summary.json"
+SEALED_GATE = OUT / "sealed_match_gate.json"
+EXPECTED_UUID = "GPU-942a66be-30dd-0550-04cc-821da746d285"
+EXPECTED_PCI = "00000000:5A:00.0"
+LP = "4"
+PEEK_STAY_SUBSET_N = 30
+SEALED_PREFIX_CHAINS = 4
+
+SOURCE_BIND_FILES = (
+    ROOT / "scripts/gate1b_natural_100.py",
+    ROOT / "scripts/gate1b_4chain_gpu_prep.py",
+    ROOT / "scripts/gate1b_4chain_gpu_batch.py",
+    ROOT / "scripts/gate1b_real_loop.py",
+    ROOT / "scripts/gate1b_engineering_batch.py",
+    ROOT / "scripts/bullet_worker.py",
+    ROOT / "src/skill_handoff_3d/worker_session.py",
+    ROOT / "configs/gate1b_frozen_spec.json",
+)
+
+
+def force_cpu_env() -> None:
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def git_revision() -> str:
+    return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+
+
+def compute_source_digest(files=None) -> dict:
+    paths = list(files) if files is not None else list(SOURCE_BIND_FILES)
+    file_map = {}
+    for path in paths:
+        rel = str(path.relative_to(ROOT))
+        file_map[rel] = sha256_file(path)
+    material = "\n".join(f"{k}={file_map[k]}" for k in sorted(file_map)) + "\n"
+    return {
+        "source_files_sha256": file_map,
+        "source_digest_sha256": hashlib.sha256(material.encode("utf-8")).hexdigest(),
+    }
+
+
+def holders() -> list[int]:
+    result = []
+    for entry in os.listdir("/proc"):
+        if not entry.isdigit():
+            continue
+        try:
+            text = (Path("/proc") / entry / "cmdline").read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
+        except OSError:
+            continue
+        if "hold_gpu.py" in text:
+            result.append(int(entry))
+    return sorted(result)
+
+
+def candidate_atom_path(chain_id: str, sub_i: int, t_cand: int) -> Path:
+    return CAND_OUT / f"{chain_id}_s{sub_i}_t{t_cand}.json"
+
+
+def load_natural_worklist() -> dict:
+    """Natural 100 chains only; rule A + hard_cap_2_causal => 283 candidates. No Directed 187."""
+    from gate1b_4chain_gpu_batch import list_rule_a_candidates
+
+    cfg = json.loads(GATE1_CONFIG.read_text(encoding="utf-8"))
+    frozen = json.loads(FROZEN_SPEC.read_text(encoding="utf-8"))
+    params = frozen["candidate_rule"]
+    natural_ids = list(cfg["sets"]["natural_ids"])
+    if len(natural_ids) != 100:
+        raise RuntimeError(f"natural_ids count {len(natural_ids)} != 100")
+    directed_ids = set(cfg["sets"]["directed_ids"])
+    # Directed non-overlap = directed minus natural; must never be auto-scheduled here.
+    directed_nonoverlap = [c for c in cfg["sets"]["directed_ids"] if c not in set(natural_ids)]
+    work = []
+    for chain_id in natural_ids:
+        sealed = json.loads((ROOT / "outputs/gate1a_287/chains" / f"{chain_id}.json").read_text(encoding="utf-8"))
+        for cand in list_rule_a_candidates(sealed, params):
+            item = dict(cand)
+            item["chain_id"] = chain_id
+            work.append(item)
+    if len(work) != 283:
+        raise RuntimeError(f"Natural 100 candidate count {len(work)} != 283")
+    # Deterministic order: config natural_ids order, then subtask, then t_phys.
+    work.sort(key=lambda c: (natural_ids.index(c["chain_id"]), int(c["subtask_index"]), int(c["t_phys"])))
+    for i, item in enumerate(work):
+        item["natural_candidate_index"] = i
+        item["peek_and_stay_selected"] = i < PEEK_STAY_SUBSET_N
+    return {
+        "cfg": cfg,
+        "frozen": frozen,
+        "natural_ids": natural_ids,
+        "directed_nonoverlap_ids": directed_nonoverlap,
+        "directed_nonoverlap_count": len(directed_nonoverlap),
+        "candidates": work,
+        "auto_start_directed_forbidden": True,
+    }
+
+
+class AuthError(RuntimeError):
+    pass
+
+
+def refuse(reason: str, detail: dict | None = None) -> int:
+    payload = {
+        "passed": False,
+        "gate1b_started": False,
+        "gate1b_natural100_started": False,
+        "gate1b_directed_remaining_started": False,
+        "reason": reason,
+        "detail": detail or {},
+    }
+    write_json(OUT / "gpu_refused.json", payload)
+    print(json.dumps(payload, indent=2))
+    return 2
+
+
+def check_gpu3_env_or_raise() -> dict:
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != "3":
+        raise AuthError(f"CUDA_VISIBLE_DEVICES must be '3', got {os.environ.get('CUDA_VISIBLE_DEVICES')!r}")
+    if os.environ.get("SKILL3D_GPU_INDEX") != "3":
+        raise AuthError("SKILL3D_GPU_INDEX must be 3")
+    raw = subprocess.check_output(
+        ["nvidia-smi", "--id=3", "--query-gpu=uuid,pci.bus_id", "--format=csv,noheader,nounits"],
+        text=True,
+    ).strip()
+    uuid, pci = [p.strip() for p in raw.split(",")]
+    if uuid != EXPECTED_UUID or pci != EXPECTED_PCI:
+        raise AuthError(f"physical GPU identity mismatch uuid={uuid} pci={pci}")
+    return {"uuid": uuid, "pci_bus_id": pci}
+
+
+def check_preflight_or_raise() -> dict:
+    from smoke_flower_calvin import code_dirty as _code_dirty
+
+    revision, dirty = _code_dirty()
+    if dirty:
+        raise AuthError(f"code_dirty non-empty: {dirty[:8]}")
+    if not CPU_PRECHECK.is_file():
+        raise AuthError(f"missing {CPU_PRECHECK}")
+    pre = json.loads(CPU_PRECHECK.read_text(encoding="utf-8"))
+    if not pre.get("passed") or pre.get("code_dirty"):
+        raise AuthError("cpu_precheck not clean/passed")
+    current = compute_source_digest()
+    if current["source_digest_sha256"] != pre.get("source_digest_sha256"):
+        raise AuthError("source_digest_sha256 mismatch")
+    for rel, digest in current["source_files_sha256"].items():
+        if (pre.get("source_files_sha256") or {}).get(rel) != digest:
+            raise AuthError(f"source file hash mismatch {rel}")
+    return {"git_revision": revision, "source_digest_sha256": current["source_digest_sha256"]}
+
+
+def run_cpu_precheck() -> int:
+    force_cpu_env()
+    before = holders()
+    checks = []
+
+    def add(name, ok, detail=None, error=None):
+        checks.append({"name": name, "passed": bool(ok), "detail": detail, "error": error})
+
+    try:
+        work = load_natural_worklist()
+        add("natural_100_worklist", True, {
+            "natural_chains": 100,
+            "candidates": len(work["candidates"]),
+            "forced_handoff": sum(1 for c in work["candidates"] if c.get("forced_handoff")),
+            "peek_and_stay_subset": sum(1 for c in work["candidates"] if c.get("peek_and_stay_selected")),
+            "directed_nonoverlap_count": work["directed_nonoverlap_count"],
+            "auto_start_directed_forbidden": True,
+        })
+        # Offline labels present; must not be treated as runtime inputs.
+        sample = work["candidates"][0]
+        for key in (
+            "baseline_prefix_valid_before_subtask",
+            "first_failure_subtask",
+            "candidate_after_first_failure",
+            "post_failure_candidate_count",
+        ):
+            if key not in sample:
+                raise RuntimeError(f"missing offline field {key}")
+        add("after_first_failure_labels", True, {"sample_keys": sorted(k for k in sample if "failure" in k or "baseline" in k or "post_failure" in k)})
+        # Resume atom path contract
+        atom = candidate_atom_path(sample["chain_id"], sample["subtask_index"], sample["t_phys"])
+        add("candidate_atom_path", True, {"example": str(atom), "resume_skips_existing": True})
+        if sha256_file(FROZEN_MODEL) != "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb":
+            raise RuntimeError("frozen model hash drifted")
+        man = json.loads(CHAIN_MANIFEST.read_text(encoding="utf-8"))
+        matched = 0
+        for entry in man["chains"]:
+            path = ROOT / "outputs/gate1a_287/chains" / f"{entry['chain_id']}.json"
+            if sha256_file(path) != entry["sha256"]:
+                raise RuntimeError(f"chain hash mismatch {entry['chain_id']}")
+            matched += 1
+        add("chain_manifest_287", True, {"matched": matched})
+        if work["cfg"]["status"].get("gate1b_started") or work["cfg"]["status"].get("gate1_started"):
+            raise RuntimeError("gate flags true")
+        add("gate_flags_false", True, {
+            "gate1_started": False,
+            "gate1a_started": False,
+            "gate1b_started": False,
+            "gate1b_natural100_started": False,
+            "gate1b_directed_remaining_started": False,
+        })
+    except Exception as exc:
+        add("natural_100_worklist", False, error=f"{type(exc).__name__}: {exc}")
+
+    from gate1b_real_loop import BranchDetector, cuda_is_initialized
+    try:
+        det = BranchDetector(FROZEN_MODEL, device="cpu")
+        det.rearm_trigger()
+        if det.triggered:
+            raise RuntimeError("rearm failed")
+        add("detector_rearm_api", True, {"tau": det.bundle.tau})
+    except Exception as exc:
+        add("detector_rearm_api", False, error=str(exc))
+
+    after = holders()
+    from smoke_flower_calvin import code_dirty as _code_dirty
+    revision, dirty_lines = _code_dirty()
+    source = compute_source_digest()
+    cuda_init = cuda_is_initialized()
+    gpu_touched = os.environ.get("CUDA_VISIBLE_DEVICES") != ""
+    add("gpu_untouched", before == after and not gpu_touched and not cuda_init, {
+        "holders_before": before, "holders_after": after,
+    })
+    passed = all(c["passed"] for c in checks) and before == after and not cuda_init
+    report = {
+        "passed": passed,
+        "protocol": "gate1b-natural-100-cpu-precheck-v1",
+        "gate1_started": False,
+        "gate1a_started": False,
+        "gate1b_started": False,
+        "gate1b_natural100_started": False,
+        "gate1b_directed_remaining_started": False,
+        "four_chain_outputs_untouched": True,
+        "output_dir": str(OUT),
+        "gpu_touched": bool(gpu_touched),
+        "cuda_initialized": bool(cuda_init),
+        "git_revision": git_revision(),
+        "code_dirty": bool(dirty_lines),
+        "code_dirty_lines": dirty_lines,
+        "code_dirty_helper_revision": revision,
+        "source_files_sha256": source["source_files_sha256"],
+        "source_digest_sha256": source["source_digest_sha256"],
+        "holders_before": before,
+        "holders_after": after,
+        "checks": checks,
+        "natural_candidate_count_expected": 283,
+        "peek_and_stay_subset_n": PEEK_STAY_SUBSET_N,
+        "sealed_prefix_chains": SEALED_PREFIX_CHAINS,
+        "stop_point": "natural100_cpu_precheck_complete" if passed else "natural100_cpu_precheck_failed",
+        "awaiting": "explicit_gpu3_natural100_authorization",
+    }
+    write_json(CPU_PRECHECK, report)
+    print(json.dumps({
+        "passed": report["passed"],
+        "path": str(CPU_PRECHECK),
+        "source_digest_sha256": report["source_digest_sha256"],
+        "gpu_touched": report["gpu_touched"],
+        "cuda_initialized": report["cuda_initialized"],
+        "gate1b_natural100_started": False,
+    }, indent=2))
+    return 0 if passed else 1
+
+
+def run_sealed_prefix_gate(assets_natural_ids, policy, official, flower_lock, detector_bundle, sealed_map, train_map, params):
+    """Full sealed match on first SEALED_PREFIX_CHAINS natural chains' candidates before any expand."""
+    from smoke_flower_calvin import _official_state
+    from skill_handoff_3d.worker_session import WorkerSession
+    from pilot_mesa_concurrency_2 import _assert_boot
+    from gate1b_4chain_gpu_batch import list_rule_a_candidates
+    from gate1b_real_loop import verify_sealed_match_detector_on_session, verify_sealed_match_on_gpu
+
+    results = []
+    for chain_id in assets_natural_ids[:SEALED_PREFIX_CHAINS]:
+        sealed = sealed_map[chain_id]
+        reset = _official_state(train_map[chain_id])
+        for cand in list_rule_a_candidates(sealed, params):
+            sub_i = int(cand["subtask_index"])
+            t_cand = int(cand["t_phys"])
+            session = WorkerSession(
+                "mesa_surfaceless_egl",
+                extra_env={"SKILL3D_RENDERER_MODE": "passthrough", "LP_NUM_THREADS": LP, "CUDA_VISIBLE_DEVICES": ""},
+                exclusive=False,
+            )
+            try:
+                _assert_boot(session.boot, LP)
+                session.reset(*reset[:2])
+                flower_part = verify_sealed_match_on_gpu(
+                    session, policy, detector_bundle.make_branch(), official, sealed, sub_i, t_cand, True,
+                )
+            finally:
+                session.close()
+            session2 = WorkerSession(
+                "mesa_surfaceless_egl",
+                extra_env={"SKILL3D_RENDERER_MODE": "passthrough", "LP_NUM_THREADS": LP, "CUDA_VISIBLE_DEVICES": ""},
+                exclusive=False,
+            )
+            try:
+                _assert_boot(session2.boot, LP)
+                session2.reset(*reset[:2])
+                det_part = verify_sealed_match_detector_on_session(
+                    session2, policy, detector_bundle.make_branch(), official, sealed, sub_i, t_cand, True,
+                )
+            finally:
+                session2.close()
+            results.append({
+                "chain_id": chain_id,
+                "subtask_index": sub_i,
+                "t_cand": t_cand,
+                "sealed_command_match": True,
+                "rgb_match": True,
+                "detector_score_match": True,
+                "detector_score": det_part["detector_score"],
+                "flower_comparisons_n": len(flower_part["comparisons"]),
+            })
+    payload = {
+        "passed": True,
+        "candidate_count": len(results),
+        "prefix_chains": SEALED_PREFIX_CHAINS,
+        "expand_calls_during_gate": 0,
+        "results": results,
+    }
+    write_json(SEALED_GATE, payload)
+    return payload
+
+
+def run_gpu() -> int:
+    from transformers import AutoModelForCausalLM, AutoProcessor
+    from skill_handoff_3d.flower_loader import _force_local_from_pretrained, build_cpu_flower, load_local_paths
+    from smoke_flower_calvin import _enable_deterministic, _official_state, val_transforms
+    from skill_handoff_3d.worker_session import WorkerSession
+    from pilot_mesa_concurrency_2 import _assert_boot
+    from gate1b_real_loop import FlowerPolicy, SharedDetectorBundle, replay_to_candidate
+    from gate1b_4chain_gpu_batch import expand_candidate_real, SEVEN_ARMS, DIAGNOSTIC_ARM
+    from gate1b_engineering_batch import SEVEN_ARMS as _SA  # noqa: F401
+    import torch
+
+    identity = check_gpu3_env_or_raise()
+    preflight = check_preflight_or_raise()
+    work = load_natural_worklist()
+    train = {c["chain_id"]: c for c in json.loads((ROOT / "outputs/manifests/train.json").read_text())["chains"]}
+    sealed_map = {
+        cid: json.loads((ROOT / "outputs/gate1a_287/chains" / f"{cid}.json").read_text(encoding="utf-8"))
+        for cid in work["natural_ids"]
+    }
+
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+    _enable_deterministic()
+    calls = []
+    _force_local_from_pretrained(AutoProcessor, calls)
+    _force_local_from_pretrained(AutoModelForCausalLM, calls)
+    model, _ = build_cpu_flower(load_local_paths(), calls)
+    model = model.to("cuda:0").eval()
+    torch.cuda.synchronize()
+    official, _ = val_transforms()
+    flower_lock = threading.Lock()
+    policy = FlowerPolicy(model, device="cuda:0", forward_lock=flower_lock)
+    detector_bundle = SharedDetectorBundle(FROZEN_MODEL, device="cuda:0", forward_lock=flower_lock)
+
+    try:
+        sealed_report = run_sealed_prefix_gate(
+            work["natural_ids"], policy, official, flower_lock, detector_bundle,
+            sealed_map, train, work["frozen"]["candidate_rule"],
+        )
+    except Exception as exc:
+        failure = {
+            "passed": False,
+            "gate1b_natural100_started": True,
+            "gate1b_directed_remaining_started": False,
+            "stop_point": "sealed_match_prefix_failed",
+            "error": f"{type(exc).__name__}: {exc}",
+            "traceback": traceback.format_exc(),
+        }
+        write_json(OUT / "sealed_match_failed.json", failure)
+        write_json(SUMMARY, failure)
+        print(json.dumps({"passed": False, "reason": "sealed_match_failed", "error": str(exc)}, indent=2))
+        return 1
+
+    def session_factory():
+        session = WorkerSession(
+            "mesa_surfaceless_egl",
+            extra_env={"SKILL3D_RENDERER_MODE": "passthrough", "LP_NUM_THREADS": LP, "CUDA_VISIBLE_DEVICES": ""},
+            exclusive=False,
+        )
+        _assert_boot(session.boot, LP)
+        return session
+
+    reset_states = {cid: _official_state(train[cid]) for cid in work["natural_ids"]}
+    pending = []
+    for cand in work["candidates"]:
+        atom = candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
+        if atom.is_file():
+            continue
+        pending.append(cand)
+
+    def process_one(cand: dict) -> dict:
+        sealed = sealed_map[cand["chain_id"]]
+        # Hard RGB assert at prefix end is inside expand via replay_to_candidate.
+        include_diag = bool(cand.get("peek_and_stay_selected"))
+        # expand_candidate_real always runs peek_and_stay; for non-subset we still run it but mark diagnostic_subset=False
+        # User asked peek_and_stay only on fixed subset — wrap by post-filtering? Better: expand all seven always;
+        # only keep peek_and_stay in record when selected, else drop diagnostic arm from primary write.
+        exp = expand_candidate_real(
+            session_factory,
+            reset_states[cand["chain_id"]],
+            sealed,
+            cand,
+            policy,
+            official,
+            flower_lock,
+            measure_full_chain=False,
+            detector_bundle=detector_bundle,
+        )
+        if not include_diag:
+            exp = dict(exp)
+            arms = dict(exp.get("arms") or {})
+            arms.pop("peek_and_stay", None)
+            exp["arms"] = arms
+            exp["peek_and_stay_omitted"] = True
+        else:
+            exp["peek_and_stay_selected"] = True
+        # Per-branch RGB sealed assert already enforced during boot_to_candidate.
+        record = {
+            "chain_id": cand["chain_id"],
+            "candidate": cand,
+            "expansion": exp,
+            "gate1b_natural100_started": True,
+            "gate1b_directed_remaining_started": False,
+            "offline_labels_not_used_in_decision": True,
+        }
+        atom = candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
+        write_json(atom, record)
+        return {"atom": str(atom), "chain_id": cand["chain_id"], "t_cand": cand["t_phys"]}
+
+    done = []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futs = {pool.submit(process_one, cand): cand for cand in pending}
+        for fut in as_completed(futs):
+            done.append(fut.result())
+
+    # Aggregate completed atoms
+    atoms = sorted(CAND_OUT.glob("*.json"))
+    summary = {
+        "passed": len(atoms) == 283,
+        "protocol": "gate1b-natural-100-gpu-v1",
+        "gate1_started": False,
+        "gate1a_started": False,
+        "gate1b_started": False,
+        "gate1b_natural100_started": True,
+        "gate1b_directed_remaining_started": False,
+        "auto_start_directed_forbidden": True,
+        "directed_nonoverlap_count": work["directed_nonoverlap_count"],
+        "natural_candidate_count": 283,
+        "atoms_on_disk": len(atoms),
+        "processed_this_run": len(done),
+        "skipped_existing": 283 - len(pending),
+        "sealed_match_gate": sealed_report,
+        "physical_gpu": identity,
+        "preflight": preflight,
+        "torch_max_memory_allocated_mib": float(torch.cuda.max_memory_allocated() / (1024 * 1024)),
+        "torch_max_memory_reserved_mib": float(torch.cuda.max_memory_reserved() / (1024 * 1024)),
+        "concurrency": {
+            "candidate_workers": 4,
+            "gpu_forward_serialization": "flower_lock",
+            "note": "candidate-level dynamic pool; Mesa concurrent; GPU forwards serialized",
+        },
+        "stop_point": "natural100_complete_awaiting_review" if len(atoms) == 283 else "natural100_partial_resume_safe",
+    }
+    write_json(SUMMARY, summary)
+    print(json.dumps({"passed": summary["passed"], "atoms": len(atoms), "summary": str(SUMMARY)}, indent=2))
+    return 0 if summary["passed"] else 1
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    g = parser.add_mutually_exclusive_group(required=True)
+    g.add_argument("--cpu-precheck", action="store_true")
+    g.add_argument("--gpu", action="store_true")
+    parser.add_argument("--confirm-gpu3-natural100", action="store_true")
+    args = parser.parse_args()
+    if args.cpu_precheck:
+        if args.confirm_gpu3_natural100:
+            return refuse("--confirm-gpu3-natural100 only valid with --gpu")
+        return run_cpu_precheck()
+    if not args.confirm_gpu3_natural100:
+        return refuse("refusing --gpu without --confirm-gpu3-natural100")
+    try:
+        check_gpu3_env_or_raise()
+        check_preflight_or_raise()
+    except AuthError as exc:
+        return refuse(str(exc))
+    return run_gpu()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

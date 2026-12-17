@@ -11,12 +11,17 @@
 - 规格固化
 - 纯 CPU 实现
 - `--cpu-precheck`
+- GPU 路径代码准备（不得实际启动 GPU）
 
 禁止：
 
 - 启动 Gate 1B 4 链 GPU 小批
-- 触碰 GPU / 模拟器 GPU 任务
+- 触碰 GPU / 模拟器 GPU 任务 / 刷新 `hold_gpu3` / 调用 `run_on_gpu3.sh`
 - 改写冻结探测器、`model_ens3.pt`、v1/v2/v3 离线报告、287 条原始链
+
+真实 GPU 工程小批输出目录：`outputs/gate1b_4chain_gpu/`（不得覆盖 `outputs/gate1b_4chain_cpu_prep/`）。
+
+候选分支展开必须从链初始 `reset_state` 起完整重放子任务 `0..subtask_index-1`，再重放候选前缀；候选观测的静态/夹爪 RGB SHA256 必须与封存链**硬对齐**。FLOWER 在每个子任务起点 `model.reset()`，并用 `seed_chunk(0, chain_id, subtask, chunk)` 重建动作块；CPU 预检要求重建自洽，与封存 GPU 命令的逐位匹配在授权 GPU 批次上硬断言。
 
 ## 1. 候选规则 A（冻结）
 

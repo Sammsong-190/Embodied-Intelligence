@@ -440,6 +440,9 @@ DIRTY_PREFIXES = (
     "code/skill-handoff-3d/outputs/calib_100",
     "code/skill-handoff-3d/outputs/calib_200_299/",
     "code/skill-handoff-3d/outputs/calib_300_359/",
+    # Verified Gate 1A generated data only (not scripts/tests/configs/docs).
+    "code/skill-handoff-3d/outputs/gate1a_287/chains/",
+    "code/skill-handoff-3d/outputs/gate1a_287/cpu_precheck.json",
 )
 
 

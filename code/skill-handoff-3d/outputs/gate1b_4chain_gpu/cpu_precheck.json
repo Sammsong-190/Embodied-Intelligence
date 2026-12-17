@@ -1,0 +1,978 @@
+{
+  "awaiting": "explicit_gpu3_four_chain_authorization",
+  "checks": [
+    {
+      "detail": {
+        "chain_hash_checks": "287/287",
+        "four_chain_file_sha256": {
+          "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1": "d6da2244fe41c9ead524b694c17263a8ab0b16f15bcdeb4596b8dea561d67e26",
+          "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269": "41cd6a2bfb4c2de35146b663f59c4057d55f840f16d624f16ab5205f207d08ae",
+          "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233": "701aff6bf5e4caa754c15d7457acbde9e90d46366d12a1f810a1949445880e3e",
+          "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae": "d6cd5416bbd0076782980760fa7cbc560b8cd9c98477b337466988a10283a5ae"
+        },
+        "four_chain_ids": [
+          "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+          "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+          "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+          "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233"
+        ],
+        "lock_sha256": "568df1b483ee78df6a8071f7ab019e6aa73b97ef29e5a3e14fce79e463faa4b8",
+        "model_sha256": "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb",
+        "protocol": "0a4da34090c161d44a4983506e1bb4f400c791632e86a42203dfb3fb58b42311",
+        "v1": "5b025d35d70904689745c9ac833e6cfec45168dab6a48a98b18cfb2321bc3060",
+        "v2": "9d63095d1422051d7a3b142ebc52dab6812b5134b8ef6836971289a7cdc1b743",
+        "v3": "26991ad57cca5252d7855de433ab18fce1cbc72fe4f75734b9f5626da1538aeb"
+      },
+      "error": null,
+      "name": "identity_hashes",
+      "passed": true
+    },
+    {
+      "detail": {
+        "direct_handoff_last": {
+          "arm": "direct_handoff",
+          "ran_next_subtask": false,
+          "stop_mode": "local_two_stage",
+          "t_phys": 40,
+          "termination_reason": "last_subtask_handoff_stop",
+          "truncated_at_360": false
+        },
+        "direct_handoff_mid": {
+          "arm": "direct_handoff",
+          "ran_next_subtask": true,
+          "stop_mode": "local_two_stage",
+          "t_phys": 40,
+          "termination_reason": "switched_to_next_subtask",
+          "truncated_at_360": false
+        },
+        "peek_handoff_last": {
+          "arm": "peek_handoff",
+          "ran_next_subtask": false,
+          "stop_mode": "local_two_stage",
+          "t_phys": 50,
+          "termination_reason": "last_subtask_handoff_stop",
+          "truncated_at_360": false
+        },
+        "peek_handoff_mid": {
+          "arm": "peek_handoff",
+          "ran_next_subtask": true,
+          "stop_mode": "local_two_stage",
+          "t_phys": 50,
+          "termination_reason": "switched_to_next_subtask",
+          "truncated_at_360": false
+        }
+      },
+      "error": null,
+      "name": "handoff_stop",
+      "passed": true
+    },
+    {
+      "detail": {
+        "passed": true,
+        "tail_cases": {
+          "340": {
+            "direct_continue": {
+              "from_340": {
+                "event": "normal_block",
+                "t_det": 350,
+                "t_phys": 350
+              },
+              "from_356_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 4,
+                "t_det": 340,
+                "t_phys": 360,
+                "tail_physical_steps": 4,
+                "truncated_by_360": true
+              }
+            },
+            "direct_handoff": {
+              "from_340": {
+                "event": "no_tail",
+                "t_det": 340,
+                "t_phys": 340
+              },
+              "from_356_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 4,
+                "t_det": 340,
+                "t_phys": 360,
+                "tail_physical_steps": 4,
+                "truncated_by_360": true
+              }
+            },
+            "direct_repair": {
+              "from_340": {
+                "event": "repair_recover_block",
+                "t_det": 350,
+                "t_phys": 354
+              },
+              "from_356_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 4,
+                "t_det": 340,
+                "t_phys": 360,
+                "tail_physical_steps": 4,
+                "truncated_by_360": true
+              }
+            },
+            "peek_and_stay": {
+              "from_340": {
+                "event": "peek_block",
+                "t_det": 340,
+                "t_phys": 350
+              },
+              "from_356_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 4,
+                "t_det": 340,
+                "t_phys": 360,
+                "tail_physical_steps": 4,
+                "truncated_by_360": true
+              }
+            },
+            "peek_continue": {
+              "from_340": {
+                "event": "normal_block",
+                "t_det": 350,
+                "t_phys": 350
+              },
+              "from_356_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 4,
+                "t_det": 340,
+                "t_phys": 360,
+                "tail_physical_steps": 4,
+                "truncated_by_360": true
+              }
+            },
+            "peek_handoff": {
+              "from_340": {
+                "event": "no_tail",
+                "t_det": 340,
+                "t_phys": 340
+              },
+              "from_356_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 4,
+                "t_det": 340,
+                "t_phys": 360,
+                "tail_physical_steps": 4,
+                "truncated_by_360": true
+              }
+            },
+            "peek_repair": {
+              "from_340": {
+                "event": "repair_recover_block",
+                "t_det": 350,
+                "t_phys": 354
+              },
+              "from_356_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 4,
+                "t_det": 340,
+                "t_phys": 360,
+                "tail_physical_steps": 4,
+                "truncated_by_360": true
+              }
+            },
+            "shared_peek_prefix": {
+              "from_340": {
+                "event": "peek_block",
+                "t_det": 340,
+                "t_phys": 350
+              },
+              "from_356_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 4,
+                "t_det": 340,
+                "t_phys": 360,
+                "tail_physical_steps": 4,
+                "truncated_by_360": true
+              }
+            }
+          },
+          "350": {
+            "direct_continue": {
+              "from_350": {
+                "event": "normal_block",
+                "t_det": 360,
+                "t_phys": 360
+              },
+              "from_355_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 5,
+                "t_det": 350,
+                "t_phys": 360,
+                "tail_physical_steps": 5,
+                "truncated_by_360": true
+              }
+            },
+            "direct_handoff": {
+              "from_350": {
+                "event": "no_tail",
+                "t_det": 350,
+                "t_phys": 350
+              },
+              "from_355_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 5,
+                "t_det": 350,
+                "t_phys": 360,
+                "tail_physical_steps": 5,
+                "truncated_by_360": true
+              }
+            },
+            "direct_repair": {
+              "from_350": {
+                "event": "tail_physical_steps",
+                "t_det": 350,
+                "t_phys": 360
+              },
+              "from_355_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 5,
+                "t_det": 350,
+                "t_phys": 360,
+                "tail_physical_steps": 5,
+                "truncated_by_360": true
+              }
+            },
+            "peek_and_stay": {
+              "from_350": {
+                "event": "peek_block",
+                "t_det": 350,
+                "t_phys": 360
+              },
+              "from_355_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 5,
+                "t_det": 350,
+                "t_phys": 360,
+                "tail_physical_steps": 5,
+                "truncated_by_360": true
+              }
+            },
+            "peek_continue": {
+              "from_350": {
+                "event": "normal_block",
+                "t_det": 360,
+                "t_phys": 360
+              },
+              "from_355_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 5,
+                "t_det": 350,
+                "t_phys": 360,
+                "tail_physical_steps": 5,
+                "truncated_by_360": true
+              }
+            },
+            "peek_handoff": {
+              "from_350": {
+                "event": "no_tail",
+                "t_det": 350,
+                "t_phys": 350
+              },
+              "from_355_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 5,
+                "t_det": 350,
+                "t_phys": 360,
+                "tail_physical_steps": 5,
+                "truncated_by_360": true
+              }
+            },
+            "peek_repair": {
+              "from_350": {
+                "event": "tail_physical_steps",
+                "t_det": 350,
+                "t_phys": 360
+              },
+              "from_355_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 5,
+                "t_det": 350,
+                "t_phys": 360,
+                "tail_physical_steps": 5,
+                "truncated_by_360": true
+              }
+            },
+            "shared_peek_prefix": {
+              "from_350": {
+                "event": "peek_block",
+                "t_det": 350,
+                "t_phys": 360
+              },
+              "from_355_tail": {
+                "calls_detector": false,
+                "kind": "tail_physical_steps",
+                "steps": 5,
+                "t_det": 350,
+                "t_phys": 360,
+                "tail_physical_steps": 5,
+                "truncated_by_360": true
+              }
+            }
+          },
+          "360": {
+            "direct_continue": {
+              "event": "already_complete",
+              "t_det": 360,
+              "t_phys": 360
+            },
+            "direct_handoff": {
+              "event": "already_complete",
+              "t_det": 360,
+              "t_phys": 360
+            },
+            "direct_repair": {
+              "event": "already_complete",
+              "t_det": 360,
+              "t_phys": 360
+            },
+            "peek_and_stay": {
+              "event": "already_complete",
+              "t_det": 360,
+              "t_phys": 360
+            },
+            "peek_continue": {
+              "event": "already_complete",
+              "t_det": 360,
+              "t_phys": 360
+            },
+            "peek_handoff": {
+              "event": "already_complete",
+              "t_det": 360,
+              "t_phys": 360
+            },
+            "peek_repair": {
+              "event": "already_complete",
+              "t_det": 360,
+              "t_phys": 360
+            },
+            "shared_peek_prefix": {
+              "event": "already_complete",
+              "t_det": 360,
+              "t_phys": 360
+            }
+          }
+        }
+      },
+      "error": null,
+      "name": "tail_clock",
+      "passed": true
+    },
+    {
+      "detail": {
+        "arms": [
+          "direct_continue",
+          "direct_handoff",
+          "direct_repair",
+          "shared_peek_prefix",
+          "peek_continue",
+          "peek_handoff",
+          "peek_repair"
+        ],
+        "diagnostic": "peek_and_stay"
+      },
+      "error": null,
+      "name": "seven_arm_names",
+      "passed": true
+    },
+    {
+      "detail": {
+        "rows": 2,
+        "tau": 0.88
+      },
+      "error": null,
+      "name": "detector_cpu",
+      "passed": true
+    },
+    {
+      "detail": {
+        "informed_has_peek": true,
+        "max_abs_diff": 0.0
+      },
+      "error": null,
+      "name": "blind_zero_leak",
+      "passed": true
+    },
+    {
+      "detail": {
+        "decide": true
+      },
+      "error": null,
+      "name": "oracle_offline_only",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bitwise_rgb_match": true,
+        "candidate": {
+          "boundary_index": 9,
+          "candidate_emitted": true,
+          "candidate_kept": true,
+          "drop_reason": null,
+          "dropped_by_causal_cap": false,
+          "forced_handoff": false,
+          "reason": "stall",
+          "score": 0.00034372864562707645,
+          "stall": true,
+          "subtask_index": 1,
+          "t_det": 100,
+          "t_phys": 100,
+          "uncertain": false
+        },
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "full_audit": {
+          "candidate_subtask": {
+            "aligned": true,
+            "index": 1,
+            "name": "lift_blue_block_table",
+            "rgb_gripper_sha256": "fb2856fdfdb2285d744a642045898f47087fba6a9711dfd476d0b513960121ad",
+            "rgb_static_sha256": "af2ece66b9b3565634b201a38d48ef1d2a0bcb6af2b5cd63426115ebe674e64f",
+            "skip_render": false,
+            "t_cand": 100
+          },
+          "prior_subtasks": [
+            {
+              "aligned": true,
+              "index": 0,
+              "name": "push_pink_block_right",
+              "rgb_gripper_sha256": "8ddbb9a64e04301fc6081380021969209515b969d4e8878569959e7af80c2463",
+              "rgb_static_sha256": "33d7d3ced8ea5b2eaad43a55ae836c51e680daab26ea96c1349fa45a2e3a9a8d",
+              "steps": 50
+            }
+          ]
+        },
+        "skip_audit": {
+          "candidate_subtask": {
+            "aligned": true,
+            "index": 1,
+            "name": "lift_blue_block_table",
+            "rgb_gripper_sha256": "fb2856fdfdb2285d744a642045898f47087fba6a9711dfd476d0b513960121ad",
+            "rgb_static_sha256": "af2ece66b9b3565634b201a38d48ef1d2a0bcb6af2b5cd63426115ebe674e64f",
+            "skip_render": true,
+            "t_cand": 100
+          },
+          "prior_subtasks": [
+            {
+              "aligned": true,
+              "index": 0,
+              "name": "push_pink_block_right",
+              "rgb_gripper_sha256": "8ddbb9a64e04301fc6081380021969209515b969d4e8878569959e7af80c2463",
+              "rgb_static_sha256": "33d7d3ced8ea5b2eaad43a55ae836c51e680daab26ea96c1349fa45a2e3a9a8d",
+              "steps": 50
+            }
+          ]
+        }
+      },
+      "error": null,
+      "name": "cross_subtask_rgb_align",
+      "passed": true
+    },
+    {
+      "detail": {
+        "match": true
+      },
+      "error": null,
+      "name": "skip_vs_full_replay",
+      "passed": true
+    },
+    {
+      "detail": {
+        "scales": [
+          0.02,
+          1.0
+        ],
+        "steps": 5
+      },
+      "error": null,
+      "name": "peek_and_stay",
+      "passed": true
+    },
+    {
+      "detail": {
+        "delta_xyz_m": [
+          0.0,
+          0.0,
+          0.015
+        ],
+        "return_error_mm": 18.9050038018194,
+        "skip_reason": "peek_skipped_insufficient_budget"
+      },
+      "error": null,
+      "name": "peek_budget_and_audit",
+      "passed": true
+    },
+    {
+      "detail": {
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "comparisons": [
+          {
+            "match": false,
+            "rebuilt_sha256": "0169e81a2ef81f4afabd66ea10a5ec709970d5767054f5b7a4b2633149eeb1b6",
+            "sealed_sha256": "b2f6cc18a1214bb908975fbeb2b9bb3070619889c7bfee00a615acb5ba32b997",
+            "subtask": 0,
+            "t_phys": 10
+          },
+          {
+            "match": false,
+            "rebuilt_sha256": "5a2da5b4a74a948938dc95998e6fd10f009d4820750c362b991599e6e3bebce4",
+            "sealed_sha256": "5c116219be4167a39daf7c481f58e4fddd27812c7beed4a72f63426c13263190",
+            "subtask": 0,
+            "t_phys": 20
+          },
+          {
+            "match": false,
+            "rebuilt_sha256": "b8bef8b81575bebd538b7d5aae25ea9d310d31ceabfbfe109af62352b15fbd18",
+            "sealed_sha256": "02f619b89abf915d66c6931db22bbda0ce1fa60b5ab14148f7c0cbb95410799b",
+            "subtask": 0,
+            "t_phys": 30
+          },
+          {
+            "match": false,
+            "rebuilt_sha256": "6e8ab626b1b111dff2b2592ed5823a1c694ef3ca630b55f44f0d58499694eacb",
+            "sealed_sha256": "2e0a74535373f3da32ebe160dbb4f252ae54c330931006b550044470dedce846",
+            "subtask": 0,
+            "t_phys": 40
+          },
+          {
+            "match": false,
+            "rebuilt_sha256": "02a26d9d676848e3de4cac8c02e5c78bbba37e84fd58a3c19fc225816c7dfe6e",
+            "sealed_sha256": "881a813ca66c1c45cd346ff90c6178c6b4001a7efae2d45a8d0f49ead841b040",
+            "subtask": 0,
+            "t_phys": 50
+          },
+          {
+            "chunk_record": {
+              "action_chunk_sha256": "f30fc850591f8936c49167ae32f30161f8d71cd5d1a2fd33cee9c9fc7602f99e",
+              "chunk_idx": 0,
+              "noise_sha256": "efb4f8a019f61bce81322daba5a4b6bdc9e290da2d8ffb08bc414adfa169e4b4",
+              "seed": {
+                "chunk_idx": 0,
+                "cpu_rng_sha256": "2ea782994f9662e6b6589ff02404c8fe59dd19ac623152d53a5853fa96681e82",
+                "cuda_rng_sha256": null,
+                "material": "0|0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1|1|0",
+                "material_sha256": "287b35f19850d03fe2e82d210b24bc584d8543a3fb01bfcee0d725d1fd3313f9",
+                "subtask_idx": 1,
+                "torch_seed": 1766276130
+              },
+              "subtask_idx": 1
+            },
+            "match": false,
+            "rebuilt_sha256": "ec62baac2ddc07eb02cbe9ec85b6c99a0ef9c29b32d47410616c92fe5f1ac20f",
+            "sealed_sha256": "a911ad2fee4964a145d6e9275454dfaf64b958e939dbe30fcdc3adcc6bbbbb39",
+            "subtask": 1,
+            "t_phys": 10
+          },
+          {
+            "chunk_record": {
+              "action_chunk_sha256": "02c151084bbfffe1d9b55a9ee553f2645762b34ae81f7a9d18dcfab898f04913",
+              "chunk_idx": 1,
+              "noise_sha256": "1a93a45d1a5533e8ff9848c959957811a1e96f73db7fbefa179b35bc40dc1b28",
+              "seed": {
+                "chunk_idx": 1,
+                "cpu_rng_sha256": "cf071912107104b3cfbefa2e679581f9c65faad15cb2901c54b1f67fbefad349",
+                "cuda_rng_sha256": null,
+                "material": "0|0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1|1|1",
+                "material_sha256": "6818313e99da9463adde74815c8ea70e11909951f0c77dfae66b3d37bf2120c4",
+                "subtask_idx": 1,
+                "torch_seed": 1779103457
+              },
+              "subtask_idx": 1
+            },
+            "match": false,
+            "rebuilt_sha256": "a30e3941f6c87ef34c7044665ad46bc0b117a20f13bb46599d697307f168a8ec",
+            "sealed_sha256": "1f0f010c2d4eb528ffbd9eacfc9f58fe408a446fe71753be905eaf377cb2d6e0",
+            "subtask": 1,
+            "t_phys": 20
+          }
+        ],
+        "cpu_self_consistent": true,
+        "cuda_initialized": false,
+        "next_action_chunk_sha256": "718899c88bfdb3055d06512d78b970f3fe6049e654f3a4e60b7f33a6503f4f37",
+        "policy_counters": {
+          "multistep": 10,
+          "rollout_step_counter": 0
+        },
+        "sealed_command_match": false,
+        "sealed_match_note": "Sealed Gate1A command_bits were produced with FLOWER on CUDA; CPU rebuild may diverge numerically. GPU-authorized batch must rebuild on the inference device and hard-assert sealed match.",
+        "subtask_index": 1,
+        "t_cand": 20
+      },
+      "error": null,
+      "name": "flower_state_rebuild_self_consistent",
+      "passed": true
+    },
+    {
+      "detail": {
+        "detail": {
+          "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+          "comparisons": [
+            {
+              "match": false,
+              "rebuilt_sha256": "0169e81a2ef81f4afabd66ea10a5ec709970d5767054f5b7a4b2633149eeb1b6",
+              "sealed_sha256": "b2f6cc18a1214bb908975fbeb2b9bb3070619889c7bfee00a615acb5ba32b997",
+              "subtask": 0,
+              "t_phys": 10
+            },
+            {
+              "match": false,
+              "rebuilt_sha256": "5a2da5b4a74a948938dc95998e6fd10f009d4820750c362b991599e6e3bebce4",
+              "sealed_sha256": "5c116219be4167a39daf7c481f58e4fddd27812c7beed4a72f63426c13263190",
+              "subtask": 0,
+              "t_phys": 20
+            },
+            {
+              "match": false,
+              "rebuilt_sha256": "b8bef8b81575bebd538b7d5aae25ea9d310d31ceabfbfe109af62352b15fbd18",
+              "sealed_sha256": "02f619b89abf915d66c6931db22bbda0ce1fa60b5ab14148f7c0cbb95410799b",
+              "subtask": 0,
+              "t_phys": 30
+            },
+            {
+              "match": false,
+              "rebuilt_sha256": "6e8ab626b1b111dff2b2592ed5823a1c694ef3ca630b55f44f0d58499694eacb",
+              "sealed_sha256": "2e0a74535373f3da32ebe160dbb4f252ae54c330931006b550044470dedce846",
+              "subtask": 0,
+              "t_phys": 40
+            },
+            {
+              "match": false,
+              "rebuilt_sha256": "02a26d9d676848e3de4cac8c02e5c78bbba37e84fd58a3c19fc225816c7dfe6e",
+              "sealed_sha256": "881a813ca66c1c45cd346ff90c6178c6b4001a7efae2d45a8d0f49ead841b040",
+              "subtask": 0,
+              "t_phys": 50
+            },
+            {
+              "chunk_record": {
+                "action_chunk_sha256": "f30fc850591f8936c49167ae32f30161f8d71cd5d1a2fd33cee9c9fc7602f99e",
+                "chunk_idx": 0,
+                "noise_sha256": "efb4f8a019f61bce81322daba5a4b6bdc9e290da2d8ffb08bc414adfa169e4b4",
+                "seed": {
+                  "chunk_idx": 0,
+                  "cpu_rng_sha256": "2ea782994f9662e6b6589ff02404c8fe59dd19ac623152d53a5853fa96681e82",
+                  "cuda_rng_sha256": null,
+                  "material": "0|0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1|1|0",
+                  "material_sha256": "287b35f19850d03fe2e82d210b24bc584d8543a3fb01bfcee0d725d1fd3313f9",
+                  "subtask_idx": 1,
+                  "torch_seed": 1766276130
+                },
+                "subtask_idx": 1
+              },
+              "match": false,
+              "rebuilt_sha256": "ec62baac2ddc07eb02cbe9ec85b6c99a0ef9c29b32d47410616c92fe5f1ac20f",
+              "sealed_sha256": "a911ad2fee4964a145d6e9275454dfaf64b958e939dbe30fcdc3adcc6bbbbb39",
+              "subtask": 1,
+              "t_phys": 10
+            },
+            {
+              "chunk_record": {
+                "action_chunk_sha256": "02c151084bbfffe1d9b55a9ee553f2645762b34ae81f7a9d18dcfab898f04913",
+                "chunk_idx": 1,
+                "noise_sha256": "1a93a45d1a5533e8ff9848c959957811a1e96f73db7fbefa179b35bc40dc1b28",
+                "seed": {
+                  "chunk_idx": 1,
+                  "cpu_rng_sha256": "cf071912107104b3cfbefa2e679581f9c65faad15cb2901c54b1f67fbefad349",
+                  "cuda_rng_sha256": null,
+                  "material": "0|0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1|1|1",
+                  "material_sha256": "6818313e99da9463adde74815c8ea70e11909951f0c77dfae66b3d37bf2120c4",
+                  "subtask_idx": 1,
+                  "torch_seed": 1779103457
+                },
+                "subtask_idx": 1
+              },
+              "match": false,
+              "rebuilt_sha256": "a30e3941f6c87ef34c7044665ad46bc0b117a20f13bb46599d697307f168a8ec",
+              "sealed_sha256": "1f0f010c2d4eb528ffbd9eacfc9f58fe408a446fe71753be905eaf377cb2d6e0",
+              "subtask": 1,
+              "t_phys": 20
+            }
+          ],
+          "cpu_self_consistent": true,
+          "cuda_initialized": false,
+          "next_action_chunk_sha256": "718899c88bfdb3055d06512d78b970f3fe6049e654f3a4e60b7f33a6503f4f37",
+          "policy_counters": {
+            "multistep": 10,
+            "rollout_step_counter": 0
+          },
+          "sealed_command_match": false,
+          "sealed_match_note": "Sealed Gate1A command_bits were produced with FLOWER on CUDA; CPU rebuild may diverge numerically. GPU-authorized batch must rebuild on the inference device and hard-assert sealed match.",
+          "subtask_index": 1,
+          "t_cand": 20
+        },
+        "hard_required_on_gpu_batch": true,
+        "sealed_command_match": false
+      },
+      "error": null,
+      "name": "flower_sealed_match_recorded",
+      "passed": true
+    },
+    {
+      "detail": {
+        "GATE1B_GPU_RELEASED": null,
+        "note": "gpu batch not invoked"
+      },
+      "error": null,
+      "name": "gpu_path_refused",
+      "passed": true
+    },
+    {
+      "detail": {
+        "cuda_initialized": false,
+        "cuda_visible_devices": "",
+        "holders_after": [
+          2347115,
+          2498634
+        ],
+        "holders_before": [
+          2347115,
+          2498634
+        ]
+      },
+      "error": null,
+      "name": "gpu_untouched",
+      "passed": true
+    },
+    {
+      "detail": {
+        "gate1_started": false,
+        "gate1a_started": false,
+        "gate1b_started": false
+      },
+      "error": null,
+      "name": "gate_flags_false",
+      "passed": true
+    }
+  ],
+  "code_dirty": true,
+  "code_dirty_helper_revision": "57339c9d131dcf5938bc516e1554135f2fe8d3e4",
+  "code_dirty_lines": [
+    " M code/skill-handoff-3d/docs/gate1b_execution_spec_v1.md",
+    " M code/skill-handoff-3d/scripts/smoke_flower_calvin.py",
+    "?? code/skill-handoff-3d/scripts/gate1b_4chain_gpu_prep.py",
+    "?? code/skill-handoff-3d/scripts/gate1b_real_loop.py",
+    "?? code/skill-handoff-3d/tests/test_gate1b_real_loop_unit.py"
+  ],
+  "cpu_only": true,
+  "cross_subtask": {
+    "bitwise_rgb_match": true,
+    "candidate": {
+      "boundary_index": 9,
+      "candidate_emitted": true,
+      "candidate_kept": true,
+      "drop_reason": null,
+      "dropped_by_causal_cap": false,
+      "forced_handoff": false,
+      "reason": "stall",
+      "score": 0.00034372864562707645,
+      "stall": true,
+      "subtask_index": 1,
+      "t_det": 100,
+      "t_phys": 100,
+      "uncertain": false
+    },
+    "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+    "full_audit": {
+      "candidate_subtask": {
+        "aligned": true,
+        "index": 1,
+        "name": "lift_blue_block_table",
+        "rgb_gripper_sha256": "fb2856fdfdb2285d744a642045898f47087fba6a9711dfd476d0b513960121ad",
+        "rgb_static_sha256": "af2ece66b9b3565634b201a38d48ef1d2a0bcb6af2b5cd63426115ebe674e64f",
+        "skip_render": false,
+        "t_cand": 100
+      },
+      "prior_subtasks": [
+        {
+          "aligned": true,
+          "index": 0,
+          "name": "push_pink_block_right",
+          "rgb_gripper_sha256": "8ddbb9a64e04301fc6081380021969209515b969d4e8878569959e7af80c2463",
+          "rgb_static_sha256": "33d7d3ced8ea5b2eaad43a55ae836c51e680daab26ea96c1349fa45a2e3a9a8d",
+          "steps": 50
+        }
+      ]
+    },
+    "skip_audit": {
+      "candidate_subtask": {
+        "aligned": true,
+        "index": 1,
+        "name": "lift_blue_block_table",
+        "rgb_gripper_sha256": "fb2856fdfdb2285d744a642045898f47087fba6a9711dfd476d0b513960121ad",
+        "rgb_static_sha256": "af2ece66b9b3565634b201a38d48ef1d2a0bcb6af2b5cd63426115ebe674e64f",
+        "skip_render": true,
+        "t_cand": 100
+      },
+      "prior_subtasks": [
+        {
+          "aligned": true,
+          "index": 0,
+          "name": "push_pink_block_right",
+          "rgb_gripper_sha256": "8ddbb9a64e04301fc6081380021969209515b969d4e8878569959e7af80c2463",
+          "rgb_static_sha256": "33d7d3ced8ea5b2eaad43a55ae836c51e680daab26ea96c1349fa45a2e3a9a8d",
+          "steps": 50
+        }
+      ]
+    }
+  },
+  "cuda_initialized": false,
+  "flower_rebuild": {
+    "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+    "comparisons": [
+      {
+        "match": false,
+        "rebuilt_sha256": "0169e81a2ef81f4afabd66ea10a5ec709970d5767054f5b7a4b2633149eeb1b6",
+        "sealed_sha256": "b2f6cc18a1214bb908975fbeb2b9bb3070619889c7bfee00a615acb5ba32b997",
+        "subtask": 0,
+        "t_phys": 10
+      },
+      {
+        "match": false,
+        "rebuilt_sha256": "5a2da5b4a74a948938dc95998e6fd10f009d4820750c362b991599e6e3bebce4",
+        "sealed_sha256": "5c116219be4167a39daf7c481f58e4fddd27812c7beed4a72f63426c13263190",
+        "subtask": 0,
+        "t_phys": 20
+      },
+      {
+        "match": false,
+        "rebuilt_sha256": "b8bef8b81575bebd538b7d5aae25ea9d310d31ceabfbfe109af62352b15fbd18",
+        "sealed_sha256": "02f619b89abf915d66c6931db22bbda0ce1fa60b5ab14148f7c0cbb95410799b",
+        "subtask": 0,
+        "t_phys": 30
+      },
+      {
+        "match": false,
+        "rebuilt_sha256": "6e8ab626b1b111dff2b2592ed5823a1c694ef3ca630b55f44f0d58499694eacb",
+        "sealed_sha256": "2e0a74535373f3da32ebe160dbb4f252ae54c330931006b550044470dedce846",
+        "subtask": 0,
+        "t_phys": 40
+      },
+      {
+        "match": false,
+        "rebuilt_sha256": "02a26d9d676848e3de4cac8c02e5c78bbba37e84fd58a3c19fc225816c7dfe6e",
+        "sealed_sha256": "881a813ca66c1c45cd346ff90c6178c6b4001a7efae2d45a8d0f49ead841b040",
+        "subtask": 0,
+        "t_phys": 50
+      },
+      {
+        "chunk_record": {
+          "action_chunk_sha256": "f30fc850591f8936c49167ae32f30161f8d71cd5d1a2fd33cee9c9fc7602f99e",
+          "chunk_idx": 0,
+          "noise_sha256": "efb4f8a019f61bce81322daba5a4b6bdc9e290da2d8ffb08bc414adfa169e4b4",
+          "seed": {
+            "chunk_idx": 0,
+            "cpu_rng_sha256": "2ea782994f9662e6b6589ff02404c8fe59dd19ac623152d53a5853fa96681e82",
+            "cuda_rng_sha256": null,
+            "material": "0|0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1|1|0",
+            "material_sha256": "287b35f19850d03fe2e82d210b24bc584d8543a3fb01bfcee0d725d1fd3313f9",
+            "subtask_idx": 1,
+            "torch_seed": 1766276130
+          },
+          "subtask_idx": 1
+        },
+        "match": false,
+        "rebuilt_sha256": "ec62baac2ddc07eb02cbe9ec85b6c99a0ef9c29b32d47410616c92fe5f1ac20f",
+        "sealed_sha256": "a911ad2fee4964a145d6e9275454dfaf64b958e939dbe30fcdc3adcc6bbbbb39",
+        "subtask": 1,
+        "t_phys": 10
+      },
+      {
+        "chunk_record": {
+          "action_chunk_sha256": "02c151084bbfffe1d9b55a9ee553f2645762b34ae81f7a9d18dcfab898f04913",
+          "chunk_idx": 1,
+          "noise_sha256": "1a93a45d1a5533e8ff9848c959957811a1e96f73db7fbefa179b35bc40dc1b28",
+          "seed": {
+            "chunk_idx": 1,
+            "cpu_rng_sha256": "cf071912107104b3cfbefa2e679581f9c65faad15cb2901c54b1f67fbefad349",
+            "cuda_rng_sha256": null,
+            "material": "0|0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1|1|1",
+            "material_sha256": "6818313e99da9463adde74815c8ea70e11909951f0c77dfae66b3d37bf2120c4",
+            "subtask_idx": 1,
+            "torch_seed": 1779103457
+          },
+          "subtask_idx": 1
+        },
+        "match": false,
+        "rebuilt_sha256": "a30e3941f6c87ef34c7044665ad46bc0b117a20f13bb46599d697307f168a8ec",
+        "sealed_sha256": "1f0f010c2d4eb528ffbd9eacfc9f58fe408a446fe71753be905eaf377cb2d6e0",
+        "subtask": 1,
+        "t_phys": 20
+      }
+    ],
+    "cpu_self_consistent": true,
+    "cuda_initialized": false,
+    "next_action_chunk_sha256": "718899c88bfdb3055d06512d78b970f3fe6049e654f3a4e60b7f33a6503f4f37",
+    "policy_counters": {
+      "multistep": 10,
+      "rollout_step_counter": 0
+    },
+    "sealed_command_match": false,
+    "sealed_match_note": "Sealed Gate1A command_bits were produced with FLOWER on CUDA; CPU rebuild may diverge numerically. GPU-authorized batch must rebuild on the inference device and hard-assert sealed match.",
+    "subtask_index": 1,
+    "t_cand": 20
+  },
+  "four_chains": [
+    {
+      "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+      "file_sha256": "41cd6a2bfb4c2de35146b663f59c4057d55f840f16d624f16ab5205f207d08ae",
+      "role": "natural_nonoverlap"
+    },
+    {
+      "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+      "file_sha256": "d6cd5416bbd0076782980760fa7cbc560b8cd9c98477b337466988a10283a5ae",
+      "role": "natural_nonoverlap"
+    },
+    {
+      "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+      "file_sha256": "d6da2244fe41c9ead524b694c17263a8ab0b16f15bcdeb4596b8dea561d67e26",
+      "role": "directed_nonoverlap"
+    },
+    {
+      "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+      "file_sha256": "701aff6bf5e4caa754c15d7457acbde9e90d46366d12a1f810a1949445880e3e",
+      "role": "directed_nonoverlap"
+    }
+  ],
+  "gate1_started": false,
+  "gate1a_started": false,
+  "gate1b_started": false,
+  "git_revision": "57339c9d131dcf5938bc516e1554135f2fe8d3e4",
+  "gpu_experiment_run": false,
+  "gpu_touched": false,
+  "holders_after": [
+    2347115,
+    2498634
+  ],
+  "holders_before": [
+    2347115,
+    2498634
+  ],
+  "output_dir": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_4chain_gpu",
+  "passed": true,
+  "protocol": "gate1b-4chain-gpu-path-cpu-precheck-v1",
+  "real_closed_loop_status": "code_ready_cpu_self_consistent",
+  "repo_dirty": true,
+  "sealed_match_pending_gpu_device": true,
+  "simulator_gpu_touched": false,
+  "stop_point": "gate1b_gpu_path_cpu_prep_complete",
+  "tests_passed": 16,
+  "tests_total": 16
+}

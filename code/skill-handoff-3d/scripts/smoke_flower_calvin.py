@@ -443,6 +443,8 @@ DIRTY_PREFIXES = (
     # Verified Gate 1A generated data only (not scripts/tests/configs/docs).
     "code/skill-handoff-3d/outputs/gate1a_287/chains/",
     "code/skill-handoff-3d/outputs/gate1a_287/cpu_precheck.json",
+    # Gate 1B four-chain GPU pilot outputs (reports / chain ledgers).
+    "code/skill-handoff-3d/outputs/gate1b_4chain_gpu/",
 )
 
 

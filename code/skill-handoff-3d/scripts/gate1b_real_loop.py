@@ -26,6 +26,8 @@ PEEK_RETURN_STEPS = 5
 PEEK_TOTAL_STEPS = PEEK_OUT_STEPS + PEEK_RETURN_STEPS
 REPAIR_RETREAT_STEPS = 4
 REPAIR_RECOVER_BUDGET = 30
+REPAIR_DELTA_XYZ = (0.0, 0.0, 0.01)
+DETECTOR_SCORE_TOL = 1e-6
 # Per-step world delta must stay within the protocol 0.015 m bound and within
 # the robot's public relative command scale (max_rel_pos * magic_pos).
 PEEK_STEP_LIMIT_M = 0.015
@@ -452,6 +454,194 @@ def rebuild_flower_along_replay(
         obs = policy.preprocess(raw, official)
         _feat, actions, chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
     raise RuntimeError(f"t_cand={t_cand} not found in subtask {subtask_index}")
+
+
+def hard_assert_sealed_command_match(comparisons: list[dict], context: str = "") -> None:
+    """Raise immediately if any rebuilt command block diverges from Gate 1A sealed bits."""
+    bad = [c for c in comparisons if not c.get("match")]
+    if bad:
+        raise RuntimeError(
+            f"sealed_command_match failed{(' @ ' + context) if context else ''}: "
+            f"{len(bad)} mismatched block(s); first={bad[0]}"
+        )
+
+
+def rebuild_detector_scores_along_replay(
+    session,
+    policy: FlowerPolicy,
+    detector: BranchDetector,
+    official,
+    sealed: dict,
+    subtask_index: int,
+    t_cand: int,
+    skip_render: bool = True,
+) -> dict:
+    """Replay sealed bits while rebuilding FLOWER features + detector scores up to t_cand."""
+    from skill_handoff_3d.env_action import command_bits, env_command
+    from gate1a_287 import boundary_feature, grids, robot_from_raw
+
+    chain_id = sealed["chain_id"]
+    score_rows = []
+    # Advance physics through prior subtasks without detector (detector resets per subtask).
+    for prior in sealed["subtasks"][:subtask_index]:
+        session.begin_task(prior["name"], prior["lang"])
+        for block in prior["blocks"]:
+            for i, bits in enumerate(block["command_bits"]):
+                is_last = block is prior["blocks"][-1] and i == len(block["command_bits"]) - 1
+                use_skip = bool(skip_render and not is_last)
+                session.step_bits(bits, include_images=not use_skip, skip_render=use_skip, timeout=300)
+        if skip_render:
+            session.observe(True)
+
+    current = sealed["subtasks"][subtask_index]
+    session.begin_task(current["name"], current["lang"])
+    policy.reset()
+    detector.reset()
+    slot = PolicySlot(chain_id)
+    slot.begin(int(current["index"]))
+    raw = session.observe(True)
+    obs = policy.preprocess(raw, official)
+    goal = {"lang_text": current["lang"]}
+    feat0, actions, _chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
+    robot0 = robot_from_raw(raw)
+    initial_grids = grids(raw)
+    previous_grids = None
+    previous_feat = None
+    for block in current["blocks"]:
+        t_phys = int(block["t_phys"])
+        sealed_bits = block["command_bits"]
+        rebuilt_bits = [command_bits(env_command(actions[i])) for i in range(10)]
+        for i, bits in enumerate(sealed_bits):
+            is_last = t_phys == t_cand and i == len(sealed_bits) - 1
+            use_skip = bool(skip_render and not is_last)
+            raw = session.step_bits(bits, include_images=not use_skip, skip_render=use_skip, timeout=300)
+        if skip_render:
+            raw = session.observe(True)
+        obs = policy.preprocess(raw, official)
+        # Encode features at boundary; sample next chunk only when continuing past t_cand.
+        if t_phys < t_cand:
+            feat, actions, _chunk = policy.encode_then_sample(slot, obs, goal, sample=True)
+        else:
+            feat, _unused, _chunk = policy.encode_then_sample(slot, obs, goal, sample=False)
+        robot = robot_from_raw(raw)
+        current_grids = grids(raw)
+        feature = boundary_feature(
+            int(current["index"]), t_phys, feat, feat0, previous_feat,
+            robot, robot0, sealed_bits, 0.0, current["lang"], raw,
+            initial_grids, previous_grids,
+        )
+        pred = detector.step_public(feature, t_phys)
+        sealed_score = float(block["detector_score"])
+        score_rows.append({
+            "t_phys": t_phys,
+            "score": float(pred["score"]),
+            "sealed_score": sealed_score,
+            "match": abs(float(pred["score"]) - sealed_score) <= DETECTOR_SCORE_TOL,
+            "command_bits_match": rebuilt_bits == sealed_bits,
+            "rgb_static_sha256": rgb_sha256_from_raw(raw, "rgb_static"),
+            "rgb_gripper_sha256": rgb_sha256_from_raw(raw, "rgb_gripper"),
+            "sealed_rgb_static_sha256": block["rgb_static_sha256"],
+            "sealed_rgb_gripper_sha256": block["rgb_gripper_sha256"],
+            "rgb_match": (
+                rgb_sha256_from_raw(raw, "rgb_static") == block["rgb_static_sha256"]
+                and rgb_sha256_from_raw(raw, "rgb_gripper") == block["rgb_gripper_sha256"]
+            ),
+        })
+        previous_feat = feat
+        previous_grids = current_grids
+        if t_phys == t_cand:
+            return {"rows": score_rows, "raw": raw, "final": score_rows[-1]}
+    raise RuntimeError(f"t_cand={t_cand} not found in subtask {subtask_index}")
+
+
+def verify_sealed_match_on_gpu(
+    session,
+    policy: FlowerPolicy,
+    detector: BranchDetector,
+    official,
+    sealed: dict,
+    subtask_index: int,
+    t_cand: int,
+    skip_render: bool = True,
+) -> dict:
+    """Hard gate before seven-arm expand: command bits, RGB, and detector score must match sealed.
+
+    Raises RuntimeError on any mismatch — callers must abort before seven-arm work.
+    """
+    rebuilt = rebuild_flower_along_replay(
+        session, policy, official, sealed, subtask_index, t_cand, skip_render=skip_render,
+    )
+    hard_assert_sealed_command_match(
+        rebuilt["comparisons"],
+        context=f"chain={sealed.get('chain_id')} sub={subtask_index} t={t_cand}",
+    )
+    # Reset env for detector path (session already advanced); caller should pass a fresh session
+    # OR we require detector rebuild on a separate session. Here we only validate flower result
+    # RGB from the landed raw against the sealed block at t_cand.
+    sealed_block = None
+    for block in sealed["subtasks"][subtask_index]["blocks"]:
+        if int(block["t_phys"]) == int(t_cand):
+            sealed_block = block
+            break
+    if sealed_block is None:
+        raise RuntimeError(f"sealed block missing at t_cand={t_cand}")
+    rgb_static = rgb_sha256_from_raw(rebuilt["raw"], "rgb_static")
+    rgb_gripper = rgb_sha256_from_raw(rebuilt["raw"], "rgb_gripper")
+    if rgb_static != sealed_block["rgb_static_sha256"] or rgb_gripper != sealed_block["rgb_gripper_sha256"]:
+        raise RuntimeError(
+            f"sealed RGB mismatch chain={sealed.get('chain_id')} t={t_cand} "
+            f"static={rgb_static} vs {sealed_block['rgb_static_sha256']} "
+            f"gripper={rgb_gripper} vs {sealed_block['rgb_gripper_sha256']}"
+        )
+    return {
+        "sealed_command_match": True,
+        "rgb_match": True,
+        "comparisons": rebuilt["comparisons"],
+        "rgb_static_sha256": rgb_static,
+        "rgb_gripper_sha256": rgb_gripper,
+        "sealed_detector_score": float(sealed_block["detector_score"]),
+        "detector_score_pending_separate_session": True,
+        "raw": rebuilt["raw"],
+        "rebuilt": rebuilt,
+    }
+
+
+def verify_sealed_match_detector_on_session(
+    session,
+    policy: FlowerPolicy,
+    detector: BranchDetector,
+    official,
+    sealed: dict,
+    subtask_index: int,
+    t_cand: int,
+    skip_render: bool = True,
+) -> dict:
+    """Second half of the sealed gate: detector score at t_cand on a fresh session."""
+    scored = rebuild_detector_scores_along_replay(
+        session, policy, detector, official, sealed, subtask_index, t_cand, skip_render=skip_render,
+    )
+    final = scored["final"]
+    if not final["command_bits_match"]:
+        raise RuntimeError(
+            f"detector-path command bits mismatch at t={t_cand} chain={sealed.get('chain_id')}"
+        )
+    if not final["rgb_match"]:
+        raise RuntimeError(
+            f"detector-path RGB mismatch at t={t_cand} chain={sealed.get('chain_id')}"
+        )
+    if not final["match"]:
+        raise RuntimeError(
+            f"detector_score mismatch chain={sealed.get('chain_id')} t={t_cand} "
+            f"got={final['score']} sealed={final['sealed_score']}"
+        )
+    return {
+        "sealed_command_match": True,
+        "rgb_match": True,
+        "detector_score_match": True,
+        "detector_score": final["score"],
+        "sealed_detector_score": final["sealed_score"],
+        "rows": scored["rows"],
+    }
 
 
 def terminate_local_two_stage(arm, current_index, n_subtasks, ended_with_handoff, t_phys, truncated):

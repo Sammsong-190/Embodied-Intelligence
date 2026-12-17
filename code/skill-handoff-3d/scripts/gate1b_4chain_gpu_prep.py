@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Gate 1B four-chain GPU-path preparation: CPU-only real-sim precheck.
+"""Gate 1B four-chain GPU-path entry: CPU precheck + authorized --gpu batch.
 
-Outputs to outputs/gate1b_4chain_gpu/. Never refreshes hold_gpu3, never calls
-run_on_gpu3.sh, and refuses --gpu unless GATE1B_GPU_RELEASED=1 (still not used
-in this authorized phase).
+Outputs to outputs/gate1b_4chain_gpu/. Never refreshes hold_gpu3.
+--gpu requires --confirm-gpu3-4chain (or run_on_gpu3.sh + confirm) and hard
+physical GPU 3 identity checks before any seven-arm work.
 """
 from __future__ import annotations
 
@@ -19,13 +19,18 @@ import time
 import traceback
 from pathlib import Path
 
-# Force CPU visibility before torch/FLOWER imports.
-os.environ["CUDA_VISIBLE_DEVICES"] = ""
-os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
-
 ROOT = Path("/home/songhaoxuan/embodied-nav/code/skill-handoff-3d")
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
+
+EXPECTED_UUID = "GPU-942a66be-30dd-0550-04cc-821da746d285"
+EXPECTED_PCI = "00000000:5A:00.0"
+
+
+def force_cpu_env() -> None:
+    """Pin empty CUDA visibility for CPU-only paths (precheck / unit tests)."""
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
 
 GATE1_CONFIG = ROOT / "configs/gate1_train_287.json"
 FROZEN_SPEC = ROOT / "configs/gate1b_frozen_spec.json"
@@ -158,6 +163,7 @@ def find_candidate_subtask_ge1(sealed: dict, params: dict) -> dict:
 
 
 def run_cpu_precheck() -> int:
+    force_cpu_env()
     before = holders()
     checks = []
 
@@ -447,8 +453,12 @@ def run_cpu_precheck() -> int:
         add("flower_state_rebuild_self_consistent", False, error=f"{type(exc).__name__}: {exc}\n{traceback.format_exc()[-2000:]}")
         add("flower_sealed_match_recorded", False, error=str(exc))
 
-    # GPU path refusal
-    add("gpu_path_refused", True, {"GATE1B_GPU_RELEASED": os.environ.get("GATE1B_GPU_RELEASED"), "note": "gpu batch not invoked"})
+    # GPU path is implemented but must not run during CPU precheck
+    add("gpu_entry_present", True, {
+        "confirm_flag": "--confirm-gpu3-4chain",
+        "sealed_gate": "verify_sealed_match_on_gpu",
+        "note": "gpu batch not invoked during cpu-precheck",
+    })
 
     after = holders()
     gpu_touched = os.environ.get("CUDA_VISIBLE_DEVICES") != ""
@@ -495,7 +505,11 @@ def run_cpu_precheck() -> int:
             if flower_detail and flower_detail.get("cpu_self_consistent")
             else "blocked"
         ),
-        "sealed_match_pending_gpu_device": bool(flower_detail and not flower_detail.get("sealed_command_match")),
+        "sealed_match_pending_gpu_device": (
+            "GPU-authorized batch must call verify_sealed_match_on_gpu() before any "
+            "seven-arm expand; hard-assert sealed command_bits / RGB / detector_score "
+            "(tol<=1e-6). CPU precheck only records self-consistency."
+        ),
         "holders_before": before,
         "holders_after": after,
         "output_dir": str(OUT),
@@ -516,23 +530,89 @@ def run_cpu_precheck() -> int:
     return 0 if report["passed"] else 1
 
 
-def run_gpu_refused() -> int:
-    if os.environ.get("GATE1B_GPU_RELEASED") == "1":
-        payload = {
-            "passed": False,
-            "gate1b_started": False,
-            "reason": "GATE1B_GPU_RELEASED is set but this phase still forbids launching GPU; remove the flag and wait for signed authorization via run_on_gpu3.sh",
-        }
-    else:
-        payload = {
-            "passed": False,
-            "gate1b_started": False,
-            "gpu_touched": False,
-            "reason": "Gate 1B GPU four-chain batch is not authorized",
-        }
+class GpuAuthError(RuntimeError):
+    """Authorization / preflight failure for --gpu (exit 2)."""
+
+
+def refuse_gpu(reason: str, detail: dict | None = None) -> int:
+    payload = {
+        "passed": False,
+        "gate1_started": False,
+        "gate1a_started": False,
+        "gate1b_started": False,
+        "gpu_touched": False,
+        "reason": reason,
+        "detail": detail or {},
+    }
     write_json(OUT / "gpu_refused.json", payload)
     print(json.dumps(payload, indent=2))
     return 2
+
+
+def check_gpu3_env_or_raise() -> dict:
+    """Hard-check CUDA_VISIBLE_DEVICES / SKILL3D_GPU_INDEX / NVML identity (no torch init)."""
+    visible = os.environ.get("CUDA_VISIBLE_DEVICES")
+    if visible != "3":
+        raise GpuAuthError(f"CUDA_VISIBLE_DEVICES must be '3', got {visible!r}")
+    if os.environ.get("SKILL3D_GPU_INDEX") != "3":
+        raise GpuAuthError(f"SKILL3D_GPU_INDEX must be '3', got {os.environ.get('SKILL3D_GPU_INDEX')!r}")
+    raw = subprocess.check_output(
+        [
+            "nvidia-smi", "--id=3",
+            "--query-gpu=uuid,pci.bus_id",
+            "--format=csv,noheader,nounits",
+        ],
+        text=True,
+    ).strip()
+    uuid, pci = [p.strip() for p in raw.split(",")]
+    if uuid != EXPECTED_UUID or pci != EXPECTED_PCI:
+        raise GpuAuthError(f"physical GPU identity mismatch uuid={uuid} pci={pci}")
+    return {"uuid": uuid, "pci_bus_id": pci, "cuda_visible_devices": visible}
+
+
+def check_preflight_or_raise(assets: dict) -> dict:
+    """Require clean source tree + passed CPU precheck on the same git revision."""
+    from smoke_flower_calvin import code_dirty as _code_dirty
+
+    revision, dirty_lines = _code_dirty()
+    if dirty_lines:
+        raise GpuAuthError(f"code_dirty() non-empty: {dirty_lines[:8]}")
+    if not CPU_PRECHECK.is_file():
+        raise GpuAuthError(f"missing CPU precheck report: {CPU_PRECHECK}")
+    pre = json.loads(CPU_PRECHECK.read_text(encoding="utf-8"))
+    if not pre.get("passed"):
+        raise GpuAuthError("cpu_precheck.json passed != true")
+    if pre.get("code_dirty"):
+        raise GpuAuthError("cpu_precheck.json records code_dirty=true")
+    if pre.get("git_revision") != revision or pre.get("code_dirty_helper_revision") != revision:
+        raise GpuAuthError(
+            f"cpu_precheck revision mismatch: report={pre.get('git_revision')} "
+            f"helper={pre.get('code_dirty_helper_revision')} now={revision}"
+        )
+    # Frozen package + 287 manifest hashes
+    if sha256_file(FROZEN_MODEL) != "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb":
+        raise GpuAuthError("frozen model hash drifted")
+    man = json.loads(CHAIN_MANIFEST.read_text(encoding="utf-8"))
+    for entry in man["chains"]:
+        path = ROOT / "outputs/gate1a_287/chains" / f"{entry['chain_id']}.json"
+        if sha256_file(path) != entry["sha256"]:
+            raise GpuAuthError(f"chain hash mismatch {entry['chain_id']}")
+    if assets["cfg"]["status"].get("gate1b_started") or assets["cfg"]["status"].get("gate1_started"):
+        raise GpuAuthError("gate flags true in config")
+    return {"git_revision": revision, "code_dirty_lines": [], "cpu_precheck": str(CPU_PRECHECK)}
+
+
+def authorize_gpu_entry(confirm: bool) -> dict:
+    """Mis-touch protection: require explicit confirm + GPU 3 env + clean preflight."""
+    if not confirm:
+        raise GpuAuthError(
+            "refusing --gpu without --confirm-gpu3-4chain "
+            "(launch via scripts/run_on_gpu3.sh with that flag)"
+        )
+    identity = check_gpu3_env_or_raise()
+    assets = load_four()
+    preflight = check_preflight_or_raise(assets)
+    return {"identity": identity, "preflight": preflight, "assets": assets}
 
 
 def main() -> int:
@@ -540,10 +620,29 @@ def main() -> int:
     g = parser.add_mutually_exclusive_group(required=True)
     g.add_argument("--cpu-precheck", action="store_true")
     g.add_argument("--gpu", action="store_true")
+    parser.add_argument(
+        "--confirm-gpu3-4chain",
+        action="store_true",
+        help="Required with --gpu. Confirms intentional GPU 3 four-chain pilot.",
+    )
     args = parser.parse_args()
     if args.cpu_precheck:
+        if args.confirm_gpu3_4chain:
+            print(json.dumps({"passed": False, "reason": "--confirm-gpu3-4chain is only valid with --gpu"}, indent=2))
+            return 2
         return run_cpu_precheck()
-    return run_gpu_refused()
+    if not args.confirm_gpu3_4chain:
+        return refuse_gpu(
+            "refusing --gpu without --confirm-gpu3-4chain "
+            "(launch via scripts/run_on_gpu3.sh with that flag)"
+        )
+    try:
+        auth = authorize_gpu_entry(True)
+    except GpuAuthError as exc:
+        return refuse_gpu(str(exc))
+    from gate1b_4chain_gpu_batch import run_gpu_batch
+
+    return run_gpu_batch(auth["assets"])
 
 
 if __name__ == "__main__":

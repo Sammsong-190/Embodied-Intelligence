@@ -25,7 +25,7 @@
   "gate1a_started": false,
   "gate1b_started": false,
   "git_dirty": true,
-  "git_revision": "8dd90cd06e8d465ffc3a1c0309b6f88dfdbf595d",
+  "git_revision": "6857bd36f2ab8ce3b1624595e29bc60b16491c69",
   "gpu_touched": false,
   "hash_verification": {
     "chain_hash_checks": "287/287",
@@ -171,9 +171,9 @@
     {
       "detail": {
         "isolated_detector_uids": [
-          "d1197351ccea4e79ac9d34f202bf0853",
-          "999ded6fbaf54247b23db48b5f7024fe",
-          "d94cb32c638f488796f8dbf8eb63e4d7"
+          "246caa5334a24e44b7736819a0cc72f8",
+          "6117cb04ca914298850acb33b7ef01ed",
+          "4b178e4b2d2b460188a45792e4bf7089"
         ]
       },
       "name": "11_detector_isolation",

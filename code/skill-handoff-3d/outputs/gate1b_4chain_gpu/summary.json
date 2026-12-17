@@ -1,0 +1,1223 @@
+{
+  "chains": [
+    {
+      "candidate_count": 3,
+      "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+      "role": "natural_nonoverlap"
+    },
+    {
+      "candidate_count": 2,
+      "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+      "role": "natural_nonoverlap"
+    },
+    {
+      "candidate_count": 3,
+      "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+      "role": "directed_nonoverlap"
+    },
+    {
+      "candidate_count": 4,
+      "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+      "role": "directed_nonoverlap"
+    }
+  ],
+  "concurrency": {
+    "gpu_forward_serialization": "flower_lock",
+    "mesa_workers": 4,
+    "note": "Mesa env 4-way concurrent; GPU FLOWER/detector forwards serialized under flower_lock",
+    "shared_detector_weights": true
+  },
+  "expand_calls": 12,
+  "four_chain_pilot_only": true,
+  "frozen_model_sha256": "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb",
+  "gate1_started": false,
+  "gate1a_started": false,
+  "gate1b_started": false,
+  "passed": true,
+  "physical_gpu": {
+    "cuda_visible_devices": "3",
+    "memory_free_mib": 48673,
+    "memory_used_mib": 3,
+    "pci_bus_id": "00000000:5A:00.0",
+    "skill3d_gpu_index": "3",
+    "utilization_gpu_percent": 0,
+    "uuid": "GPU-942a66be-30dd-0550-04cc-821da746d285"
+  },
+  "pilot_metrics": {
+    "arms_wall_seconds": {
+      "direct_continue": [
+        33.13689778000116,
+        105.74127168953419,
+        91.33570256084204,
+        86.92905995249748,
+        30.651258647441864,
+        88.38715279102325,
+        90.26620656996965,
+        22.5524969547987,
+        99.39144670963287,
+        86.83476741611958,
+        31.817057088017464,
+        93.5325643196702
+      ],
+      "direct_handoff": [
+        44.91107511520386,
+        37.59401276707649,
+        11.426509693264961,
+        35.114820785820484,
+        28.209538228809834,
+        27.620040901005268,
+        30.55018926411867,
+        21.7194761633873,
+        29.155097402632236,
+        8.051972284913063,
+        28.91119158267975,
+        28.876013234257698
+      ],
+      "direct_repair": [
+        28.91397935897112,
+        106.10430672764778,
+        93.72926658391953,
+        84.29479961842299,
+        68.86345998197794,
+        87.83283495903015,
+        89.65334004163742,
+        122.58900482952595,
+        105.23135285079479,
+        82.23211438953876,
+        85.70920427888632,
+        92.01742801070213
+      ],
+      "peek_and_stay": [
+        26.64215414226055,
+        103.46141661703587,
+        88.30701290816069,
+        93.08464206010103,
+        67.89748741686344,
+        85.86509516835213,
+        95.31799031794071,
+        10.01967142522335,
+        105.01242240518332,
+        87.30378369987011,
+        20.983111009001732,
+        81.43941437453032
+      ],
+      "peek_continue": [
+        27.532148830592632,
+        103.2933500111103,
+        93.48254235833883,
+        90.57483126968145,
+        36.04899147897959,
+        88.88127644360065,
+        93.4538947045803,
+        25.963993839919567,
+        101.75836952030659,
+        84.63196056336164,
+        34.46607052534819,
+        91.71715880930424
+      ],
+      "peek_handoff": [
+        24.53732144832611,
+        36.290658585727215,
+        11.866296358406544,
+        37.39034941792488,
+        32.1552796959877,
+        29.047816082835197,
+        29.941420890390873,
+        27.320691108703613,
+        30.62861268222332,
+        11.548648834228516,
+        33.90795939415693,
+        32.10855504870415
+      ],
+      "peek_repair": [
+        27.763102523982525,
+        110.56322222948074,
+        91.93974590301514,
+        96.7300831452012,
+        69.3815373107791,
+        88.65737123042345,
+        95.38200522214174,
+        116.77271921187639,
+        100.11588879674673,
+        80.00648587197065,
+        86.39302385598421,
+        87.6757607832551
+      ],
+      "shared_peek_prefix": [
+        8.308101303875446,
+        11.337954059243202,
+        12.545798994600773,
+        9.71722724288702,
+        11.630071960389614,
+        11.25547031313181,
+        7.078376822173595,
+        9.237408138811588,
+        10.291318282485008,
+        12.121383138000965,
+        10.562850326299667,
+        10.311307705938816
+      ]
+    },
+    "arms_wall_seconds_mean": {
+      "direct_continue": 71.71465687329571,
+      "direct_handoff": 27.678328118597467,
+      "direct_repair": 87.26425763592124,
+      "peek_and_stay": 72.1111834620436,
+      "peek_continue": 72.650382362927,
+      "peek_handoff": 28.061967462301254,
+      "peek_repair": 87.61507884040475,
+      "shared_peek_prefix": 10.366439023986459
+    },
+    "blind_audits": [],
+    "candidates_total": 12,
+    "full_chain_to_end": [
+      {
+        "artificial_cap": null,
+        "candidate": {
+          "boundary_index": 9,
+          "candidate_emitted": true,
+          "candidate_kept": true,
+          "drop_reason": null,
+          "dropped_by_causal_cap": false,
+          "forced_handoff": false,
+          "reason": "stall",
+          "score": 0.00034372864562707645,
+          "stall": true,
+          "subtask_index": 1,
+          "t_det": 100,
+          "t_phys": 100,
+          "uncertain": false
+        },
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "detector_inferences": 21,
+        "flower_inferences": 21,
+        "physical_steps": 210,
+        "stop_mode": "full_chain_to_end",
+        "subtask_runs": [
+          {
+            "env_steps": 60,
+            "subtask_index": 1,
+            "t_end_det": 160,
+            "t_end_phys": 160,
+            "t_start_det": 100,
+            "t_start_phys": 100,
+            "termination": "handoff"
+          },
+          {
+            "env_steps": 30,
+            "subtask_index": 2,
+            "t_end_det": 30,
+            "t_end_phys": 30,
+            "t_start_det": 0,
+            "t_start_phys": 0,
+            "termination": "handoff"
+          },
+          {
+            "env_steps": 40,
+            "subtask_index": 3,
+            "t_end_det": 40,
+            "t_end_phys": 40,
+            "t_start_det": 0,
+            "t_start_phys": 0,
+            "termination": "handoff"
+          },
+          {
+            "env_steps": 80,
+            "subtask_index": 4,
+            "t_end_det": 80,
+            "t_end_phys": 80,
+            "t_start_det": 0,
+            "t_start_phys": 0,
+            "termination": "handoff"
+          }
+        ],
+        "wall_seconds": 62.061524242162704
+      },
+      {
+        "artificial_cap": null,
+        "candidate": {
+          "boundary_index": 7,
+          "candidate_emitted": true,
+          "candidate_kept": true,
+          "drop_reason": null,
+          "dropped_by_causal_cap": false,
+          "forced_handoff": true,
+          "reason": "uncertain_baseline_handoff",
+          "score": 0.954065998395284,
+          "stall": false,
+          "subtask_index": 2,
+          "t_det": 80,
+          "t_phys": 80,
+          "uncertain": true
+        },
+        "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+        "detector_inferences": 28,
+        "flower_inferences": 28,
+        "physical_steps": 280,
+        "stop_mode": "full_chain_to_end",
+        "subtask_runs": [
+          {
+            "env_steps": 280,
+            "subtask_index": 2,
+            "t_end_det": 360,
+            "t_end_phys": 360,
+            "t_start_det": 80,
+            "t_start_phys": 80,
+            "termination": "end"
+          }
+        ],
+        "wall_seconds": 78.5337416306138
+      }
+    ],
+    "ledgers": [
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "0130aaa1",
+        "ledger": {
+          "detector_inferences": 71,
+          "env_steps_normal": 650,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 763,
+          "flower_inferences": 71
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "0130aaa1",
+        "ledger": {
+          "detector_inferences": 171,
+          "env_steps_normal": 1667,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 1780,
+          "flower_inferences": 171
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "0130aaa1",
+        "ledger": {
+          "detector_inferences": 135,
+          "env_steps_normal": 1307,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 1420,
+          "flower_inferences": 135
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "304f582c",
+        "ledger": {
+          "detector_inferences": 182,
+          "env_steps_normal": 1777,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 1890,
+          "flower_inferences": 182
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "304f582c",
+        "ledger": {
+          "detector_inferences": 83,
+          "env_steps_normal": 770,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 883,
+          "flower_inferences": 83
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "304f582c",
+        "ledger": {
+          "detector_inferences": 137,
+          "env_steps_normal": 1327,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 1440,
+          "flower_inferences": 137
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "8f0f2973",
+        "ledger": {
+          "detector_inferences": 156,
+          "env_steps_normal": 1517,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 1630,
+          "flower_inferences": 156
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "8f0f2973",
+        "ledger": {
+          "detector_inferences": 95,
+          "env_steps_normal": 930,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 20,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 1003,
+          "flower_inferences": 95
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "8f0f2973",
+        "ledger": {
+          "detector_inferences": 171,
+          "env_steps_normal": 1667,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 1780,
+          "flower_inferences": 171
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "8f0f2973",
+        "ledger": {
+          "detector_inferences": 140,
+          "env_steps_normal": 1357,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 1470,
+          "flower_inferences": 140
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "8f5d4cc7",
+        "ledger": {
+          "detector_inferences": 84,
+          "env_steps_normal": 780,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 893,
+          "flower_inferences": 84
+        }
+      },
+      {
+        "blind": {
+          "decision_used_oracle": false,
+          "max_abs_diff": 0.0,
+          "nested_peek": false
+        },
+        "chain_id": "8f5d4cc7",
+        "ledger": {
+          "detector_inferences": 144,
+          "env_steps_normal": 1397,
+          "env_steps_peek": 45,
+          "env_steps_repair_recovery": 60,
+          "env_steps_repair_retreat": 8,
+          "env_steps_total": 1510,
+          "flower_inferences": 144
+        }
+      }
+    ],
+    "peek_and_stay_vs_return": {
+      "note": "Peek-and-Return is NOT physical full restore; tcp_return_error_mm is measured residual",
+      "peek_and_return_n": 48,
+      "peek_and_stay_n": 0,
+      "return_tcp_mm_mean": 17.06034097728258,
+      "stay_tcp_mm_mean": null
+    },
+    "peek_perturbation": [
+      {
+        "arm": "peek_continue",
+        "chain_id": "0130aaa1",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.42435174129597203,
+        "oracle_after_return": false,
+        "oracle_at_apex": false,
+        "oracle_before_peek": false,
+        "stay": false,
+        "tcp_return_error_mm": 14.675847812177727
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "0130aaa1",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.42435174129597203,
+        "oracle_after_return": false,
+        "oracle_at_apex": false,
+        "oracle_before_peek": false,
+        "stay": false,
+        "tcp_return_error_mm": 14.675847812177727
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "0130aaa1",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.42435174129597203,
+        "oracle_after_return": false,
+        "oracle_at_apex": false,
+        "oracle_before_peek": false,
+        "stay": false,
+        "tcp_return_error_mm": 14.675847812177727
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "0130aaa1",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.42435174129597203,
+        "oracle_after_return": false,
+        "oracle_at_apex": false,
+        "oracle_before_peek": false,
+        "stay": false,
+        "tcp_return_error_mm": 14.675847812177727
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "0130aaa1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.6107566655084438,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 15.353512838501706
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "0130aaa1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.6107566655084438,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 15.353512838501706
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "0130aaa1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.6107566655084438,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 15.353512838501706
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "0130aaa1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.6107566655084438,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 15.353512838501706
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "0130aaa1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.06725555316083821,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.600459617956178
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "0130aaa1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.06725555316083821,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.600459617956178
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "0130aaa1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.06725555316083821,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.600459617956178
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "0130aaa1",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.06725555316083821,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.600459617956178
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "304f582c",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.0009210372303037824,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.85255608610436
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "304f582c",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.0009210372303037824,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.85255608610436
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "304f582c",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.0009210372303037824,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.85255608610436
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "304f582c",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.0009210372303037824,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.85255608610436
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "304f582c",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 3.5439897783860097,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 14.725608757316255
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "304f582c",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 3.5439897783860097,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 14.725608757316255
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "304f582c",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 3.5439897783860097,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 14.725608757316255
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "304f582c",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 3.5439897783860097,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 14.725608757316255
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "304f582c",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.5170198553775658,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 14.401773533610879
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "304f582c",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.5170198553775658,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 14.401773533610879
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "304f582c",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.5170198553775658,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 14.401773533610879
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "304f582c",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.5170198553775658,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 14.401773533610879
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "8f0f2973",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.008168660690977662,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 17.32235955524843
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "8f0f2973",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.008168660690977662,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 17.32235955524843
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "8f0f2973",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.008168660690977662,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 17.32235955524843
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "8f0f2973",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.008168660690977662,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 17.32235955524843
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 25.65807551320653,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 27.60170023085476
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 25.65807551320653,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 27.60170023085476
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 25.65807551320653,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 27.60170023085476
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 25.65807551320653,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 27.60170023085476
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.12867192544997302,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.975329795676766
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.12867192544997302,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.975329795676766
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.12867192544997302,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.975329795676766
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 0.12867192544997302,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 13.975329795676766
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 9.821156529802014,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 21.110548773757273
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 9.821156529802014,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 21.110548773757273
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 9.821156529802014,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 21.110548773757273
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "8f0f2973",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 9.821156529802014,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 21.110548773757273
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "8f5d4cc7",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 5.827205678481,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 20.318135274639438
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "8f5d4cc7",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 5.827205678481,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 20.318135274639438
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "8f5d4cc7",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 5.827205678481,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 20.318135274639438
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "8f5d4cc7",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 5.827205678481,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": true,
+        "stay": false,
+        "tcp_return_error_mm": 20.318135274639438
+      },
+      {
+        "arm": "peek_continue",
+        "chain_id": "8f5d4cc7",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 6.582632632479091,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": false,
+        "stay": false,
+        "tcp_return_error_mm": 17.786259451547174
+      },
+      {
+        "arm": "peek_handoff",
+        "chain_id": "8f5d4cc7",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 6.582632632479091,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": false,
+        "stay": false,
+        "tcp_return_error_mm": 17.786259451547174
+      },
+      {
+        "arm": "peek_repair",
+        "chain_id": "8f5d4cc7",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 6.582632632479091,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": false,
+        "stay": false,
+        "tcp_return_error_mm": 17.786259451547174
+      },
+      {
+        "arm": "shared_peek_prefix",
+        "chain_id": "8f5d4cc7",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 6.582632632479091,
+        "oracle_after_return": true,
+        "oracle_at_apex": true,
+        "oracle_before_peek": false,
+        "stay": false,
+        "tcp_return_error_mm": 17.786259451547174
+      }
+    ],
+    "skip_vs_full_cross": {
+      "bitwise_rgb_match": true
+    }
+  },
+  "protocol": "gate1b-four-chain-gpu-pilot-v1",
+  "sealed_match_gpu": {
+    "candidate_count": 12,
+    "expand_calls_during_gate": 0,
+    "gate": "verify_sealed_match_on_gpu_all_candidates",
+    "passed": true,
+    "results": [
+      {
+        "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+        "detector_score": 0.954065998395284,
+        "detector_score_match": true,
+        "flower_comparisons_n": 22,
+        "reason": "uncertain_baseline_handoff",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.954065998395284,
+        "subtask_index": 2,
+        "t_cand": 80
+      },
+      {
+        "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+        "detector_score": 0.8067739407221476,
+        "detector_score_match": true,
+        "flower_comparisons_n": 31,
+        "reason": "uncertain",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.8067739407221476,
+        "subtask_index": 3,
+        "t_cand": 90
+      },
+      {
+        "chain_id": "304f582c17e0080d36f42ebbe72b7328a4a899a532e2513640a620798dbc6269",
+        "detector_score": 0.9741935133934021,
+        "detector_score_match": true,
+        "flower_comparisons_n": 32,
+        "reason": "uncertain_baseline_handoff",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.9741935133934021,
+        "subtask_index": 3,
+        "t_cand": 100
+      },
+      {
+        "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+        "detector_score": 0.6015011817216873,
+        "detector_score_match": true,
+        "flower_comparisons_n": 27,
+        "reason": "uncertain",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.6015011817216873,
+        "subtask_index": 2,
+        "t_cand": 80
+      },
+      {
+        "chain_id": "8f5d4cc7c3b13c46e59c1ccb9d7e8fe77d86cddbd8eda428abdcb69b7a0755ae",
+        "detector_score": 0.9758086800575256,
+        "detector_score_match": true,
+        "flower_comparisons_n": 28,
+        "reason": "uncertain_baseline_handoff",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.9758086800575256,
+        "subtask_index": 2,
+        "t_cand": 90
+      },
+      {
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "detector_score": 0.00034372864562707645,
+        "detector_score_match": true,
+        "flower_comparisons_n": 15,
+        "reason": "stall",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.00034372864562707645,
+        "subtask_index": 1,
+        "t_cand": 100
+      },
+      {
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "detector_score": 0.9759957591692606,
+        "detector_score_match": true,
+        "flower_comparisons_n": 28,
+        "reason": "uncertain_baseline_handoff",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.9759957591692606,
+        "subtask_index": 3,
+        "t_cand": 40
+      },
+      {
+        "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+        "detector_score": 0.9767241477966309,
+        "detector_score_match": true,
+        "flower_comparisons_n": 36,
+        "reason": "uncertain_baseline_handoff",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.9767241477966309,
+        "subtask_index": 4,
+        "t_cand": 80
+      },
+      {
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "detector_score": 0.9383245706558228,
+        "detector_score_match": true,
+        "flower_comparisons_n": 7,
+        "reason": "uncertain_baseline_handoff",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.9383245706558228,
+        "subtask_index": 0,
+        "t_cand": 70
+      },
+      {
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "detector_score": 0.8289496302604675,
+        "detector_score_match": true,
+        "flower_comparisons_n": 15,
+        "reason": "uncertain",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.8289496302604675,
+        "subtask_index": 1,
+        "t_cand": 80
+      },
+      {
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "detector_score": 0.8805700739224752,
+        "detector_score_match": true,
+        "flower_comparisons_n": 20,
+        "reason": "uncertain_baseline_handoff",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.8805700739224752,
+        "subtask_index": 2,
+        "t_cand": 40
+      },
+      {
+        "chain_id": "8f0f29739fbbba3d9a65a1d24ae65374e3d2f0323900c41a6d6826ae9fd88233",
+        "detector_score": 0.9678572217623392,
+        "detector_score_match": true,
+        "flower_comparisons_n": 35,
+        "reason": "uncertain_baseline_handoff",
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "sealed_detector_score": 0.9678572217623392,
+        "subtask_index": 4,
+        "t_cand": 70
+      }
+    ]
+  },
+  "stop_point": "four_chain_gpu_pilot_complete",
+  "torch_max_memory_allocated_mib": 3979.5146484375,
+  "torch_max_memory_reserved_mib": 4134.0
+}

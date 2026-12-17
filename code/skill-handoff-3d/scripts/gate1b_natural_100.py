@@ -28,6 +28,7 @@ FROZEN_MODEL = ROOT / "outputs/calib_200_299/detector_v2/model_ens3.pt"
 CHAIN_MANIFEST = ROOT / "outputs/gate1a_287/chain_sha256_manifest.json"
 OUT = ROOT / "outputs/gate1b_natural_100"
 CAND_OUT = OUT / "candidates"
+PEEK_OBS_OUT = OUT / "peek_obs"
 CPU_PRECHECK = OUT / "cpu_precheck.json"
 SUMMARY = OUT / "summary.json"
 SEALED_GATE = OUT / "sealed_match_gate.json"
@@ -104,6 +105,52 @@ def candidate_atom_path(chain_id: str, sub_i: int, t_cand: int) -> Path:
     return CAND_OUT / f"{chain_id}_s{sub_i}_t{t_cand}.json"
 
 
+def select_peek_and_stay_subset(work: list[dict], natural_ids: list[str], n: int = PEEK_STAY_SUBSET_N) -> list[dict]:
+    """Deterministically pick n candidates on n distinct chains via equal spacing."""
+    by_chain: dict[str, list[dict]] = {}
+    for cand in work:
+        by_chain.setdefault(cand["chain_id"], []).append(cand)
+    chains_with = [cid for cid in natural_ids if by_chain.get(cid)]
+    if len(chains_with) < n:
+        raise RuntimeError(f"only {len(chains_with)} chains have candidates; need {n}")
+    # Equal-spacing indices over chains_with.
+    if n == 1:
+        idxs = [0]
+    else:
+        idxs = [int(round(i * (len(chains_with) - 1) / (n - 1))) for i in range(n)]
+    # Deduplicate while preserving order if rounding collides.
+    seen = set()
+    uniq = []
+    for idx in idxs:
+        if idx not in seen:
+            seen.add(idx)
+            uniq.append(idx)
+    # Fill gaps if rounding collapsed.
+    fill = 0
+    while len(uniq) < n:
+        if fill not in seen:
+            seen.add(fill)
+            uniq.append(fill)
+        fill += 1
+    selected = []
+    for idx in uniq[:n]:
+        cid = chains_with[idx]
+        # First candidate on that chain (already sorted by subtask, t_phys).
+        selected.append(by_chain[cid][0])
+    if len({c["chain_id"] for c in selected}) != n:
+        raise RuntimeError("peek_and_stay subset must span n distinct chains")
+    return selected
+
+
+def peek_and_stay_subset_hash(selected: list[dict]) -> str:
+    lines = [
+        f"{c['chain_id']}|s{int(c['subtask_index'])}|t{int(c['t_phys'])}"
+        for c in selected
+    ]
+    material = "\n".join(lines) + "\n"
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
 def load_natural_worklist() -> dict:
     """Natural 100 chains only; rule A + hard_cap_2_causal => 283 candidates. No Directed 187."""
     from gate1b_4chain_gpu_batch import list_rule_a_candidates
@@ -114,7 +161,6 @@ def load_natural_worklist() -> dict:
     natural_ids = list(cfg["sets"]["natural_ids"])
     if len(natural_ids) != 100:
         raise RuntimeError(f"natural_ids count {len(natural_ids)} != 100")
-    directed_ids = set(cfg["sets"]["directed_ids"])
     # Directed non-overlap = directed minus natural; must never be auto-scheduled here.
     directed_nonoverlap = [c for c in cfg["sets"]["directed_ids"] if c not in set(natural_ids)]
     work = []
@@ -130,7 +176,13 @@ def load_natural_worklist() -> dict:
     work.sort(key=lambda c: (natural_ids.index(c["chain_id"]), int(c["subtask_index"]), int(c["t_phys"])))
     for i, item in enumerate(work):
         item["natural_candidate_index"] = i
-        item["peek_and_stay_selected"] = i < PEEK_STAY_SUBSET_N
+        item["peek_and_stay_selected"] = False
+    selected = select_peek_and_stay_subset(work, natural_ids, PEEK_STAY_SUBSET_N)
+    selected_keys = {(c["chain_id"], int(c["subtask_index"]), int(c["t_phys"])) for c in selected}
+    for item in work:
+        key = (item["chain_id"], int(item["subtask_index"]), int(item["t_phys"]))
+        item["peek_and_stay_selected"] = key in selected_keys
+    subset_hash = peek_and_stay_subset_hash(selected)
     return {
         "cfg": cfg,
         "frozen": frozen,
@@ -138,6 +190,9 @@ def load_natural_worklist() -> dict:
         "directed_nonoverlap_ids": directed_nonoverlap,
         "directed_nonoverlap_count": len(directed_nonoverlap),
         "candidates": work,
+        "peek_and_stay_subset": selected,
+        "peek_and_stay_subset_sha256": subset_hash,
+        "peek_and_stay_distinct_chains": len({c["chain_id"] for c in selected}),
         "auto_start_directed_forbidden": True,
     }
 
@@ -205,11 +260,18 @@ def run_cpu_precheck() -> int:
 
     try:
         work = load_natural_worklist()
+        selected_n = sum(1 for c in work["candidates"] if c.get("peek_and_stay_selected"))
+        if selected_n != PEEK_STAY_SUBSET_N:
+            raise RuntimeError(f"peek_and_stay selected {selected_n} != {PEEK_STAY_SUBSET_N}")
+        if work["peek_and_stay_distinct_chains"] != PEEK_STAY_SUBSET_N:
+            raise RuntimeError("peek_and_stay subset not on distinct chains")
         add("natural_100_worklist", True, {
             "natural_chains": 100,
             "candidates": len(work["candidates"]),
             "forced_handoff": sum(1 for c in work["candidates"] if c.get("forced_handoff")),
-            "peek_and_stay_subset": sum(1 for c in work["candidates"] if c.get("peek_and_stay_selected")),
+            "peek_and_stay_subset": selected_n,
+            "peek_and_stay_distinct_chains": work["peek_and_stay_distinct_chains"],
+            "peek_and_stay_subset_sha256": work["peek_and_stay_subset_sha256"],
             "directed_nonoverlap_count": work["directed_nonoverlap_count"],
             "auto_start_directed_forbidden": True,
         })
@@ -292,6 +354,11 @@ def run_cpu_precheck() -> int:
         "checks": checks,
         "natural_candidate_count_expected": 283,
         "peek_and_stay_subset_n": PEEK_STAY_SUBSET_N,
+        "peek_and_stay_subset_sha256": None if not passed else next(
+            (c.get("detail", {}).get("peek_and_stay_subset_sha256") for c in checks if c["name"] == "natural_100_worklist"),
+            None,
+        ),
+        "peek_and_stay_distinct_chains": PEEK_STAY_SUBSET_N if passed else None,
         "sealed_prefix_chains": SEALED_PREFIX_CHAINS,
         "stop_point": "natural100_cpu_precheck_complete" if passed else "natural100_cpu_precheck_failed",
         "awaiting": "explicit_gpu3_natural100_authorization",
@@ -432,6 +499,8 @@ def run_gpu() -> int:
         return session
 
     reset_states = {cid: _official_state(train[cid]) for cid in work["natural_ids"]}
+    PEEK_OBS_OUT.mkdir(parents=True, exist_ok=True)
+    CAND_OUT.mkdir(parents=True, exist_ok=True)
     pending = []
     for cand in work["candidates"]:
         atom = candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
@@ -439,13 +508,15 @@ def run_gpu() -> int:
             continue
         pending.append(cand)
 
+    errors: list[dict] = []
+    done: list[dict] = []
+    done_lock = threading.Lock()
+    t0 = time.perf_counter()
+    fatal = {"flag": False}
+
     def process_one(cand: dict) -> dict:
         sealed = sealed_map[cand["chain_id"]]
-        # Hard RGB assert at prefix end is inside expand via replay_to_candidate.
         include_diag = bool(cand.get("peek_and_stay_selected"))
-        # expand_candidate_real always runs peek_and_stay; for non-subset we still run it but mark diagnostic_subset=False
-        # User asked peek_and_stay only on fixed subset — wrap by post-filtering? Better: expand all seven always;
-        # only keep peek_and_stay in record when selected, else drop diagnostic arm from primary write.
         exp = expand_candidate_real(
             session_factory,
             reset_states[cand["chain_id"]],
@@ -456,16 +527,15 @@ def run_gpu() -> int:
             flower_lock,
             measure_full_chain=False,
             detector_bundle=detector_bundle,
+            include_peek_and_stay=include_diag,
+            peek_obs_dir=PEEK_OBS_OUT,
         )
-        if not include_diag:
-            exp = dict(exp)
-            arms = dict(exp.get("arms") or {})
-            arms.pop("peek_and_stay", None)
-            exp["arms"] = arms
-            exp["peek_and_stay_omitted"] = True
-        else:
+        if include_diag:
             exp["peek_and_stay_selected"] = True
-        # Per-branch RGB sealed assert already enforced during boot_to_candidate.
+        else:
+            exp["peek_and_stay_omitted"] = True
+            if "peek_and_stay" in (exp.get("arms") or {}):
+                raise RuntimeError("include_peek_and_stay=False but peek_and_stay arm present")
         record = {
             "chain_id": cand["chain_id"],
             "candidate": cand,
@@ -476,44 +546,101 @@ def run_gpu() -> int:
         }
         atom = candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
         write_json(atom, record)
-        return {"atom": str(atom), "chain_id": cand["chain_id"], "t_cand": cand["t_phys"]}
+        return {
+            "atom": str(atom),
+            "chain_id": cand["chain_id"],
+            "subtask_index": int(cand["subtask_index"]),
+            "t_cand": int(cand["t_phys"]),
+        }
 
-    done = []
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        futs = {pool.submit(process_one, cand): cand for cand in pending}
+    pool = ThreadPoolExecutor(max_workers=4)
+    futs = {pool.submit(process_one, cand): cand for cand in pending}
+    try:
         for fut in as_completed(futs):
-            done.append(fut.result())
+            cand = futs[fut]
+            try:
+                result = fut.result()
+                with done_lock:
+                    done.append(result)
+                    n_done = len(done)
+                    n_err = len(errors)
+                wall = time.perf_counter() - t0
+                print(
+                    f"nat100_done {n_done}/{len(pending)} chain={result['chain_id'][:12]} "
+                    f"s{result['subtask_index']} t{result['t_cand']} wall={wall:.1f}s errors={n_err}",
+                    flush=True,
+                )
+            except Exception as exc:
+                err = {
+                    "chain_id": cand["chain_id"],
+                    "subtask_index": int(cand["subtask_index"]),
+                    "t_cand": int(cand["t_phys"]),
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "traceback": traceback.format_exc(),
+                }
+                with done_lock:
+                    errors.append(err)
+                    n_done = len(done)
+                    n_err = len(errors)
+                wall = time.perf_counter() - t0
+                print(
+                    f"nat100_error {n_done}/{len(pending)} chain={cand['chain_id'][:12]} "
+                    f"s{cand['subtask_index']} t{cand['t_phys']} wall={wall:.1f}s errors={n_err} "
+                    f"err={type(exc).__name__}",
+                    flush=True,
+                )
+                if "out of memory" in str(exc).lower():
+                    fatal["flag"] = True
+                    pool.shutdown(wait=True, cancel_futures=True)
+                    break
+    finally:
+        if not fatal["flag"]:
+            pool.shutdown(wait=True, cancel_futures=False)
+        atoms = sorted(CAND_OUT.glob("*.json"))
+        summary = {
+            "passed": len(atoms) == 283 and not errors and not fatal["flag"],
+            "protocol": "gate1b-natural-100-gpu-v1",
+            "gate1_started": False,
+            "gate1a_started": False,
+            "gate1b_started": False,
+            "gate1b_natural100_started": True,
+            "gate1b_directed_remaining_started": False,
+            "auto_start_directed_forbidden": True,
+            "directed_nonoverlap_count": work["directed_nonoverlap_count"],
+            "natural_candidate_count": 283,
+            "atoms_on_disk": len(atoms),
+            "processed_this_run": len(done),
+            "errors_n": len(errors),
+            "errors": errors[:50],
+            "fatal": bool(fatal["flag"]),
+            "skipped_existing": 283 - len(pending),
+            "peek_and_stay_subset_sha256": work["peek_and_stay_subset_sha256"],
+            "peek_and_stay_distinct_chains": work["peek_and_stay_distinct_chains"],
+            "sealed_match_gate": sealed_report,
+            "physical_gpu": identity,
+            "preflight": preflight,
+            "torch_max_memory_allocated_mib": float(torch.cuda.max_memory_allocated() / (1024 * 1024)),
+            "torch_max_memory_reserved_mib": float(torch.cuda.max_memory_reserved() / (1024 * 1024)),
+            "concurrency": {
+                "candidate_workers": 4,
+                "gpu_forward_serialization": "flower_lock",
+                "note": "candidate-level dynamic pool; Mesa concurrent; GPU forwards serialized",
+            },
+            "stop_point": (
+                "natural100_complete_awaiting_review"
+                if len(atoms) == 283 and not errors
+                else "natural100_partial_or_failed_resume_safe"
+            ),
+        }
+        write_json(SUMMARY, summary)
+        print(json.dumps({
+            "passed": summary["passed"],
+            "atoms": len(atoms),
+            "errors": len(errors),
+            "summary": str(SUMMARY),
+            "gate1b_directed_remaining_started": False,
+        }, indent=2), flush=True)
 
-    # Aggregate completed atoms
-    atoms = sorted(CAND_OUT.glob("*.json"))
-    summary = {
-        "passed": len(atoms) == 283,
-        "protocol": "gate1b-natural-100-gpu-v1",
-        "gate1_started": False,
-        "gate1a_started": False,
-        "gate1b_started": False,
-        "gate1b_natural100_started": True,
-        "gate1b_directed_remaining_started": False,
-        "auto_start_directed_forbidden": True,
-        "directed_nonoverlap_count": work["directed_nonoverlap_count"],
-        "natural_candidate_count": 283,
-        "atoms_on_disk": len(atoms),
-        "processed_this_run": len(done),
-        "skipped_existing": 283 - len(pending),
-        "sealed_match_gate": sealed_report,
-        "physical_gpu": identity,
-        "preflight": preflight,
-        "torch_max_memory_allocated_mib": float(torch.cuda.max_memory_allocated() / (1024 * 1024)),
-        "torch_max_memory_reserved_mib": float(torch.cuda.max_memory_reserved() / (1024 * 1024)),
-        "concurrency": {
-            "candidate_workers": 4,
-            "gpu_forward_serialization": "flower_lock",
-            "note": "candidate-level dynamic pool; Mesa concurrent; GPU forwards serialized",
-        },
-        "stop_point": "natural100_complete_awaiting_review" if len(atoms) == 283 else "natural100_partial_resume_safe",
-    }
-    write_json(SUMMARY, summary)
-    print(json.dumps({"passed": summary["passed"], "atoms": len(atoms), "summary": str(SUMMARY)}, indent=2))
     return 0 if summary["passed"] else 1
 
 

@@ -14,6 +14,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import numpy as np
+
 ROOT = Path("/home/songhaoxuan/embodied-nav/code/skill-handoff-3d")
 SCRIPT = ROOT / "scripts/gate1b_real_loop.py"
 ENG = ROOT / "scripts/gate1b_engineering_batch.py"
@@ -380,65 +382,18 @@ class Gate1BRealLoopUnit(unittest.TestCase):
     def test_expand_stub_covers_repair_next_and_tail(self):
         out = self.batch.expand_seven_arms_stub({"t_phys": 40, "subtask_index": 1}, n_subtasks=5)
         self.assertIn("termination", out["arms"]["direct_repair"])
-        self.assertTrue(out["arms"]["direct_repair"]["repair_used_after"] >= 0 or True)
-        # When mid-chain handoff arm claims next, flag is true
+        self.assertEqual(out["arms"]["direct_repair"]["repair_used_after"], 1)
         self.assertTrue(out["arms"]["direct_handoff"]["termination"]["ran_next_subtask"])
 
-    def test_forced_handoff_rearm_allows_later_trigger(self):
-        """Keep rows prefix but rearm triggered so score>=tau can fire after override."""
+    def test_forced_handoff_rearm_real_step_public_fires(self):
+        """Real BranchDetector.step_public: rearm keeps rows prefix and allows score>=tau fire."""
         _assert_no_cuda()
+        import torch
+        from skill_handoff_3d.spatial_temporal_net import PUBLIC_WHITELIST
+
         bundle = self.loop.SharedDetectorBundle(FROZEN_MODEL, device="cpu", forward_lock=threading.Lock())
         sample = next((ROOT / "outputs/calib_200_299/chains").glob("*/features.json"))
         rows = json.loads(sample.read_text())["rows"]
-        from skill_handoff_3d.spatial_temporal_net import PUBLIC_WHITELIST
-        prefix = []
-        for i, t in enumerate((10, 20)):
-            public = {k: copy.deepcopy(rows[i][k]) for k in PUBLIC_WHITELIST}
-            public["t"] = t
-            public["lang_text"] = rows[0]["lang_text"]
-            prefix.append(public)
-        prefix_ctx = {
-            "detector_prefix_rows": prefix,
-            "triggered": True,  # as if baseline handoff already fired at t_cand
-        }
-        det, rearmed = self.batch.prepare_branch_detector(bundle, prefix_ctx, "direct_continue")
-        self.assertTrue(rearmed)
-        self.assertEqual(len(det.public_rows), 2)
-        self.assertFalse(det.triggered)
-        det2, rearmed2 = self.batch.prepare_branch_detector(bundle, prefix_ctx, "peek_repair")
-        self.assertTrue(rearmed2)
-        self.assertFalse(det2.triggered)
-        det3, rearmed3 = self.batch.prepare_branch_detector(bundle, prefix_ctx, "peek_and_stay")
-        self.assertTrue(rearmed3)
-        self.assertFalse(det3.triggered)
-        # Handoff arms must NOT rearm
-        det4, rearmed4 = self.batch.prepare_branch_detector(bundle, prefix_ctx, "direct_handoff")
-        self.assertFalse(rearmed4)
-        self.assertTrue(det4.triggered)
-
-    def test_rearm_then_high_score_fires(self):
-        _assert_no_cuda()
-        bundle = self.loop.SharedDetectorBundle(FROZEN_MODEL, device="cpu", forward_lock=threading.Lock())
-        sample = next((ROOT / "outputs/calib_200_299/chains").glob("*/features.json"))
-        rows = json.loads(sample.read_text())["rows"]
-        from skill_handoff_3d.spatial_temporal_net import PUBLIC_WHITELIST
-
-        def step_with_forced_score(detector, public_row, t_phys, score=0.99):
-            public = {k: copy.deepcopy(public_row[k]) for k in PUBLIC_WHITELIST}
-            t = int(public["t"])
-            detector.public_rows.append(public)
-            fire = score >= detector.bundle.tau and not detector.triggered
-            detector.triggered = detector.triggered or fire
-            rec = {
-                "t_det": t,
-                "t_phys": int(t_phys),
-                "detector_row_index": len(detector.rows),
-                "score": score,
-                "first_trigger": bool(fire),
-            }
-            detector.rows.append(rec)
-            return rec
-
         prefix = []
         for i, t in enumerate((10, 20)):
             public = {k: copy.deepcopy(rows[i][k]) for k in PUBLIC_WHITELIST}
@@ -451,16 +406,35 @@ class Gate1BRealLoopUnit(unittest.TestCase):
 
         locked = bundle.make_branch()
         locked.inject_prefix(prefix, triggered=True)
-        locked_pred = step_with_forced_score(locked, nxt, 30, score=0.99)
-        self.assertFalse(locked_pred["first_trigger"])
-
         rearmed = bundle.make_branch()
         rearmed.inject_prefix(prefix, triggered=True)
         rearmed.rearm_trigger()
+        self.assertEqual(len(rearmed.public_rows), 2)
         self.assertFalse(rearmed.triggered)
-        fired = step_with_forced_score(rearmed, nxt, 30, score=0.99)
+
+        real_sigmoid = torch.sigmoid
+
+        def high_sigmoid(x):
+            return real_sigmoid(torch.ones_like(x) * 5.0)
+
+        with mock.patch.object(torch, "sigmoid", side_effect=high_sigmoid):
+            locked_pred = locked.step_public(nxt, 30)
+            fired = rearmed.step_public(copy.deepcopy(nxt), 30)
+        self.assertGreaterEqual(locked_pred["score"], 0.88)
+        self.assertFalse(locked_pred["first_trigger"])
+        self.assertGreaterEqual(fired["score"], 0.88)
         self.assertTrue(fired["first_trigger"])
         self.assertEqual(len(rearmed.public_rows), 3)
+        self.assertEqual([r["t"] for r in rearmed.public_rows], [10, 20, 30])
+
+        # prepare_branch_detector rearm contract
+        prefix_ctx = {"detector_prefix_rows": prefix, "triggered": True}
+        det, did = self.batch.prepare_branch_detector(bundle, prefix_ctx, "direct_continue")
+        self.assertTrue(did)
+        self.assertFalse(det.triggered)
+        det_h, did_h = self.batch.prepare_branch_detector(bundle, prefix_ctx, "direct_handoff")
+        self.assertFalse(did_h)
+        self.assertTrue(det_h.triggered)
 
     def test_continuation_record_keeps_blocks(self):
         cont = {
@@ -506,7 +480,11 @@ class Gate1BRealLoopUnit(unittest.TestCase):
         self.assertEqual(len(work["candidates"]), 283)
         self.assertTrue(work["auto_start_directed_forbidden"])
         self.assertGreater(work["directed_nonoverlap_count"], 0)
-        self.assertEqual(sum(1 for c in work["candidates"] if c["peek_and_stay_selected"]), 30)
+        selected = [c for c in work["candidates"] if c["peek_and_stay_selected"]]
+        self.assertEqual(len(selected), 30)
+        self.assertEqual(len({c["chain_id"] for c in selected}), 30)
+        self.assertEqual(work["peek_and_stay_distinct_chains"], 30)
+        self.assertEqual(len(work["peek_and_stay_subset_sha256"]), 64)
         # Resume skips existing atom files
         c0 = work["candidates"][0]
         atom = self.nat.candidate_atom_path(c0["chain_id"], c0["subtask_index"], c0["t_phys"])
@@ -521,8 +499,292 @@ class Gate1BRealLoopUnit(unittest.TestCase):
                         continue
                     pending.append(cand)
                 self.assertEqual(len(pending), 2)
-        # Must not schedule directed automatically
         self.assertNotIn("auto_run_directed", work)
+
+    def _fake_raw(self, oracle=False):
+        robot = np.zeros(15, dtype=np.float64)
+        robot_bytes = robot.tobytes()
+        return {
+            "rgb": {
+                "rgb_static": np.zeros((200, 200, 3), dtype=np.uint8),
+                "rgb_gripper": np.zeros((84, 84, 3), dtype=np.uint8),
+            },
+            "physics": {
+                "ee_pos": [0.0, 0.0, 0.4],
+                "ee_orn": [0.0, 0.0, 0.0, 1.0],
+                "blocks": {
+                    "block_red": {"pos": [0.1, 0.1, 0.0], "orn": [0.0, 0.0, 0.0, 1.0]},
+                    "block_blue": {"pos": [0.2, 0.1, 0.0], "orn": [0.0, 0.0, 0.0, 1.0]},
+                    "block_pink": {"pos": [0.3, 0.1, 0.0], "orn": [0.0, 0.0, 0.0, 1.0]},
+                },
+            },
+            "logic": {"gripper": "open"},
+            "contacts": [],
+            "oracle": bool(oracle),
+            "public_obs": {
+                "robot_obs_shape": [15],
+                "robot_obs_sha256": hashlib.sha256(robot_bytes).hexdigest(),
+                "robot_obs_b64": __import__("base64").b64encode(robot_bytes).decode(),
+            },
+        }
+
+    def test_repair_continuous_previous_feat_and_chunk_monotonic(self):
+        """One continuous repair loop: previous_feat from +30 at +40; chunk_idx never rewinds."""
+        _assert_no_cuda()
+        import numpy as np
+
+        class FakeSession:
+            def __init__(self, outer):
+                self.outer = outer
+                self.steps = 0
+
+            def observe(self, _inc):
+                return self.outer._fake_raw()
+
+            def step(self, cmd, **kw):
+                self.steps += 1
+                return self.outer._fake_raw()
+
+        class FakePolicy:
+            def __init__(self):
+                self.resets = 0
+                self.samples = 0
+                self.feats = []
+
+            def reset_branch(self, state):
+                self.resets += 1
+
+            def preprocess(self, raw, official):
+                return {"ok": True}
+
+            def encode_then_sample(self, state, obs, goal, sample):
+                feat = np.full(32, float(state.chunk_idx + 1), dtype=np.float32)
+                self.feats.append(feat.copy())
+                actions = None
+                if sample:
+                    actions = np.zeros((10, 7), dtype=np.float32)
+                    state.chunk_idx += 1
+                    self.samples += 1
+                return feat, actions, {"chunk_idx": state.chunk_idx}
+
+        class FakeDetector:
+            def __init__(self):
+                self.n = 0
+                self.rows = []
+
+            def step_public(self, feature, t_phys):
+                self.n += 1
+                self.rows.append({"t_phys": t_phys})
+                return {"score": 0.1, "first_trigger": False}
+
+        session = FakeSession(self)
+        policy = FakePolicy()
+        detector = FakeDetector()
+        state = self.loop.BranchPolicyState("cid")
+        state.chunk_idx = 5  # already past next_chunk_idx+1 style
+        feat0 = np.zeros(32, dtype=np.float32)
+        prev0 = np.full(32, 99.0, dtype=np.float32)
+        prefix = {
+            "policy_state": state,
+            "feat0": feat0,
+            "robot0": np.zeros(15),
+            "initial_grids": (np.zeros(192, np.float32), np.zeros(48, np.float32)),
+            "previous_feat": prev0,
+            "previous_grids": (np.zeros(192, np.float32), np.zeros(48, np.float32)),
+            "next_actions": np.zeros((10, 7), dtype=np.float32),
+            "next_chunk_idx": 4,
+        }
+        clock = self.loop.DualClock(t_phys=40, t_det=40)
+        # Need boundary_feature / grids / robot_from_raw / env_command to work — patch them.
+        with mock.patch.object(self.batch, "rgb_sha256_from_raw", return_value="a" * 64):
+            with mock.patch("gate1a_287.boundary_feature", return_value={"t": 0, "lang_text": "x", **{}}):
+                # boundary_feature must return PUBLIC_WHITELIST-compatible — detector is Fake so OK any dict
+                with mock.patch("gate1a_287.grids", return_value=(np.zeros(192, np.float32), np.zeros(48, np.float32))):
+                    with mock.patch("gate1a_287.robot_from_raw", return_value=np.zeros(15)):
+                        with mock.patch("skill_handoff_3d.env_action.env_command", side_effect=lambda a: np.asarray(a, dtype=np.float64)):
+                            with mock.patch("skill_handoff_3d.env_action.command_bits", return_value=[0] * 7):
+                                # Patch detector.step_public path uses FakeDetector already
+                                # But boundary_feature return must be dict accepted by FakeDetector
+                                out = self.batch.run_autonomous_from_prefix(
+                                    session, policy, detector, official=None, lang="lift",
+                                    subtask_idx=0, clock=clock, prefix_ctx=prefix,
+                                    stop_on_handoff=True,
+                                    repair_recovery_budget=30,
+                                    reset_action_cache=True,
+                                )
+        self.assertEqual(policy.resets, 1)
+        self.assertEqual(out["model_resets"], 1)
+        self.assertGreaterEqual(len(out["blocks"]), 4)  # +10,+20,+30,+40 at least if budget allows
+        # First 30 steps repair, rest normal
+        self.assertEqual(out["env_steps_repair_recovery"], 30)
+        self.assertGreater(out["env_steps_normal"], 0)
+        self.assertEqual(out["env_steps"], out["env_steps_repair_recovery"] + out["env_steps_normal"])
+        # chunk_idx monotonic: start 5, entrance sample -> 6, then +1 per sampled block
+        self.assertEqual(out["chunk_idx_start"], 5)
+        self.assertGreater(out["chunk_idx_end"], out["chunk_idx_start"])
+        # Block at t_det=80 (40+40) should use previous_feat from prior block, not t_cand snap-back (99)
+        audit = {a["t_det"]: a for a in out["previous_feat_audit"]}
+        self.assertIn(80, audit)
+        # previous at first block (t=50) is still prev0 (sha of 99s)
+        first_sha = audit[50]["previous_feat_sha256"]
+        fourth_sha = audit[80]["previous_feat_audit"] if False else audit[80]["previous_feat_sha256"]
+        self.assertNotEqual(fourth_sha, first_sha)
+        self.assertTrue(all(b.get("oracle_any") is not None and "oracle_steps" in b for b in out["blocks"]))
+
+    def test_include_peek_and_stay_flag_and_diagnostic_ledger_shape(self):
+        _assert_no_cuda()
+        # Structural: expand_seven_arms_stub always has diag; real flag tested via signature + ledger helpers.
+        self.assertTrue(callable(self.batch.expand_candidate_real))
+        import inspect
+        sig = inspect.signature(self.batch.expand_candidate_real)
+        self.assertIn("include_peek_and_stay", sig.parameters)
+        led = self.batch._empty_ledger()
+        diag = self.batch._empty_ledger()
+        cont_repair = {
+            "env_step_bucket": "mixed_repair_continue",
+            "env_steps_repair_recovery": 30,
+            "env_steps_normal": 20,
+            "env_steps": 50,
+            "flower_inferences": 5,
+            "detector_inferences": 5,
+        }
+        self.batch._add_ledger(led, cont_repair)
+        self.assertEqual(led["env_steps_repair_recovery"], 30)
+        self.assertEqual(led["env_steps_normal"], 20)
+        cont_norm = {
+            "env_step_bucket": "normal",
+            "env_steps": 10,
+            "env_steps_normal": 10,
+            "env_steps_repair_recovery": 0,
+            "flower_inferences": 1,
+            "detector_inferences": 1,
+        }
+        self.batch._add_ledger(diag, cont_norm)
+        self.assertEqual(diag["env_steps_normal"], 10)
+        self.assertEqual(led["env_steps_normal"], 20)  # diagnostic isolated
+
+    def test_peek_public_pack_and_blind_strip(self):
+        _assert_no_cuda()
+        raw = self._fake_raw()
+        pack = self.loop.public_observation_pack(raw, extract_valid_token_mean=False)
+        self.assertEqual(np.asarray(pack["static_grid"]).shape, (8, 8, 3))
+        self.assertEqual(np.asarray(pack["gripper_grid"]).shape, (4, 4, 3))
+        self.assertIsNone(pack["valid_token_mean"])
+        informed = self.loop.informed_package(pack, {"ret": 1}, {"static_grid": pack["static_grid"]})
+        blind = self.loop.blind_package(pack, {"ret": 1}, {"static_grid": pack["static_grid"]})
+        self.assertIsNotNone(informed["I_peek"])
+        self.assertIsNone(blind["I_peek"])
+        self.assertIsNone(blind["I_peek_derivatives"])
+
+    def test_tail_rem_uses_sequential_actions(self):
+        _assert_no_cuda()
+        import numpy as np
+
+        executed = []
+
+        class FakeSession:
+            def step(self, cmd, **kw):
+                executed.append(np.asarray(cmd, dtype=np.float64).copy())
+                return {
+                    "oracle": False,
+                    "rgb": {"rgb_static": np.zeros((200, 200, 3), np.uint8), "rgb_gripper": np.zeros((84, 84, 3), np.uint8)},
+                    "physics": {"ee_pos": [0, 0, 0], "ee_orn": [0, 0, 0, 1], "blocks": {}},
+                    "logic": {},
+                    "contacts": [],
+                    "public_obs": {
+                        "robot_obs_shape": [15],
+                        "robot_obs_sha256": "0" * 64,
+                        "robot_obs_b64": __import__("base64").b64encode(np.zeros(15, dtype=np.float64).tobytes()).decode(),
+                    },
+                }
+
+        class FakePolicy:
+            def preprocess(self, raw, official):
+                return {}
+
+            def encode_then_sample(self, *a, **k):
+                raise AssertionError("tail must not encode")
+
+        class FakeDet:
+            def step_public(self, *a, **k):
+                raise AssertionError("tail must not detect")
+
+        actions = np.arange(70, dtype=np.float32).reshape(10, 7)
+        state = self.loop.BranchPolicyState("c")
+        clock = self.loop.DualClock(t_phys=355, t_det=350)
+        with mock.patch("skill_handoff_3d.env_action.env_command", side_effect=lambda a: np.asarray(a, dtype=np.float64)):
+            with mock.patch("skill_handoff_3d.env_action.command_bits", return_value=[0] * 7):
+                out = self.batch._run_autonomous_loop(
+                    FakeSession(), FakePolicy(), FakeDet(), None, "lang", 0, clock,
+                    state=state, feat0=np.zeros(8), robot0=np.zeros(15),
+                    initial_grids=(np.zeros(192), np.zeros(48)),
+                    previous_feat=np.zeros(8), previous_grids=(np.zeros(192), np.zeros(48)),
+                    actions=actions, stop_on_handoff=True, max_physical_steps=None,
+                    env_step_bucket="normal", entrance_flower_inferences=0,
+                )
+        self.assertEqual(len(executed), 5)  # rem = 5
+        for i in range(5):
+            np.testing.assert_allclose(executed[i], actions[i])
+        self.assertTrue(out["truncated_by_360"])
+
+    def test_repair_skips_encode_when_at_limit(self):
+        _assert_no_cuda()
+        clock = self.loop.DualClock(t_phys=360, t_det=350)
+        self.assertTrue(clock.at_limit())
+        state = self.loop.BranchPolicyState("c")
+        state.chunk_idx = 35
+        prefix = {
+            "policy_state": state,
+            "feat0": np.zeros(8),
+            "robot0": np.zeros(15),
+            "initial_grids": (np.zeros(192), np.zeros(48)),
+            "previous_feat": np.zeros(8),
+            "previous_grids": (np.zeros(192), np.zeros(48)),
+            "next_actions": np.zeros((10, 7)),
+            "next_chunk_idx": 35,
+        }
+
+        class BoomPolicy:
+            def reset_branch(self, *a, **k):
+                raise AssertionError("must not reset at limit")
+
+            def preprocess(self, *a, **k):
+                raise AssertionError("must not preprocess at limit")
+
+            def encode_then_sample(self, *a, **k):
+                raise AssertionError("must not encode at limit")
+
+        out = self.batch.run_autonomous_from_prefix(
+            session=None, policy=BoomPolicy(), detector=None, official=None, lang="x",
+            subtask_idx=2, clock=clock, prefix_ctx=prefix, reset_action_cache=True,
+        )
+        self.assertTrue(out["skipped_at_limit"])
+        self.assertEqual(out["flower_inferences"], 0)
+        self.assertEqual(out["chunk_idx_end"], 35)
+
+    def test_natural_preflight_digest_gate(self):
+        _assert_no_cuda()
+        # On a dirty tree this may refuse; bind against current cpu_precheck if present and clean digest.
+        pre = self.nat.CPU_PRECHECK
+        if not pre.is_file():
+            self.skipTest("cpu_precheck not yet written")
+        payload = json.loads(pre.read_text())
+        current = self.nat.compute_source_digest()
+        # Byte-change rejection: mutate a tracked digest entry in a copy of precheck logic.
+        bad = dict(payload)
+        files = dict(bad.get("source_files_sha256") or {})
+        if not files:
+            self.skipTest("no source file map")
+        key = next(iter(files))
+        files[key] = "0" * 64
+        with mock.patch.object(self.nat, "CPU_PRECHECK", pre):
+            with mock.patch.object(self.nat, "compute_source_digest", return_value={
+                "source_files_sha256": files,
+                "source_digest_sha256": "1" * 64,
+            }):
+                with mock.patch("smoke_flower_calvin.code_dirty", return_value=("deadbeef", [])):
+                    with self.assertRaises(self.nat.AuthError):
+                        self.nat.check_preflight_or_raise()
 
 
 if __name__ == "__main__":

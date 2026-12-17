@@ -310,8 +310,7 @@ def run_autonomous_fresh_subtask(
     stop_on_handoff: bool = True,
 ) -> dict:
     """New subtask at t=0: begin_task already called; reset detector + policy chunk 0."""
-    from skill_handoff_3d.env_action import command_bits, env_command
-    from gate1a_287 import boundary_feature, grids, robot_from_raw
+    from gate1a_287 import grids, robot_from_raw
 
     detector.reset()
     state = BranchPolicyState(chain_id)
@@ -328,6 +327,7 @@ def run_autonomous_fresh_subtask(
         previous_feat=None, previous_grids=None, actions=actions,
         stop_on_handoff=stop_on_handoff, max_physical_steps=None,
         env_step_bucket="normal",
+        entrance_flower_inferences=1,
     )
 
 
@@ -344,19 +344,52 @@ def run_autonomous_from_prefix(
     max_physical_steps: int | None = None,
     env_step_bucket: str = "normal",
     reset_action_cache: bool = False,
+    repair_recovery_budget: int | None = None,
 ) -> dict:
-    """Mid-subtask continuation from t_cand using forked prefix context (no detector reset)."""
+    """Mid-subtask continuation from t_cand using forked prefix context (no detector reset).
+
+    reset_action_cache=True: one model.reset(), observe current scene, resample actions.
+    chunk_idx is never rewound (monotonic). Detector rows / start_obs remain intact.
+    repair_recovery_budget: first N physical steps count as repair_recovery, rest as normal,
+    in one continuous loop (previous_feat/grids never snap back to t_cand).
+    """
     state = prefix_ctx["policy_state"].fork()
+    state.subtask_idx = int(subtask_idx)
+    chunk_before = int(state.chunk_idx)
+    entrance_flower = 0
+    if clock.at_limit() or clock.remaining() <= 0:
+        return {
+            "blocks": [],
+            "handoff": None,
+            "flower_inferences": 0,
+            "detector_inferences": 0,
+            "env_steps": 0,
+            "env_steps_repair_recovery": 0,
+            "env_steps_normal": 0,
+            "env_step_bucket": env_step_bucket if repair_recovery_budget is None else "mixed_repair_continue",
+            "t_phys": clock.t_phys,
+            "t_det": clock.t_det,
+            "first_detector_t_det": None,
+            "truncated_by_360": bool(clock.truncated_by_360 or clock.at_limit()),
+            "tail_physical_steps": clock.tail_physical_steps,
+            "decision_used_oracle": False,
+            "nested_peek": False,
+            "skipped_at_limit": True,
+            "chunk_idx_start": chunk_before,
+            "chunk_idx_end": chunk_before,
+        }
     if reset_action_cache:
         policy.reset_branch(state)
-        # Preserve chunk index for seeding continuity after repair cache clear.
-        state.chunk_idx = int(prefix_ctx["next_chunk_idx"])
-        state.subtask_idx = int(subtask_idx)
+        if int(state.chunk_idx) != chunk_before:
+            raise RuntimeError("reset_branch must not rewind or advance chunk_idx")
         raw = session.observe(True)
         obs = policy.preprocess(raw, official)
         _feat, actions, _chunk = policy.encode_then_sample(
             state, obs, {"lang_text": lang}, sample=True,
         )
+        entrance_flower = 1
+        if int(state.chunk_idx) != chunk_before + 1:
+            raise RuntimeError("chunk_idx must advance exactly +1 after resample")
     else:
         actions = None if prefix_ctx.get("next_actions") is None else np.array(prefix_ctx["next_actions"], copy=True)
         if actions is None:
@@ -373,6 +406,9 @@ def run_autonomous_from_prefix(
         stop_on_handoff=stop_on_handoff,
         max_physical_steps=max_physical_steps,
         env_step_bucket=env_step_bucket,
+        entrance_flower_inferences=entrance_flower,
+        repair_recovery_budget=repair_recovery_budget,
+        chunk_idx_start=chunk_before,
     )
 
 
@@ -395,46 +431,50 @@ def _run_autonomous_loop(
     stop_on_handoff: bool,
     max_physical_steps: int | None,
     env_step_bucket: str,
+    entrance_flower_inferences: int = 0,
+    repair_recovery_budget: int | None = None,
+    chunk_idx_start: int | None = None,
 ) -> dict:
     from skill_handoff_3d.env_action import command_bits, env_command
     from gate1a_287 import boundary_feature, grids, robot_from_raw
 
     blocks = []
     handoff = None
-    flower_inferences = 0 if actions is not None else 0
+    flower_inferences = int(entrance_flower_inferences)
     detector_inferences = 0
     env_steps = 0
     steps_budget_left = None if max_physical_steps is None else int(max_physical_steps)
     first_det_t = None
+    model_resets = 1 if entrance_flower_inferences else 0
+    prev_feat_at_block = []  # audit: previous_feat identity per new block
 
     while not clock.at_limit():
         if steps_budget_left is not None and steps_budget_left <= 0:
             break
         rem = clock.remaining()
         if rem < 10:
-            # 360 tail: physical only, no detector advance.
+            # 360 tail: execute remaining actions[0..rem-1] in order (no XYZ-zero hold).
             n = rem if steps_budget_left is None else min(rem, steps_budget_left)
-            for _ in range(n):
-                hold = env_command(actions[0])
-                hold = hold.copy()
-                hold[:3] = 0.0
-                session.step(hold, include_images=True, timeout=300)
+            oracle_steps = []
+            for i in range(n):
+                command = env_command(actions[i])
+                raw = session.step(command, include_images=True, timeout=300)
+                oracle_steps.append(bool(raw.get("oracle")))
                 clock.t_phys += 1
                 env_steps += 1
             clock.tail_physical_steps += n
             clock.truncated_by_360 = True
             break
-        block_steps = 10
         if steps_budget_left is not None and steps_budget_left < 10:
-            # Recovery budget remainder <10: physical-only truncate (no detector).
-            for _ in range(steps_budget_left):
-                hold = env_command(actions[0])
-                hold = hold.copy()
-                hold[:3] = 0.0
-                session.step(hold, include_images=True, timeout=300)
+            n = int(steps_budget_left)
+            for i in range(n):
+                command = env_command(actions[i])
+                session.step(command, include_images=True, timeout=300)
                 clock.t_phys += 1
                 env_steps += 1
+                steps_budget_left -= 1
             break
+        block_steps = 10
         command_bits_list = []
         oracle_steps = []
         for i in range(block_steps):
@@ -449,9 +489,18 @@ def _run_autonomous_loop(
         clock.t_det += 10
         if first_det_t is None:
             first_det_t = clock.t_det
+        # Record which previous_feat this boundary used (for continuity audits).
+        prev_feat_at_block.append({
+            "t_det": clock.t_det,
+            "previous_feat_is_none": previous_feat is None,
+            "previous_feat_sha256": None if previous_feat is None else hashlib.sha256(
+                np.ascontiguousarray(previous_feat, dtype=np.float32).tobytes()
+            ).hexdigest(),
+        })
+        need_sample = not clock.at_limit() and (steps_budget_left is None or steps_budget_left >= 10)
         obs = policy.preprocess(raw, official)
         feat, next_actions, _next_chunk = policy.encode_then_sample(
-            state, obs, {"lang_text": lang}, sample=(not clock.at_limit() and (steps_budget_left is None or steps_budget_left >= 10)),
+            state, obs, {"lang_text": lang}, sample=need_sample,
         )
         flower_inferences += 1
         robot = robot_from_raw(raw)
@@ -468,9 +517,12 @@ def _run_autonomous_loop(
             "detector_score": pred["score"],
             "detector_first_trigger": pred["first_trigger"],
             "oracle_last": bool(oracle_steps[-1]),
+            "oracle_any": bool(any(oracle_steps)),
+            "oracle_steps": [bool(x) for x in oracle_steps],
             "decision_used_oracle": False,
             "rgb_static_sha256": rgb_sha256_from_raw(raw, "rgb_static"),
             "rgb_gripper_sha256": rgb_sha256_from_raw(raw, "rgb_gripper"),
+            "chunk_idx_after_block": int(state.chunk_idx),
         })
         if stop_on_handoff and pred["first_trigger"]:
             handoff = {"t": clock.t_det, "score": pred["score"]}
@@ -482,13 +534,33 @@ def _run_autonomous_loop(
         if next_actions is None:
             break
         actions = next_actions
+
+    if repair_recovery_budget is not None:
+        rec_steps = min(int(env_steps), int(repair_recovery_budget))
+        norm_steps = max(0, int(env_steps) - int(repair_recovery_budget))
+        bucket = "mixed_repair_continue"
+    elif env_step_bucket == "repair_recovery":
+        rec_steps = int(env_steps)
+        norm_steps = 0
+        bucket = env_step_bucket
+    elif env_step_bucket == "normal":
+        rec_steps = 0
+        norm_steps = int(env_steps)
+        bucket = env_step_bucket
+    else:
+        rec_steps = 0
+        norm_steps = 0
+        bucket = env_step_bucket
+
     return {
         "blocks": blocks,
         "handoff": handoff,
         "flower_inferences": flower_inferences,
         "detector_inferences": detector_inferences,
         "env_steps": env_steps,
-        "env_step_bucket": env_step_bucket,
+        "env_steps_repair_recovery": rec_steps,
+        "env_steps_normal": norm_steps,
+        "env_step_bucket": bucket,
         "t_phys": clock.t_phys,
         "t_det": clock.t_det,
         "first_detector_t_det": first_det_t,
@@ -496,6 +568,10 @@ def _run_autonomous_loop(
         "tail_physical_steps": clock.tail_physical_steps,
         "decision_used_oracle": False,
         "nested_peek": False,
+        "model_resets": model_resets,
+        "chunk_idx_start": chunk_idx_start if chunk_idx_start is not None else None,
+        "chunk_idx_end": int(state.chunk_idx),
+        "previous_feat_audit": prev_feat_at_block,
     }
 
 
@@ -503,15 +579,36 @@ def _run_autonomous_loop(
 run_autonomous_until = run_autonomous_fresh_subtask
 
 
+def _empty_ledger() -> dict:
+    return {
+        "env_steps_normal": 0,
+        "env_steps_peek": 0,
+        "env_steps_repair_retreat": 0,
+        "env_steps_repair_recovery": 0,
+        "env_steps_total": 0,
+        "flower_inferences": 0,
+        "detector_inferences": 0,
+    }
+
+
 def _add_ledger(ledger: dict, cont: dict) -> None:
     bucket = cont.get("env_step_bucket", "normal")
-    key = {
-        "normal": "env_steps_normal",
-        "peek": "env_steps_peek",
-        "repair_retreat": "env_steps_repair_retreat",
-        "repair_recovery": "env_steps_repair_recovery",
-    }[bucket]
-    ledger[key] += int(cont.get("env_steps") or 0)
+    if bucket == "mixed_repair_continue":
+        ledger["env_steps_repair_recovery"] += int(cont.get("env_steps_repair_recovery") or 0)
+        ledger["env_steps_normal"] += int(cont.get("env_steps_normal") or 0)
+    else:
+        key = {
+            "normal": "env_steps_normal",
+            "peek": "env_steps_peek",
+            "repair_retreat": "env_steps_repair_retreat",
+            "repair_recovery": "env_steps_repair_recovery",
+        }[bucket]
+        if bucket == "repair_recovery" and cont.get("env_steps_repair_recovery") is not None:
+            ledger[key] += int(cont["env_steps_repair_recovery"])
+        elif bucket == "normal" and cont.get("env_steps_normal") is not None and cont.get("env_steps_repair_recovery") == 0:
+            ledger[key] += int(cont.get("env_steps_normal") or cont.get("env_steps") or 0)
+        else:
+            ledger[key] += int(cont.get("env_steps") or 0)
     ledger["flower_inferences"] += int(cont.get("flower_inferences") or 0)
     ledger["detector_inferences"] += int(cont.get("detector_inferences") or 0)
 
@@ -554,6 +651,8 @@ def expand_candidate_real(
     flower_lock: threading.Lock,
     measure_full_chain: bool,
     detector_bundle: SharedDetectorBundle | None = None,
+    include_peek_and_stay: bool = True,
+    peek_obs_dir: Path | None = None,
 ) -> dict:
     global _EXPAND_CALLS
     _EXPAND_CALLS += 1
@@ -561,19 +660,13 @@ def expand_candidate_real(
         detector_bundle = SharedDetectorBundle(FROZEN_MODEL, device=policy.device, forward_lock=flower_lock)
 
     arms = {}
-    ledger = {
-        "env_steps_normal": 0,
-        "env_steps_peek": 0,
-        "env_steps_repair_retreat": 0,
-        "env_steps_repair_recovery": 0,
-        "env_steps_total": 0,
-        "flower_inferences": 0,
-        "detector_inferences": 0,
-    }
+    ledger = _empty_ledger()
+    diagnostic_ledger = _empty_ledger()
     n_sub = len(sealed["sequence"])
     sub_i = int(cand["subtask_index"])
     t_cand = int(cand["t_phys"])
     current = sealed["subtasks"][sub_i]
+    atom_id = f"{sealed['chain_id']}_s{sub_i}_t{t_cand}"
 
     # Build read-only prefix context once (t=0 .. t_cand), then fork per arm.
     ctx_session = session_factory()
@@ -591,7 +684,15 @@ def expand_candidate_real(
         replay = replay_to_candidate(session, sealed, sub_i, t_cand, skip_render=skip_render)
         return session, replay
 
-    for arm in list(SEVEN_ARMS) + [DIAGNOSTIC_ARM]:
+    def _peek(session, clock, budget, gripper_sign, stay: bool):
+        return run_peek_prefix(
+            session, clock, budget, gripper_sign, stay=stay,
+            policy=policy, official=official, lang=current["lang"],
+            peek_obs_dir=peek_obs_dir, atom_id=atom_id, arm_tag=("stay" if stay else "return"),
+        )
+
+    arms_to_run = list(SEVEN_ARMS) + ([DIAGNOSTIC_ARM] if include_peek_and_stay else [])
+    for arm in arms_to_run:
         started = time.perf_counter()
         session, replay = boot_to_candidate(skip_render=True)
         try:
@@ -614,13 +715,13 @@ def expand_candidate_real(
                 "detector_triggered_at_branch_start": bool(detector.triggered),
             }
             if arm == "shared_peek_prefix":
-                peek = run_peek_prefix(session, clock, budget, gripper_sign, stay=False)
+                peek = _peek(session, clock, budget, gripper_sign, stay=False)
                 record.update({k: peek.get(k) for k in (
                     "physical_steps", "I_peek", "I_return", "tcp_return_error_mm",
                     "tcp_return_orn_error_rad", "max_block_drift_mm", "max_block_orn_drift_rad",
                     "grasp_retained", "contact_changed",
                     "oracle_before_peek", "oracle_at_apex", "oracle_after_return",
-                    "blind", "informed", "skipped",
+                    "blind", "informed", "skipped", "peek_obs_files",
                 )})
                 ledger["env_steps_peek"] += int(peek.get("physical_steps") or 0)
                 record["termination"] = {
@@ -633,24 +734,25 @@ def expand_candidate_real(
                     "t_det": clock.t_det,
                 }
             elif arm == DIAGNOSTIC_ARM:
-                peek = run_peek_prefix(session, clock, budget, gripper_sign, stay=True)
+                peek = _peek(session, clock, budget, gripper_sign, stay=True)
                 record.update(peek)
                 record["diagnostic_only"] = True
                 record["counts_toward_primary_seven_arms"] = False
-                ledger["env_steps_peek"] += int(peek.get("physical_steps") or 0)
-                if not peek.get("skipped"):
-                    # Peek does not advance t_det; first detector boundary must be t_cand+10.
+                diagnostic_ledger["env_steps_peek"] += int(peek.get("physical_steps") or 0)
+                if not peek.get("skipped") and not clock.at_limit():
                     cont = run_autonomous_from_prefix(
                         session, policy, detector, official, current["lang"], sub_i, clock, prefix,
                         stop_on_handoff=True,
+                        reset_action_cache=True,
                     )
-                    if cont.get("first_detector_t_det") not in (None, t_cand + 10):
+                    if cont.get("first_detector_t_det") not in (None, t_cand + 10) and not cont.get("skipped_at_limit"):
                         raise RuntimeError(
                             f"peek_and_stay first detector t_det={cont.get('first_detector_t_det')} "
                             f"expected {t_cand + 10}"
                         )
                     record["continuation"] = _continuation_record(cont)
-                    _add_ledger(ledger, cont)
+                    record["reset_action_cache"] = True
+                    _add_ledger(diagnostic_ledger, cont)
                 record["termination"] = {
                     "termination_reason": "peek_and_stay_continued",
                     "ran_next_subtask": False,
@@ -659,13 +761,13 @@ def expand_candidate_real(
                 }
             elif arm in {"direct_handoff", "peek_handoff"}:
                 if arm == "peek_handoff":
-                    peek = run_peek_prefix(session, clock, budget, gripper_sign, stay=False)
+                    peek = _peek(session, clock, budget, gripper_sign, stay=False)
                     record["peek"] = {k: peek.get(k) for k in (
                         "physical_steps", "I_peek", "I_return", "tcp_return_error_mm",
                         "tcp_return_orn_error_rad", "max_block_drift_mm", "max_block_orn_drift_rad",
                         "grasp_retained", "contact_changed",
                         "oracle_before_peek", "oracle_at_apex", "oracle_after_return",
-                        "blind", "informed",
+                        "blind", "informed", "peek_obs_files",
                     )}
                     ledger["env_steps_peek"] += int(peek.get("physical_steps") or 0)
                 term = terminate_local_two_stage(arm, sub_i, n_sub, True, clock.t_phys, False)
@@ -676,14 +778,17 @@ def expand_candidate_real(
                     record["next_subtask"] = _continuation_record(nxt)
                 record["termination"] = term
             elif arm in {"direct_continue", "peek_continue"}:
+                reset_cache = arm == "peek_continue"
                 if arm == "peek_continue":
-                    peek = run_peek_prefix(session, clock, budget, gripper_sign, stay=False)
+                    peek = _peek(session, clock, budget, gripper_sign, stay=False)
                     record["peek"] = peek
                     ledger["env_steps_peek"] += int(peek.get("physical_steps") or 0)
                 cont = run_autonomous_from_prefix(
                     session, policy, detector, official, current["lang"], sub_i, clock, prefix,
                     stop_on_handoff=True,
+                    reset_action_cache=reset_cache,
                 )
+                record["reset_action_cache"] = bool(reset_cache)
                 if cont.get("first_detector_t_det") not in (None, t_cand + 10) and arm == "direct_continue":
                     raise RuntimeError(
                         f"direct_continue first detector t_det={cont.get('first_detector_t_det')} "
@@ -702,46 +807,51 @@ def expand_candidate_real(
                 record["termination"] = term
             elif arm in {"direct_repair", "peek_repair"}:
                 if arm == "peek_repair":
-                    peek = run_peek_prefix(session, clock, budget, gripper_sign, stay=False)
+                    peek = _peek(session, clock, budget, gripper_sign, stay=False)
                     record["peek"] = peek
                     ledger["env_steps_peek"] += int(peek.get("physical_steps") or 0)
-                budget.repair_used += 1
-                # Repair: reset action-chunk cache only; keep detector history / start_obs.
-                t_det_before_retreat = clock.t_det
-                retreat_steps = 0
-                for _ in range(REPAIR_RETREAT_STEPS):
-                    if clock.remaining() <= 0:
-                        break
-                    cmd = make_relative(session, REPAIR_DELTA_XYZ, gripper_sign)
-                    session.step(cmd, include_images=True, timeout=300)
-                    clock.t_phys += 1
-                    retreat_steps += 1
-                if clock.t_det != t_det_before_retreat:
-                    raise RuntimeError("repair retreat advanced t_det")
-                ledger["env_steps_repair_retreat"] += retreat_steps
-                record["repair_retreat_steps"] = retreat_steps
-                # R=30 recovery budget (subject to 360); first detector at t_cand+10 if no peek.
-                recover = run_autonomous_from_prefix(
-                    session, policy, detector, official, current["lang"], sub_i, clock, prefix,
-                    stop_on_handoff=True,
-                    max_physical_steps=REPAIR_RECOVER_BUDGET,
-                    env_step_bucket="repair_recovery",
-                    reset_action_cache=True,
-                )
-                record["repair_recovery"] = _continuation_record(recover)
-                record["repair_continuation"] = record["repair_recovery"]
-                _add_ledger(ledger, recover)
-                cont = recover
-                # If no handoff after recovery budget, continue current subtask normally.
-                if cont["handoff"] is None and not clock.truncated_by_360 and not clock.at_limit():
-                    cont2 = run_autonomous_from_prefix(
+                if clock.at_limit():
+                    # e.g. t_cand=350 + 10-step peek => already at 360; no observe/encode.
+                    record["repair_skipped_at_limit"] = True
+                    record["repair_retreat_steps"] = 0
+                    record["flower_inferences"] = 0
+                    cont = {
+                        "blocks": [], "handoff": None, "env_steps": 0,
+                        "flower_inferences": 0, "detector_inferences": 0,
+                        "t_phys": clock.t_phys, "t_det": clock.t_det,
+                        "truncated_by_360": True, "skipped_at_limit": True,
+                    }
+                    record["repair_recovery"] = _continuation_record(cont)
+                    record["repair_continuation"] = record["repair_recovery"]
+                else:
+                    budget.repair_used += 1
+                    t_det_before_retreat = clock.t_det
+                    retreat_steps = 0
+                    for _ in range(REPAIR_RETREAT_STEPS):
+                        if clock.remaining() <= 0:
+                            break
+                        cmd = make_relative(session, REPAIR_DELTA_XYZ, gripper_sign)
+                        session.step(cmd, include_images=True, timeout=300)
+                        clock.t_phys += 1
+                        retreat_steps += 1
+                    if clock.t_det != t_det_before_retreat:
+                        raise RuntimeError("repair retreat advanced t_det")
+                    ledger["env_steps_repair_retreat"] += retreat_steps
+                    record["repair_retreat_steps"] = retreat_steps
+                    # One continuous loop: single reset, continuous previous_feat across R=30.
+                    cont = run_autonomous_from_prefix(
                         session, policy, detector, official, current["lang"], sub_i, clock, prefix,
                         stop_on_handoff=True,
+                        max_physical_steps=None,
+                        repair_recovery_budget=REPAIR_RECOVER_BUDGET,
                         reset_action_cache=True,
                     )
-                    record["repair_post_recovery_continue"] = _continuation_record(cont2)
-                    _add_ledger(ledger, cont2)
-                    cont = cont2
+                    record["repair_recovery"] = _continuation_record(cont)
+                    record["repair_continuation"] = record["repair_recovery"]
+                    record["repair_continuous"] = True
+                    record["model_resets"] = cont.get("model_resets")
+                    record["previous_feat_audit"] = cont.get("previous_feat_audit")
+                    _add_ledger(ledger, cont)
                 term = terminate_local_two_stage(
                     arm, sub_i, n_sub, cont["handoff"] is not None, clock.t_phys, clock.truncated_by_360,
                 )
@@ -835,18 +945,33 @@ def expand_candidate_real(
         + ledger["env_steps_repair_retreat"]
         + ledger["env_steps_repair_recovery"]
     )
+    diagnostic_ledger["env_steps_total"] = (
+        diagnostic_ledger["env_steps_normal"]
+        + diagnostic_ledger["env_steps_peek"]
+        + diagnostic_ledger["env_steps_repair_retreat"]
+        + diagnostic_ledger["env_steps_repair_recovery"]
+    )
     _assert_ledger(ledger)
+    _assert_ledger(diagnostic_ledger)
     blind_audit = {"max_abs_diff": 0.0, "decision_used_oracle": False, "nested_peek": False}
     for arm_name, arm_rec in arms.items():
         peek = arm_rec.get("peek") or arm_rec
         blind = peek.get("blind") if isinstance(peek, dict) else None
         if blind and (blind.get("I_peek") is not None or blind.get("I_peek_derivatives") is not None):
             raise RuntimeError(f"Blind leaked I_peek on arm={arm_name}")
+        informed = peek.get("informed") if isinstance(peek, dict) else None
+        if informed and arm_name != "shared_peek_prefix" and "peek" not in arm_name and arm_name != DIAGNOSTIC_ARM:
+            continue
+        if isinstance(peek, dict) and peek.get("I_peek") and informed:
+            if informed.get("I_peek") is None:
+                raise RuntimeError(f"Informed missing I_peek on arm={arm_name}")
     return {
         "arms": arms,
         "full_chain_to_end": full_chain,
         "candidate": cand,
         "ledger": ledger,
+        "diagnostic_ledger": diagnostic_ledger,
+        "include_peek_and_stay": bool(include_peek_and_stay),
         "blind_audit": blind_audit,
         "primary_arm_count": 7,
         "concurrency_note": "Mesa env 4-way concurrent; GPU FLOWER/detector forwards serialized under flower_lock",

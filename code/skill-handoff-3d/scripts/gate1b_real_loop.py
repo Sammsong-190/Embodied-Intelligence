@@ -888,7 +888,83 @@ def terminate_local_two_stage(arm, current_index, n_subtasks, ended_with_handoff
     }
 
 
-def run_peek_prefix(session, clock: DualClock, budget: BranchBudget, gripper_sign: float, stay: bool = False) -> dict:
+def public_observation_pack(
+    raw: dict,
+    *,
+    policy: FlowerPolicy | None = None,
+    official=None,
+    lang: str | None = None,
+    extract_valid_token_mean: bool = False,
+) -> dict:
+    """Compact public observation representation for I_peek / I_return audits."""
+    from gate1a_287 import grids, robot_from_raw
+
+    static_g, grip_g = grids(raw)
+    robot = robot_from_raw(raw)
+    pack = {
+        "rgb_static_sha256": rgb_sha256_from_raw(raw, "rgb_static"),
+        "rgb_gripper_sha256": rgb_sha256_from_raw(raw, "rgb_gripper"),
+        "ee_pos": list(raw["physics"]["ee_pos"]),
+        "static_grid": np.asarray(static_g, dtype=np.float32).reshape(8, 8, 3).tolist(),
+        "gripper_grid": np.asarray(grip_g, dtype=np.float32).reshape(4, 4, 3).tolist(),
+        "robot_obs": np.asarray(robot, dtype=np.float64).tolist(),
+        "valid_token_mean": None,
+    }
+    if extract_valid_token_mean and policy is not None and official is not None:
+        obs = policy.preprocess(raw, official)
+        slot = BranchPolicyState("peek_public_feat")
+        feat, _, _ = policy.encode_then_sample(slot, obs, {"lang_text": lang or ""}, sample=False)
+        pack["valid_token_mean"] = np.asarray(feat, dtype=np.float32).reshape(-1).tolist()
+    return pack
+
+
+def _save_peek_rgb_png(peek_obs_dir: Path | None, atom_id: str, tag: str, raw: dict) -> dict | None:
+    if peek_obs_dir is None:
+        return None
+    peek_obs_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    files = {}
+    for cam, key in (("static", "rgb_static"), ("gripper", "rgb_gripper")):
+        arr = np.asarray(raw["rgb"][key], dtype=np.uint8)
+        path = peek_obs_dir / f"{atom_id}_{tag}_{cam}.png"
+        if Image is not None:
+            Image.fromarray(arr).save(path)
+        else:
+            # Fallback: raw bytes sidecar (tests may run without PIL).
+            path = path.with_suffix(".npy")
+            np.save(path, arr)
+        files[f"{tag}_{cam}"] = str(path)
+    return files
+
+
+def _save_peek_npz(peek_obs_dir: Path | None, atom_id: str, payload: dict) -> str | None:
+    if peek_obs_dir is None:
+        return None
+    peek_obs_dir.mkdir(parents=True, exist_ok=True)
+    path = peek_obs_dir / f"{atom_id}.npz"
+    np.savez_compressed(path, **{
+        k: np.asarray(v) for k, v in payload.items() if v is not None
+    })
+    return str(path)
+
+
+def run_peek_prefix(
+    session,
+    clock: DualClock,
+    budget: BranchBudget,
+    gripper_sign: float,
+    stay: bool = False,
+    *,
+    policy: FlowerPolicy | None = None,
+    official=None,
+    lang: str | None = None,
+    peek_obs_dir: Path | None = None,
+    atom_id: str | None = None,
+    arm_tag: str = "peek",
+) -> dict:
     if not budget.allow_peek():
         raise RuntimeError("peek budget exhausted")
     need = PEEK_OUT_STEPS if stay else PEEK_TOTAL_STEPS
@@ -921,19 +997,41 @@ def run_peek_prefix(session, clock: DualClock, budget: BranchBudget, gripper_sig
         commands.append(cmd.tolist())
         apex_raw = session.step(cmd, include_images=True, timeout=300)
         clock.t_phys += 1
-    i_peek = {
-        "rgb_static_sha256": rgb_sha256_from_raw(apex_raw, "rgb_static"),
-        "rgb_gripper_sha256": rgb_sha256_from_raw(apex_raw, "rgb_gripper"),
-        "ee_pos": list(apex_raw["physics"]["ee_pos"]),
-        "step": PEEK_OUT_STEPS,
+    extract_vtm = policy is not None and official is not None
+    i_peek = public_observation_pack(
+        apex_raw, policy=policy, official=official, lang=lang, extract_valid_token_mean=extract_vtm,
+    )
+    i_peek["step"] = PEEK_OUT_STEPS
+    peek_deriv = {
+        "static_prefix": i_peek["rgb_static_sha256"][:16],
+        "static_grid": i_peek["static_grid"],
+        "gripper_grid": i_peek["gripper_grid"],
+        "robot_obs": i_peek["robot_obs"],
+        "valid_token_mean": i_peek.get("valid_token_mean"),
     }
     oracle_at_apex = bool(apex_raw.get("oracle"))
+    atom = atom_id or f"peek_t{clock.t_phys}"
+    png_files = {}
+    saved = _save_peek_rgb_png(peek_obs_dir, atom, "I_peek", apex_raw)
+    if saved:
+        png_files.update(saved)
     if stay:
         budget.peek_used += 1
         if clock.t_det != t_det_before:
             raise RuntimeError("peek advanced t_det")
-        informed = {"I_peek": copy.deepcopy(i_peek), "I_return": None, "I_peek_derivatives": {"static_prefix": i_peek["rgb_static_sha256"][:16]}}
+        # Construction-time Blind strip — I_peek and derivatives are None, never post-hoc.
+        informed = {
+            "I_peek": copy.deepcopy(i_peek),
+            "I_return": None,
+            "I_peek_derivatives": copy.deepcopy(peek_deriv),
+        }
         blind = {"I_peek": None, "I_return": None, "I_peek_derivatives": None}
+        npz = _save_peek_npz(peek_obs_dir, f"{atom}_{arm_tag}", {
+            "I_peek_static_grid": i_peek["static_grid"],
+            "I_peek_gripper_grid": i_peek["gripper_grid"],
+            "I_peek_robot_obs": i_peek["robot_obs"],
+            "I_peek_valid_token_mean": i_peek.get("valid_token_mean"),
+        })
         return {
             "skipped": False,
             "stay": True,
@@ -957,18 +1055,20 @@ def run_peek_prefix(session, clock: DualClock, budget: BranchBudget, gripper_sig
             "t_det": clock.t_det,
             "detector_step_called": False,
             "delta_xyz_m": delta.tolist(),
+            "peek_obs_files": {"npz": npz, **png_files},
         }
     for i in range(PEEK_RETURN_STEPS):
         cmd = make_relative(session, back, gripper_sign)
         commands.append(cmd.tolist())
         return_raw = session.step(cmd, include_images=True, timeout=300)
         clock.t_phys += 1
-    i_return = {
-        "rgb_static_sha256": rgb_sha256_from_raw(return_raw, "rgb_static"),
-        "rgb_gripper_sha256": rgb_sha256_from_raw(return_raw, "rgb_gripper"),
-        "ee_pos": list(return_raw["physics"]["ee_pos"]),
-        "step": PEEK_TOTAL_STEPS,
-    }
+    i_return = public_observation_pack(
+        return_raw, policy=policy, official=official, lang=lang, extract_valid_token_mean=extract_vtm,
+    )
+    i_return["step"] = PEEK_TOTAL_STEPS
+    saved_ret = _save_peek_rgb_png(peek_obs_dir, atom, "I_return", return_raw)
+    if saved_ret:
+        png_files.update(saved_ret)
     budget.peek_used += 1
     if clock.t_det != t_det_before:
         raise RuntimeError("peek advanced t_det")
@@ -983,9 +1083,19 @@ def run_peek_prefix(session, clock: DualClock, budget: BranchBudget, gripper_sig
     informed = {
         "I_peek": copy.deepcopy(i_peek),
         "I_return": copy.deepcopy(i_return),
-        "I_peek_derivatives": {"static_prefix": i_peek["rgb_static_sha256"][:16]},
+        "I_peek_derivatives": copy.deepcopy(peek_deriv),
     }
     blind = {"I_peek": None, "I_return": copy.deepcopy(i_return), "I_peek_derivatives": None}
+    npz = _save_peek_npz(peek_obs_dir, f"{atom}_{arm_tag}", {
+        "I_peek_static_grid": i_peek["static_grid"],
+        "I_peek_gripper_grid": i_peek["gripper_grid"],
+        "I_peek_robot_obs": i_peek["robot_obs"],
+        "I_peek_valid_token_mean": i_peek.get("valid_token_mean"),
+        "I_return_static_grid": i_return["static_grid"],
+        "I_return_gripper_grid": i_return["gripper_grid"],
+        "I_return_robot_obs": i_return["robot_obs"],
+        "I_return_valid_token_mean": i_return.get("valid_token_mean"),
+    })
     return {
         "skipped": False,
         "stay": False,
@@ -1009,6 +1119,7 @@ def run_peek_prefix(session, clock: DualClock, budget: BranchBudget, gripper_sig
         "t_det": clock.t_det,
         "detector_step_called": False,
         "delta_xyz_m": delta.tolist(),
+        "peek_obs_files": {"npz": npz, **png_files},
     }
 
 

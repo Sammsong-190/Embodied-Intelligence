@@ -167,6 +167,9 @@ Oracle / `oracle_steps` / `oracle_last` / `oracle_*` 只能用于离线标签、
 - 普通 10 步动作块：`t_phys += 10`，边界调用 detector，`t_det += 10`
 - Peek 10 步：只增加 `t_phys`，不调用 detector，`t_det` 不变
 - Repair：分别记录 4 步回退与最多 30 步恢复
+- 当 `0 < 360 - t_phys < 10`：执行剩余物理步至 `t_phys == 360`，不调用 detector，`t_det` 不变，记录 `tail_physical_steps` 与 `truncated_by_360=true`，不得伪装成完整 10 步 detector 边界
+- `t_phys == 360` 时直接返回完成状态，不执行额外动作
+- 尾步覆盖点：`t_cand ∈ {340, 350, 360}`，覆盖七臂与诊断臂
 - 每条 detector 记录同时保存 `t_phys`、`t_det`、`detector_row_index`
 - 不得用 `t_det` 冒充真实物理时间
 - 不得从未来分支读取 detector 行
@@ -179,8 +182,9 @@ Oracle / `oracle_steps` / `oracle_last` / `oracle_*` 只能用于离线标签、
 主口径：`local_two_stage`
 
 - `direct_continue` / `direct_repair`：跑完当前子任务；若以交接结束且不是最后一个子任务，再运行紧邻下一个子任务
-- `direct_handoff`：直接切换到下一个子任务并运行该子任务
-- 最后一个子任务交接后不再运行后续任务
+- `direct_handoff` / `peek_handoff`：直接切换到下一个子任务并运行该子任务
+- 最后一个子任务交接后不再运行后续任务；两种 handoff 均不得虚构下一子任务
+- 终止记录必须包含 `ran_next_subtask` 与完整 `termination_reason`
 - 每个子任务遵守 360 步上限
 - 记录终止原因、是否触发下一子任务、是否被 360 步截断、实际物理步数
 

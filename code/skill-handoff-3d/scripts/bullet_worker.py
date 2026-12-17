@@ -702,6 +702,16 @@ def _begin_task(state, cmd):
     return _header(state, False)
 
 
+def _apply_physics(env, actual):
+    """Apply one control command with Bullet stepping, without camera render."""
+    if env.use_vr:
+        raise RuntimeError("physics-only step is not supported in VR mode")
+    env.robot.apply_action(actual)
+    for _ in range(env.action_repeat):
+        env.p.stepSimulation(physicsClientId=env.cid)
+    env.scene.step()
+
+
 def _step(state, cmd):
     requested = [int(item) for item in cmd["bits"]]
     command = command_from_bits(requested)
@@ -709,10 +719,16 @@ def _step(state, cmd):
     if actual.view(np.uint32).tolist() != requested:
         raise RuntimeError("float32 entry changed the command bits before env.step")
     before = actual.tobytes()
+    skip_render = bool(cmd.get("skip_render", False))
+    include = bool(cmd.get("include_images", True)) and not skip_render
+    if skip_render:
+        _apply_physics(state["env"], actual)
+        if actual.tobytes() != before:
+            raise RuntimeError("physics-only step mutated the float32 command buffer")
+        return _header(state, False, rgb_obs=None, command=command)
     raw, _reward, _done, _info = state["env"].step(actual)
     if actual.tobytes() != before:
         raise RuntimeError("env.step mutated the float32 command buffer")
-    include = bool(cmd.get("include_images", True))
     rgb = raw["rgb_obs"] if include else None
     return _header(state, include, rgb_obs=rgb, command=command)
 

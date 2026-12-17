@@ -158,6 +158,16 @@
       "t_phys_delta": 10,
       "t_det_delta": 0
     },
+    "tail_physical_steps": {
+      "when": "0 < (360 - t_phys) < 10",
+      "calls_detector": false,
+      "t_det_delta": 0,
+      "sets_truncated_by_360": true,
+      "must_reach_t_phys_360": true,
+      "must_not_pretend_full_detector_boundary": true
+    },
+    "t_phys_360_is_complete_no_extra_action": true,
+    "required_tail_candidate_times": [340, 350, 360],
     "detector_row_must_store": [
       "t_phys",
       "t_det",

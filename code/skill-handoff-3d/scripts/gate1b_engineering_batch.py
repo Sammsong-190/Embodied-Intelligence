@@ -105,12 +105,54 @@ class DualClock:
     t_det: int = 0
     limit: int = EP_LEN
     log: list = field(default_factory=list)
+    tail_physical_steps: int = 0
+    truncated_by_360: bool = False
+
+    def remaining(self) -> int:
+        return max(0, int(self.limit) - int(self.t_phys))
+
+    def at_limit(self) -> bool:
+        return int(self.t_phys) >= int(self.limit)
 
     def _check_limit(self, steps: int) -> None:
         if self.t_phys + steps > self.limit:
             raise RuntimeError(f"physical step limit exceeded: {self.t_phys}+{steps}>{self.limit}")
 
+    def add_tail_if_needed(self) -> dict | None:
+        """Consume a partial remainder <10 without calling the detector."""
+        rem = self.remaining()
+        if rem <= 0 or rem >= 10:
+            return None
+        self.t_phys += rem
+        self.tail_physical_steps += rem
+        self.truncated_by_360 = True
+        event = {
+            "kind": "tail_physical_steps",
+            "steps": rem,
+            "t_phys": self.t_phys,
+            "t_det": self.t_det,
+            "calls_detector": False,
+            "truncated_by_360": True,
+            "tail_physical_steps": rem,
+        }
+        self.log.append(event)
+        return event
+
     def add_normal_block(self, steps: int = 10) -> dict:
+        if self.at_limit():
+            return {
+                "kind": "already_complete",
+                "steps": 0,
+                "t_phys": self.t_phys,
+                "t_det": self.t_det,
+                "calls_detector": False,
+                "truncated_by_360": True,
+            }
+        rem = self.remaining()
+        if rem < 10:
+            event = self.add_tail_if_needed()
+            assert event is not None
+            return event
         if int(steps) != 10:
             raise RuntimeError("normal block must be exactly 10 physical steps")
         self._check_limit(steps)
@@ -127,6 +169,20 @@ class DualClock:
         return event
 
     def add_peek_block(self, steps: int = 10) -> dict:
+        if self.at_limit():
+            return {
+                "kind": "already_complete",
+                "steps": 0,
+                "t_phys": self.t_phys,
+                "t_det": self.t_det,
+                "calls_detector": False,
+                "truncated_by_360": True,
+            }
+        rem = self.remaining()
+        if rem < 10:
+            event = self.add_tail_if_needed()
+            assert event is not None
+            return event
         if int(steps) != 10:
             raise RuntimeError("peek block must be exactly 10 physical steps")
         self._check_limit(steps)
@@ -142,6 +198,34 @@ class DualClock:
         return event
 
     def add_repair_retreat(self, steps: int = 4) -> dict:
+        if self.at_limit():
+            return {
+                "kind": "already_complete",
+                "steps": 0,
+                "t_phys": self.t_phys,
+                "t_det": self.t_det,
+                "calls_detector": False,
+                "truncated_by_360": True,
+                "gripper_locked": True,
+            }
+        rem = self.remaining()
+        take = min(int(steps), rem)
+        if take != 4 and rem < 4:
+            self.t_phys += take
+            self.tail_physical_steps += take
+            self.truncated_by_360 = True
+            event = {
+                "kind": "repair_retreat_tail",
+                "steps": take,
+                "t_phys": self.t_phys,
+                "t_det": self.t_det,
+                "calls_detector": False,
+                "gripper_locked": True,
+                "truncated_by_360": True,
+                "tail_physical_steps": take,
+            }
+            self.log.append(event)
+            return event
         if int(steps) != 4:
             raise RuntimeError("repair retreat must be exactly 4 physical steps")
         self._check_limit(steps)
@@ -158,6 +242,20 @@ class DualClock:
         return event
 
     def add_repair_recover_block(self, steps: int = 10) -> dict:
+        if self.at_limit():
+            return {
+                "kind": "already_complete",
+                "steps": 0,
+                "t_phys": self.t_phys,
+                "t_det": self.t_det,
+                "calls_detector": False,
+                "truncated_by_360": True,
+            }
+        rem = self.remaining()
+        if rem < 10:
+            event = self.add_tail_if_needed()
+            assert event is not None
+            return event
         if int(steps) != 10:
             raise RuntimeError("repair recover block must be exactly 10 physical steps")
         self._check_limit(steps)
@@ -495,15 +593,30 @@ def run_repair(state: BranchState) -> dict:
     # Copy history already present on branch-local detector; do not clear.
     history_before = len(state.detector.rows)
     state.action_chunk = None  # reset action-chunk cache
-    state.clock.add_repair_retreat(4)
+    retreat = state.clock.add_repair_retreat(4)
+    retreat_steps = int(retreat.get("steps", 0))
     recover_steps = 0
     recover_blocks = []
-    while recover_steps < 30 and state.clock.t_phys + 10 <= state.clock.limit:
+    detector_calls = 0
+    while recover_steps < 30 and not state.clock.at_limit():
+        before = state.clock.t_phys
+        before_det = state.clock.t_det
         event = state.clock.add_repair_recover_block(10)
-        row = state.detector.step(state.clock.t_det, state.clock.t_phys, {"arm": "repair_recover"})
-        recover_blocks.append({**event, "detector_row_index": row["detector_row_index"]})
-        recover_steps += 10
-    truncated = recover_steps < 30 and state.clock.t_phys + 10 > state.clock.limit
+        if event.get("kind") == "tail_physical_steps" or event.get("calls_detector") is False:
+            recover_steps += int(event.get("steps", 0))
+            recover_blocks.append(dict(event))
+            break
+        if int(event.get("steps", 0)) == 10 and event.get("calls_detector"):
+            row = state.detector.step(state.clock.t_det, state.clock.t_phys, {"arm": "repair_recover"})
+            detector_calls += 1
+            recover_blocks.append({**event, "detector_row_index": row["detector_row_index"]})
+            recover_steps += 10
+        else:
+            recover_steps += max(0, state.clock.t_phys - before)
+            recover_blocks.append(dict(event))
+            if state.clock.t_det == before_det:
+                break
+    truncated = bool(state.clock.truncated_by_360 or state.clock.at_limit())
     state.budget.repair_used += 1
     record = {
         "arm": "direct_repair_or_peek_repair",
@@ -514,12 +627,14 @@ def run_repair(state: BranchState) -> dict:
         "detector_history_reset": False,
         "action_chunk_reset": True,
         "language": state.language,
-        "retreat_steps": 4,
+        "retreat_steps": retreat_steps,
         "retreat_calls_detector": False,
         "recover_steps": recover_steps,
         "recover_block_calls_detector": True,
+        "detector_calls": detector_calls,
         "recover_blocks": recover_blocks,
         "truncated_by_360": truncated,
+        "tail_physical_steps": state.clock.tail_physical_steps,
         "t_phys": state.clock.t_phys,
         "t_det": state.clock.t_det,
     }
@@ -537,7 +652,8 @@ def terminate_local_two_stage(
 ) -> dict:
     ran_next = False
     reason = "current_subtask_finished"
-    if arm == "direct_handoff":
+    handoff_arms = {"direct_handoff", "peek_handoff"}
+    if arm in handoff_arms:
         if current_index + 1 < n_subtasks:
             ran_next = True
             reason = "switched_to_next_subtask"
@@ -551,13 +667,14 @@ def terminate_local_two_stage(
             reason = "last_subtask_handoff_stop"
     if truncated:
         reason = "truncated_at_360"
+        ran_next = False
     return {
         "stop_mode": "local_two_stage",
         "arm": arm,
         "termination_reason": reason,
-        "ran_next_subtask": ran_next,
-        "truncated_at_360": truncated,
-        "t_phys": t_phys,
+        "ran_next_subtask": bool(ran_next),
+        "truncated_at_360": bool(truncated),
+        "t_phys": int(t_phys),
     }
 
 
@@ -577,18 +694,21 @@ def expand_seven_arms(snapshot: BranchState, stop_mode: str = "local_two_stage")
         if arm == "direct_repair":
             run_repair(branch)
         elif arm == "direct_continue":
-            while branch.clock.t_phys + 10 <= branch.clock.limit:
-                branch.clock.add_normal_block(10)
-                branch.detector.step(branch.clock.t_det, branch.clock.t_phys, {"arm": arm})
+            while not branch.clock.at_limit():
+                event = branch.clock.add_normal_block(10)
+                if event.get("calls_detector"):
+                    branch.detector.step(branch.clock.t_det, branch.clock.t_phys, {"arm": arm})
+                else:
+                    break
         elif arm == "direct_handoff":
             # handoff consumes no further current-subtask blocks in this stub; next-subtask flag only
             pass
-        truncated = branch.clock.t_phys >= branch.clock.limit
+        truncated = bool(branch.clock.truncated_by_360 or (branch.clock.at_limit() and arm == "direct_continue"))
         branch.termination = terminate_local_two_stage(
             arm, 0, 2 if stop_mode == "local_two_stage" else 5,
-            ended_with_handoff=(arm == "direct_handoff"),
+            ended_with_handoff=(arm in {"direct_handoff", "peek_handoff"}),
             t_phys=branch.clock.t_phys,
-            truncated=truncated and arm != "direct_handoff",
+            truncated=truncated and arm not in {"direct_handoff", "peek_handoff"},
         )
         if stop_mode == "full_chain_to_end" and arm != "direct_handoff":
             branch.termination["stop_mode"] = "full_chain_to_end"
@@ -632,12 +752,14 @@ def expand_seven_arms(snapshot: BranchState, stop_mode: str = "local_two_stage")
         if arm == "peek_repair":
             run_repair(branch)
         elif arm == "peek_continue":
-            if branch.clock.t_phys + 10 <= branch.clock.limit:
-                branch.clock.add_normal_block(10)
-                branch.detector.step(branch.clock.t_det, branch.clock.t_phys, {"arm": arm})
+            if not branch.clock.at_limit():
+                event = branch.clock.add_normal_block(10)
+                if event.get("calls_detector"):
+                    branch.detector.step(branch.clock.t_det, branch.clock.t_phys, {"arm": arm})
         branch.termination = terminate_local_two_stage(
             arm, 0, 2, ended_with_handoff=(arm == "peek_handoff"),
-            t_phys=branch.clock.t_phys, truncated=False,
+            t_phys=branch.clock.t_phys,
+            truncated=bool(branch.clock.truncated_by_360),
         )
         branch.clock.assert_monotonic()
         arms[arm] = {
@@ -1011,6 +1133,87 @@ def test_14_termination_accounting(spec: dict) -> dict:
     }
 
 
+def test_16_handoff_stop_conditions(spec: dict) -> dict:
+    mid_direct = terminate_local_two_stage("direct_handoff", 1, 5, True, 40, False)
+    mid_peek = terminate_local_two_stage("peek_handoff", 1, 5, True, 50, False)
+    last_direct = terminate_local_two_stage("direct_handoff", 4, 5, True, 40, False)
+    last_peek = terminate_local_two_stage("peek_handoff", 4, 5, True, 50, False)
+    if not mid_direct["ran_next_subtask"] or mid_direct["termination_reason"] != "switched_to_next_subtask":
+        raise RuntimeError("direct_handoff must switch to next subtask")
+    if not mid_peek["ran_next_subtask"] or mid_peek["termination_reason"] != "switched_to_next_subtask":
+        raise RuntimeError("peek_handoff must switch to next subtask")
+    if last_direct["ran_next_subtask"] or last_direct["termination_reason"] != "last_subtask_handoff_stop":
+        raise RuntimeError("last-subtask direct_handoff must not invent a next subtask")
+    if last_peek["ran_next_subtask"] or last_peek["termination_reason"] != "last_subtask_handoff_stop":
+        raise RuntimeError("last-subtask peek_handoff must not invent a next subtask")
+    for item in (mid_direct, mid_peek, last_direct, last_peek):
+        for key in ("ran_next_subtask", "termination_reason", "stop_mode", "arm", "truncated_at_360", "t_phys"):
+            if key not in item:
+                raise RuntimeError(f"missing stop field {key}")
+    return {
+        "direct_handoff_mid": mid_direct,
+        "peek_handoff_mid": mid_peek,
+        "direct_handoff_last": last_direct,
+        "peek_handoff_last": last_peek,
+    }
+
+
+def test_17_tail_physical_steps(spec: dict) -> dict:
+    results = {}
+    for t_cand in (340, 350, 360):
+        arm_results = {}
+        for arm in list(SEVEN_ARMS) + [DIAGNOSTIC_ARM]:
+            clock = DualClock(t_phys=t_cand, t_det=min(t_cand, 360))
+            if t_cand == 360:
+                event = clock.add_normal_block(10)
+                if event.get("kind") != "already_complete" or clock.t_phys != 360 or event.get("calls_detector"):
+                    raise RuntimeError(f"{arm} at t=360 must return complete without extra action")
+                arm_results[arm] = {"t_phys": clock.t_phys, "t_det": clock.t_det, "event": event["kind"]}
+                continue
+            if arm in {"direct_continue", "peek_continue"}:
+                event = clock.add_normal_block(10)
+            elif arm in {"direct_handoff", "peek_handoff"}:
+                # handoff does not consume current-subtask remainder; still expose tail API
+                event = clock.add_tail_if_needed() or {"kind": "no_tail", "steps": 0}
+                if t_cand in (340, 350) and event.get("kind") == "no_tail":
+                    # remaining >=10 at 340; at 350 remaining=10 so full block possible — force tail case at 355
+                    pass
+            elif arm in {"direct_repair", "peek_repair"}:
+                event = clock.add_repair_retreat(4)
+                if not clock.at_limit():
+                    event = clock.add_repair_recover_block(10)
+            elif arm == "shared_peek_prefix":
+                event = clock.add_peek_block(10)
+            else:  # peek_and_stay diagnostic
+                event = clock.add_peek_block(10)
+            if t_cand == 350:
+                # remaining exactly 10: full block legal; also exercise rem=5 from 355
+                clock2 = DualClock(t_phys=355, t_det=350)
+                tail = clock2.add_normal_block(10)
+                if tail.get("kind") != "tail_physical_steps" or clock2.t_phys != 360 or clock2.t_det != 350:
+                    raise RuntimeError("tail steps from 355 failed")
+                if tail.get("calls_detector"):
+                    raise RuntimeError("tail must not call detector")
+                arm_results[arm] = {
+                    "from_350": {"t_phys": clock.t_phys, "t_det": clock.t_det, "event": event.get("kind")},
+                    "from_355_tail": tail,
+                }
+            elif t_cand == 340:
+                # remaining=20: can take full blocks; also check 356->360 tail
+                clock2 = DualClock(t_phys=356, t_det=340)
+                tail = clock2.add_normal_block(10)
+                if clock2.t_phys != 360 or clock2.t_det != 340 or tail.get("calls_detector"):
+                    raise RuntimeError("tail from 356 failed")
+                arm_results[arm] = {
+                    "from_340": {"t_phys": clock.t_phys, "t_det": clock.t_det, "event": event.get("kind")},
+                    "from_356_tail": tail,
+                }
+            else:
+                arm_results[arm] = {"t_phys": clock.t_phys, "t_det": clock.t_det, "event": event.get("kind")}
+        results[str(t_cand)] = arm_results
+    return {"tail_cases": results, "passed": True}
+
+
 def test_15_frozen_hashes(spec: dict) -> dict:
     required = {
         "frozen_spec": FROZEN_SPEC,
@@ -1077,6 +1280,8 @@ PRECHECK_TESTS = [
     ("13_thread_isolation_4x4", test_13_thread_isolation_4x4),
     ("14_termination_accounting", test_14_termination_accounting),
     ("15_frozen_hashes", test_15_frozen_hashes),
+    ("16_handoff_stop_conditions", test_16_handoff_stop_conditions),
+    ("17_tail_physical_steps", test_17_tail_physical_steps),
 ]
 
 

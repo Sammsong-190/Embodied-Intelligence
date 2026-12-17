@@ -162,19 +162,32 @@ class WorkerSession:
     def restore_rng(self, env_rng, scene_rng) -> dict:
         return self.request({"op": "restore_rng", "env": env_rng, "scene": scene_rng})
 
-    def step(self, action, include_images: bool = True, timeout: float = 180) -> dict:
+    def step(self, action, include_images: bool = True, timeout: float = 180, skip_render: bool = False) -> dict:
         command = env_command(action)
         bits = command_bits(command)
-        header = self.request({"op": "step", "bits": bits, "include_images": include_images}, timeout=timeout)
+        header = self.request(
+            {
+                "op": "step",
+                "bits": bits,
+                "include_images": bool(include_images) and not bool(skip_render),
+                "skip_render": bool(skip_render),
+            },
+            timeout=timeout,
+        )
         if header["command"]["dtype"] != "float32" or header["command"]["bits"] != bits:
             raise RuntimeError("worker did not step the float32 command")
         if header["command"]["sha256"] != command_sha256(command):
             raise RuntimeError("worker command hash does not match the float32 entry")
         return header
 
-    def step_bits(self, bits, include_images: bool = True, timeout: float = 180) -> dict:
+    def step_bits(self, bits, include_images: bool = True, timeout: float = 180, skip_render: bool = False) -> dict:
         header = self.request(
-            {"op": "step", "bits": [int(item) for item in bits], "include_images": include_images},
+            {
+                "op": "step",
+                "bits": [int(item) for item in bits],
+                "include_images": bool(include_images) and not bool(skip_render),
+                "skip_render": bool(skip_render),
+            },
             timeout=timeout,
         )
         if header["command"]["dtype"] != "float32" or header["command"]["bits"] != [int(item) for item in bits]:

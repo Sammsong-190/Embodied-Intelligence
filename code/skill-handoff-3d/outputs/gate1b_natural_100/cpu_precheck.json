@@ -1,0 +1,122 @@
+{
+  "awaiting": "explicit_gpu3_natural100_authorization",
+  "checks": [
+    {
+      "detail": {
+        "auto_start_directed_forbidden": true,
+        "candidates": 283,
+        "directed_nonoverlap_count": 187,
+        "forced_handoff": 120,
+        "natural_chains": 100,
+        "peek_and_stay_subset": 30
+      },
+      "error": null,
+      "name": "natural_100_worklist",
+      "passed": true
+    },
+    {
+      "detail": {
+        "sample_keys": [
+          "baseline_prefix_valid_before_subtask",
+          "candidate_after_first_failure",
+          "first_failure_subtask",
+          "offline_after_first_failure_label_only",
+          "post_failure_candidate_count"
+        ]
+      },
+      "error": null,
+      "name": "after_first_failure_labels",
+      "passed": true
+    },
+    {
+      "detail": {
+        "example": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/candidates/008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9_s0_t90.json",
+        "resume_skips_existing": true
+      },
+      "error": null,
+      "name": "candidate_atom_path",
+      "passed": true
+    },
+    {
+      "detail": {
+        "matched": 287
+      },
+      "error": null,
+      "name": "chain_manifest_287",
+      "passed": true
+    },
+    {
+      "detail": {
+        "gate1_started": false,
+        "gate1a_started": false,
+        "gate1b_directed_remaining_started": false,
+        "gate1b_natural100_started": false,
+        "gate1b_started": false
+      },
+      "error": null,
+      "name": "gate_flags_false",
+      "passed": true
+    },
+    {
+      "detail": {
+        "tau": 0.88
+      },
+      "error": null,
+      "name": "detector_rearm_api",
+      "passed": true
+    },
+    {
+      "detail": {
+        "holders_after": [
+          124494,
+          194731
+        ],
+        "holders_before": [
+          124494,
+          194731
+        ]
+      },
+      "error": null,
+      "name": "gpu_untouched",
+      "passed": true
+    }
+  ],
+  "code_dirty": false,
+  "code_dirty_helper_revision": "2e8d25d9be70792fd90c9b522d371c088c1ad1c8",
+  "code_dirty_lines": [],
+  "cuda_initialized": false,
+  "four_chain_outputs_untouched": true,
+  "gate1_started": false,
+  "gate1a_started": false,
+  "gate1b_directed_remaining_started": false,
+  "gate1b_natural100_started": false,
+  "gate1b_started": false,
+  "git_revision": "2e8d25d9be70792fd90c9b522d371c088c1ad1c8",
+  "gpu_touched": false,
+  "holders_after": [
+    124494,
+    194731
+  ],
+  "holders_before": [
+    124494,
+    194731
+  ],
+  "natural_candidate_count_expected": 283,
+  "output_dir": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100",
+  "passed": true,
+  "peek_and_stay_subset_n": 30,
+  "protocol": "gate1b-natural-100-cpu-precheck-v1",
+  "sealed_prefix_chains": 4,
+  "source_digest_sha256": "f9c93ae75eae17bbdfa83bea8f762dadd7d1fbe3c6e42b7b6b694a5923d1ee9a",
+  "source_files_sha256": {
+    "configs/gate1b_frozen_spec.json": "d2d403901b1d46b4e4bde8afd158d7b47434275083a191c667c2b6aab14905ec",
+    "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+    "scripts/gate1b_4chain_gpu_batch.py": "c0a8a31e831fe0cdd59f1ec6c00011804ce77e8bfbaccdfb20bde8eae55828b1",
+    "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+    "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+    "scripts/gate1b_natural_100.py": "3f473b900b04b7dc6cbc6d612ad1bc33c0e21f42b6372e57916b5cc7d9ef3edb",
+    "scripts/gate1b_real_loop.py": "5e6febd622f9a2013554ec09142e209126aa89b8b04e7f5e0ffd3510ee9af6d8",
+    "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+  },
+  "stop_point": "natural100_cpu_precheck_complete"
+}

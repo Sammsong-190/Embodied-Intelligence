@@ -1,0 +1,198 @@
+{
+  "protocol": "gate1b-frozen-spec-v1",
+  "status": "frozen_for_cpu_prep",
+  "gate1_started": false,
+  "gate1a_started": false,
+  "gate1b_started": false,
+  "gpu_touched": false,
+  "simulator_gpu_touched": false,
+  "cpu_only_prep": true,
+  "parent_protocol": "docs/gate1_4_protocol_v1.md",
+  "execution_spec": "docs/gate1b_execution_spec_v1.md",
+  "candidate_rule": {
+    "name": "A",
+    "tau_low": 0.35,
+    "tau_high": 0.98,
+    "W": 2,
+    "eps_tcp_m": 0.02,
+    "eps_vis_l1_sum": 0.04,
+    "min_t_stall": 30,
+    "cooldown_boundaries": 6,
+    "max_candidates_per_subtask": 2,
+    "public_features_only": [
+      "detector_score",
+      "t_phys",
+      "tcp_delta",
+      "static_grid_delta",
+      "gripper_grid_delta",
+      "online_handoff_boundary"
+    ],
+    "oracle_forbidden_for": [
+      "candidate_emission",
+      "candidate_ranking",
+      "candidate_selection",
+      "branch_action_decision"
+    ]
+  },
+  "causal_cap": {
+    "policy": "hard_cap_2_causal",
+    "max_kept": 2,
+    "scan_order": "online_time_order",
+    "forced_handoff_may_break_cap": false,
+    "no_posthoc_forced_retention": true,
+    "required_log_fields": [
+      "candidate_emitted",
+      "candidate_kept",
+      "dropped_by_causal_cap",
+      "drop_reason"
+    ],
+    "final_count_invariant": "0 <= count <= 2"
+  },
+  "offline_baselines_rule_A": {
+    "source_report": "outputs/gate1a_287/gate1b_candidate_calibration_v3.json",
+    "policy": "hard_cap_2_causal",
+    "include_after_first_failure": true,
+    "union_candidate_events": 874,
+    "union_forced_handoff_events": 382,
+    "population_candidate_events": {
+      "natural": 283,
+      "directed": 669,
+      "overlap": 78,
+      "union": 874
+    },
+    "inclusion_exclusion": "natural + directed - overlap = union",
+    "rule_B_is_offline_contrast_only": true
+  },
+  "candidate_cache": {
+    "seven_arm_per_kept_candidate": true,
+    "independent_snapshot_per_candidate": true,
+    "no_nested_candidate_tree": true,
+    "offline_cache_consumes_online_budget": false,
+    "branch_isolation": [
+      "env_state",
+      "flower_state",
+      "action_chunk_cache",
+      "detector_history",
+      "budget_counters"
+    ],
+    "forbid_shared_detector_or_rows": true
+  },
+  "online_budget": {
+    "max_peek_per_subtask": 1,
+    "max_repair_per_subtask": 1,
+    "no_nested_peek_after_peek": true,
+    "budgets_not_shared_across_counterfactual_branches": true,
+    "engineering_batch_required_fields": [
+      "peek_used_before",
+      "repair_used_before"
+    ]
+  },
+  "after_first_failure": {
+    "cache_policy": "include_after_first_failure",
+    "oracle_not_used_for_inclusion": true,
+    "required_offline_fields": [
+      "baseline_prefix_valid_before_subtask",
+      "first_failure_subtask",
+      "candidate_after_first_failure",
+      "post_failure_candidate_count"
+    ],
+    "primary_reporting": "include_all",
+    "sensitivity_reporting": "exclude_after_first_failure"
+  },
+  "seven_arms": {
+    "direct": [
+      "direct_continue",
+      "direct_handoff",
+      "direct_repair"
+    ],
+    "shared_peek_prefix": {
+      "name": "shared_peek_prefix",
+      "physical_steps": 10,
+      "apex_steps": 5,
+      "return_steps": 5,
+      "gripper_locked": true,
+      "detector_step_called": false,
+      "capture_I_peek_at_step": 5,
+      "capture_I_return_at_step": 10,
+      "I_peek_informed_only": true,
+      "blind_must_mask_I_peek_and_derivatives": true,
+      "shared_physical_trajectory_and_I_return": true
+    },
+    "peek_followups": [
+      "peek_continue",
+      "peek_handoff",
+      "peek_repair"
+    ],
+    "diagnostic_only": {
+      "name": "peek_and_stay",
+      "counts_toward_primary_seven_arms": false,
+      "must_not_mix_with_peek_return_summary": true
+    }
+  },
+  "repair": {
+    "copy_branch_local_detector_history": true,
+    "reset_detector_history_to_empty": false,
+    "reset_action_chunk_cache": true,
+    "keep_language_instruction": true,
+    "retreat_physical_steps": 4,
+    "retreat_gripper_locked": true,
+    "retreat_calls_detector": false,
+    "recover_physical_budget": 30,
+    "recover_block_size": 10,
+    "recover_block_calls_detector": true,
+    "subject_to_subtask_limit": 360,
+    "dual_clock_required": true
+  },
+  "dual_clock": {
+    "t_phys": "real_environment_physical_steps",
+    "t_det": "detector_boundary_clock_fed_to_model",
+    "normal_block": {
+      "physical_steps": 10,
+      "calls_detector": true,
+      "t_phys_delta": 10,
+      "t_det_delta": 10
+    },
+    "peek_block": {
+      "physical_steps": 10,
+      "calls_detector": false,
+      "t_phys_delta": 10,
+      "t_det_delta": 0
+    },
+    "detector_row_must_store": [
+      "t_phys",
+      "t_det",
+      "detector_row_index"
+    ],
+    "forbid_t_det_as_physical_time": true,
+    "forbid_reading_future_detector_rows": true,
+    "detector_interface_note": "OnlineSpatialTemporalDetector.step requires contiguous public feature t advancing by +10 from 10. Gate 1B maps that field to t_det and stores t_phys separately. Silent remapping of physical time into detector t is forbidden."
+  },
+  "stop_conditions": {
+    "primary": "local_two_stage",
+    "local_two_stage": {
+      "direct_continue_and_direct_repair": "finish_current_subtask_then_next_if_handoff_and_not_last",
+      "direct_handoff": "switch_to_next_subtask_and_run_it",
+      "last_subtask_handoff": "no_further_subtask",
+      "subtask_limit": 360
+    },
+    "secondary_cpu_only": "full_chain_to_end",
+    "full_chain_to_end_role": "cpu_interface_and_cost_measurement_only_not_primary_acceptance"
+  },
+  "frozen_artifacts": {
+    "model_ens3": "outputs/calib_200_299/detector_v2/model_ens3.pt",
+    "detector_lock": "outputs/calib_200_299/detector_v2/lock.json",
+    "tau_final_detector_handoff": 0.88,
+    "K": 10,
+    "m": 1,
+    "do_not_modify": [
+      "docs/gate1_4_protocol_v1.md",
+      "docs/gate1_execution_spec_v1.md",
+      "outputs/calib_200_299/detector_v2/model_ens3.pt",
+      "outputs/calib_200_299/detector_v2/lock.json",
+      "outputs/gate1a_287/gate1b_candidate_calibration.json",
+      "outputs/gate1a_287/gate1b_candidate_calibration_v2.json",
+      "outputs/gate1a_287/gate1b_candidate_calibration_v3.json",
+      "outputs/gate1a_287/chains"
+    ]
+  }
+}

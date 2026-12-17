@@ -1,0 +1,259 @@
+{
+  "blind_zero_leak_verification": {
+    "blind_zero_leak": true
+  },
+  "cpu_only": true,
+  "cuda_visible_devices": "",
+  "dual_clock_verification": {
+    "clock_ok": true,
+    "detector_interface": {
+      "conflict": false,
+      "resolution": "map_public_feature_t_to_t_det_store_t_phys_separately",
+      "sample_scores": [
+        0.015548219593862692,
+        0.01915293497343858
+      ],
+      "sample_t": [
+        10,
+        20
+      ]
+    }
+  },
+  "execution_spec_sha256": "c4971465f4760e20e488379410c443a6872e567e767934b2b99cd1a82c69ac46",
+  "frozen_spec_sha256": "aa69f3432ce5d96e7c4724c47798706fb63553ee6a273ac482c32225e9a83fd5",
+  "gate1_started": false,
+  "gate1a_started": false,
+  "gate1b_started": false,
+  "git_dirty": true,
+  "git_revision": "8dd90cd06e8d465ffc3a1c0309b6f88dfdbf595d",
+  "gpu_touched": false,
+  "hash_verification": {
+    "chain_hash_checks": "287/287",
+    "forced_handoff_events": 382,
+    "hashes": {
+      "exec_spec": "c4971465f4760e20e488379410c443a6872e567e767934b2b99cd1a82c69ac46",
+      "frozen_spec": "aa69f3432ce5d96e7c4724c47798706fb63553ee6a273ac482c32225e9a83fd5",
+      "gate1_exec": "256aa2d3e50cf6c976655cb0a40c3f7c0ba0f3250bd7d93671f576609a9ae5e8",
+      "lock": "568df1b483ee78df6a8071f7ab019e6aa73b97ef29e5a3e14fce79e463faa4b8",
+      "manifest": "bbcaa7d8995bbf1dc0eaa238e0952bad5ffebd8ff2e5051fde5a8465423be25a",
+      "model": "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb",
+      "protocol": "0a4da34090c161d44a4983506e1bb4f400c791632e86a42203dfb3fb58b42311",
+      "v1": "5b025d35d70904689745c9ac833e6cfec45168dab6a48a98b18cfb2321bc3060",
+      "v2": "9d63095d1422051d7a3b142ebc52dab6812b5134b8ef6836971289a7cdc1b743",
+      "v3": "26991ad57cca5252d7855de433ab18fce1cbc72fe4f75734b9f5626da1538aeb"
+    },
+    "union_events": 874
+  },
+  "holder_unchanged": true,
+  "holders_after": [
+    2347115,
+    2498634
+  ],
+  "holders_before": [
+    2347115,
+    2498634
+  ],
+  "input_chain_manifest_sha256": "bbcaa7d8995bbf1dc0eaa238e0952bad5ffebd8ff2e5051fde5a8465423be25a",
+  "lock_sha256": "568df1b483ee78df6a8071f7ab019e6aa73b97ef29e5a3e14fce79e463faa4b8",
+  "model_sha256": "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb",
+  "passed": true,
+  "protocol_sha256": "0a4da34090c161d44a4983506e1bb4f400c791632e86a42203dfb3fb58b42311",
+  "simulator_gpu_touched": false,
+  "stop_point": "gate1b_cpu_prep_complete",
+  "tests": [
+    {
+      "detail": {
+        "emitted_count": 4,
+        "kept_count": 2,
+        "kept_times": [
+          20,
+          100
+        ]
+      },
+      "name": "01_rule_a_hard_cap_deterministic",
+      "passed": true
+    },
+    {
+      "detail": {
+        "kept": [
+          [
+            20,
+            "uncertain",
+            false
+          ],
+          [
+            100,
+            "uncertain",
+            false
+          ]
+        ],
+        "oracle_invariant": true
+      },
+      "name": "02_oracle_invariant",
+      "passed": true
+    },
+    {
+      "detail": {
+        "kept_count": 2
+      },
+      "name": "03_max_two_candidates",
+      "passed": true
+    },
+    {
+      "detail": {
+        "drop_reasons": [
+          "hard_cap_2_causal",
+          "hard_cap_2_causal"
+        ],
+        "kept_count": 2,
+        "late_forced_dropped": true,
+        "late_forced_kept": false
+      },
+      "name": "04_forced_handoff_cap",
+      "passed": true
+    },
+    {
+      "detail": {
+        "first_failure_subtask": 1,
+        "post_failure_candidate_count": 2,
+        "primary_reporting": "include_all"
+      },
+      "name": "05_after_first_failure",
+      "passed": true
+    },
+    {
+      "detail": {
+        "arms": [
+          "direct_continue",
+          "direct_handoff",
+          "direct_repair",
+          "shared_peek_prefix",
+          "peek_continue",
+          "peek_handoff",
+          "peek_repair",
+          "peek_and_stay"
+        ],
+        "primary_arm_count": 7
+      },
+      "name": "06_seven_arm_structure",
+      "passed": true
+    },
+    {
+      "detail": {
+        "nested_peek_forbidden": true
+      },
+      "name": "07_no_nested_peek",
+      "passed": true
+    },
+    {
+      "detail": {
+        "blind_zero_leak": true
+      },
+      "name": "08_blind_zero_leak",
+      "passed": true
+    },
+    {
+      "detail": {
+        "I_return_shared": true,
+        "physical_hash": "99036d9c87f4c2a821d24075d77fd8f6609251f930aa865ded09c13aee679928"
+      },
+      "name": "09_i_return_shared",
+      "passed": true
+    },
+    {
+      "detail": {
+        "command_bytes_sha256": "8d20cd8667cec6c2b839147f2672941ed5a916d20bbf3738e42b180ceec21671",
+        "state_hash": "4fb50c33fc914ea7b69f644d9335bca1769fdd73c0658c26a3227b549eb7f43b"
+      },
+      "name": "10_replay_bitwise",
+      "passed": true
+    },
+    {
+      "detail": {
+        "isolated_detector_uids": [
+          "d1197351ccea4e79ac9d34f202bf0853",
+          "999ded6fbaf54247b23db48b5f7024fe",
+          "d94cb32c638f488796f8dbf8eb63e4d7"
+        ]
+      },
+      "name": "11_detector_isolation",
+      "passed": true
+    },
+    {
+      "detail": {
+        "clock_ok": true,
+        "detector_interface": {
+          "conflict": false,
+          "resolution": "map_public_feature_t_to_t_det_store_t_phys_separately",
+          "sample_scores": [
+            0.015548219593862692,
+            0.01915293497343858
+          ],
+          "sample_t": [
+            10,
+            20
+          ]
+        }
+      },
+      "name": "12_dual_clock",
+      "passed": true
+    },
+    {
+      "detail": {
+        "chains_per_worker": 4,
+        "unique_detectors": 16,
+        "workers": 4
+      },
+      "name": "13_thread_isolation_4x4",
+      "passed": true
+    },
+    {
+      "detail": {
+        "full_chain_mode_ok": true,
+        "recover_steps": 0,
+        "repair_truncated": true,
+        "termination": {
+          "arm": "direct_repair",
+          "ran_next_subtask": true,
+          "stop_mode": "local_two_stage",
+          "t_phys": 354,
+          "termination_reason": "truncated_at_360",
+          "truncated_at_360": true
+        }
+      },
+      "name": "14_termination_accounting",
+      "passed": true
+    },
+    {
+      "detail": {
+        "chain_hash_checks": "287/287",
+        "forced_handoff_events": 382,
+        "hashes": {
+          "exec_spec": "c4971465f4760e20e488379410c443a6872e567e767934b2b99cd1a82c69ac46",
+          "frozen_spec": "aa69f3432ce5d96e7c4724c47798706fb63553ee6a273ac482c32225e9a83fd5",
+          "gate1_exec": "256aa2d3e50cf6c976655cb0a40c3f7c0ba0f3250bd7d93671f576609a9ae5e8",
+          "lock": "568df1b483ee78df6a8071f7ab019e6aa73b97ef29e5a3e14fce79e463faa4b8",
+          "manifest": "bbcaa7d8995bbf1dc0eaa238e0952bad5ffebd8ff2e5051fde5a8465423be25a",
+          "model": "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb",
+          "protocol": "0a4da34090c161d44a4983506e1bb4f400c791632e86a42203dfb3fb58b42311",
+          "v1": "5b025d35d70904689745c9ac833e6cfec45168dab6a48a98b18cfb2321bc3060",
+          "v2": "9d63095d1422051d7a3b142ebc52dab6812b5134b8ef6836971289a7cdc1b743",
+          "v3": "26991ad57cca5252d7855de433ab18fce1cbc72fe4f75734b9f5626da1538aeb"
+        },
+        "union_events": 874
+      },
+      "name": "15_frozen_hashes",
+      "passed": true
+    }
+  ],
+  "tests_passed": 15,
+  "tests_total": 15,
+  "thread_isolation_verification": {
+    "chains_per_worker": 4,
+    "unique_detectors": 16,
+    "workers": 4
+  },
+  "v1_report_sha256": "5b025d35d70904689745c9ac833e6cfec45168dab6a48a98b18cfb2321bc3060",
+  "v2_report_sha256": "9d63095d1422051d7a3b142ebc52dab6812b5134b8ef6836971289a7cdc1b743",
+  "v3_report_sha256": "26991ad57cca5252d7855de433ab18fce1cbc72fe4f75734b9f5626da1538aeb"
+}

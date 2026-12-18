@@ -1,0 +1,92 @@
+{
+  "candidates": [
+    {
+      "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+      "directed_candidate_index": 0,
+      "reasons": [
+        "first_four_directed_nonoverlap_chains_all_candidates"
+      ],
+      "subtask_index": 1,
+      "t_phys": 100,
+      "truncated_sequence_last_executed": false
+    },
+    {
+      "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+      "directed_candidate_index": 1,
+      "reasons": [
+        "first_four_directed_nonoverlap_chains_all_candidates"
+      ],
+      "subtask_index": 3,
+      "t_phys": 40,
+      "truncated_sequence_last_executed": false
+    },
+    {
+      "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+      "directed_candidate_index": 2,
+      "reasons": [
+        "first_four_directed_nonoverlap_chains_all_candidates"
+      ],
+      "subtask_index": 4,
+      "t_phys": 80,
+      "truncated_sequence_last_executed": false
+    },
+    {
+      "chain_id": "015cb503d40bc215d9b9bfd007a63880c2cd81723572b03a1987538d1b7e3f4b",
+      "directed_candidate_index": 3,
+      "reasons": [
+        "first_four_directed_nonoverlap_chains_all_candidates",
+        "first_four_truncated_sequence_candidates"
+      ],
+      "subtask_index": 1,
+      "t_phys": 190,
+      "truncated_sequence_last_executed": true
+    },
+    {
+      "chain_id": "015cb503d40bc215d9b9bfd007a63880c2cd81723572b03a1987538d1b7e3f4b",
+      "directed_candidate_index": 4,
+      "reasons": [
+        "first_four_directed_nonoverlap_chains_all_candidates",
+        "first_four_truncated_sequence_candidates"
+      ],
+      "subtask_index": 1,
+      "t_phys": 270,
+      "truncated_sequence_last_executed": true
+    },
+    {
+      "chain_id": "016225362469d6e990c23e7d11cc262362c9ef264f6d3bb335b0dea1a368f529",
+      "directed_candidate_index": 5,
+      "reasons": [
+        "first_four_directed_nonoverlap_chains_all_candidates"
+      ],
+      "subtask_index": 4,
+      "t_phys": 30,
+      "truncated_sequence_last_executed": false
+    },
+    {
+      "chain_id": "01a8dbf7ad8628668ad3bc793233694e4d437be4f1f8b7bdb85fb7bd6ecacb3a",
+      "directed_candidate_index": 6,
+      "reasons": [
+        "first_four_directed_nonoverlap_chains_all_candidates",
+        "first_four_truncated_sequence_candidates"
+      ],
+      "subtask_index": 2,
+      "t_phys": 80,
+      "truncated_sequence_last_executed": true
+    },
+    {
+      "chain_id": "01a8dbf7ad8628668ad3bc793233694e4d437be4f1f8b7bdb85fb7bd6ecacb3a",
+      "directed_candidate_index": 7,
+      "reasons": [
+        "first_four_directed_nonoverlap_chains_all_candidates",
+        "first_four_truncated_sequence_candidates"
+      ],
+      "subtask_index": 2,
+      "t_phys": 220,
+      "truncated_sequence_last_executed": true
+    }
+  ],
+  "protocol": "gate1b-directed-187-sealed-gate-set-v1",
+  "rule": "union of all candidates on first 4 directed non-overlap chains and first 4 truncated-sequence candidates; dedup by key",
+  "sealed_gate_set_sha256": "1350b4c68dcb80a445036f2e7ab946c33b23e516141330d937350f6e69a10b49",
+  "unique_candidates": 8
+}

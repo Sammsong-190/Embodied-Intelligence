@@ -1,0 +1,221 @@
+{
+  "candidates": [
+    {
+      "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+      "directed_candidate_index": 0,
+      "remaining_budget_at_candidate": 260,
+      "subtask_index": 1,
+      "t_phys": 100
+    },
+    {
+      "chain_id": "083e9553324f2dcb105f55c0f7bb58f7e4c49f8dda07ac944ac3709b97717d0a",
+      "directed_candidate_index": 15,
+      "remaining_budget_at_candidate": 270,
+      "subtask_index": 0,
+      "t_phys": 90
+    },
+    {
+      "chain_id": "0ec2cc106368f69b23d80bbceed5ed7ece6865da42d5a91e011bba82dcd8825e",
+      "directed_candidate_index": 34,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 0,
+      "t_phys": 60
+    },
+    {
+      "chain_id": "152062e6b45f5774e5f2fff4f027d5281a434dbb12412509b86070c0b32fb190",
+      "directed_candidate_index": 49,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 0,
+      "t_phys": 60
+    },
+    {
+      "chain_id": "197ad00a63a43d8706e1c531b751ac2346c80adc18058c233aa0e484d50ad3c3",
+      "directed_candidate_index": 68,
+      "remaining_budget_at_candidate": 280,
+      "subtask_index": 2,
+      "t_phys": 80
+    },
+    {
+      "chain_id": "2344e8b8e8e642deae785e784857744a7a74648c26836ffae3ca04dbd50a7e62",
+      "directed_candidate_index": 91,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 0,
+      "t_phys": 60
+    },
+    {
+      "chain_id": "2e5cd483a6ea57b16167250b85c4ecbbce14e5124f7392cba0e9a668573f5185",
+      "directed_candidate_index": 107,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 1,
+      "t_phys": 60
+    },
+    {
+      "chain_id": "3324f7c341f798a4086365fad60d8209219bca8aa9560b19d4b7b74bbc645d24",
+      "directed_candidate_index": 130,
+      "remaining_budget_at_candidate": 280,
+      "subtask_index": 0,
+      "t_phys": 80
+    },
+    {
+      "chain_id": "3fbdc910f4ad847ef62fc2ae2288b595048e747f45282c70e7c3e05a9b397f55",
+      "directed_candidate_index": 152,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 0,
+      "t_phys": 60
+    },
+    {
+      "chain_id": "43c0cf155efcc52ce83497b94c974b0c70a6b494730b51e951a1d2b05ed59cdd",
+      "directed_candidate_index": 170,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 0,
+      "t_phys": 60
+    },
+    {
+      "chain_id": "4b6285725dd7dfeacd1755db48a4e0bd085c7fc6c6a8137dea0ea2e6652d101e",
+      "directed_candidate_index": 186,
+      "remaining_budget_at_candidate": 280,
+      "subtask_index": 3,
+      "t_phys": 80
+    },
+    {
+      "chain_id": "5019ad13cb79a9d435b0a038968a0ecc8b709f5b8f3826cdd45689a6335a60fe",
+      "directed_candidate_index": 201,
+      "remaining_budget_at_candidate": 270,
+      "subtask_index": 0,
+      "t_phys": 90
+    },
+    {
+      "chain_id": "55170248ed733865ac9599e22384f59867a32c2f9615221815bdea79d5930a86",
+      "directed_candidate_index": 220,
+      "remaining_budget_at_candidate": 210,
+      "subtask_index": 0,
+      "t_phys": 150
+    },
+    {
+      "chain_id": "59f6035017f33998ce4fcd7c42832371ad9f7d9417f0f22aac22b5ca72104da3",
+      "directed_candidate_index": 239,
+      "remaining_budget_at_candidate": 290,
+      "subtask_index": 3,
+      "t_phys": 70
+    },
+    {
+      "chain_id": "6022312e0a2b83fdbe8d0b0a6b9e6afbacd19b2a9cc10067cf250b86c0601cac",
+      "directed_candidate_index": 262,
+      "remaining_budget_at_candidate": 280,
+      "subtask_index": 1,
+      "t_phys": 80
+    },
+    {
+      "chain_id": "68df40c70d0e315f1e049ae9ef1b6ae5b6dcd2a2b7e234d69e1b6a2415831e85",
+      "directed_candidate_index": 281,
+      "remaining_budget_at_candidate": 230,
+      "subtask_index": 1,
+      "t_phys": 130
+    },
+    {
+      "chain_id": "6e7ba7c5d406f2c75cbdcb4abac5d777db8a8b47e7bec6d328ac2fb9165d7c78",
+      "directed_candidate_index": 306,
+      "remaining_budget_at_candidate": 280,
+      "subtask_index": 0,
+      "t_phys": 80
+    },
+    {
+      "chain_id": "71aef11f40c51d7da280f072c2a1b74e4bbf0ee3cc4bc314a20e76f78af9562b",
+      "directed_candidate_index": 327,
+      "remaining_budget_at_candidate": 280,
+      "subtask_index": 0,
+      "t_phys": 80
+    },
+    {
+      "chain_id": "796513efa256d7b6aa52f88cf1d992c2ec1ea03307d5b065e25c629fb6a1b669",
+      "directed_candidate_index": 349,
+      "remaining_budget_at_candidate": 260,
+      "subtask_index": 1,
+      "t_phys": 100
+    },
+    {
+      "chain_id": "842bbcb415cd24d21209d57112997d8d223359601f10eaa561d6b9842491c357",
+      "directed_candidate_index": 372,
+      "remaining_budget_at_candidate": 270,
+      "subtask_index": 0,
+      "t_phys": 90
+    },
+    {
+      "chain_id": "8c678171dce3bc016f28e8d48489bfd56b3f2c3a9e35739a8ed6237a4e7deb94",
+      "directed_candidate_index": 393,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 0,
+      "t_phys": 60
+    },
+    {
+      "chain_id": "8fed438400f310dfc9c25ac5df4042d28eef3c2183a562594fc648171d752166",
+      "directed_candidate_index": 417,
+      "remaining_budget_at_candidate": 270,
+      "subtask_index": 1,
+      "t_phys": 90
+    },
+    {
+      "chain_id": "9732205c5e329f5ca5d6e06a0f209fbebf7d2a61cbec0735bd6faea96e1b435b",
+      "directed_candidate_index": 444,
+      "remaining_budget_at_candidate": 260,
+      "subtask_index": 3,
+      "t_phys": 100
+    },
+    {
+      "chain_id": "9a6b722ce02d453c49f5611d48f255886b26a2bc3ac264a23247f0aa79fc0f9c",
+      "directed_candidate_index": 463,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 1,
+      "t_phys": 60
+    },
+    {
+      "chain_id": "9d2cf958b07c6c7cb172993f30128ce731f9c7f61dabeb9748643667f9bdbe48",
+      "directed_candidate_index": 481,
+      "remaining_budget_at_candidate": 270,
+      "subtask_index": 0,
+      "t_phys": 90
+    },
+    {
+      "chain_id": "a40c1ab810953801efcdb2ef8ee38159d0056ef9732e6f95decc3d5d23c2a42d",
+      "directed_candidate_index": 507,
+      "remaining_budget_at_candidate": 270,
+      "subtask_index": 0,
+      "t_phys": 90
+    },
+    {
+      "chain_id": "a71b43d4c74942f41019ef853241818ae1a9a190157a0e0113a72fc86d4b4e83",
+      "directed_candidate_index": 529,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 0,
+      "t_phys": 60
+    },
+    {
+      "chain_id": "a9f939ada8065133a998fdf8a9af80c673f9a3c682bc608cf1c552ef40461ee9",
+      "directed_candidate_index": 549,
+      "remaining_budget_at_candidate": 280,
+      "subtask_index": 1,
+      "t_phys": 80
+    },
+    {
+      "chain_id": "b0abca53fb57c2155fe65151e450cba404a471d55ad5dfb9b3bf7a3025c91a19",
+      "directed_candidate_index": 574,
+      "remaining_budget_at_candidate": 270,
+      "subtask_index": 2,
+      "t_phys": 90
+    },
+    {
+      "chain_id": "b7421716b6e36864de6cd6124b6dffcd206aaddf935bbfe2302f4dba472f86d0",
+      "directed_candidate_index": 588,
+      "remaining_budget_at_candidate": 300,
+      "subtask_index": 0,
+      "t_phys": 60
+    }
+  ],
+  "diagnostic_subset_sha256": "7075fc232a85b405191eec7a12e9aec64718baadf56e4a2e0b7c954e9e401391",
+  "distinct_chains": 30,
+  "min_remaining_budget": 210,
+  "n": 30,
+  "protocol": "gate1b-directed-187-peek-and-stay-subset-v1",
+  "required_steps": 5,
+  "rule": "Natural 100 equal-spacing over chains with candidates (config order); first candidate per chain"
+}

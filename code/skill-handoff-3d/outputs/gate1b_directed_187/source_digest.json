@@ -1,0 +1,32 @@
+{
+  "note": "run-bound source only; generated reports, audit script and tests are excluded",
+  "protocol": "gate1b-directed-187-source-digest-v1",
+  "source_digest_sha256": "f41c917dc41993a5b4b720deb479e86e43cfaec50ece777217a3c1636a61721c",
+  "source_files_sha256": {
+    "configs/gate1b_frozen_spec.json": "d2d403901b1d46b4e4bde8afd158d7b47434275083a191c667c2b6aab14905ec",
+    "env_local_gpu2.sh": "27a872ea25b3e8fa6836d63c715af84133cff9124795461597def4e178af148a",
+    "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+    "scripts/gate1a_287.py": "0ec9ae2d741092990aee169fcaa0880a193634e27c44d315081ffe65359072f0",
+    "scripts/gate1b_4chain_gpu_batch.py": "7e3195f1e4ac632133e3e8040b38583c8fde874a4be94f35833c6bc65268a4d4",
+    "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+    "scripts/gate1b_directed_187.py": "4d1fb08ff79b6ef00b95c4fd7ebaf880f5ed57a36ab5b2685869035a07f17eed",
+    "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+    "scripts/gate1b_real_loop.py": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
+    "scripts/hold_gpu.py": "0f40bbdadd36c305aec343f8ed424ee2444241fb6c63db734e74d4f7b9ec508f",
+    "scripts/pilot_mesa_concurrency_2.py": "a1fb902f2c414a90bafae7eb9dc889543d68c83eaa0ad62ffc66490f59d38ade",
+    "scripts/run_on_gpu3.sh": "20eccf3c3e7d709056097836bfdbc741a4695009ba9d0cd72fb5c6ebaac654da",
+    "scripts/smoke_flower_calvin.py": "e4fd979df5e1b3238ab87836dd155c5eebf15a78249dc219932c6705c0efb6a2",
+    "src/skill_handoff_3d/__init__.py": "737311840e3a3b88c7d06ffd073a464093b876984eaa399bd73adf9d16b255f7",
+    "src/skill_handoff_3d/completion_features.py": "dc9eb0be28740a0b3d10ccf7d9ca1b609c0ce59e0091ebe3cf75186f2cadb136",
+    "src/skill_handoff_3d/env_action.py": "1cb41e134dbe52ecf118dee30fde375905842ba370746c3015d8adb498daa06f",
+    "src/skill_handoff_3d/flower_loader.py": "31584d434728cb68b6c29528ccfbf6157be65bb91f55130e280ba764d1b0b77f",
+    "src/skill_handoff_3d/flower_split.py": "48f2562f321791d51259524a6bf086535f1a83a3be226913f16d5288494358aa",
+    "src/skill_handoff_3d/initial_condition.py": "0c5078d943afaa7fb492f35b02ccec3855270487e9400ecff1dbf1dd5f9ce2df",
+    "src/skill_handoff_3d/offline.py": "3cb55e265214ee35cd5bc01e9f5d9a14326865847ca0121aad2c270b44173514",
+    "src/skill_handoff_3d/rng_codec.py": "3d351f3101349cb6ad2e482f8908023ba3036e21820bb97cf10108c9ef960575",
+    "src/skill_handoff_3d/scene_objects.py": "d9887f165d368add4f78879f66831322ab45800bb482080012996e650ee1a1b7",
+    "src/skill_handoff_3d/spatial_rgb_features.py": "6aaa0f11eb079b5e2164972396f38566983e062fdf0a339a5dbb778f9fb10ab5",
+    "src/skill_handoff_3d/spatial_temporal_net.py": "75dbcd5769675bbba798c0eb8d15b8110d69845492a0c1d1d91b698846cab470",
+    "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "candidates": 591,
+        "chains_with_candidates": 185,
+        "directed_nonoverlap_chains": 187,
+        "natural_plus_directed": 874,
+        "truncated_sequence_candidates": 86,
+        "workset_sha256": "dbcb210b32ac38559d8509d932f9677bf0d738d7abbf91b780b23c3a3dd878d7",
+        "zero_candidate_chains": [
+          "06374153a432066910df9035c9094a45a3b96fa5fc4fda135eb925ee9e6d2ba0",
+          "9eb1b59c342ddb76f3e5506e729b27702cc5ada55759417256e419dcbfbf4d8a"
+        ]
+      },
+      "error": null,
+      "name": "workset_counts_order_unique",
+      "passed": true
+    },
+    {
+      "detail": {
+        "budget_scan_remaining_le_20": [
+          {
+            "chain_id": "4039672db4877428f06b47a1467fa418649cfcb6ce24a494e0a30fc02d130054",
+            "directed_candidate_index": 158,
+            "post_peek_current_subtask_budget": 10,
+            "remaining_budget_at_candidate": 20,
+            "shared_peek_executable_by_budget": true,
+            "subtask_index": 2,
+            "t_phys": 340
+          },
+          {
+            "chain_id": "48b1738a5c56179e5439761d3fcd898b47ef0d0b542e942597477f324361c1f7",
+            "directed_candidate_index": 180,
+            "post_peek_current_subtask_budget": 0,
+            "remaining_budget_at_candidate": 0,
+            "shared_peek_executable_by_budget": false,
+            "subtask_index": 3,
+            "t_phys": 360
+          },
+          {
+            "chain_id": "5a997fa8ca72f962a8e40428dd1a21b58d53cf3a0b444662385886a5cc925204",
+            "directed_candidate_index": 243,
+            "post_peek_current_subtask_budget": 0,
+            "remaining_budget_at_candidate": 0,
+            "shared_peek_executable_by_budget": false,
+            "subtask_index": 3,
+            "t_phys": 360
+          },
+          {
+            "chain_id": "96a8a5ef701f28d9c4a53e50debd6e87ff28a99d3ee404c895d8df7dfa2df816",
+            "directed_candidate_index": 443,
+            "post_peek_current_subtask_budget": 10,
+            "remaining_budget_at_candidate": 20,
+            "shared_peek_executable_by_budget": true,
+            "subtask_index": 4,
+            "t_phys": 340
+          }
+        ],
+        "peek_reference_insufficient_budget": 6,
+        "peek_reference_valid": 1767,
+        "shared_peek_executable": 589,
+        "shared_peek_slots": 591,
+        "terminal": [
+          [
+            180,
+            "48b1738a5c56179e5439761d3fcd898b47ef0d0b542e942597477f324361c1f7",
+            3,
+            360
+          ],
+          [
+            243,
+            "5a997fa8ca72f962a8e40428dd1a21b58d53cf3a0b444662385886a5cc925204",
+            3,
+            360
+          ]
+        ]
+      },
+      "error": null,
+      "name": "terminal_candidates_and_peek_denominators",
+      "passed": true
+    },
+    {
+      "detail": {
+        "diagnostic_subset_sha256": "7075fc232a85b405191eec7a12e9aec64718baadf56e4a2e0b7c954e9e401391",
+        "distinct_chains": 30,
+        "min_remaining_budget": 210,
+        "n": 30
+      },
+      "error": null,
+      "name": "diagnostic_subset",
+      "passed": true
+    },
+    {
+      "detail": {
+        "rows": [
+          {
+            "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+            "directed_candidate_index": 0,
+            "reasons": [
+              "first_four_directed_nonoverlap_chains_all_candidates"
+            ],
+            "subtask_index": 1,
+            "t_phys": 100,
+            "truncated_sequence_last_executed": false
+          },
+          {
+            "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+            "directed_candidate_index": 1,
+            "reasons": [
+              "first_four_directed_nonoverlap_chains_all_candidates"
+            ],
+            "subtask_index": 3,
+            "t_phys": 40,
+            "truncated_sequence_last_executed": false
+          },
+          {
+            "chain_id": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1",
+            "directed_candidate_index": 2,
+            "reasons": [
+              "first_four_directed_nonoverlap_chains_all_candidates"
+            ],
+            "subtask_index": 4,
+            "t_phys": 80,
+            "truncated_sequence_last_executed": false
+          },
+          {
+            "chain_id": "015cb503d40bc215d9b9bfd007a63880c2cd81723572b03a1987538d1b7e3f4b",
+            "directed_candidate_index": 3,
+            "reasons": [
+              "first_four_directed_nonoverlap_chains_all_candidates",
+              "first_four_truncated_sequence_candidates"
+            ],
+            "subtask_index": 1,
+            "t_phys": 190,
+            "truncated_sequence_last_executed": true
+          },
+          {
+            "chain_id": "015cb503d40bc215d9b9bfd007a63880c2cd81723572b03a1987538d1b7e3f4b",
+            "directed_candidate_index": 4,
+            "reasons": [
+              "first_four_directed_nonoverlap_chains_all_candidates",
+              "first_four_truncated_sequence_candidates"
+            ],
+            "subtask_index": 1,
+            "t_phys": 270,
+            "truncated_sequence_last_executed": true
+          },
+          {
+            "chain_id": "016225362469d6e990c23e7d11cc262362c9ef264f6d3bb335b0dea1a368f529",
+            "directed_candidate_index": 5,
+            "reasons": [
+              "first_four_directed_nonoverlap_chains_all_candidates"
+            ],
+            "subtask_index": 4,
+            "t_phys": 30,
+            "truncated_sequence_last_executed": false
+          },
+          {
+            "chain_id": "01a8dbf7ad8628668ad3bc793233694e4d437be4f1f8b7bdb85fb7bd6ecacb3a",
+            "directed_candidate_index": 6,
+            "reasons": [
+              "first_four_directed_nonoverlap_chains_all_candidates",
+              "first_four_truncated_sequence_candidates"
+            ],
+            "subtask_index": 2,
+            "t_phys": 80,
+            "truncated_sequence_last_executed": true
+          },
+          {
+            "chain_id": "01a8dbf7ad8628668ad3bc793233694e4d437be4f1f8b7bdb85fb7bd6ecacb3a",
+            "directed_candidate_index": 7,
+            "reasons": [
+              "first_four_directed_nonoverlap_chains_all_candidates",
+              "first_four_truncated_sequence_candidates"
+            ],
+            "subtask_index": 2,
+            "t_phys": 220,
+            "truncated_sequence_last_executed": true
+          }
+        ],
+        "unique": 8
+      },
+      "error": null,
+      "name": "sealed_gate_set",
+      "passed": true
+    },
+    {
+      "detail": {
+        "matched": 287
+      },
+      "error": null,
+      "name": "chain_manifest_287",
+      "passed": true
+    },
+    {
+      "detail": {
+        "core_accepted_revision": "3f895a41494353142277c89f458297ec0fa0efed",
+        "core_files": {
+          "scripts/bullet_worker.py": {
+            "accepted_sha256": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+            "current_sha256": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b"
+          },
+          "scripts/gate1b_4chain_gpu_batch.py": {
+            "accepted_sha256": "7e3195f1e4ac632133e3e8040b38583c8fde874a4be94f35833c6bc65268a4d4",
+            "current_sha256": "7e3195f1e4ac632133e3e8040b38583c8fde874a4be94f35833c6bc65268a4d4"
+          },
+          "scripts/gate1b_4chain_gpu_prep.py": {
+            "accepted_sha256": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+            "current_sha256": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68"
+          },
+          "scripts/gate1b_engineering_batch.py": {
+            "accepted_sha256": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+            "current_sha256": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98"
+          },
+          "scripts/gate1b_real_loop.py": {
+            "accepted_sha256": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
+            "current_sha256": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94"
+          },
+          "src/skill_handoff_3d/worker_session.py": {
+            "accepted_sha256": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94",
+            "current_sha256": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+          }
+        },
+        "frozen_model_sha256": "29083830d1e4e7abb490592bc1b7828685a00294da4ba812caea0cf07ff224bb"
+      },
+      "error": null,
+      "name": "frozen_assets_and_core_unchanged",
+      "passed": true
+    },
+    {
+      "detail": {
+        "input_digest_sha256": "f74951bac55daf5dcaa899313b06d2a50e52f3e7df6cf96339bae05a0c5e2ec8",
+        "reset_states": 185
+      },
+      "error": null,
+      "name": "input_digest",
+      "passed": true
+    },
+    {
+      "detail": {
+        "files": 25,
+        "source_digest_sha256": "f41c917dc41993a5b4b720deb479e86e43cfaec50ece777217a3c1636a61721c"
+      },
+      "error": null,
+      "name": "source_digest",
+      "passed": true
+    },
+    {
+      "detail": {
+        "tau": 0.88
+      },
+      "error": null,
+      "name": "detector_rearm_api_cpu",
+      "passed": true
+    },
+    {
+      "detail": {
+        "dirty_lines": []
+      },
+      "error": null,
+      "name": "code_dirty_empty",
+      "passed": true
+    },
+    {
+      "detail": {
+        "checked_utc": "2026-12-18T07:57:44.669816+00:00",
+        "content_digest_sha256": "00cdf84ba01fa85f88ba7f13801723d42010f73a4037cbefb6abc9f46c8a201f",
+        "content_files": 2821,
+        "diff": {
+          "content_sha256": {
+            "added": [],
+            "changed": [],
+            "removed": []
+          },
+          "metadata_size_mtime_ns": {
+            "added": [],
+            "changed": [],
+            "removed": []
+          },
+          "unchanged": true
+        },
+        "metadata_digest_sha256": "65144793e801a2c534aba73f8cf1c0988f01ccd0266d8f89da258a5bdd47f5f1",
+        "metadata_files": 901,
+        "stage": "cpu_precheck",
+        "unchanged": true
+      },
+      "error": null,
+      "name": "protected_unchanged",
+      "passed": true
+    },
+    {
+      "detail": {
+        "cuda_initialized": false,
+        "cuda_visible_devices": ""
+      },
+      "error": null,
+      "name": "gpu_untouched",
+      "passed": true
+    },
+    {
+      "detail": {
+        "holders_after": [
+          124494,
+          1954413
+        ],
+        "holders_before": [
+          124494,
+          1954413
+        ],
+        "method": "/proc cmdline scan for hold_gpu.py; holder never signalled or refreshed by precheck"
+      },
+      "error": null,
+      "name": "holder_unchanged",
+      "passed": true
+    }
+  ],
+  "code_dirty": false,
+  "code_dirty_helper_revision": "a32587cc0265c3c9d5c788c4a8634d24001c6960",
+  "code_dirty_lines": [],
+  "cuda_initialized": false,
+  "diagnostic_subset_sha256": "7075fc232a85b405191eec7a12e9aec64718baadf56e4a2e0b7c954e9e401391",
+  "gate1b_directed_remaining_started": false,
+  "gate1b_started": false,
+  "gate2_started": false,
+  "git_revision_at_precheck": "a32587cc0265c3c9d5c788c4a8634d24001c6960",
+  "gpu_touched": false,
+  "holders_after": [
+    124494,
+    1954413
+  ],
+  "holders_before": [
+    124494,
+    1954413
+  ],
+  "input_digest_sha256": "f74951bac55daf5dcaa899313b06d2a50e52f3e7df6cf96339bae05a0c5e2ec8",
+  "output_dir": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187",
+  "passed": true,
+  "protocol": "gate1b-directed-187-cpu-precheck-v1",
+  "sealed_gate_set_sha256": "1350b4c68dcb80a445036f2e7ab946c33b23e516141330d937350f6e69a10b49",
+  "source_code_revision": "a32587cc0265c3c9d5c788c4a8634d24001c6960",
+  "source_digest_sha256": "f41c917dc41993a5b4b720deb479e86e43cfaec50ece777217a3c1636a61721c",
+  "source_files_sha256": {
+    "configs/gate1b_frozen_spec.json": "d2d403901b1d46b4e4bde8afd158d7b47434275083a191c667c2b6aab14905ec",
+    "env_local_gpu2.sh": "27a872ea25b3e8fa6836d63c715af84133cff9124795461597def4e178af148a",
+    "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+    "scripts/gate1a_287.py": "0ec9ae2d741092990aee169fcaa0880a193634e27c44d315081ffe65359072f0",
+    "scripts/gate1b_4chain_gpu_batch.py": "7e3195f1e4ac632133e3e8040b38583c8fde874a4be94f35833c6bc65268a4d4",
+    "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+    "scripts/gate1b_directed_187.py": "4d1fb08ff79b6ef00b95c4fd7ebaf880f5ed57a36ab5b2685869035a07f17eed",
+    "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+    "scripts/gate1b_real_loop.py": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
+    "scripts/hold_gpu.py": "0f40bbdadd36c305aec343f8ed424ee2444241fb6c63db734e74d4f7b9ec508f",
+    "scripts/pilot_mesa_concurrency_2.py": "a1fb902f2c414a90bafae7eb9dc889543d68c83eaa0ad62ffc66490f59d38ade",
+    "scripts/run_on_gpu3.sh": "20eccf3c3e7d709056097836bfdbc741a4695009ba9d0cd72fb5c6ebaac654da",
+    "scripts/smoke_flower_calvin.py": "e4fd979df5e1b3238ab87836dd155c5eebf15a78249dc219932c6705c0efb6a2",
+    "src/skill_handoff_3d/__init__.py": "737311840e3a3b88c7d06ffd073a464093b876984eaa399bd73adf9d16b255f7",
+    "src/skill_handoff_3d/completion_features.py": "dc9eb0be28740a0b3d10ccf7d9ca1b609c0ce59e0091ebe3cf75186f2cadb136",
+    "src/skill_handoff_3d/env_action.py": "1cb41e134dbe52ecf118dee30fde375905842ba370746c3015d8adb498daa06f",
+    "src/skill_handoff_3d/flower_loader.py": "31584d434728cb68b6c29528ccfbf6157be65bb91f55130e280ba764d1b0b77f",
+    "src/skill_handoff_3d/flower_split.py": "48f2562f321791d51259524a6bf086535f1a83a3be226913f16d5288494358aa",
+    "src/skill_handoff_3d/initial_condition.py": "0c5078d943afaa7fb492f35b02ccec3855270487e9400ecff1dbf1dd5f9ce2df",
+    "src/skill_handoff_3d/offline.py": "3cb55e265214ee35cd5bc01e9f5d9a14326865847ca0121aad2c270b44173514",
+    "src/skill_handoff_3d/rng_codec.py": "3d351f3101349cb6ad2e482f8908023ba3036e21820bb97cf10108c9ef960575",
+    "src/skill_handoff_3d/scene_objects.py": "d9887f165d368add4f78879f66831322ab45800bb482080012996e650ee1a1b7",
+    "src/skill_handoff_3d/spatial_rgb_features.py": "6aaa0f11eb079b5e2164972396f38566983e062fdf0a339a5dbb778f9fb10ab5",
+    "src/skill_handoff_3d/spatial_temporal_net.py": "75dbcd5769675bbba798c0eb8d15b8110d69845492a0c1d1d91b698846cab470",
+    "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+  },
+  "stop_point": "directed187_cpu_precheck_complete",
+  "validity_rule": "GPU run requires matching source_digest_sha256 and input_digest_sha256, not git HEAD equality",
+  "workset_sha256": "dbcb210b32ac38559d8509d932f9677bf0d738d7abbf91b780b23c3a3dd878d7"
+}

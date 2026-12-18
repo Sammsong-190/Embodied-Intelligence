@@ -762,20 +762,128 @@ class Gate1BRealLoopUnit(unittest.TestCase):
         self.assertEqual(out["flower_inferences"], 0)
         self.assertEqual(out["chunk_idx_end"], 35)
 
-    def test_terminate_uses_sealed_subtask_count_not_sequence(self):
-        """Last sealed subtask must not claim ran_next when sequence is longer."""
+    def test_terminate_truncated_chain_runs_next_sequence_task(self):
+        """A: sealed prefix last (sub_i=3) with sequence len=5 must still hand off to next."""
         _assert_no_cuda()
-        # sequence-length style (wrong): would set ran_next True
-        wrong = self.loop.terminate_local_two_stage("direct_continue", 3, 5, True, 100, False)
-        self.assertTrue(wrong["ran_next_subtask"])
-        # sealed subtask count (correct): last index has no next
-        right = self.loop.terminate_local_two_stage("direct_continue", 3, 4, True, 100, False)
-        self.assertFalse(right["ran_next_subtask"])
-        self.assertEqual(right["termination_reason"], "last_subtask_handoff_stop")
-        # expand_candidate_real must bind n_sub to len(subtasks)
+        term = self.loop.terminate_local_two_stage("direct_continue", 3, 5, True, 100, False)
+        self.assertTrue(term["ran_next_subtask"])
+        self.assertEqual(term["termination_reason"], "handoff_then_next_subtask")
         src = (ROOT / "scripts/gate1b_4chain_gpu_batch.py").read_text()
-        self.assertIn('n_sub = len(sealed["subtasks"])', src)
-        self.assertNotIn('n_sub = len(sealed["sequence"])', src)
+        self.assertIn('n_sub = len(sealed["sequence"])', src)
+        self.assertNotIn('n_sub = len(sealed["subtasks"])', src)
+
+    def test_terminate_true_last_sequence_task_stops(self):
+        """B: sub_i=4 on sequence len=5 is the real last skill."""
+        _assert_no_cuda()
+        term = self.loop.terminate_local_two_stage("direct_handoff", 4, 5, True, 100, False)
+        self.assertFalse(term["ran_next_subtask"])
+        self.assertEqual(term["termination_reason"], "last_subtask_handoff_stop")
+
+    def test_sequence_task_spec_and_truncated_next_subtask(self):
+        """C: truncated chain handoff resolves task4 via sequence + annotations, not sealed subtasks."""
+        _assert_no_cuda()
+        sealed = {
+            "chain_id": "trunc",
+            "sequence": ["task0", "task1", "task2", "task3", "task4"],
+            "subtasks": [
+                {"index": 0, "name": "task0", "lang": "l0"},
+                {"index": 1, "name": "task1", "lang": "l1"},
+                {"index": 2, "name": "task2", "lang": "l2"},
+                {"index": 3, "name": "task3", "lang": "l3"},
+            ],
+        }
+        annotations = {f"task{i}": [f"lang-{i}"] for i in range(5)}
+        self.assertTrue(self.batch.is_truncated_sequence_last_executed(sealed, 3))
+        spec = self.batch.sequence_task_spec(sealed, annotations, 4)
+        self.assertEqual(spec, {"index": 4, "name": "task4", "lang": "lang-4"})
+
+        began = []
+
+        class FakeSession:
+            def begin_task(self, name, lang):
+                began.append((name, lang))
+
+        class FakePolicy:
+            pass
+
+        class FakeBundle:
+            def make_branch(self):
+                return object()
+
+        ledger = self.batch._empty_ledger()
+        term = {"ran_next_subtask": True}
+        with mock.patch.object(self.batch, "run_autonomous_fresh_subtask") as run_fresh:
+            run_fresh.return_value = {
+                "blocks": [{"t_phys": 10, "t_det": 10, "detector_score": 0.1, "oracle_last": False}],
+                "handoff": None,
+                "env_steps": 10,
+                "env_step_bucket": "normal",
+                "env_steps_normal": 10,
+                "env_steps_repair_recovery": 0,
+                "flower_inferences": 1,
+                "detector_inferences": 1,
+                "t_phys": 10,
+                "t_det": 10,
+                "truncated_by_360": False,
+            }
+            for arm in ("direct_handoff", "peek_handoff"):
+                began.clear()
+                term_arm = self.loop.terminate_local_two_stage(arm, 3, 5, True, 40, False)
+                self.assertTrue(term_arm["ran_next_subtask"])
+                nxt = self.batch._run_next_subtask_if_needed(
+                    term_arm, FakeSession(), sealed, 3, FakePolicy(), FakeBundle(), None, ledger, annotations,
+                )
+                self.assertIsNotNone(nxt)
+                self.assertEqual(began, [("task4", "lang-4")])
+                self.assertEqual(nxt["sequence_task"]["name"], "task4")
+                self.assertEqual(nxt["blocks"][0]["t_phys"], 10)
+                clock_arg = run_fresh.call_args[0][7]
+                self.assertEqual(clock_arg.t_phys, 0)
+                self.assertEqual(clock_arg.t_det, 0)
+                self.assertEqual(run_fresh.call_args[0][4], "lang-4")
+                self.assertEqual(run_fresh.call_args[0][6], 4)
+
+    def test_continue_repair_arms_truncated_local_two_stage(self):
+        """D: continue/repair on truncated chain also schedule next sequence task."""
+        _assert_no_cuda()
+        for arm in ("direct_continue", "direct_repair", "peek_continue", "peek_repair"):
+            term = self.loop.terminate_local_two_stage(arm, 3, 5, True, 80, False)
+            self.assertTrue(term["ran_next_subtask"], arm)
+            self.assertEqual(term["termination_reason"], "handoff_then_next_subtask", arm)
+
+    def test_full_sequence_five_tasks_behavior(self):
+        """E: intact 5-task chain still continues current from t_cand and next from 0."""
+        _assert_no_cuda()
+        sealed = {
+            "chain_id": "full5",
+            "sequence": ["t0", "t1", "t2", "t3", "t4"],
+            "subtasks": [{"index": i, "name": f"t{i}", "lang": f"l{i}"} for i in range(5)],
+        }
+        annotations = {f"t{i}": [f"lang-{i}"] for i in range(5)}
+        self.assertFalse(self.batch.is_truncated_sequence_last_executed(sealed, 3))
+        # mid-chain handoff uses sequence index 4 language
+        spec = self.batch.sequence_task_spec(sealed, annotations, 4)
+        self.assertEqual(spec["lang"], "lang-4")
+        term = self.loop.terminate_local_two_stage("direct_continue", 2, 5, True, 50, False)
+        self.assertTrue(term["ran_next_subtask"])
+        # EP_LEN contract
+        self.assertEqual(self.loop.EP_LEN, 360)
+
+    def test_no_forged_next_when_sequence_exhausted(self):
+        """F: no next_subtask when already on the last sequence skill."""
+        _assert_no_cuda()
+        sealed = {
+            "chain_id": "end",
+            "sequence": ["a", "b", "c", "d", "e"],
+            "subtasks": [{"index": i, "name": x, "lang": x} for i, x in enumerate("abcde")],
+        }
+        annotations = {x: [x] for x in "abcde"}
+        term = self.loop.terminate_local_two_stage("direct_handoff", 4, 5, True, 20, False)
+        self.assertFalse(term["ran_next_subtask"])
+        nxt = self.batch._run_next_subtask_if_needed(
+            term, None, sealed, 4, None, None, None, self.batch._empty_ledger(), annotations,
+        )
+        self.assertIsNone(nxt)
 
     def test_natural_preflight_digest_gate(self):
         _assert_no_cuda()

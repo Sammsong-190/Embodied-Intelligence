@@ -438,10 +438,10 @@ def run_sealed_prefix_gate(assets_natural_ids, policy, official, flower_lock, de
     return payload
 
 
-def run_gpu() -> int:
+def run_gpu(repair_manifest: Path | None = None, only_repair_candidates: bool = False) -> int:
     from transformers import AutoModelForCausalLM, AutoProcessor
     from skill_handoff_3d.flower_loader import _force_local_from_pretrained, build_cpu_flower, load_local_paths
-    from smoke_flower_calvin import _enable_deterministic, _official_state, val_transforms
+    from smoke_flower_calvin import _enable_deterministic, _official_state, load_annotations, val_transforms
     from skill_handoff_3d.worker_session import WorkerSession
     from pilot_mesa_concurrency_2 import _assert_boot
     from gate1b_real_loop import FlowerPolicy, SharedDetectorBundle, replay_to_candidate
@@ -457,6 +457,20 @@ def run_gpu() -> int:
         cid: json.loads((ROOT / "outputs/gate1a_287/chains" / f"{cid}.json").read_text(encoding="utf-8"))
         for cid in work["natural_ids"]
     }
+    annotations = load_annotations()
+    repair_keys = None
+    if only_repair_candidates:
+        if repair_manifest is None or not Path(repair_manifest).is_file():
+            raise AuthError("--only-repair-candidates requires an existing --repair-manifest")
+        man = json.loads(Path(repair_manifest).read_text(encoding="utf-8"))
+        rows = man.get("candidates") or []
+        if len(rows) != 37:
+            raise AuthError(f"repair manifest must list exactly 37 candidates, got {len(rows)}")
+        repair_keys = {
+            (r["chain_id"], int(r["subtask_index"]), int(r["t_phys"])) for r in rows
+        }
+        if len(repair_keys) != 37:
+            raise AuthError("repair manifest keys not unique")
 
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     _enable_deterministic()
@@ -504,10 +518,21 @@ def run_gpu() -> int:
     CAND_OUT.mkdir(parents=True, exist_ok=True)
     pending = []
     for cand in work["candidates"]:
+        key = (cand["chain_id"], int(cand["subtask_index"]), int(cand["t_phys"]))
+        if repair_keys is not None and key not in repair_keys:
+            continue
         atom = candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
-        if atom.is_file():
+        if repair_keys is None and atom.is_file():
+            continue
+        # Repair mode: always (re)process the 37 keys even if an old atom exists;
+        # caller must archive legacy atoms before launch.
+        if repair_keys is not None and atom.is_file():
+            # Resume: skip if atom already rewritten after archive (sha differs from legacy).
+            # Conservative: if file exists, skip (archive step removes/moves old atoms first).
             continue
         pending.append(cand)
+    if repair_keys is not None and len(pending) > 37:
+        raise AuthError(f"repair pending {len(pending)} exceeds 37")
 
     errors: list[dict] = []
     done: list[dict] = []
@@ -530,6 +555,7 @@ def run_gpu() -> int:
             detector_bundle=detector_bundle,
             include_peek_and_stay=include_diag,
             peek_obs_dir=PEEK_OBS_OUT,
+            annotations=annotations,
         )
         if include_diag:
             exp["peek_and_stay_selected"] = True
@@ -656,19 +682,26 @@ def main() -> int:
     g.add_argument("--cpu-precheck", action="store_true")
     g.add_argument("--gpu", action="store_true")
     parser.add_argument("--confirm-gpu3-natural100", action="store_true")
+    parser.add_argument("--repair-manifest", type=Path, default=None)
+    parser.add_argument("--only-repair-candidates", action="store_true")
     args = parser.parse_args()
     if args.cpu_precheck:
-        if args.confirm_gpu3_natural100:
-            return refuse("--confirm-gpu3-natural100 only valid with --gpu")
+        if args.confirm_gpu3_natural100 or args.only_repair_candidates or args.repair_manifest:
+            return refuse("repair/gpu flags invalid with --cpu-precheck")
         return run_cpu_precheck()
     if not args.confirm_gpu3_natural100:
         return refuse("refusing --gpu without --confirm-gpu3-natural100")
+    if args.only_repair_candidates and args.repair_manifest is None:
+        return refuse("--only-repair-candidates requires --repair-manifest")
     try:
         check_gpu3_env_or_raise()
         check_preflight_or_raise()
     except AuthError as exc:
         return refuse(str(exc))
-    return run_gpu()
+    return run_gpu(
+        repair_manifest=args.repair_manifest,
+        only_repair_candidates=bool(args.only_repair_candidates),
+    )
 
 
 if __name__ == "__main__":

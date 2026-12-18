@@ -624,19 +624,54 @@ def _assert_ledger(ledger: dict) -> None:
         raise RuntimeError(f"ledger total mismatch: {ledger}")
 
 
-def _run_next_subtask_if_needed(term, session, sealed, sub_i, policy, detector_bundle, official, ledger):
+def sequence_task_spec(sealed: dict, annotations: dict, index: int) -> dict:
+    """Resolve a task from the original chain sequence + annotation language.
+
+    Gate 1A sealed["subtasks"] only covers the executed prefix. Local two-stage
+    continuation must look up later skills from sealed["sequence"] and load_annotations().
+    """
+    sequence = sealed.get("sequence") or []
+    idx = int(index)
+    if idx < 0 or idx >= len(sequence):
+        raise RuntimeError(
+            f"sequence index {idx} out of range for chain={sealed.get('chain_id')} "
+            f"len(sequence)={len(sequence)}"
+        )
+    name = sequence[idx]
+    if name not in annotations:
+        raise RuntimeError(f"annotation missing for task {name!r} (chain={sealed.get('chain_id')})")
+    langs = annotations[name]
+    if not langs:
+        raise RuntimeError(f"empty annotation languages for task {name!r}")
+    lang = langs[0]
+    return {"index": idx, "name": name, "lang": lang}
+
+
+def is_truncated_sequence_last_executed(sealed: dict, subtask_index: int) -> bool:
+    """Affected iff last executed sealed subtask but original sequence still continues."""
+    si = int(subtask_index)
+    return si + 1 == len(sealed["subtasks"]) and si + 1 < len(sealed["sequence"])
+
+
+def _run_next_subtask_if_needed(
+    term, session, sealed, sub_i, policy, detector_bundle, official, ledger, annotations,
+):
     if not term.get("ran_next_subtask"):
         return None
-    if sub_i + 1 >= len(sealed["subtasks"]):
-        raise RuntimeError("ran_next_subtask=True but no next subtask exists")
-    nxt = sealed["subtasks"][sub_i + 1]
-    session.begin_task(nxt["name"], nxt["lang"])
+    if annotations is None:
+        raise RuntimeError("annotations required to run next sequence task")
+    if sub_i + 1 >= len(sealed["sequence"]):
+        raise RuntimeError("ran_next_subtask=True but no next sequence task exists")
+    next_spec = sequence_task_spec(sealed, annotations, sub_i + 1)
+    session.begin_task(next_spec["name"], next_spec["lang"])
     clock_next = DualClock(t_phys=0, t_det=0)
     det2 = detector_bundle.make_branch()
     cont = run_autonomous_fresh_subtask(
-        session, policy, det2, official, nxt["lang"], sealed["chain_id"],
-        sub_i + 1, clock_next, stop_on_handoff=True,
+        session, policy, det2, official, next_spec["lang"], sealed["chain_id"],
+        int(next_spec["index"]), clock_next, stop_on_handoff=True,
     )
+    cont = dict(cont)
+    cont["sequence_task"] = next_spec
     _add_ledger(ledger, cont)
     return cont
 
@@ -653,19 +688,33 @@ def expand_candidate_real(
     detector_bundle: SharedDetectorBundle | None = None,
     include_peek_and_stay: bool = True,
     peek_obs_dir: Path | None = None,
+    annotations: dict | None = None,
 ) -> dict:
     global _EXPAND_CALLS
     _EXPAND_CALLS += 1
     if detector_bundle is None:
         detector_bundle = SharedDetectorBundle(FROZEN_MODEL, device=policy.device, forward_lock=flower_lock)
+    if annotations is None:
+        from smoke_flower_calvin import load_annotations
+        annotations = load_annotations()
 
     arms = {}
     ledger = _empty_ledger()
     diagnostic_ledger = _empty_ledger()
-    # Use sealed subtask count — sequence length can be longer when later skills were not executed.
-    n_sub = len(sealed["subtasks"])
+    # Local two-stage stop semantics use the full original skill sequence length.
+    n_sub = len(sealed["sequence"])
     sub_i = int(cand["subtask_index"])
     t_cand = int(cand["t_phys"])
+    if sub_i < 0 or sub_i >= len(sealed["subtasks"]):
+        raise RuntimeError(
+            f"candidate subtask_index={sub_i} outside sealed subtasks "
+            f"(n={len(sealed['subtasks'])}) chain={sealed.get('chain_id')}"
+        )
+    if sub_i >= len(sealed["sequence"]):
+        raise RuntimeError(
+            f"candidate subtask_index={sub_i} outside sequence "
+            f"(n={len(sealed['sequence'])}) chain={sealed.get('chain_id')}"
+        )
     current = sealed["subtasks"][sub_i]
     atom_id = f"{sealed['chain_id']}_s{sub_i}_t{t_cand}"
 
@@ -772,7 +821,9 @@ def expand_candidate_real(
                     )}
                     ledger["env_steps_peek"] += int(peek.get("physical_steps") or 0)
                 term = terminate_local_two_stage(arm, sub_i, n_sub, True, clock.t_phys, False)
-                nxt = _run_next_subtask_if_needed(term, session, sealed, sub_i, policy, detector_bundle, official, ledger)
+                nxt = _run_next_subtask_if_needed(
+                    term, session, sealed, sub_i, policy, detector_bundle, official, ledger, annotations,
+                )
                 if term["ran_next_subtask"] and nxt is None:
                     raise RuntimeError(f"{arm}: ran_next_subtask True but next_subtask missing")
                 if nxt is not None:
@@ -800,7 +851,9 @@ def expand_candidate_real(
                 term = terminate_local_two_stage(
                     arm, sub_i, n_sub, cont["handoff"] is not None, clock.t_phys, clock.truncated_by_360,
                 )
-                nxt = _run_next_subtask_if_needed(term, session, sealed, sub_i, policy, detector_bundle, official, ledger)
+                nxt = _run_next_subtask_if_needed(
+                    term, session, sealed, sub_i, policy, detector_bundle, official, ledger, annotations,
+                )
                 if term["ran_next_subtask"] and nxt is None:
                     raise RuntimeError(f"{arm}: ran_next_subtask True but next_subtask missing")
                 if nxt is not None:
@@ -856,7 +909,9 @@ def expand_candidate_real(
                 term = terminate_local_two_stage(
                     arm, sub_i, n_sub, cont["handoff"] is not None, clock.t_phys, clock.truncated_by_360,
                 )
-                nxt = _run_next_subtask_if_needed(term, session, sealed, sub_i, policy, detector_bundle, official, ledger)
+                nxt = _run_next_subtask_if_needed(
+                    term, session, sealed, sub_i, policy, detector_bundle, official, ledger, annotations,
+                )
                 if term["ran_next_subtask"] and nxt is None:
                     raise RuntimeError(f"{arm}: ran_next_subtask True but next_subtask missing")
                 if nxt is not None:
@@ -905,16 +960,19 @@ def expand_candidate_real(
             flower_inf = first["flower_inferences"]
             det_inf = first["detector_inferences"]
             if first["handoff"] is not None:
-                for st in sealed["subtasks"][sub_i + 1:]:
-                    session.begin_task(st["name"], st["lang"])
+                for next_i in range(sub_i + 1, len(sealed["sequence"])):
+                    next_spec = sequence_task_spec(sealed, annotations, next_i)
+                    session.begin_task(next_spec["name"], next_spec["lang"])
                     clock_n = DualClock(t_phys=0, t_det=0)
                     det_n = detector_bundle.make_branch()
                     run = run_autonomous_fresh_subtask(
-                        session, policy, det_n, official, st["lang"], sealed["chain_id"],
-                        int(st["index"]), clock_n, stop_on_handoff=True,
+                        session, policy, det_n, official, next_spec["lang"], sealed["chain_id"],
+                        int(next_spec["index"]), clock_n, stop_on_handoff=True,
                     )
                     subtask_runs.append({
-                        "subtask_index": int(st["index"]),
+                        "subtask_index": int(next_spec["index"]),
+                        "task_name": next_spec["name"],
+                        "lang": next_spec["lang"],
                         "t_start_phys": 0,
                         "t_start_det": 0,
                         "t_end_phys": run["t_phys"],
@@ -1127,6 +1185,9 @@ def run_gpu_batch(assets: dict) -> int:
             raise RuntimeError("worker saw CUDA")
         return session
 
+    from smoke_flower_calvin import load_annotations as _load_ann
+    annotations = _load_ann()
+
     def process_chain(index: int, chain_cfg: dict) -> dict:
         sealed = assets["sealed"][chain_cfg["chain_id"]]
         cands = list_rule_a_candidates(sealed, params)
@@ -1137,6 +1198,7 @@ def run_gpu_batch(assets: dict) -> int:
                 session_factory, reset_states[chain_cfg["chain_id"]], sealed, cand,
                 policy, official, flower_lock, measure_full_chain=measure_full,
                 detector_bundle=detector_bundle,
+                annotations=annotations,
             ))
         cross = None
         if index == 0 and cands:

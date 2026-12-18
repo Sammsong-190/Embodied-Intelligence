@@ -84,7 +84,7 @@
     }
   ],
   "code_dirty": false,
-  "code_dirty_helper_revision": "22a62adc5bf881123f63c9cf417a7982095c7f19",
+  "code_dirty_helper_revision": "7dd6905cc830797751c4e53843cfab7327ab6f45",
   "code_dirty_lines": [],
   "cuda_initialized": false,
   "four_chain_outputs_untouched": true,
@@ -93,7 +93,7 @@
   "gate1b_directed_remaining_started": false,
   "gate1b_natural100_started": false,
   "gate1b_started": false,
-  "git_revision": "22a62adc5bf881123f63c9cf417a7982095c7f19",
+  "git_revision": "7dd6905cc830797751c4e53843cfab7327ab6f45",
   "gpu_touched": false,
   "holders_after": [
     124494,
@@ -111,14 +111,14 @@
   "peek_and_stay_subset_sha256": "90384db9cb706cec4c3c31e280fb4d16d6e3d998e397a76812d96b9b038c0a5e",
   "protocol": "gate1b-natural-100-cpu-precheck-v1",
   "sealed_prefix_chains": 4,
-  "source_digest_sha256": "88e9624fe339a4296e3d121b6385a47d6f42f95f6e51e91dd9c5733b97dce228",
+  "source_digest_sha256": "2ab0650173c0b46e430c8e6923d783e58e89d667a137f121cc2cc066f23f6cc3",
   "source_files_sha256": {
     "configs/gate1b_frozen_spec.json": "d2d403901b1d46b4e4bde8afd158d7b47434275083a191c667c2b6aab14905ec",
     "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
     "scripts/gate1b_4chain_gpu_batch.py": "7e3195f1e4ac632133e3e8040b38583c8fde874a4be94f35833c6bc65268a4d4",
     "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
     "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
-    "scripts/gate1b_natural_100.py": "beab20a9e9d7235908672faab709a0238c4b7fb62bb4daf602e76140700ea559",
+    "scripts/gate1b_natural_100.py": "45ed1e50d4b62d44a3aa4be61b3d71f7d061ba079682d6a4c3ae0b7176d5190e",
     "scripts/gate1b_real_loop.py": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
     "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
   },

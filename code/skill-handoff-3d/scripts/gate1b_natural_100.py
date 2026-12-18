@@ -376,64 +376,98 @@ def run_cpu_precheck() -> int:
     return 0 if passed else 1
 
 
-def run_sealed_prefix_gate(assets_natural_ids, policy, official, flower_lock, detector_bundle, sealed_map, train_map, params):
-    """Full sealed match on first SEALED_PREFIX_CHAINS natural chains' candidates before any expand."""
+def run_sealed_prefix_gate(
+    assets_natural_ids,
+    policy,
+    official,
+    flower_lock,
+    detector_bundle,
+    sealed_map,
+    train_map,
+    params,
+    repair_keys: set[tuple] | None = None,
+):
+    """Sealed match before expand.
+
+    Default Natural 100: first SEALED_PREFIX_CHAINS chains' all rule-A candidates.
+    Repair mode: only the exact repair_keys set (expected 37).
+    """
     from smoke_flower_calvin import _official_state
     from skill_handoff_3d.worker_session import WorkerSession
     from pilot_mesa_concurrency_2 import _assert_boot
     from gate1b_4chain_gpu_batch import list_rule_a_candidates
     from gate1b_real_loop import verify_sealed_match_detector_on_session, verify_sealed_match_on_gpu
 
+    work_items = []
+    if repair_keys is not None:
+        # Preserve manifest order by sorting keys for determinism.
+        for chain_id, sub_i, t_cand in sorted(repair_keys):
+            work_items.append({"chain_id": chain_id, "subtask_index": int(sub_i), "t_phys": int(t_cand)})
+        if len(work_items) != 37:
+            raise RuntimeError(f"repair sealed gate expects 37 keys, got {len(work_items)}")
+    else:
+        for chain_id in assets_natural_ids[:SEALED_PREFIX_CHAINS]:
+            sealed = sealed_map[chain_id]
+            for cand in list_rule_a_candidates(sealed, params):
+                work_items.append({
+                    "chain_id": chain_id,
+                    "subtask_index": int(cand["subtask_index"]),
+                    "t_phys": int(cand["t_phys"]),
+                })
+
     results = []
-    for chain_id in assets_natural_ids[:SEALED_PREFIX_CHAINS]:
+    for item in work_items:
+        chain_id = item["chain_id"]
         sealed = sealed_map[chain_id]
         reset = _official_state(train_map[chain_id])
-        for cand in list_rule_a_candidates(sealed, params):
-            sub_i = int(cand["subtask_index"])
-            t_cand = int(cand["t_phys"])
-            session = WorkerSession(
-                "mesa_surfaceless_egl",
-                extra_env={"SKILL3D_RENDERER_MODE": "passthrough", "LP_NUM_THREADS": LP, "CUDA_VISIBLE_DEVICES": ""},
-                exclusive=False,
+        sub_i = int(item["subtask_index"])
+        t_cand = int(item["t_phys"])
+        session = WorkerSession(
+            "mesa_surfaceless_egl",
+            extra_env={"SKILL3D_RENDERER_MODE": "passthrough", "LP_NUM_THREADS": LP, "CUDA_VISIBLE_DEVICES": ""},
+            exclusive=False,
+        )
+        try:
+            _assert_boot(session.boot, LP)
+            session.reset(*reset[:2])
+            flower_part = verify_sealed_match_on_gpu(
+                session, policy, detector_bundle.make_branch(), official, sealed, sub_i, t_cand, True,
             )
-            try:
-                _assert_boot(session.boot, LP)
-                session.reset(*reset[:2])
-                flower_part = verify_sealed_match_on_gpu(
-                    session, policy, detector_bundle.make_branch(), official, sealed, sub_i, t_cand, True,
-                )
-            finally:
-                session.close()
-            session2 = WorkerSession(
-                "mesa_surfaceless_egl",
-                extra_env={"SKILL3D_RENDERER_MODE": "passthrough", "LP_NUM_THREADS": LP, "CUDA_VISIBLE_DEVICES": ""},
-                exclusive=False,
+        finally:
+            session.close()
+        session2 = WorkerSession(
+            "mesa_surfaceless_egl",
+            extra_env={"SKILL3D_RENDERER_MODE": "passthrough", "LP_NUM_THREADS": LP, "CUDA_VISIBLE_DEVICES": ""},
+            exclusive=False,
+        )
+        try:
+            _assert_boot(session2.boot, LP)
+            session2.reset(*reset[:2])
+            det_part = verify_sealed_match_detector_on_session(
+                session2, policy, detector_bundle.make_branch(), official, sealed, sub_i, t_cand, True,
             )
-            try:
-                _assert_boot(session2.boot, LP)
-                session2.reset(*reset[:2])
-                det_part = verify_sealed_match_detector_on_session(
-                    session2, policy, detector_bundle.make_branch(), official, sealed, sub_i, t_cand, True,
-                )
-            finally:
-                session2.close()
-            results.append({
-                "chain_id": chain_id,
-                "subtask_index": sub_i,
-                "t_cand": t_cand,
-                "sealed_command_match": True,
-                "rgb_match": True,
-                "detector_score_match": True,
-                "detector_score": det_part["detector_score"],
-                "flower_comparisons_n": len(flower_part["comparisons"]),
-            })
+        finally:
+            session2.close()
+        results.append({
+            "chain_id": chain_id,
+            "subtask_index": sub_i,
+            "t_cand": t_cand,
+            "sealed_command_match": True,
+            "rgb_match": True,
+            "detector_score_match": True,
+            "detector_score": det_part["detector_score"],
+            "flower_comparisons_n": len(flower_part["comparisons"]),
+        })
     payload = {
         "passed": True,
         "candidate_count": len(results),
-        "prefix_chains": SEALED_PREFIX_CHAINS,
+        "prefix_chains": None if repair_keys is not None else SEALED_PREFIX_CHAINS,
+        "repair_mode": repair_keys is not None,
         "expand_calls_during_gate": 0,
         "results": results,
     }
+    if repair_keys is not None and int(payload["candidate_count"]) != 37:
+        raise RuntimeError(f"repair sealed gate candidate_count={payload['candidate_count']} != 37")
     write_json(SEALED_GATE, payload)
     return payload
 
@@ -489,13 +523,22 @@ def run_gpu(repair_manifest: Path | None = None, only_repair_candidates: bool = 
         sealed_report = run_sealed_prefix_gate(
             work["natural_ids"], policy, official, flower_lock, detector_bundle,
             sealed_map, train, work["frozen"]["candidate_rule"],
+            repair_keys=repair_keys,
         )
+        if repair_keys is not None:
+            if not sealed_report.get("passed"):
+                raise RuntimeError("repair sealed gate failed")
+            if int(sealed_report.get("candidate_count") or 0) != 37:
+                raise RuntimeError(f"repair sealed gate count={sealed_report.get('candidate_count')} != 37")
+            if int(sealed_report.get("expand_calls_during_gate") or 0) != 0:
+                raise RuntimeError("expand_calls_during_gate != 0")
     except Exception as exc:
         failure = {
             "passed": False,
             "gate1b_natural100_started": True,
             "gate1b_directed_remaining_started": False,
             "stop_point": "sealed_match_prefix_failed",
+            "repair_mode": repair_keys is not None,
             "error": f"{type(exc).__name__}: {exc}",
             "traceback": traceback.format_exc(),
         }
@@ -516,23 +559,41 @@ def run_gpu(repair_manifest: Path | None = None, only_repair_candidates: bool = 
     reset_states = {cid: _official_state(train[cid]) for cid in work["natural_ids"]}
     PEEK_OBS_OUT.mkdir(parents=True, exist_ok=True)
     CAND_OUT.mkdir(parents=True, exist_ok=True)
+    source_now = compute_source_digest()
+    repair_git = git_revision()
     pending = []
-    for cand in work["candidates"]:
-        key = (cand["chain_id"], int(cand["subtask_index"]), int(cand["t_phys"]))
-        if repair_keys is not None and key not in repair_keys:
-            continue
-        atom = candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
-        if repair_keys is None and atom.is_file():
-            continue
-        # Repair mode: always (re)process the 37 keys even if an old atom exists;
-        # caller must archive legacy atoms before launch.
-        if repair_keys is not None and atom.is_file():
-            # Resume: skip if atom already rewritten after archive (sha differs from legacy).
-            # Conservative: if file exists, skip (archive step removes/moves old atoms first).
-            continue
-        pending.append(cand)
-    if repair_keys is not None and len(pending) > 37:
-        raise AuthError(f"repair pending {len(pending)} exceeds 37")
+    repaired_existing = 0
+    if repair_keys is not None:
+        atoms_now = list(CAND_OUT.glob("*.json"))
+        # First launch after archive: exactly 246 remaining; resume may have 246+rewritten.
+        for cand in work["candidates"]:
+            key = (cand["chain_id"], int(cand["subtask_index"]), int(cand["t_phys"]))
+            if key not in repair_keys:
+                continue
+            atom = candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
+            if atom.is_file():
+                rec = json.loads(atom.read_text(encoding="utf-8"))
+                if rec.get("repair_mode") is True and rec.get("repair_source_digest_sha256") == source_now["source_digest_sha256"]:
+                    repaired_existing += 1
+                    continue
+                raise AuthError(
+                    f"repair target atom exists without matching repair_mode marker: {atom.name}"
+                )
+            pending.append(cand)
+        if repaired_existing + len(pending) != 37:
+            raise AuthError(
+                f"repair set incomplete: repaired_existing={repaired_existing} pending={len(pending)} != 37"
+            )
+        if repaired_existing == 0 and len(pending) != 37:
+            raise AuthError(f"first repair launch requires pending==37, got {len(pending)}")
+        if repaired_existing == 0 and len(atoms_now) != 246:
+            raise AuthError(f"first repair launch requires candidates/==246, got {len(atoms_now)}")
+    else:
+        for cand in work["candidates"]:
+            atom = candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
+            if atom.is_file():
+                continue
+            pending.append(cand)
 
     errors: list[dict] = []
     done: list[dict] = []
@@ -571,6 +632,13 @@ def run_gpu(repair_manifest: Path | None = None, only_repair_candidates: bool = 
             "gate1b_directed_remaining_started": False,
             "offline_labels_not_used_in_decision": True,
         }
+        if repair_keys is not None:
+            record.update({
+                "repair_mode": True,
+                "repair_manifest_version": "gate1b-natural-100-repair-7b579d1-manifest-v1",
+                "repair_source_git_revision": repair_git,
+                "repair_source_digest_sha256": source_now["source_digest_sha256"],
+            })
         atom = candidate_atom_path(cand["chain_id"], cand["subtask_index"], cand["t_phys"])
         write_json(atom, record)
         return {
@@ -629,9 +697,21 @@ def run_gpu(repair_manifest: Path | None = None, only_repair_candidates: bool = 
         if not fatal["flag"]:
             pool.shutdown(wait=True, cancel_futures=False)
         atoms = sorted(CAND_OUT.glob("*.json"))
+        expected_atoms = 283
+        if repair_keys is not None:
+            expected_atoms = 283
+            protocol = "gate1b-natural-100-repair-7b579d1-v1"
+            stop_ok = "natural100_repair37_complete_awaiting_audit"
+            stop_bad = "natural100_repair37_partial_or_failed_resume_safe"
+            skipped = repaired_existing
+        else:
+            protocol = "gate1b-natural-100-gpu-v1"
+            stop_ok = "natural100_complete_awaiting_review"
+            stop_bad = "natural100_partial_or_failed_resume_safe"
+            skipped = 283 - len(pending)
         summary = {
-            "passed": len(atoms) == 283 and not errors and not fatal["flag"],
-            "protocol": "gate1b-natural-100-gpu-v1",
+            "passed": len(atoms) == expected_atoms and not errors and not fatal["flag"],
+            "protocol": protocol,
             "gate1_started": False,
             "gate1a_started": False,
             "gate1b_started": False,
@@ -645,7 +725,7 @@ def run_gpu(repair_manifest: Path | None = None, only_repair_candidates: bool = 
             "errors_n": len(errors),
             "errors": errors[:50],
             "fatal": bool(fatal["flag"]),
-            "skipped_existing": 283 - len(pending),
+            "skipped_existing": skipped,
             "peek_and_stay_subset_sha256": work["peek_and_stay_subset_sha256"],
             "peek_and_stay_distinct_chains": work["peek_and_stay_distinct_chains"],
             "sealed_match_gate": sealed_report,
@@ -658,12 +738,19 @@ def run_gpu(repair_manifest: Path | None = None, only_repair_candidates: bool = 
                 "gpu_forward_serialization": "flower_lock",
                 "note": "candidate-level dynamic pool; Mesa concurrent; GPU forwards serialized",
             },
-            "stop_point": (
-                "natural100_complete_awaiting_review"
-                if len(atoms) == 283 and not errors
-                else "natural100_partial_or_failed_resume_safe"
-            ),
+            "stop_point": stop_ok if len(atoms) == expected_atoms and not errors else stop_bad,
         }
+        if repair_keys is not None:
+            summary.update({
+                "repair_mode": True,
+                "repair_manifest": str(repair_manifest),
+                "repair_target_count": 37,
+                "repair_pending_at_start": len(pending),
+                "repair_already_rewritten": repaired_existing,
+                "repair_source_git_revision": repair_git,
+                "repair_source_digest_sha256": source_now["source_digest_sha256"],
+                "only_repair_candidates": True,
+            })
         write_json(SUMMARY, summary)
         print(json.dumps({
             "passed": summary["passed"],

@@ -1,0 +1,100 @@
+{
+  "blind_oracle": {
+    "issues_n": 0,
+    "issues_sample": []
+  },
+  "candidate_manifest": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/candidate_sha256_manifest.json",
+  "counts": {
+    "candidate_after_first_failure": 13,
+    "candidate_index_max": 282,
+    "candidate_index_min": 0,
+    "candidate_index_missing": [],
+    "candidates": 283,
+    "full_chain_to_end_atoms": 0,
+    "local_two_stage_atoms": 283,
+    "natural_chains": 100,
+    "non_natural_atoms": 0,
+    "unique_keys": 283
+  },
+  "gate1b_directed_remaining_started": false,
+  "git_revision": "3f895a41494353142277c89f458297ec0fa0efed",
+  "original_summary_preserved": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/summary.json",
+  "original_summary_sha256": "9df72b7f7cd786d1d418140606f7d2cfb98abb4f7fdff5ea83538b27b5a46707",
+  "peek_dedupe": {
+    "independent_shared_peek_prefix_n": 283,
+    "note": "283 independent physical peeks; 849 = 283 x 3 subsequent-arm references when complete.",
+    "peek_continue_refs": 283,
+    "peek_handoff_refs": 283,
+    "peek_repair_refs": 283,
+    "rgb_hash_mismatch_n": 0,
+    "tcp_mismatch_n": 0,
+    "total_refs": 849
+  },
+  "peek_perturbation": {
+    "contact_changed": "87/283",
+    "grasp_retained": "283/283",
+    "high_tcp_outliers_mm_ge_80": [
+      {
+        "chain_id": "3be0c31c10040d462096e5997b83697bdb47a32e9156b9ba0ab1b7902e8adc14",
+        "contact_changed": true,
+        "grasp_retained": true,
+        "max_block_drift_mm": 86.4818965379318,
+        "max_block_orn_drift_rad": 0.7510476639758286,
+        "oracle_after_return": false,
+        "oracle_at_apex": false,
+        "oracle_before_peek": false,
+        "rgb_static": "e402509bb0212864abe2115c5d0facf37f58048b4219f64d76d1c335aa26d8c6",
+        "subtask_index": 2,
+        "t_phys": 60,
+        "tcp_return_error_mm": 82.43400100897328,
+        "tcp_return_orn_error_rad": 0.08782503829462462
+      },
+      {
+        "chain_id": "88d8aa454f0a0bac18f04bf8947a7cb860adcef097451f1c673015a267bfab5e",
+        "contact_changed": false,
+        "grasp_retained": true,
+        "max_block_drift_mm": 8.534476246392478e-06,
+        "max_block_orn_drift_rad": 4.00616824958546e-06,
+        "oracle_after_return": false,
+        "oracle_at_apex": false,
+        "oracle_before_peek": false,
+        "rgb_static": "3bcacb2d4bd3ad28389639b635bd44bef56ff93001e9e04e97c241aa1c349a22",
+        "subtask_index": 2,
+        "t_phys": 290,
+        "tcp_return_error_mm": 83.89041864198461,
+        "tcp_return_orn_error_rad": 0.1246632826511204
+      }
+    ],
+    "n": 283,
+    "no_reject_threshold": true,
+    "tcp_return_error_mm": {
+      "max": 83.89041864198461,
+      "mean": 17.562945612249777,
+      "median": 15.981700400621866,
+      "min": 1.4004593901463644
+    }
+  },
+  "protocol": "gate1b-natural-100-summary-audited-v1",
+  "provenance": {
+    "impact_scan": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/impact_scan.json",
+    "legacy_bug_commit": "7b579d1",
+    "note": "Atoms currently on disk were produced under 7b579d1 truncated-sequence semantics. A subsequent directed repair will rewrite only the affected set; do not claim a single source digest for a mixed tree until repair completes."
+  },
+  "seven_arms": {
+    "diagnostic": "peek_and_stay",
+    "extra": [],
+    "missing": [],
+    "peek_and_stay_distinct_chains": 30,
+    "peek_and_stay_n": 30,
+    "primary_seven": [
+      "direct_continue",
+      "direct_handoff",
+      "direct_repair",
+      "shared_peek_prefix",
+      "peek_continue",
+      "peek_handoff",
+      "peek_repair"
+    ]
+  },
+  "stop_point": "natural100_audited_cpu_only"
+}

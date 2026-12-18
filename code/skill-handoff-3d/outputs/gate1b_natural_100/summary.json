@@ -1,0 +1,423 @@
+{
+  "atoms_on_disk": 283,
+  "auto_start_directed_forbidden": true,
+  "concurrency": {
+    "candidate_workers": 4,
+    "gpu_forward_serialization": "flower_lock",
+    "note": "candidate-level dynamic pool; Mesa concurrent; GPU forwards serialized"
+  },
+  "directed_nonoverlap_count": 187,
+  "errors": [],
+  "errors_n": 0,
+  "fatal": false,
+  "gate1_started": false,
+  "gate1a_started": false,
+  "gate1b_directed_remaining_started": false,
+  "gate1b_natural100_started": true,
+  "gate1b_started": false,
+  "natural_candidate_count": 283,
+  "only_repair_candidates": true,
+  "passed": true,
+  "peek_and_stay_distinct_chains": 30,
+  "peek_and_stay_subset_sha256": "90384db9cb706cec4c3c31e280fb4d16d6e3d998e397a76812d96b9b038c0a5e",
+  "physical_gpu": {
+    "pci_bus_id": "00000000:5A:00.0",
+    "uuid": "GPU-942a66be-30dd-0550-04cc-821da746d285"
+  },
+  "preflight": {
+    "git_revision": "3f895a41494353142277c89f458297ec0fa0efed",
+    "source_digest_sha256": "2ab0650173c0b46e430c8e6923d783e58e89d667a137f121cc2cc066f23f6cc3"
+  },
+  "processed_this_run": 37,
+  "protocol": "gate1b-natural-100-repair-7b579d1-v1",
+  "repair_already_rewritten": 0,
+  "repair_manifest": "outputs/gate1b_natural_100/repair_7b579d1_manifest.json",
+  "repair_mode": true,
+  "repair_pending_at_start": 37,
+  "repair_source_digest_sha256": "2ab0650173c0b46e430c8e6923d783e58e89d667a137f121cc2cc066f23f6cc3",
+  "repair_source_git_revision": "3f895a41494353142277c89f458297ec0fa0efed",
+  "repair_target_count": 37,
+  "sealed_match_gate": {
+    "candidate_count": 37,
+    "expand_calls_during_gate": 0,
+    "passed": true,
+    "prefix_chains": null,
+    "repair_mode": true,
+    "results": [
+      {
+        "chain_id": "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9",
+        "detector_score": 0.4008362255990505,
+        "detector_score_match": true,
+        "flower_comparisons_n": 30,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 80
+      },
+      {
+        "chain_id": "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9",
+        "detector_score": 0.0070016418273250265,
+        "detector_score_match": true,
+        "flower_comparisons_n": 42,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 200
+      },
+      {
+        "chain_id": "0d9018b3763a2896dd1a17c4d4170aa5aea9e1ff4ac7d70da3572f26b1dfeb1c",
+        "detector_score": 0.5801274093488852,
+        "detector_score_match": true,
+        "flower_comparisons_n": 14,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 20
+      },
+      {
+        "chain_id": "180ea6dbc2200c4cf8e92701c5c35b31bfeedcdebe351659c61cc5329dbafac4",
+        "detector_score": 0.6759427785873413,
+        "detector_score_match": true,
+        "flower_comparisons_n": 10,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 40
+      },
+      {
+        "chain_id": "180ea6dbc2200c4cf8e92701c5c35b31bfeedcdebe351659c61cc5329dbafac4",
+        "detector_score": 0.40245993932088214,
+        "detector_score_match": true,
+        "flower_comparisons_n": 35,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 290
+      },
+      {
+        "chain_id": "1a9ecf7eaf87deb4c272ed0a5a2a6968617c44bc7590f854323dc7439ec1bf8c",
+        "detector_score": 0.708651622136434,
+        "detector_score_match": true,
+        "flower_comparisons_n": 10,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 40
+      },
+      {
+        "chain_id": "1aee0fc787dfe8840751b450ac0df27fda359259178338435419e3ecabc894f3",
+        "detector_score": 0.5932254468401273,
+        "detector_score_match": true,
+        "flower_comparisons_n": 14,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 80
+      },
+      {
+        "chain_id": "1aee0fc787dfe8840751b450ac0df27fda359259178338435419e3ecabc894f3",
+        "detector_score": 0.4360449016094208,
+        "detector_score_match": true,
+        "flower_comparisons_n": 24,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 180
+      },
+      {
+        "chain_id": "1e46daaec13e3e39d686ff6cf4ee86545b782a673580617793d9d35af9ccd233",
+        "detector_score": 0.001770607700260977,
+        "detector_score_match": true,
+        "flower_comparisons_n": 24,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 110
+      },
+      {
+        "chain_id": "25eaf96e64f6f5fff09ea11f5cba7bb55db314d27c927370a984c910019af1f1",
+        "detector_score": 0.8700762987136841,
+        "detector_score_match": true,
+        "flower_comparisons_n": 27,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 230
+      },
+      {
+        "chain_id": "25eaf96e64f6f5fff09ea11f5cba7bb55db314d27c927370a984c910019af1f1",
+        "detector_score": 0.46720518668492633,
+        "detector_score_match": true,
+        "flower_comparisons_n": 37,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 330
+      },
+      {
+        "chain_id": "30ae5250802b4d02cca179170f5fffc164d96ea563248b2be06481c2663dc194",
+        "detector_score": 0.6404460221529007,
+        "detector_score_match": true,
+        "flower_comparisons_n": 24,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 80
+      },
+      {
+        "chain_id": "3be0c31c10040d462096e5997b83697bdb47a32e9156b9ba0ab1b7902e8adc14",
+        "detector_score": 0.002830890084927281,
+        "detector_score_match": true,
+        "flower_comparisons_n": 20,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 60
+      },
+      {
+        "chain_id": "3fc1c9409bcbe5afe6fe6102f07f2af93b233ca20301fe7f62f6f1194b34db32",
+        "detector_score": 0.09099441766738892,
+        "detector_score_match": true,
+        "flower_comparisons_n": 20,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 0,
+        "t_cand": 200
+      },
+      {
+        "chain_id": "3fc1c9409bcbe5afe6fe6102f07f2af93b233ca20301fe7f62f6f1194b34db32",
+        "detector_score": 0.5384880639612675,
+        "detector_score_match": true,
+        "flower_comparisons_n": 27,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 0,
+        "t_cand": 270
+      },
+      {
+        "chain_id": "462422c5043140807e25b7bd89cb762756c1935130c58b6252619ed36c73f843",
+        "detector_score": 0.83241073290507,
+        "detector_score_match": true,
+        "flower_comparisons_n": 15,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 30
+      },
+      {
+        "chain_id": "462422c5043140807e25b7bd89cb762756c1935130c58b6252619ed36c73f843",
+        "detector_score": 0.4186163743336995,
+        "detector_score_match": true,
+        "flower_comparisons_n": 22,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 100
+      },
+      {
+        "chain_id": "4a3c3b10a6cad357e4bd2556bbca8e0a5492efccdea327d1759432bdb2cf6868",
+        "detector_score": 0.0006480536151987811,
+        "detector_score_match": true,
+        "flower_comparisons_n": 59,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 340
+      },
+      {
+        "chain_id": "4ff3e9a9858ce50082bf7dd8c21575811258027dcfb831f82edbb12838813b93",
+        "detector_score": 0.016585040216644604,
+        "detector_score_match": true,
+        "flower_comparisons_n": 40,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 180
+      },
+      {
+        "chain_id": "4ff3e9a9858ce50082bf7dd8c21575811258027dcfb831f82edbb12838813b93",
+        "detector_score": 0.004496310682346423,
+        "detector_score_match": true,
+        "flower_comparisons_n": 53,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 310
+      },
+      {
+        "chain_id": "6ac25466fdf220b28d958a7dbd0a2617b4407156c26e23b70c3472c0f1c40144",
+        "detector_score": 0.015429157142837843,
+        "detector_score_match": true,
+        "flower_comparisons_n": 39,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 240
+      },
+      {
+        "chain_id": "6ac25466fdf220b28d958a7dbd0a2617b4407156c26e23b70c3472c0f1c40144",
+        "detector_score": 0.007841341042270264,
+        "detector_score_match": true,
+        "flower_comparisons_n": 46,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 310
+      },
+      {
+        "chain_id": "6c1e7fcfe784f8fee446eb16e82c8d909058b4d1f27547e3f75722aae0495115",
+        "detector_score": 0.0007128198631107807,
+        "detector_score_match": true,
+        "flower_comparisons_n": 51,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 210
+      },
+      {
+        "chain_id": "6d901eb3fd7482fa1ba983e7fc64e8df75d0e67aa4aaf01544c7907e3f3a6c78",
+        "detector_score": 0.6302123765150706,
+        "detector_score_match": true,
+        "flower_comparisons_n": 26,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 80
+      },
+      {
+        "chain_id": "6d901eb3fd7482fa1ba983e7fc64e8df75d0e67aa4aaf01544c7907e3f3a6c78",
+        "detector_score": 0.6160387545824051,
+        "detector_score_match": true,
+        "flower_comparisons_n": 52,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 340
+      },
+      {
+        "chain_id": "85cfd7dca15b18020ee5ed5f1e8746f98aa30986e97cd31b42f612e912b6ffa9",
+        "detector_score": 0.0034909270082910857,
+        "detector_score_match": true,
+        "flower_comparisons_n": 33,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 160
+      },
+      {
+        "chain_id": "88d8aa454f0a0bac18f04bf8947a7cb860adcef097451f1c673015a267bfab5e",
+        "detector_score": 0.0015762376133352518,
+        "detector_score_match": true,
+        "flower_comparisons_n": 42,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 290
+      },
+      {
+        "chain_id": "88e0868b175f7b2b0d459e0f446973467a2a0d2714e5eb4602a656b957232f9c",
+        "detector_score": 0.00017720091758140674,
+        "detector_score_match": true,
+        "flower_comparisons_n": 31,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 250
+      },
+      {
+        "chain_id": "9cac3d6f365df058a92057aaf4a1779de06e9e208546c6cc8fe8d49eff59f88d",
+        "detector_score": 0.05364523455500603,
+        "detector_score_match": true,
+        "flower_comparisons_n": 23,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 160
+      },
+      {
+        "chain_id": "9cac3d6f365df058a92057aaf4a1779de06e9e208546c6cc8fe8d49eff59f88d",
+        "detector_score": 0.4676663378874461,
+        "detector_score_match": true,
+        "flower_comparisons_n": 30,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 230
+      },
+      {
+        "chain_id": "a1f399bf729c552aa1c9c80fb022107787e8cf50f2b0c22bc1a4de6d59d2f8cd",
+        "detector_score": 0.003790828865021467,
+        "detector_score_match": true,
+        "flower_comparisons_n": 21,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 110
+      },
+      {
+        "chain_id": "a1f399bf729c552aa1c9c80fb022107787e8cf50f2b0c22bc1a4de6d59d2f8cd",
+        "detector_score": 0.009762154892086983,
+        "detector_score_match": true,
+        "flower_comparisons_n": 28,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 1,
+        "t_cand": 180
+      },
+      {
+        "chain_id": "a34fb5fbf5a674f15efc5416b0ac8d34886ac49bf39e17002bd171bf8b2a83c5",
+        "detector_score": 0.010110231426854929,
+        "detector_score_match": true,
+        "flower_comparisons_n": 37,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 240
+      },
+      {
+        "chain_id": "a34fb5fbf5a674f15efc5416b0ac8d34886ac49bf39e17002bd171bf8b2a83c5",
+        "detector_score": 0.3567201637973388,
+        "detector_score_match": true,
+        "flower_comparisons_n": 48,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 350
+      },
+      {
+        "chain_id": "afbb09a9f3d1625743178dbf0c156df895b0a1c362f893c2c25c12fbcfb7b3bb",
+        "detector_score": 0.41685719788074493,
+        "detector_score_match": true,
+        "flower_comparisons_n": 16,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 2,
+        "t_cand": 30
+      },
+      {
+        "chain_id": "b21c900dad878ab34efebc81df3346df8dd7459d52e96b83a166a4d60ecea1f7",
+        "detector_score": 0.3633356640736262,
+        "detector_score_match": true,
+        "flower_comparisons_n": 34,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 70
+      },
+      {
+        "chain_id": "b21c900dad878ab34efebc81df3346df8dd7459d52e96b83a166a4d60ecea1f7",
+        "detector_score": 0.6176918844381968,
+        "detector_score_match": true,
+        "flower_comparisons_n": 44,
+        "rgb_match": true,
+        "sealed_command_match": true,
+        "subtask_index": 3,
+        "t_cand": 170
+      }
+    ]
+  },
+  "skipped_existing": 0,
+  "stop_point": "natural100_repair37_complete_awaiting_audit",
+  "torch_max_memory_allocated_mib": 3979.5146484375,
+  "torch_max_memory_reserved_mib": 4134.0
+}

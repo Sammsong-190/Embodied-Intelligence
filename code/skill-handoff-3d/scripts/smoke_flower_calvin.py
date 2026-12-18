@@ -447,6 +447,8 @@ DIRTY_PREFIXES = (
     "code/skill-handoff-3d/outputs/gate1b_4chain_gpu/",
     # Gate 1B Natural 100 outputs.
     "code/skill-handoff-3d/outputs/gate1b_natural_100/",
+    # Gate 1B Directed non-overlap 187 outputs.
+    "code/skill-handoff-3d/outputs/gate1b_directed_187/",
 )
 
 

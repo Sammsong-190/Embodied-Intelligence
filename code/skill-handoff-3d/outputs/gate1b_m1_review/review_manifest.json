@@ -1,0 +1,142 @@
+{
+ "baseline": {
+  "head_and_origin_main_at_start": "5bd618fbabb30fd0dbc9148685ee71a29ad682f7",
+  "m1_analysis_manifest_sha256": "be21d72ef4409bd8130e683aee91d755a2ee14293e008539f8613241cbe4d426",
+  "m1_analysis_source_digest_sha256": "f75ff1a2c04dc08d83d07ef7b1fd83c12aa096d140c8bd0c2909ee2f53e041f8",
+  "m1_archive_commit": "5bd618fbabb30fd0dbc9148685ee71a29ad682f7",
+  "m1_code_commit": "0456749ad78ba1486ac076db1c518b60d25a91b7",
+  "m1_spec_sha256": "818956522aef85aa4cb30e4d611b6b9e37b294916e508ca04453ebebc79a828f"
+ },
+ "checks_run": [
+  "baseline HEAD == origin/main == 5bd618f (git fetch + rev-parse)",
+  "sha256 of 13 M1 outputs, M1 spec, 3 M1 sources, M1 test file before and after",
+  "original analysis_manifest.json: 12 outputs, spec and source/test digests re-verified",
+  "Stay NPZ raw schema audit over 60 indexed candidates (allow_pickle=False, dtype/shape/key/finite/record equality before any cast)",
+  "tests/test_gate1b_m1_analysis.py: 19 structural tests OK; process imported no torch, pybullet or calvin_env and initialised no CUDA (one test sets CUDA_VISIBLE_DEVICES=3 in-process only to assert the analyzer refuses to start)",
+  "git status of protected paths",
+  "recomputed M1 protected-input content digest over 5868 files; equals archived value"
+ ],
+ "environment": {
+  "CUDA_VISIBLE_DEVICES": "",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "interpreter": "/home/songhaoxuan/envs/flower_calvin/bin/python",
+  "numpy": "1.26.4",
+  "platform": "Linux-5.15.0-142-generic-x86_64-with-glibc2.35",
+  "python": "3.9.23"
+ },
+ "flags": {
+  "cuda_initialized": false,
+  "gate2_started": false,
+  "gpu_touched": false,
+  "historical_stage_flags_modified": false,
+  "main_analyzer_rerun": false,
+  "model_fitted": false,
+  "new_feature_extraction": false,
+  "selector_implemented": false,
+  "simulator_started": false
+ },
+ "gpu_recovery_evidence_historical": "cited only, not re-queried: outputs/gate1b_directed_187/runs/run20261218T075814Z_wrapper_evidence.json (container PIDs vs NVML PIDs are in different PID namespaces)",
+ "m1_manifest_verification": {
+  "outputs_all_match": true,
+  "outputs_listed": 12,
+  "sources_match": true,
+  "spec_matches": true,
+  "tests_match": true
+ },
+ "m1_protected_input_snapshot": {
+  "archived_digest_sha256": "e83593b9bada07fed77164814762f64dfcac8c603bb1b0dcfba37c7cd91bec75",
+  "content_digest_sha256": "e83593b9bada07fed77164814762f64dfcac8c603bb1b0dcfba37c7cd91bec75",
+  "files": 5868,
+  "method": "analyze_gate1b_m1.snapshot_protected() imported read-only (analyzer run() not invoked)",
+  "unchanged_since_m1_run": true
+ },
+ "new_files_sha256": {
+  "docs/gate1b_m1_analysis_errata_v1.md": "ab3b82245d87e8d5d2f5cbde4f5638ddd72aa1267cd34bee118878d16c7729ec",
+  "docs/gate2_offline_selector_spec_draft_v1.md": "49d7e671f07e6340f3f69b3ff01478bf0ebda378b425606c8cd5650e9c073c5c",
+  "outputs/gate1b_m1_review/stay_npz_schema_audit.json": "fb9cd5e3fbf78fb895d678372bae9e91c252103ed2ba625d2512b02fb94bf932"
+ },
+ "pending_joint_confirmation": "docs/gate2_offline_selector_spec_draft_v1.md section H.1 (13 items); spec status draft_unapproved",
+ "protected_files_sha256": {
+  "after": {
+   "docs/gate1b_m1_analysis_spec_v1.md": "818956522aef85aa4cb30e4d611b6b9e37b294916e508ca04453ebebc79a828f",
+   "outputs/gate1b_m1_analysis/analysis_manifest.json": "be21d72ef4409bd8130e683aee91d755a2ee14293e008539f8613241cbe4d426",
+   "outputs/gate1b_m1_analysis/asset_index.jsonl": "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec450df59",
+   "outputs/gate1b_m1_analysis/candidate_arm_outcomes.csv": "80282fc3e4329f9cb4345597092b68a9e23137fa1174b896554566b8a0eea777",
+   "outputs/gate1b_m1_analysis/chain_index.csv": "b9b0c7a452463302625b0d1d8566f58d84d96dff8d0384d16b2506692f3d2169",
+   "outputs/gate1b_m1_analysis/data_dictionary.json": "3946d0e85aa0c570e663b02118e921a98a75486330851c6c6fbe93846b7508cb",
+   "outputs/gate1b_m1_analysis/fixed_arm_summary.json": "8b8cb4c1d6ec62173aec1a54fc5cf9e06aaef244963b5421da29f352b163fa84",
+   "outputs/gate1b_m1_analysis/oracle_upper_bounds.json": "ee328643732ab83ec4445bf4adb5176897255e8a05ed0376c65ad9b65a5f5a4c",
+   "outputs/gate1b_m1_analysis/paired_contrasts.json": "c7d6b0774350af918982b44c9d41e15c00cb27d261fd496b37b9c1e7ddcb5b7e",
+   "outputs/gate1b_m1_analysis/peek_perturbation.json": "9035da038496568e12e0413f24eb97968147be076ec3a88755c65aa9144edf52",
+   "outputs/gate1b_m1_analysis/provenance.json": "7aa99af377fbd3c6369281412008d97105864f3138c1139662d832d6e064f7bf",
+   "outputs/gate1b_m1_analysis/report.md": "486f08fd8339a89753e320ea231533434fc1119ff8589d0b607bf2b98590643d",
+   "outputs/gate1b_m1_analysis/stay_return.json": "d647d09adf7eb7adec981473b3be77673e5d8f45c056d746343fe1451003fd2d",
+   "outputs/gate1b_m1_analysis/validation.json": "8f409eaea8a1ba691e0112652532efeaa2b5f1fb7303c3a6a67e03df604bbdba",
+   "scripts/analyze_gate1b_m1.py": "891c301a08f83f7fb171343e3a62784981a7f0b4b354aebe5efefea96af9922c",
+   "scripts/m1_outcomes.py": "eeb9469e06bb35af47319362f9fd31283fc8161b884a035240be5c41b960090f",
+   "scripts/m1_stats.py": "01d360346e685e1e44787e0ad8bc8398771bc14058c3b433d92b56059e018913",
+   "tests/test_gate1b_m1_analysis.py": "f9992a96481f8353b9195531120f071ab6a897f508edc627f1e423fecf026f56"
+  },
+  "all_unchanged": true,
+  "before": {
+   "docs/gate1b_m1_analysis_spec_v1.md": "818956522aef85aa4cb30e4d611b6b9e37b294916e508ca04453ebebc79a828f",
+   "outputs/gate1b_m1_analysis/analysis_manifest.json": "be21d72ef4409bd8130e683aee91d755a2ee14293e008539f8613241cbe4d426",
+   "outputs/gate1b_m1_analysis/asset_index.jsonl": "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec450df59",
+   "outputs/gate1b_m1_analysis/candidate_arm_outcomes.csv": "80282fc3e4329f9cb4345597092b68a9e23137fa1174b896554566b8a0eea777",
+   "outputs/gate1b_m1_analysis/chain_index.csv": "b9b0c7a452463302625b0d1d8566f58d84d96dff8d0384d16b2506692f3d2169",
+   "outputs/gate1b_m1_analysis/data_dictionary.json": "3946d0e85aa0c570e663b02118e921a98a75486330851c6c6fbe93846b7508cb",
+   "outputs/gate1b_m1_analysis/fixed_arm_summary.json": "8b8cb4c1d6ec62173aec1a54fc5cf9e06aaef244963b5421da29f352b163fa84",
+   "outputs/gate1b_m1_analysis/oracle_upper_bounds.json": "ee328643732ab83ec4445bf4adb5176897255e8a05ed0376c65ad9b65a5f5a4c",
+   "outputs/gate1b_m1_analysis/paired_contrasts.json": "c7d6b0774350af918982b44c9d41e15c00cb27d261fd496b37b9c1e7ddcb5b7e",
+   "outputs/gate1b_m1_analysis/peek_perturbation.json": "9035da038496568e12e0413f24eb97968147be076ec3a88755c65aa9144edf52",
+   "outputs/gate1b_m1_analysis/provenance.json": "7aa99af377fbd3c6369281412008d97105864f3138c1139662d832d6e064f7bf",
+   "outputs/gate1b_m1_analysis/report.md": "486f08fd8339a89753e320ea231533434fc1119ff8589d0b607bf2b98590643d",
+   "outputs/gate1b_m1_analysis/stay_return.json": "d647d09adf7eb7adec981473b3be77673e5d8f45c056d746343fe1451003fd2d",
+   "outputs/gate1b_m1_analysis/validation.json": "8f409eaea8a1ba691e0112652532efeaa2b5f1fb7303c3a6a67e03df604bbdba",
+   "scripts/analyze_gate1b_m1.py": "891c301a08f83f7fb171343e3a62784981a7f0b4b354aebe5efefea96af9922c",
+   "scripts/m1_outcomes.py": "eeb9469e06bb35af47319362f9fd31283fc8161b884a035240be5c41b960090f",
+   "scripts/m1_stats.py": "01d360346e685e1e44787e0ad8bc8398771bc14058c3b433d92b56059e018913",
+   "tests/test_gate1b_m1_analysis.py": "f9992a96481f8353b9195531120f071ab6a897f508edc627f1e423fecf026f56"
+  },
+  "n": 18
+ },
+ "protected_paths_git_status_porcelain": {
+  "lines": [
+   "?? code/skill-handoff-3d/outputs/gate1a_287/chains/",
+   "?? code/skill-handoff-3d/outputs/gate1a_287/cpu_precheck.json",
+   "?? code/skill-handoff-3d/outputs/gate1b_directed_187/candidates/",
+   "?? code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/",
+   "?? code/skill-handoff-3d/outputs/gate1b_directed_187/runs/run20261218T075814Z.exit",
+   "?? code/skill-handoff-3d/outputs/gate1b_directed_187/runs/run20261218T075814Z.wrapper_log_offset",
+   "?? code/skill-handoff-3d/outputs/gate1b_natural_100/candidates/",
+   "?? code/skill-handoff-3d/outputs/gate1b_natural_100/legacy_7b579d1_atoms/",
+   "?? code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/"
+  ],
+  "paths": [
+   "outputs/gate1b_m1_analysis",
+   "outputs/gate1b_natural_100",
+   "outputs/gate1b_directed_187",
+   "outputs/gate1b_4chain",
+   "outputs/gate1a_287",
+   "configs",
+   "docs/gate1b_m1_analysis_spec_v1.md",
+   "docs/gate1_4_protocol_v1.md",
+   "docs/gate1b_execution_spec_v1.md",
+   "scripts",
+   "tests",
+   "src"
+  ],
+  "tracked_modified_or_staged": [],
+  "untracked_entries_note": "'??' entries are raw atom/observation/chain trees that are never committed by design; their content is covered by m1_protected_input_snapshot below"
+ },
+ "protocol": "gate1b-m1-review-v1",
+ "self_excluded": "this file is not hashed inside itself; no commit hash of the commit containing it is recorded",
+ "stay_npz_schema_audit": {
+  "anomalies": 0,
+  "audit_code_sha256": "105c20c4c0189384f038461d563f0d4b87b2602aef39e8eb357db6f904af1309",
+  "n_passed": 60,
+  "n_selected": 60,
+  "passed": true
+ },
+ "stop_point": "m1_errata_complete_selector_spec_draft_awaiting_review"
+}

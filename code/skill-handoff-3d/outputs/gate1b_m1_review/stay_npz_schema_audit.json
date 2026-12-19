@@ -1,0 +1,4376 @@
+{
+ "anomalies": [],
+ "audit_code": "import hashlib, json, os, sys\nfrom pathlib import Path\nimport numpy as np\nassert os.environ.get(\"CUDA_VISIBLE_DEVICES\") == \"\"\nROOT = Path(\"/home/songhaoxuan/embodied-nav/code/skill-handoff-3d\")\nEXPECT = {\"I_peek_static_grid\": (\"float64\", (8, 8, 3)), \"I_peek_gripper_grid\": (\"float64\", (4, 4, 3)),\n          \"I_peek_robot_obs\": (\"float64\", (15,)), \"I_peek_valid_token_mean\": (\"float64\", (1024,))}\nsha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()\nidx_path = ROOT / \"outputs/gate1b_m1_analysis/asset_index.jsonl\"\nrows = [json.loads(l) for l in idx_path.read_text().splitlines() if l.strip()]\nsel = [r for r in rows if r.get(\"peek_and_stay_selected\") is True]\nfiles, anomalies = [], []\nfor r in sel:\n    ent = {\"key\": r[\"key\"], \"population\": \"natural\" if r[\"in_natural\"] else \"directed_nonoverlap\", \"atom_path\": r[\"atom_path\"]}\n    atom_bytes = (ROOT / r[\"atom_path\"]).read_bytes()\n    ent[\"atom_sha256_matches_index\"] = hashlib.sha256(atom_bytes).hexdigest() == r[\"atom_sha256\"]\n    st = json.loads(atom_bytes)[\"expansion\"][\"arms\"].get(\"peek_and_stay\")\n    probs = []\n    if not ent[\"atom_sha256_matches_index\"]:\n        probs.append(\"atom_sha256_vs_index\")\n    if not isinstance(st, dict):\n        probs.append(\"stay_record_missing\")\n        st = {}\n    ent[\"stay_physical_steps\"] = st.get(\"physical_steps\")\n    if st.get(\"physical_steps\") != 5:\n        probs.append(\"stay_not_executed_5_steps\")\n    npz_ref = (st.get(\"peek_obs_files\") or {}).get(\"npz\")\n    ent[\"npz_path_from_record\"] = npz_ref\n    p = Path(npz_ref) if npz_ref else None\n    if p is not None and not p.is_absolute():\n        p = ROOT / p\n    if p is None or not p.is_file():\n        probs.append(\"npz_missing\")\n    else:\n        ent[\"npz_sha256\"] = sha(p)\n        checks = {}\n        with np.load(p, allow_pickle=False) as d:\n            ent[\"npz_keys\"] = sorted(d.files)\n            ent[\"extra_keys\"] = sorted(set(d.files) - set(EXPECT))\n            for k, (dt, shp) in EXPECT.items():\n                c = {\"present\": k in d.files}\n                if not c[\"present\"]:\n                    probs.append(f\"{k}:missing\"); checks[k] = c; continue\n                a = d[k]\n                c[\"raw_dtype\"] = str(a.dtype); c[\"raw_shape\"] = list(a.shape)\n                c[\"dtype_ok\"] = str(a.dtype) == dt\n                c[\"shape_ok\"] = tuple(a.shape) == shp\n                c[\"finite\"] = bool(a.dtype.kind == \"f\" and np.all(np.isfinite(a)))\n                ref = (st.get(\"I_peek\") or {}).get(k[len(\"I_peek_\"):])\n                if ref is None:\n                    c[\"record_equal\"] = None; probs.append(f\"{k}:record_field_missing\")\n                else:\n                    r_arr = np.asarray(ref)\n                    c[\"record_dtype\"] = str(r_arr.dtype)\n                    c[\"record_equal\"] = bool(c[\"dtype_ok\"] and c[\"shape_ok\"] and r_arr.shape == a.shape and np.array_equal(a, r_arr))\n                for f in (\"dtype_ok\", \"shape_ok\", \"finite\", \"record_equal\"):\n                    if c.get(f) is not True:\n                        probs.append(f\"{k}:{f}\")\n                checks[k] = c\n        ent[\"checks\"] = checks\n    ent[\"passed\"] = not probs\n    ent[\"anomalies\"] = probs\n    anomalies += [{\"key\": r[\"key\"], \"anomaly\": x} for x in probs]\n    files.append(ent)\ncode = Path(sys.argv[1]).read_text()\nout = {\n    \"protocol\": \"gate1b-m1-review-stay-npz-schema-audit-v1\",\n    \"source_index\": {\"path\": \"outputs/gate1b_m1_analysis/asset_index.jsonl\", \"sha256\": sha(idx_path), \"selector\": \"peek_and_stay_selected == true\"},\n    \"expected_schema_checked_before_any_cast\": {k: {\"dtype\": v[0], \"shape\": list(v[1])} for k, v in EXPECT.items()},\n    \"load_options\": {\"allow_pickle\": False},\n    \"n_selected\": len(sel),\n    \"n_by_population\": {p: sum(1 for f in files if f[\"population\"] == p) for p in (\"natural\", \"directed_nonoverlap\")},\n    \"n_passed\": sum(f[\"passed\"] for f in files),\n    \"anomalies\": anomalies,\n    \"passed\": len(sel) == 60 and not anomalies,\n    \"extra_keys_union\": sorted({k for f in files for k in f.get(\"extra_keys\", [])}),\n    \"scope_note\": \"closes the schema question for these 60 files only; the analyzer's Stay NPZ path still lacks explicit raw dtype/shape/key assertions (see docs/gate1b_m1_analysis_errata_v1.md)\",\n    \"inputs_modified\": False,\n    \"audit_code_sha256\": hashlib.sha256(code.encode()).hexdigest(),\n    \"audit_code\": code,\n    \"files\": files,\n}\n(ROOT / \"outputs/gate1b_m1_review/stay_npz_schema_audit.json\").write_text(json.dumps(out, indent=1, sort_keys=True) + \"\\n\")\nprint(json.dumps({k: out[k] for k in (\"n_selected\", \"n_by_population\", \"n_passed\", \"passed\", \"extra_keys_union\")}), len(anomalies))\n",
+ "audit_code_sha256": "105c20c4c0189384f038461d563f0d4b87b2602aef39e8eb357db6f904af1309",
+ "expected_schema_checked_before_any_cast": {
+  "I_peek_gripper_grid": {
+   "dtype": "float64",
+   "shape": [
+    4,
+    4,
+    3
+   ]
+  },
+  "I_peek_robot_obs": {
+   "dtype": "float64",
+   "shape": [
+    15
+   ]
+  },
+  "I_peek_static_grid": {
+   "dtype": "float64",
+   "shape": [
+    8,
+    8,
+    3
+   ]
+  },
+  "I_peek_valid_token_mean": {
+   "dtype": "float64",
+   "shape": [
+    1024
+   ]
+  }
+ },
+ "extra_keys_union": [],
+ "files": [
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9_s0_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9_s0_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9_s0_t90_stay.npz",
+   "npz_sha256": "f855b6d20896256cce4536192709859743308d8eb76e505dc2fc2eee262f0eb4",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1_s1_t100.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1_s1_t100",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/0130aaa1eca9d556f0952dcd325df425fa170de4b90e11ea533ffaa0e5afeef1_s1_t100_stay.npz",
+   "npz_sha256": "4b429a6a453690dac851cf07b3012ccb5d43d6e7a650fe83a45c5c80a847d6c1",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/083e9553324f2dcb105f55c0f7bb58f7e4c49f8dda07ac944ac3709b97717d0a_s0_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "083e9553324f2dcb105f55c0f7bb58f7e4c49f8dda07ac944ac3709b97717d0a_s0_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/083e9553324f2dcb105f55c0f7bb58f7e4c49f8dda07ac944ac3709b97717d0a_s0_t90_stay.npz",
+   "npz_sha256": "18a1997b05c106d24c9f3e253cb34508a7d4583c3fc87e27dedf38fee94203ae",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/0a677443134fe09cbbadca25576afc9cd62c94e632cd916f3d55e855c1fc9c6e_s1_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "0a677443134fe09cbbadca25576afc9cd62c94e632cd916f3d55e855c1fc9c6e_s1_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/0a677443134fe09cbbadca25576afc9cd62c94e632cd916f3d55e855c1fc9c6e_s1_t70_stay.npz",
+   "npz_sha256": "10ae41abc81ffa953d905d338c627418b0b5025eed668b3cef79ecce8faea303",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/0ec2cc106368f69b23d80bbceed5ed7ece6865da42d5a91e011bba82dcd8825e_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "0ec2cc106368f69b23d80bbceed5ed7ece6865da42d5a91e011bba82dcd8825e_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/0ec2cc106368f69b23d80bbceed5ed7ece6865da42d5a91e011bba82dcd8825e_s0_t60_stay.npz",
+   "npz_sha256": "2152c762a542c983ecb6876e49bcaf9ee4f4400376160a38cc42e28c55cfe957",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/12d6f6d70d67570029765b79c4a2cd3ae6504579cb3324de1dc9fc27b4338272_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "12d6f6d70d67570029765b79c4a2cd3ae6504579cb3324de1dc9fc27b4338272_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/12d6f6d70d67570029765b79c4a2cd3ae6504579cb3324de1dc9fc27b4338272_s0_t60_stay.npz",
+   "npz_sha256": "08559501509ef1324ac90e8e1491150be9463aa99e7d49af73f5cf8879190a9b",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/152062e6b45f5774e5f2fff4f027d5281a434dbb12412509b86070c0b32fb190_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "152062e6b45f5774e5f2fff4f027d5281a434dbb12412509b86070c0b32fb190_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/152062e6b45f5774e5f2fff4f027d5281a434dbb12412509b86070c0b32fb190_s0_t60_stay.npz",
+   "npz_sha256": "ddc73db7c1dbb80336387a5d5f6a78619decda96489ed171d714caf654f7545e",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/1940aa687786d22acb6c4988477372f5c60b1e7099d794a8bab8cf8cc4f2819c_s0_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "1940aa687786d22acb6c4988477372f5c60b1e7099d794a8bab8cf8cc4f2819c_s0_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/1940aa687786d22acb6c4988477372f5c60b1e7099d794a8bab8cf8cc4f2819c_s0_t70_stay.npz",
+   "npz_sha256": "612f632273d8e46a0b4f9de8e2efcbccc90f972cf4fc2b833f76785104c44615",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/197ad00a63a43d8706e1c531b751ac2346c80adc18058c233aa0e484d50ad3c3_s2_t80.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "197ad00a63a43d8706e1c531b751ac2346c80adc18058c233aa0e484d50ad3c3_s2_t80",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/197ad00a63a43d8706e1c531b751ac2346c80adc18058c233aa0e484d50ad3c3_s2_t80_stay.npz",
+   "npz_sha256": "1a3ee5328c439b45410dc2026be89a54cc496a0e7d90fff44abf44fb26718d93",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/1ad2b7a71c43c5c2c97959de9094990c95d9146e132c7be0e51ac63e5c8e0fcd_s0_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "1ad2b7a71c43c5c2c97959de9094990c95d9146e132c7be0e51ac63e5c8e0fcd_s0_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/1ad2b7a71c43c5c2c97959de9094990c95d9146e132c7be0e51ac63e5c8e0fcd_s0_t70_stay.npz",
+   "npz_sha256": "af4b0974abb8c696e5fb0505819c9c65c0949c0c7922764d32fa9f4e58fdc58c",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/1db95cf0809ac7d2c463bda737907ab468a56fff7e5000ceecfd6f89ae19adbb_s2_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "1db95cf0809ac7d2c463bda737907ab468a56fff7e5000ceecfd6f89ae19adbb_s2_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/1db95cf0809ac7d2c463bda737907ab468a56fff7e5000ceecfd6f89ae19adbb_s2_t90_stay.npz",
+   "npz_sha256": "f241e0352142c86a114385c464b5096268790fedb6151ecd2812ca2b6dd27664",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/2141bcf22d2b74639b56f172d967cbc305fe47608cbf93c0139cf8248a385b01_s1_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "2141bcf22d2b74639b56f172d967cbc305fe47608cbf93c0139cf8248a385b01_s1_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/2141bcf22d2b74639b56f172d967cbc305fe47608cbf93c0139cf8248a385b01_s1_t60_stay.npz",
+   "npz_sha256": "ece6482092b7f03745d3555f44361301ba28ca7ca3161bbe8bf6291b34c39414",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/2344e8b8e8e642deae785e784857744a7a74648c26836ffae3ca04dbd50a7e62_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "2344e8b8e8e642deae785e784857744a7a74648c26836ffae3ca04dbd50a7e62_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/2344e8b8e8e642deae785e784857744a7a74648c26836ffae3ca04dbd50a7e62_s0_t60_stay.npz",
+   "npz_sha256": "7c34c8ff3c05e5513d7fc393563e3d873724d73a217896e809564a9a3a490fa7",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/29c9d4aa542d91765ab88c815c951da8a3af8807adce158e9331512fbb1ff24f_s3_t80.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "29c9d4aa542d91765ab88c815c951da8a3af8807adce158e9331512fbb1ff24f_s3_t80",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/29c9d4aa542d91765ab88c815c951da8a3af8807adce158e9331512fbb1ff24f_s3_t80_stay.npz",
+   "npz_sha256": "34a9f6a60c1f435ae75b6f58348ebca2fd9d92fdc14ce307f1333bc26de5a159",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/2e5cd483a6ea57b16167250b85c4ecbbce14e5124f7392cba0e9a668573f5185_s1_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "2e5cd483a6ea57b16167250b85c4ecbbce14e5124f7392cba0e9a668573f5185_s1_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/2e5cd483a6ea57b16167250b85c4ecbbce14e5124f7392cba0e9a668573f5185_s1_t60_stay.npz",
+   "npz_sha256": "505a71e6a1e8b3bff6fb4699550780b5b7b241506500f1428ef17db98bdaf049",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/30ae5250802b4d02cca179170f5fffc164d96ea563248b2be06481c2663dc194_s2_t80.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "30ae5250802b4d02cca179170f5fffc164d96ea563248b2be06481c2663dc194_s2_t80",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/30ae5250802b4d02cca179170f5fffc164d96ea563248b2be06481c2663dc194_s2_t80_stay.npz",
+   "npz_sha256": "b5bbb07a96882dd4981c9623ac82ec72e7842615e94e44a30c81bbbfcb0571ab",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/3324f7c341f798a4086365fad60d8209219bca8aa9560b19d4b7b74bbc645d24_s0_t80.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "3324f7c341f798a4086365fad60d8209219bca8aa9560b19d4b7b74bbc645d24_s0_t80",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/3324f7c341f798a4086365fad60d8209219bca8aa9560b19d4b7b74bbc645d24_s0_t80_stay.npz",
+   "npz_sha256": "3e816701fa34baa06caf4fc226d0845420ca1b4c740c9d89bc913cab9b8c3d92",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/35c265ef8e8d16038608618d2cca34f001c61b223103a385facf46cde96abff4_s3_t180.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "35c265ef8e8d16038608618d2cca34f001c61b223103a385facf46cde96abff4_s3_t180",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/35c265ef8e8d16038608618d2cca34f001c61b223103a385facf46cde96abff4_s3_t180_stay.npz",
+   "npz_sha256": "0f5fbe175ad4a3e2faac9b9a879af01baec9b4d617da7bc93bab6a6b42c30f59",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/3fbdc910f4ad847ef62fc2ae2288b595048e747f45282c70e7c3e05a9b397f55_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "3fbdc910f4ad847ef62fc2ae2288b595048e747f45282c70e7c3e05a9b397f55_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/3fbdc910f4ad847ef62fc2ae2288b595048e747f45282c70e7c3e05a9b397f55_s0_t60_stay.npz",
+   "npz_sha256": "6c7e13cc230aca7255da3b365ee29cd17db79629535f59108bcd01a8533f6ea4",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/3fc1c9409bcbe5afe6fe6102f07f2af93b233ca20301fe7f62f6f1194b34db32_s0_t200.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "3fc1c9409bcbe5afe6fe6102f07f2af93b233ca20301fe7f62f6f1194b34db32_s0_t200",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/3fc1c9409bcbe5afe6fe6102f07f2af93b233ca20301fe7f62f6f1194b34db32_s0_t200_stay.npz",
+   "npz_sha256": "bb8da5ae54f91db0603681bd8f6a65e0ded437ab62b8b424079cbd2f7e2a6034",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/43c0cf155efcc52ce83497b94c974b0c70a6b494730b51e951a1d2b05ed59cdd_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "43c0cf155efcc52ce83497b94c974b0c70a6b494730b51e951a1d2b05ed59cdd_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/43c0cf155efcc52ce83497b94c974b0c70a6b494730b51e951a1d2b05ed59cdd_s0_t60_stay.npz",
+   "npz_sha256": "9ad0c742cd5db303ac270e05f8aa5f811951c693cb44f534e50afb9862227cd5",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/4940d56333863023e9a40b3f2168f3e1a864644d90069bf46f824250267ce9f5_s0_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "4940d56333863023e9a40b3f2168f3e1a864644d90069bf46f824250267ce9f5_s0_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/4940d56333863023e9a40b3f2168f3e1a864644d90069bf46f824250267ce9f5_s0_t70_stay.npz",
+   "npz_sha256": "4c6dfa75b5b6f92b73382297d048ad25f218516cdf4058efd29efd1cdbe5dc1a",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/4a3c3b10a6cad357e4bd2556bbca8e0a5492efccdea327d1759432bdb2cf6868_s0_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "4a3c3b10a6cad357e4bd2556bbca8e0a5492efccdea327d1759432bdb2cf6868_s0_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/4a3c3b10a6cad357e4bd2556bbca8e0a5492efccdea327d1759432bdb2cf6868_s0_t70_stay.npz",
+   "npz_sha256": "cd8cd476740a1b2d4e4bc8fa4fe8b0520d530c0d416f6114355a6a3471369bc4",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/4b6285725dd7dfeacd1755db48a4e0bd085c7fc6c6a8137dea0ea2e6652d101e_s3_t80.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "4b6285725dd7dfeacd1755db48a4e0bd085c7fc6c6a8137dea0ea2e6652d101e_s3_t80",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/4b6285725dd7dfeacd1755db48a4e0bd085c7fc6c6a8137dea0ea2e6652d101e_s3_t80_stay.npz",
+   "npz_sha256": "1f20a4abed89d4f08114cd7c113771c14b828114a7a57e1a2f4c18680eecac71",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/5019ad13cb79a9d435b0a038968a0ecc8b709f5b8f3826cdd45689a6335a60fe_s0_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "5019ad13cb79a9d435b0a038968a0ecc8b709f5b8f3826cdd45689a6335a60fe_s0_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/5019ad13cb79a9d435b0a038968a0ecc8b709f5b8f3826cdd45689a6335a60fe_s0_t90_stay.npz",
+   "npz_sha256": "e987b2833c07a53cb77f6b0882110212da41954573b4ba061e0e92fe618f2ba9",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/54b7216356cbe979f01c592a381ca671dfb621cbc648d1a6430d485fce9573b1_s2_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "54b7216356cbe979f01c592a381ca671dfb621cbc648d1a6430d485fce9573b1_s2_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/54b7216356cbe979f01c592a381ca671dfb621cbc648d1a6430d485fce9573b1_s2_t90_stay.npz",
+   "npz_sha256": "b1673c354c96cb4d4f8e605d587f272351c4f832fab0f5c6166cae6b8c8a6828",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/55170248ed733865ac9599e22384f59867a32c2f9615221815bdea79d5930a86_s0_t150.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "55170248ed733865ac9599e22384f59867a32c2f9615221815bdea79d5930a86_s0_t150",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/55170248ed733865ac9599e22384f59867a32c2f9615221815bdea79d5930a86_s0_t150_stay.npz",
+   "npz_sha256": "e77b41d9992a936fb4300a6b877f9658b3934a33726bbab9d15340566ccf0455",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/55a60f6f023ab1e1f59b2dfd4f845d2a8f642a5d57454492cc32ce944b30de85_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "55a60f6f023ab1e1f59b2dfd4f845d2a8f642a5d57454492cc32ce944b30de85_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/55a60f6f023ab1e1f59b2dfd4f845d2a8f642a5d57454492cc32ce944b30de85_s0_t60_stay.npz",
+   "npz_sha256": "0771784e6548c9f169de079e0cbccf97ae089cb1d798727e5fe950ee38997efd",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/59f6035017f33998ce4fcd7c42832371ad9f7d9417f0f22aac22b5ca72104da3_s3_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "59f6035017f33998ce4fcd7c42832371ad9f7d9417f0f22aac22b5ca72104da3_s3_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/59f6035017f33998ce4fcd7c42832371ad9f7d9417f0f22aac22b5ca72104da3_s3_t70_stay.npz",
+   "npz_sha256": "a819526548603de6f8128dfc78304fe48ed2a150810778466075368cf6a7feb6",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/5c1c9210d4b285f89928cd677a1ecc730bdd1ccee760751715abca4ff9a5b602_s1_t50.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "5c1c9210d4b285f89928cd677a1ecc730bdd1ccee760751715abca4ff9a5b602_s1_t50",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/5c1c9210d4b285f89928cd677a1ecc730bdd1ccee760751715abca4ff9a5b602_s1_t50_stay.npz",
+   "npz_sha256": "59e0d2be9d38cce95627ed524781e88ec966f074165a1a0c47eabb357a82f698",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/5f984ce7a5cd7ca7b0d99e55e1f5c4ae2b278c9f4a50424d3309de0d35e8eba6_s0_t160.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "5f984ce7a5cd7ca7b0d99e55e1f5c4ae2b278c9f4a50424d3309de0d35e8eba6_s0_t160",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/5f984ce7a5cd7ca7b0d99e55e1f5c4ae2b278c9f4a50424d3309de0d35e8eba6_s0_t160_stay.npz",
+   "npz_sha256": "96cb80f0943730784c2faaa6121813365eb82df648f56a647a0975616791c419",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/6022312e0a2b83fdbe8d0b0a6b9e6afbacd19b2a9cc10067cf250b86c0601cac_s1_t80.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "6022312e0a2b83fdbe8d0b0a6b9e6afbacd19b2a9cc10067cf250b86c0601cac_s1_t80",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/6022312e0a2b83fdbe8d0b0a6b9e6afbacd19b2a9cc10067cf250b86c0601cac_s1_t80_stay.npz",
+   "npz_sha256": "7adfff54af071911c141be885acad8c9c28fe775af9a286ff7f8a7461eb2dec2",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/6222a7eabcbef16c60f116f2da408180c6d05f77e4d84062aaa058925dae6e3c_s1_t100.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "6222a7eabcbef16c60f116f2da408180c6d05f77e4d84062aaa058925dae6e3c_s1_t100",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/6222a7eabcbef16c60f116f2da408180c6d05f77e4d84062aaa058925dae6e3c_s1_t100_stay.npz",
+   "npz_sha256": "af36e83e53fa9a93e904d3538950437ec929919e37f4e2b9d2a867f9b9d73814",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/68589ca11e8b881261c0a9bfd7f9946b919117d60db7777bfc724a27de30e7da_s0_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "68589ca11e8b881261c0a9bfd7f9946b919117d60db7777bfc724a27de30e7da_s0_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/68589ca11e8b881261c0a9bfd7f9946b919117d60db7777bfc724a27de30e7da_s0_t70_stay.npz",
+   "npz_sha256": "cb42bf3d99630828a0a6fec4a1e0e651e6a1ad0d379cd3454dfdfcdb3e83d131",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/68df40c70d0e315f1e049ae9ef1b6ae5b6dcd2a2b7e234d69e1b6a2415831e85_s1_t130.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "68df40c70d0e315f1e049ae9ef1b6ae5b6dcd2a2b7e234d69e1b6a2415831e85_s1_t130",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/68df40c70d0e315f1e049ae9ef1b6ae5b6dcd2a2b7e234d69e1b6a2415831e85_s1_t130_stay.npz",
+   "npz_sha256": "981667057995bdf84accb9bdc3af5ebf3b99afd770bb97dab699d85397512223",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/6c1e7fcfe784f8fee446eb16e82c8d909058b4d1f27547e3f75722aae0495115_s1_t120.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "6c1e7fcfe784f8fee446eb16e82c8d909058b4d1f27547e3f75722aae0495115_s1_t120",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/6c1e7fcfe784f8fee446eb16e82c8d909058b4d1f27547e3f75722aae0495115_s1_t120_stay.npz",
+   "npz_sha256": "65252352425c6aa7d5afdf95f49e1e15b9d8ab219ee769cdcf40b74760f7711b",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/6e7ba7c5d406f2c75cbdcb4abac5d777db8a8b47e7bec6d328ac2fb9165d7c78_s0_t80.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "6e7ba7c5d406f2c75cbdcb4abac5d777db8a8b47e7bec6d328ac2fb9165d7c78_s0_t80",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/6e7ba7c5d406f2c75cbdcb4abac5d777db8a8b47e7bec6d328ac2fb9165d7c78_s0_t80_stay.npz",
+   "npz_sha256": "0fceb66a93344efdfcc017f50804556d8b21d878edbb9519ae54d193c36df49e",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/71aef11f40c51d7da280f072c2a1b74e4bbf0ee3cc4bc314a20e76f78af9562b_s0_t80.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "71aef11f40c51d7da280f072c2a1b74e4bbf0ee3cc4bc314a20e76f78af9562b_s0_t80",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/71aef11f40c51d7da280f072c2a1b74e4bbf0ee3cc4bc314a20e76f78af9562b_s0_t80_stay.npz",
+   "npz_sha256": "22b453cfe5abc7e56479d0d6dfe83359ebe0af2a865f207f5e9666be1631b9c6",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/74c18b907dbf16e1805c468f4c3b3ba598ea7bbdd634ec834d908cefdadcc2ab_s0_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "74c18b907dbf16e1805c468f4c3b3ba598ea7bbdd634ec834d908cefdadcc2ab_s0_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/74c18b907dbf16e1805c468f4c3b3ba598ea7bbdd634ec834d908cefdadcc2ab_s0_t70_stay.npz",
+   "npz_sha256": "1515f9df75e10d8788e56fa63574abf8d2295f4266f871afd97039da986c7412",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/796513efa256d7b6aa52f88cf1d992c2ec1ea03307d5b065e25c629fb6a1b669_s1_t100.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "796513efa256d7b6aa52f88cf1d992c2ec1ea03307d5b065e25c629fb6a1b669_s1_t100",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/796513efa256d7b6aa52f88cf1d992c2ec1ea03307d5b065e25c629fb6a1b669_s1_t100_stay.npz",
+   "npz_sha256": "e4148f0ebc85973e81af17ff1be66ca0809100a278519441c9e736fc6d4e8a1c",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/7c88ed4c851a1bf9e4e5a9d499dc3939dba4f5c18496bc6cdb76d8f7a9d172ae_s0_t40.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "7c88ed4c851a1bf9e4e5a9d499dc3939dba4f5c18496bc6cdb76d8f7a9d172ae_s0_t40",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/7c88ed4c851a1bf9e4e5a9d499dc3939dba4f5c18496bc6cdb76d8f7a9d172ae_s0_t40_stay.npz",
+   "npz_sha256": "7cbc4246c687495131ef537d133774481c8671412590d9c4245be729de53018a",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/842bbcb415cd24d21209d57112997d8d223359601f10eaa561d6b9842491c357_s0_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "842bbcb415cd24d21209d57112997d8d223359601f10eaa561d6b9842491c357_s0_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/842bbcb415cd24d21209d57112997d8d223359601f10eaa561d6b9842491c357_s0_t90_stay.npz",
+   "npz_sha256": "5a0440dcfa9f7321fa824aa1d07c7c38e5aa65468138810df37d89b614d7def4",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/85cfd7dca15b18020ee5ed5f1e8746f98aa30986e97cd31b42f612e912b6ffa9_s1_t110.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "85cfd7dca15b18020ee5ed5f1e8746f98aa30986e97cd31b42f612e912b6ffa9_s1_t110",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/85cfd7dca15b18020ee5ed5f1e8746f98aa30986e97cd31b42f612e912b6ffa9_s1_t110_stay.npz",
+   "npz_sha256": "57e327266c1475ae3174599d8b1290c7b048441d869a4ea874689e5ee11d848f",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/896a56b35118009a09ba4d437fa19467796589428b329ced9c26a2555c1928e0_s1_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "896a56b35118009a09ba4d437fa19467796589428b329ced9c26a2555c1928e0_s1_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/896a56b35118009a09ba4d437fa19467796589428b329ced9c26a2555c1928e0_s1_t60_stay.npz",
+   "npz_sha256": "db74ac8fc16cb9d1e71083f08604f361d308df995fd87c0a04630184bd663380",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/8c678171dce3bc016f28e8d48489bfd56b3f2c3a9e35739a8ed6237a4e7deb94_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "8c678171dce3bc016f28e8d48489bfd56b3f2c3a9e35739a8ed6237a4e7deb94_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/8c678171dce3bc016f28e8d48489bfd56b3f2c3a9e35739a8ed6237a4e7deb94_s0_t60_stay.npz",
+   "npz_sha256": "0a15652f02446f442ae6fc826f4cc6995ec0912b7e848d9e51f63ed849836306",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/8fed438400f310dfc9c25ac5df4042d28eef3c2183a562594fc648171d752166_s1_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "8fed438400f310dfc9c25ac5df4042d28eef3c2183a562594fc648171d752166_s1_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/8fed438400f310dfc9c25ac5df4042d28eef3c2183a562594fc648171d752166_s1_t90_stay.npz",
+   "npz_sha256": "bacea92a263b42c1f838b8a2863a7a540a7741fda789d834cca807de1a350b56",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/955c420c00b9905c5b459dd890da7314f75b56994a77b98432197ec7304ddaa7_s1_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "955c420c00b9905c5b459dd890da7314f75b56994a77b98432197ec7304ddaa7_s1_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/955c420c00b9905c5b459dd890da7314f75b56994a77b98432197ec7304ddaa7_s1_t70_stay.npz",
+   "npz_sha256": "0ecf432ca19e4b765d1f533174a30c230e2e2e3e67c6adc5fec57b269317cf26",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/9732205c5e329f5ca5d6e06a0f209fbebf7d2a61cbec0735bd6faea96e1b435b_s3_t100.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "9732205c5e329f5ca5d6e06a0f209fbebf7d2a61cbec0735bd6faea96e1b435b_s3_t100",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/9732205c5e329f5ca5d6e06a0f209fbebf7d2a61cbec0735bd6faea96e1b435b_s3_t100_stay.npz",
+   "npz_sha256": "02fb7b884379f78fae13f62d90c8b78bddedd3b2c548b36871ec4cb63c66f174",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/9a6b722ce02d453c49f5611d48f255886b26a2bc3ac264a23247f0aa79fc0f9c_s1_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "9a6b722ce02d453c49f5611d48f255886b26a2bc3ac264a23247f0aa79fc0f9c_s1_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/9a6b722ce02d453c49f5611d48f255886b26a2bc3ac264a23247f0aa79fc0f9c_s1_t60_stay.npz",
+   "npz_sha256": "e075e4ffbe016ac8ee96562d65f5dceb2ed916041aa91c87d73ec2f78ea6faaf",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/9cac3d6f365df058a92057aaf4a1779de06e9e208546c6cc8fe8d49eff59f88d_s1_t160.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "9cac3d6f365df058a92057aaf4a1779de06e9e208546c6cc8fe8d49eff59f88d_s1_t160",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/9cac3d6f365df058a92057aaf4a1779de06e9e208546c6cc8fe8d49eff59f88d_s1_t160_stay.npz",
+   "npz_sha256": "d4bb32c4c364caadf606a4afceb7932c37676316e1500306f5b34de3bbf8643a",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/9d2cf958b07c6c7cb172993f30128ce731f9c7f61dabeb9748643667f9bdbe48_s0_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "9d2cf958b07c6c7cb172993f30128ce731f9c7f61dabeb9748643667f9bdbe48_s0_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/9d2cf958b07c6c7cb172993f30128ce731f9c7f61dabeb9748643667f9bdbe48_s0_t90_stay.npz",
+   "npz_sha256": "ba86517a5096e3a3d3558941197af1eba131ce9b45ed58b4dd3fe8863c0d58e0",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/a047d29b3a8eab8ee844d128de69b512c9ae50f0adf8f767af616ac5569dcc0f_s1_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "a047d29b3a8eab8ee844d128de69b512c9ae50f0adf8f767af616ac5569dcc0f_s1_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/a047d29b3a8eab8ee844d128de69b512c9ae50f0adf8f767af616ac5569dcc0f_s1_t60_stay.npz",
+   "npz_sha256": "2a068eb892a925b23555a2da3b5c66ac72cec0641033c3a57950c20c7f404e40",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/a40c1ab810953801efcdb2ef8ee38159d0056ef9732e6f95decc3d5d23c2a42d_s0_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "a40c1ab810953801efcdb2ef8ee38159d0056ef9732e6f95decc3d5d23c2a42d_s0_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/a40c1ab810953801efcdb2ef8ee38159d0056ef9732e6f95decc3d5d23c2a42d_s0_t90_stay.npz",
+   "npz_sha256": "22734a8b0e65779175bb15c046a76d71c34156a2ada05cf42ea8ab23d81141fc",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/a71b43d4c74942f41019ef853241818ae1a9a190157a0e0113a72fc86d4b4e83_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "a71b43d4c74942f41019ef853241818ae1a9a190157a0e0113a72fc86d4b4e83_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/a71b43d4c74942f41019ef853241818ae1a9a190157a0e0113a72fc86d4b4e83_s0_t60_stay.npz",
+   "npz_sha256": "7e7b5cb9bc9f2b6929cbf8ad5790401efdc9d0f9ad1c0a4af89b1a8cd49423f6",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/a9f939ada8065133a998fdf8a9af80c673f9a3c682bc608cf1c552ef40461ee9_s1_t80.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "a9f939ada8065133a998fdf8a9af80c673f9a3c682bc608cf1c552ef40461ee9_s1_t80",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/a9f939ada8065133a998fdf8a9af80c673f9a3c682bc608cf1c552ef40461ee9_s1_t80_stay.npz",
+   "npz_sha256": "104dfd46fc3f5bbe6d6200f287069c792c583bb5addbafd0e6b3eeeded7a2a03",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/aacf16e7d67990ab9b62b8057614ff4434ddaecaa1893011870604ee23de9aa4_s1_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "aacf16e7d67990ab9b62b8057614ff4434ddaecaa1893011870604ee23de9aa4_s1_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/aacf16e7d67990ab9b62b8057614ff4434ddaecaa1893011870604ee23de9aa4_s1_t70_stay.npz",
+   "npz_sha256": "7e5f120cce36f736eebc218bc2e59745e1981bde5d8e43075d7e425c7f0537ee",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/b0abca53fb57c2155fe65151e450cba404a471d55ad5dfb9b3bf7a3025c91a19_s2_t90.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "b0abca53fb57c2155fe65151e450cba404a471d55ad5dfb9b3bf7a3025c91a19_s2_t90",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/b0abca53fb57c2155fe65151e450cba404a471d55ad5dfb9b3bf7a3025c91a19_s2_t90_stay.npz",
+   "npz_sha256": "8256276cd6a7ab272e1ce21dae04b70a54ecd335cc5c3118947c4727a67a79e8",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/b21c900dad878ab34efebc81df3346df8dd7459d52e96b83a166a4d60ecea1f7_s2_t70.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "b21c900dad878ab34efebc81df3346df8dd7459d52e96b83a166a4d60ecea1f7_s2_t70",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/b21c900dad878ab34efebc81df3346df8dd7459d52e96b83a166a4d60ecea1f7_s2_t70_stay.npz",
+   "npz_sha256": "b965d8784e810e62e615d454d8ea265d7e060e5de8e1440447fc8e22f8fda0ed",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_natural_100/candidates/b6ea3f2721102c82bbbcc94f5308838dd4f5ec83d4dc57b9422cdc09f4bbc7f7_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "b6ea3f2721102c82bbbcc94f5308838dd4f5ec83d4dc57b9422cdc09f4bbc7f7_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_natural_100/peek_obs/b6ea3f2721102c82bbbcc94f5308838dd4f5ec83d4dc57b9422cdc09f4bbc7f7_s0_t60_stay.npz",
+   "npz_sha256": "5baffd28dc700175abb7e23fbdfb1309430aad89ebdd83d7eeef0901111c2d8c",
+   "passed": true,
+   "population": "natural",
+   "stay_physical_steps": 5
+  },
+  {
+   "anomalies": [],
+   "atom_path": "outputs/gate1b_directed_187/candidates/b7421716b6e36864de6cd6124b6dffcd206aaddf935bbfe2302f4dba472f86d0_s0_t60.json",
+   "atom_sha256_matches_index": true,
+   "checks": {
+    "I_peek_gripper_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      4,
+      4,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_robot_obs": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      15
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_static_grid": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      8,
+      8,
+      3
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    },
+    "I_peek_valid_token_mean": {
+     "dtype_ok": true,
+     "finite": true,
+     "present": true,
+     "raw_dtype": "float64",
+     "raw_shape": [
+      1024
+     ],
+     "record_dtype": "float64",
+     "record_equal": true,
+     "shape_ok": true
+    }
+   },
+   "extra_keys": [],
+   "key": "b7421716b6e36864de6cd6124b6dffcd206aaddf935bbfe2302f4dba472f86d0_s0_t60",
+   "npz_keys": [
+    "I_peek_gripper_grid",
+    "I_peek_robot_obs",
+    "I_peek_static_grid",
+    "I_peek_valid_token_mean"
+   ],
+   "npz_path_from_record": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/outputs/gate1b_directed_187/peek_obs/b7421716b6e36864de6cd6124b6dffcd206aaddf935bbfe2302f4dba472f86d0_s0_t60_stay.npz",
+   "npz_sha256": "0554c3c93a79eb345f0166dd842a05e41dbfe9d13584a8709e01df3e84bb8730",
+   "passed": true,
+   "population": "directed_nonoverlap",
+   "stay_physical_steps": 5
+  }
+ ],
+ "inputs_modified": false,
+ "load_options": {
+  "allow_pickle": false
+ },
+ "n_by_population": {
+  "directed_nonoverlap": 30,
+  "natural": 30
+ },
+ "n_passed": 60,
+ "n_selected": 60,
+ "passed": true,
+ "protocol": "gate1b-m1-review-stay-npz-schema-audit-v1",
+ "scope_note": "closes the schema question for these 60 files only; the analyzer's Stay NPZ path still lacks explicit raw dtype/shape/key assertions (see docs/gate1b_m1_analysis_errata_v1.md)",
+ "source_index": {
+  "path": "outputs/gate1b_m1_analysis/asset_index.jsonl",
+  "selector": "peek_and_stay_selected == true",
+  "sha256": "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec450df59"
+ }
+}

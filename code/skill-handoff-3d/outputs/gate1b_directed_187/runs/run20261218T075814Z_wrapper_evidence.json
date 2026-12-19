@@ -1,0 +1,42 @@
+{
+  "experiment_exit_code_file": 0,
+  "experiment_exit_line": "2026-12-18T22:43:17+00:00 experiment_exit=0",
+  "experiment_or_worker_processes_remaining": [],
+  "gpu3_after": "GPU-942a66be-30dd-0550-04cc-821da746d285, 00000000:5A:00.0, 20746, 27930, 0",
+  "gpu3_compute_apps_after": [
+    "4061420, 20740"
+  ],
+  "own_holders_after": [
+    {
+      "cmdline": "tmux new-session -d -s hold_gpu3 exec env CUDA_VISIBLE_DEVICES=3 CUDA_DEVICE_ORDER=PCI_BUS_ID /home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 >> /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/hold_gpu3.log 2>&1",
+      "cuda_visible_devices": "CUDA_VISIBLE_DEVICES=",
+      "pid": 124494
+    },
+    {
+      "cmdline": "/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480",
+      "cuda_visible_devices": "CUDA_VISIBLE_DEVICES=3",
+      "pid": 3347890
+    }
+  ],
+  "recorded_utc": "2026-12-19T09:08:41.597310+00:00",
+  "restore_lines": [
+    "2026-12-18T22:43:17+00:00 restore_calculation free_mib=48676 restore_mib=20480",
+    "2026-12-18T22:43:18+00:00 restored_holder pid=3347890 mib=20480 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 ",
+    "2026-12-18T22:43:18+00:00 restore_verify exit=0 holder_pid=3347890 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480  gpu=GPU-942a66be-30dd-0550-04cc-821da746d285,00000000:5A:00.0,20746,27930,0 apps=4061420, 20740;"
+  ],
+  "run_id": "run20261218T075814Z",
+  "wrapper_log": "/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/logs/run_on_gpu3.log",
+  "wrapper_log_lines_this_run": [
+    "2026-12-18T07:58:14+00:00 GPU 3 uuid=GPU-942a66be-30dd-0550-04cc-821da746d285 pci=00000000:5A:00.0",
+    "2026-12-18T07:58:14+00:00 verified_holder pid=1954413 start=Fri Dec 18 03:53:36 2026 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 ",
+    "2026-12-18T07:58:14+00:00 memory_before_release used_mib=20746",
+    "2026-12-18T07:58:16+00:00 holder_released used_mib=0 free_mib=48676 background_apps=",
+    "2026-12-18T07:58:16+00:00 starting_experiment cuda_visible_devices=3 cmd=/home/songhaoxuan/envs/flower_calvin/bin/python -u scripts/gate1b_directed_187.py --gpu --confirm-gpu3-directed187 --run-id run20261218T075814Z",
+    "2026-12-18T22:43:17+00:00 experiment_exit=0",
+    "2026-12-18T22:43:17+00:00 restore_calculation free_mib=48676 restore_mib=20480",
+    "2026-12-18T22:43:17+00:00 GPU 3 uuid=GPU-942a66be-30dd-0550-04cc-821da746d285 pci=00000000:5A:00.0",
+    "2026-12-18T22:43:18+00:00 restored_holder pid=3347890 mib=20480 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480 ",
+    "2026-12-18T22:43:18+00:00 restore_verify exit=0 holder_pid=3347890 cmdline=/home/songhaoxuan/envs/flower_calvin/bin/python /home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/hold_gpu.py 20480  gpu=GPU-942a66be-30dd-0550-04cc-821da746d285,00000000:5A:00.0,20746,27930,0 apps=4061420, 20740;"
+  ],
+  "wrapper_log_offset_bytes": 22550
+}

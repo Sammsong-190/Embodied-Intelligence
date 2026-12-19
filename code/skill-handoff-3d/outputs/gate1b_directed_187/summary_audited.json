@@ -1,0 +1,439 @@
+{
+  "audit_source": {
+    "audit_files_sha256": {
+      "scripts/audit_gate1b_directed_187.py": "22cc92c45756d28ebb2bef84351cc59deebc1ac94965cfc73997ed870a33d4a7",
+      "tests/test_gate1b_directed_187.py": "db1944f3f68e3ff6ee729b0f3e31a17fa84839240ad320c093785b8441ea5315"
+    },
+    "audit_source_digest_sha256": "6ddf1b86c9ee70a5312df25ddb936816b3d6f3598681fdb52f64298b1b227d84"
+  },
+  "blind_oracle": {
+    "blind_export_perturbation": {
+      "blind_output_unchanged": true,
+      "function": "gate1b_real_loop.blind_package (core Blind export constructor)",
+      "note": "run_peek_prefix builds the Blind channel inline; that path is verified by payload isolation on every atom, not by this perturbation test. No learned selector exists to test.",
+      "perturbations": [
+        "I_peek zeroed + hash replaced",
+        "I_peek random"
+      ]
+    },
+    "declared_fields": "blind_audit.max_abs_diff/decision_used_oracle/nested_peek are core declarations, checked for exact values only",
+    "issues_n": 0,
+    "oracle_candidate_invariance": {
+      "branch_selection": "no branch selector exists: all seven primary arms run unconditionally for every candidate",
+      "chains_tested": 185,
+      "offline_label_changed_chains": 185,
+      "public_candidate_fields_mismatch_chains": [],
+      "scrambled_fields": [
+        "first_failure_subtask",
+        "failure_mode",
+        "true_completed_prefix_*",
+        "completed_by_oracle",
+        "oracle_any",
+        "oracle_at_handoff",
+        "handoff.oracle_at_handoff",
+        "blocks.oracle_last",
+        "blocks.oracle_steps"
+      ]
+    },
+    "payload_isolation": "every executed Peek: Blind keys exact, I_peek/derivatives None, I_return equals shared return; Informed holds I_peek"
+  },
+  "clock_and_ledger": {
+    "issues_n": 0,
+    "not_audited": "ledger_quarters is cumulative core bookkeeping and is not treated as a per-arm ledger",
+    "scope": "per-arm session proxy step counts vs core records; t_det +10 per detector block, Peek/repair retreat/tail without detector calls; next subtask fresh clock; ledger buckets recomputed from records (repair recovery split reuses the core 30-step rule)"
+  },
+  "cuda_initialized": false,
+  "errors_n": 0,
+  "errors_sample": [],
+  "gate1b_directed_remaining_started": true,
+  "gate1b_started": false,
+  "gate2_started": false,
+  "gpu_touched": false,
+  "identity": {
+    "atoms_missing": [],
+    "atoms_on_disk": 591,
+    "chains_with_atoms": 185,
+    "index_missing": [],
+    "indices_covered": 591,
+    "natural_chain_atoms": 0,
+    "stray_files": [],
+    "unique_keys": 591,
+    "zero_candidate_chains": [
+      "06374153a432066910df9035c9094a45a3b96fa5fc4fda135eb925ee9e6d2ba0",
+      "9eb1b59c342ddb76f3e5506e729b27702cc5ada55759417256e419dcbfbf4d8a"
+    ]
+  },
+  "passed": true,
+  "peek": {
+    "counting_note": "591 is the candidate-level shared Peek slot count and 589 the executed shared Peeks; 1767 are valid follow-up arm references. The core physically replays a Peek in each Peek arm for branch isolation; those replays are not counted as independent Peeks here.",
+    "observation_files": {
+      "corrupt_n": 0,
+      "files_on_disk": 2975,
+      "files_referenced": 2975,
+      "missing_n": 0,
+      "multiply_referenced_n": 0,
+      "naming_note": "core writes per-atom filenames shared by all return-peek arms; on-disk content is the last writer (peek_repair, or peek_and_stay for I_peek PNGs on diagnostic atoms)",
+      "npz_content_checked": 619,
+      "orphan_n": 0,
+      "pixel_vs_file_hash_note": "pixel_sha256 = sha256 of decoded uint8 RGB array (comparable to core rgb hashes); file_sha256 = sha256 of PNG/NPZ bytes",
+      "png_pixel_hash_checked": 2356
+    },
+    "peek_and_stay_apex_differs_from_return_apex": [],
+    "peek_and_stay_distinct_chains": 30,
+    "peek_completed_but_no_current_subtask_continuation": [],
+    "peek_reference_slots": 1773,
+    "peek_reference_unavailable": 6,
+    "peek_reference_valid": 1767,
+    "shared_peek_slots": 591,
+    "shared_peek_unavailable_insufficient_budget": 2,
+    "shared_peek_valid": 589,
+    "unavailable_detail": [
+      {
+        "atom": "48b1738a5c56179e5439761d3fcd898b47ef0d0b542e942597477f324361c1f7_s3_t360",
+        "directed_candidate_index": 180,
+        "peek_handoff_ran_next_subtask_without_peek": true,
+        "reason": "peek_skipped_insufficient_budget",
+        "remaining_budget": 0,
+        "unexecuted_operations": [
+          {
+            "arm": "shared_peek_prefix",
+            "operation": "peek",
+            "reason": "peek_skipped_insufficient_budget"
+          },
+          {
+            "arm": "peek_continue",
+            "operation": "peek",
+            "reason": "peek_skipped_insufficient_budget"
+          },
+          {
+            "arm": "peek_handoff",
+            "operation": "peek",
+            "reason": "peek_skipped_insufficient_budget"
+          },
+          {
+            "arm": "peek_repair",
+            "operation": "peek",
+            "reason": "peek_skipped_insufficient_budget"
+          },
+          {
+            "arm": "direct_continue",
+            "operation": "current_subtask_continuation",
+            "reason": "no_physical_budget_at_360"
+          },
+          {
+            "arm": "peek_continue",
+            "operation": "current_subtask_continuation",
+            "reason": "no_physical_budget_at_360"
+          },
+          {
+            "arm": "direct_repair",
+            "operation": "repair_retreat_and_recovery",
+            "reason": "repair_skipped_at_limit"
+          },
+          {
+            "arm": "peek_repair",
+            "operation": "repair_retreat_and_recovery",
+            "reason": "repair_skipped_at_limit"
+          }
+        ]
+      },
+      {
+        "atom": "5a997fa8ca72f962a8e40428dd1a21b58d53cf3a0b444662385886a5cc925204_s3_t360",
+        "directed_candidate_index": 243,
+        "peek_handoff_ran_next_subtask_without_peek": true,
+        "reason": "peek_skipped_insufficient_budget",
+        "remaining_budget": 0,
+        "unexecuted_operations": [
+          {
+            "arm": "shared_peek_prefix",
+            "operation": "peek",
+            "reason": "peek_skipped_insufficient_budget"
+          },
+          {
+            "arm": "peek_continue",
+            "operation": "peek",
+            "reason": "peek_skipped_insufficient_budget"
+          },
+          {
+            "arm": "peek_handoff",
+            "operation": "peek",
+            "reason": "peek_skipped_insufficient_budget"
+          },
+          {
+            "arm": "peek_repair",
+            "operation": "peek",
+            "reason": "peek_skipped_insufficient_budget"
+          },
+          {
+            "arm": "direct_continue",
+            "operation": "current_subtask_continuation",
+            "reason": "no_physical_budget_at_360"
+          },
+          {
+            "arm": "peek_continue",
+            "operation": "current_subtask_continuation",
+            "reason": "no_physical_budget_at_360"
+          },
+          {
+            "arm": "direct_repair",
+            "operation": "repair_retreat_and_recovery",
+            "reason": "repair_skipped_at_limit"
+          },
+          {
+            "arm": "peek_repair",
+            "operation": "repair_retreat_and_recovery",
+            "reason": "repair_skipped_at_limit"
+          }
+        ]
+      }
+    ]
+  },
+  "peek_perturbation": {
+    "all": {
+      "contact_changed_true": 148,
+      "grasp_retained_true": 589,
+      "max_block_drift_mm": {
+        "max": 83.75663623831697,
+        "mean": 6.211599016193331,
+        "median": 0.2767615025398756,
+        "n": 589,
+        "p90": 16.868088890574697
+      },
+      "max_block_orn_drift_rad": {
+        "max": 1.626853406430418,
+        "mean": 0.04823271859044828,
+        "median": 0.0030741651777953932,
+        "n": 589,
+        "p90": 0.06068512585716606
+      },
+      "n": 589,
+      "oracle_after_return_true_offline": 454,
+      "oracle_at_apex_true_offline": 462,
+      "oracle_before_peek_true_offline": 419,
+      "tcp_return_error_mm": {
+        "max": 153.17375468893056,
+        "mean": 17.08997321014623,
+        "median": 16.008213274001854,
+        "n": 589,
+        "p90": 20.827561351951694
+      },
+      "tcp_return_orn_error_rad": {
+        "max": 0.28379702174792415,
+        "mean": 0.014428403149326719,
+        "median": 0.008680053270012493,
+        "n": 589,
+        "p90": 0.0360593011079622
+      }
+    },
+    "by_first_failure_stratum": {
+      "after_first_failure": {
+        "contact_changed_true": 6,
+        "grasp_retained_true": 40,
+        "max_block_drift_mm": {
+          "max": 56.06848095231787,
+          "mean": 5.444839604601635,
+          "median": 0.057634324040571276,
+          "n": 40,
+          "p90": 16.17536298487603
+        },
+        "max_block_orn_drift_rad": {
+          "max": 1.5710350739942338,
+          "mean": 0.04741146634580571,
+          "median": 0.0009102142054357709,
+          "n": 40,
+          "p90": 0.017576040919272527
+        },
+        "n": 40,
+        "oracle_after_return_true_offline": 21,
+        "oracle_at_apex_true_offline": 21,
+        "oracle_before_peek_true_offline": 20,
+        "tcp_return_error_mm": {
+          "max": 27.003480957980937,
+          "mean": 16.483985172399223,
+          "median": 16.16858842915879,
+          "n": 40,
+          "p90": 19.771070374334624
+        },
+        "tcp_return_orn_error_rad": {
+          "max": 0.06490730105328756,
+          "mean": 0.010512670233339554,
+          "median": 0.007017238505652241,
+          "n": 40,
+          "p90": 0.014267729820391784
+        }
+      },
+      "before_first_failure": {
+        "contact_changed_true": 42,
+        "grasp_retained_true": 145,
+        "max_block_drift_mm": {
+          "max": 31.130864843238093,
+          "mean": 6.3831746722830545,
+          "median": 0.7874650680152222,
+          "n": 145,
+          "p90": 16.82803443203556
+        },
+        "max_block_orn_drift_rad": {
+          "max": 0.8547486010408378,
+          "mean": 0.028829168726723045,
+          "median": 0.005617396955009793,
+          "n": 145,
+          "p90": 0.03686761873984284
+        },
+        "n": 145,
+        "oracle_after_return_true_offline": 125,
+        "oracle_at_apex_true_offline": 129,
+        "oracle_before_peek_true_offline": 123,
+        "tcp_return_error_mm": {
+          "max": 105.54605813992052,
+          "mean": 17.23223481242471,
+          "median": 16.272055059410885,
+          "n": 145,
+          "p90": 19.33410159309269
+        },
+        "tcp_return_orn_error_rad": {
+          "max": 0.14446307354828003,
+          "mean": 0.014437288750221778,
+          "median": 0.009490060134256281,
+          "n": 145,
+          "p90": 0.03654403160113967
+        }
+      },
+      "chain_without_failure": {
+        "contact_changed_true": 74,
+        "grasp_retained_true": 261,
+        "max_block_drift_mm": {
+          "max": 83.75663623831697,
+          "mean": 6.558568748569721,
+          "median": 0.4153421213353481,
+          "n": 261,
+          "p90": 17.21855352037761
+        },
+        "max_block_orn_drift_rad": {
+          "max": 1.1376252948489372,
+          "mean": 0.02918461637661151,
+          "median": 0.002792639452969654,
+          "n": 261,
+          "p90": 0.041298725755000015
+        },
+        "n": 261,
+        "oracle_after_return_true_offline": 240,
+        "oracle_at_apex_true_offline": 242,
+        "oracle_before_peek_true_offline": 225,
+        "tcp_return_error_mm": {
+          "max": 78.68005110777487,
+          "mean": 16.682892602831803,
+          "median": 15.820679236184121,
+          "n": 261,
+          "p90": 21.24262641001572
+        },
+        "tcp_return_orn_error_rad": {
+          "max": 0.12739322616242443,
+          "mean": 0.0128409132175723,
+          "median": 0.008253949247914326,
+          "n": 261,
+          "p90": 0.033938742722981585
+        }
+      },
+      "first_failure_subtask": {
+        "contact_changed_true": 26,
+        "grasp_retained_true": 143,
+        "max_block_drift_mm": {
+          "max": 63.82969481445348,
+          "mean": 5.618821437035429,
+          "median": 0.09748192579924378,
+          "n": 143,
+          "p90": 15.432366330299796
+        },
+        "max_block_orn_drift_rad": {
+          "max": 1.626853406430418,
+          "mean": 0.10290348430958994,
+          "median": 0.002136275447732105,
+          "n": 143,
+          "p90": 0.14389497330872225
+        },
+        "n": 143,
+        "oracle_after_return_true_offline": 68,
+        "oracle_at_apex_true_offline": 70,
+        "oracle_before_peek_true_offline": 51,
+        "tcp_return_error_mm": {
+          "max": 153.17375468893056,
+          "mean": 17.858222354821514,
+          "median": 15.936250966630022,
+          "n": 143,
+          "p90": 20.154045609829577
+        },
+        "tcp_return_orn_error_rad": {
+          "max": 0.28379702174792415,
+          "mean": 0.01841214983951977,
+          "median": 0.00866186054662478,
+          "n": 143,
+          "p90": 0.04128585695917079
+        }
+      }
+    },
+    "candidate_strata_counts_all_atoms": {
+      "after_first_failure": 40,
+      "before_first_failure": 145,
+      "chain_without_failure": 261,
+      "first_failure_subtask": 145
+    },
+    "denominator": "valid candidate-level shared Peeks only",
+    "interpretation": {
+      "contact_changed": "contact count changed; not a comparison of contact partners or locations",
+      "grasp_retained": "gripper logic label equal before/after; not proof the object stayed grasped",
+      "labels": "oracle and first-failure strata are offline labels only",
+      "max_block_drift_mm": "max over blocks of start-to-end displacement, not the max drift during the Peek",
+      "peek_and_return": "physical return residual exists; the state is not fully restored"
+    },
+    "no_post_hoc_reject_threshold": true
+  },
+  "protocol": "gate1b-directed-187-summary-audited-v1",
+  "run_source": {
+    "input_digest_sha256": "f74951bac55daf5dcaa899313b06d2a50e52f3e7df6cf96339bae05a0c5e2ec8",
+    "run_head_revisions_in_atoms": [
+      "c8c2e1e5f95446d80e07f53dfe2bcd46ae893a82"
+    ],
+    "run_ids_atom_counts": {
+      "run20261218T075814Z": 591
+    },
+    "source_code_revisions_in_atoms": [
+      "a32587cc0265c3c9d5c788c4a8634d24001c6960"
+    ],
+    "source_digest_sha256": "f41c917dc41993a5b4b720deb479e86e43cfaec50ece777217a3c1636a61721c"
+  },
+  "sealed_match_gate": {
+    "candidate_count": 8,
+    "expand_calls_after_gate": 0,
+    "expand_calls_before_gate": 0,
+    "expand_calls_during_gate": 0,
+    "matching_semantics": {
+      "command_bits": "bit-exact equality of rebuilt vs sealed command bits per 10-step block",
+      "detector_score": "|rebuilt - sealed| <= 1e-06 (float tolerance, not bit-exact)",
+      "rgb": "sha256 of both camera frames at t_cand equals sealed block hashes"
+    },
+    "passed": true,
+    "scope_note": "8-candidate launch spot check; the remaining candidates rely on per-branch prefix RGB alignment asserts in the core"
+  },
+  "stop_conditions": {
+    "full_chain_to_end_atoms": 0,
+    "local_two_stage_atoms": 591,
+    "next_subtask_evidence": "task name/lang from session begin_task log (proxy), fresh clock from blocks t_det/t_phys starting at 10",
+    "next_subtask_runs_by_arm": {
+      "direct_continue": 384,
+      "direct_handoff": 486,
+      "direct_repair": 372,
+      "peek_continue": 375,
+      "peek_handoff": 486,
+      "peek_repair": 380
+    },
+    "truncated_next_subtask": {
+      "direct_handoff": 86,
+      "peek_handoff": 86,
+      "peek_handoff_with_valid_peek": 84,
+      "peek_handoff_without_peek_budget": 2
+    },
+    "truncated_sequence_candidates": 86
+  },
+  "stop_point": "directed187_complete_awaiting_review",
+  "summary_json_sha256": "ba2477e59377aed31b88943ebfefdee7a4795b403cb67fc55d8e038bea7b29a0"
+}

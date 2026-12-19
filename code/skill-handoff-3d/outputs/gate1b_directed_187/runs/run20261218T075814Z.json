@@ -1,0 +1,50 @@
+{
+  "archived_incomplete": 0,
+  "diagnostic_subset_sha256": "7075fc232a85b405191eec7a12e9aec64718baadf56e4a2e0b7c954e9e401391",
+  "errors_this_run": 0,
+  "expand_calls_this_run": 591,
+  "expansion_wall_seconds": 52547.00451295078,
+  "fatal_stop_reason": null,
+  "finished_utc": "2026-12-18T22:42:32.768215+00:00",
+  "input_digest_sha256": "f74951bac55daf5dcaa899313b06d2a50e52f3e7df6cf96339bae05a0c5e2ec8",
+  "new_atoms_this_run": 591,
+  "pending_at_start": 591,
+  "physical_gpu": {
+    "pci_bus_id": "00000000:5A:00.0",
+    "uuid": "GPU-942a66be-30dd-0550-04cc-821da746d285"
+  },
+  "pid": 2403941,
+  "protected_check_at_start": {
+    "checked_utc": "2026-12-18T07:58:56.701583+00:00",
+    "content_digest_sha256": "00cdf84ba01fa85f88ba7f13801723d42010f73a4037cbefb6abc9f46c8a201f",
+    "content_files": 2821,
+    "diff": {
+      "content_sha256": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "metadata_size_mtime_ns": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "unchanged": true
+    },
+    "metadata_digest_sha256": "65144793e801a2c534aba73f8cf1c0988f01ccd0266d8f89da258a5bdd47f5f1",
+    "metadata_files": 901,
+    "stage": "gpu_preflight",
+    "unchanged": true
+  },
+  "reused_valid_atoms": 0,
+  "run_head_revision": "c8c2e1e5f95446d80e07f53dfe2bcd46ae893a82",
+  "run_id": "run20261218T075814Z",
+  "source_code_revision": "a32587cc0265c3c9d5c788c4a8634d24001c6960",
+  "source_digest_sha256": "f41c917dc41993a5b4b720deb479e86e43cfaec50ece777217a3c1636a61721c",
+  "started_utc": "2026-12-18T07:58:56.770386+00:00",
+  "status": "complete",
+  "throughput_candidates_per_hour": 40.489463095382156,
+  "torch_max_memory_allocated_mib": 3979.5146484375,
+  "torch_max_memory_reserved_mib": 4136.0,
+  "workset_sha256": "dbcb210b32ac38559d8509d932f9677bf0d738d7abbf91b780b23c3a3dd878d7"
+}

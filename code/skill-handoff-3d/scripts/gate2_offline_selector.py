@@ -990,7 +990,7 @@ def cpu_precheck() -> dict:
     st = self_test()
     check("synthetic_self_test", st["passed"], summary={k: st[k] for k in ("fake_outer_counts", "zero_leak", "layout_dims")})
     tests = run_unit_tests()
-    check("unit_tests", tests["ok"], **tests)
+    check("unit_tests", tests["ok"], result=tests)
     mods = forbidden_runtime_modules()
     check("no_forbidden_runtime_modules", not mods, modules=mods)
     rep = {
@@ -1051,7 +1051,7 @@ def main(argv=None) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rep, indent=1, sort_keys=True, default=str) + "\n")
     print(json.dumps({"passed": rep["passed"], "fail_closed_reasons": rep["fail_closed_reasons"], "out": str(out),
-                      "code_dirty": rep["code_dirty"], "unit_tests": {k: rep["checks"]["unit_tests"][k] for k in ("ran", "ok")}}, indent=1))
+                      "code_dirty": rep["code_dirty"], "unit_tests": {k: rep["checks"]["unit_tests"]["result"][k] for k in ("ran", "ok")}}, indent=1))
     return 0 if rep["passed"] else 1
 
 

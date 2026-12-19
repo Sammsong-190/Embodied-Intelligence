@@ -1,0 +1,493 @@
+{
+ "asset_index_sha256": "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec450df59",
+ "checks": {
+  "asset_index_sha256": {
+   "passed": true,
+   "sha256": "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec450df59"
+  },
+  "budget_edge_masks": {
+   "edges": [
+    [
+     "a34fb5fbf5a674f15efc5416b0ac8d34886ac49bf39e17002bd171bf8b2a83c5_s2_t350",
+     350,
+     [
+      "direct_continue",
+      "direct_handoff",
+      "direct_repair",
+      "peek_handoff"
+     ]
+    ],
+    [
+     "48b1738a5c56179e5439761d3fcd898b47ef0d0b542e942597477f324361c1f7_s3_t360",
+     360,
+     [
+      "direct_handoff"
+     ]
+    ],
+    [
+     "5a997fa8ca72f962a8e40428dd1a21b58d53cf3a0b444662385886a5cc925204_s3_t360",
+     360,
+     [
+      "direct_handoff"
+     ]
+    ]
+   ],
+   "passed": true
+  },
+  "code_dirty_false": {
+   "code_dirty": false,
+   "detail": [],
+   "passed": true,
+   "watched": [
+    "configs/gate1_train_287.json",
+    "docs/gate2_offline_selector_spec_draft_v1.md",
+    "scripts/gate2_offline_selector.py",
+    "tests/test_gate2_offline_selector.py"
+   ]
+  },
+  "config_sha256": {
+   "passed": true,
+   "sha256": "267a9925d121b393c014e7a6893c61aeb53d8fcf59d63fda5d84bd3801c8e294"
+  },
+  "inner_folds_exclude_validation": {
+   "passed": true,
+   "per_outer_fold": {
+    "0": {
+     "n_train_chains": 228,
+     "totals": [
+      58,
+      57,
+      57,
+      56
+     ]
+    },
+    "1": {
+     "n_train_chains": 229,
+     "totals": [
+      59,
+      57,
+      57,
+      56
+     ]
+    },
+    "2": {
+     "n_train_chains": 230,
+     "totals": [
+      59,
+      58,
+      57,
+      56
+     ]
+    },
+    "3": {
+     "n_train_chains": 230,
+     "totals": [
+      59,
+      58,
+      57,
+      56
+     ]
+    },
+    "4": {
+     "n_train_chains": 231,
+     "totals": [
+      59,
+      58,
+      57,
+      57
+     ]
+    }
+   }
+  },
+  "m1_protected_hashes": {
+   "mismatch": [],
+   "n": 18,
+   "passed": true
+  },
+  "no_forbidden_runtime_modules": {
+   "modules": [],
+   "passed": true
+  },
+  "old_precheck_preserved": {
+   "passed": true,
+   "sha256": "3d68981b176307dd395fc68e9320a892ef6da0bd76df4a838ada4b9336115575"
+  },
+  "outer_folds": {
+   "counts_by_stratum": {
+    "directed_only": [
+     38,
+     38,
+     37,
+     37,
+     37
+    ],
+    "natural_only": [
+     15,
+     15,
+     15,
+     15,
+     14
+    ],
+    "overlap": [
+     6,
+     5,
+     5,
+     5,
+     5
+    ]
+   },
+   "n_folds": 5,
+   "passed": true,
+   "stratum_sizes": {
+    "directed_only": 187,
+    "natural_only": 74,
+    "overlap": 26
+   },
+   "totals": [
+    59,
+    58,
+    57,
+    57,
+    56
+   ]
+  },
+  "single_thread": {
+   "actual_threads_verified_one": true,
+   "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+   },
+   "env_all_one": true,
+   "passed": true,
+   "threadpoolctl": [
+    {
+     "internal_api": "openblas",
+     "num_threads": 1,
+     "prefix": "libopenblas",
+     "user_api": "blas"
+    }
+   ],
+   "threadpoolctl_error": null
+  },
+  "source_digest_recorded": {
+   "passed": true,
+   "source_digest_sha256": "91f14fbcc5d4f589b992b749fba3cba8b9cd522272e1a4a50973be0d93a66386"
+  },
+  "spec_sha256": {
+   "passed": true,
+   "sha256": "dbb43427782734358afa272ce11d66c38e99fbcfcda54c1eba6af6adbeee0af1"
+  },
+  "support_counts": {
+   "counts": {
+    "main": 871,
+    "main_directed_nonoverlap": 589,
+    "main_natural": 282,
+    "sensitivity": 874
+   },
+   "expected": {
+    "main": 871,
+    "main_directed_nonoverlap": 589,
+    "main_natural": 282,
+    "sensitivity": 874
+   },
+   "passed": true
+  },
+  "synthetic_self_test": {
+   "passed": true,
+   "summary": {
+    "feature_mutation": {
+     "n_validation": 24,
+     "passed": true,
+     "validation_predictions_may_change": true
+    },
+    "five_fold": {
+     "all_passed": true,
+     "hgb_grid_is_official": false,
+     "hgb_grid_size": 2,
+     "n_combinations": 30,
+     "official_hgb_grid_size": 24,
+     "zero_leak_all_passed": true
+    },
+    "full_grid_one_fold": true,
+    "informed_connectivity": {
+     "history_budget_unchanged": true,
+     "passed": true,
+     "peek_blocks_changed": true,
+     "peek_visible_is_1": true,
+     "return_blocks_unchanged": true
+    },
+    "label_mutation": {
+     "n_validation": 24,
+     "passed": true
+    },
+    "zero_leak": [
+     {
+      "actions_equal": true,
+      "family": "lr",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 0,
+      "passed": true,
+      "probs_bitwise_equal": true
+     },
+     {
+      "actions_equal": true,
+      "family": "hgb",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 0,
+      "passed": true,
+      "probs_bitwise_equal": true
+     },
+     {
+      "actions_equal": true,
+      "family": "lr",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 1,
+      "passed": true,
+      "probs_bitwise_equal": true
+     },
+     {
+      "actions_equal": true,
+      "family": "hgb",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 1,
+      "passed": true,
+      "probs_bitwise_equal": true
+     },
+     {
+      "actions_equal": true,
+      "family": "lr",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 2,
+      "passed": true,
+      "probs_bitwise_equal": true
+     },
+     {
+      "actions_equal": true,
+      "family": "hgb",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 2,
+      "passed": true,
+      "probs_bitwise_equal": true
+     },
+     {
+      "actions_equal": true,
+      "family": "lr",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 3,
+      "passed": true,
+      "probs_bitwise_equal": true
+     },
+     {
+      "actions_equal": true,
+      "family": "hgb",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 3,
+      "passed": true,
+      "probs_bitwise_equal": true
+     },
+     {
+      "actions_equal": true,
+      "family": "lr",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 4,
+      "passed": true,
+      "probs_bitwise_equal": true
+     },
+     {
+      "actions_equal": true,
+      "family": "hgb",
+      "features_bitwise_equal": true,
+      "n_validation": 24,
+      "outer_fold": 4,
+      "passed": true,
+      "probs_bitwise_equal": true
+     }
+    ]
+   }
+  },
+  "union_ids_equal_fold_chains": {
+   "n": 287,
+   "passed": true
+  },
+  "unit_tests": {
+   "passed": true,
+   "result": {
+    "errors": 0,
+    "failed_tests": [],
+    "failures": 0,
+    "ok": true,
+    "ran": 53,
+    "skipped": 0
+   }
+  }
+ },
+ "code_dirty": false,
+ "code_dirty_detail": [],
+ "code_files_sha256": {
+  "scripts/gate2_offline_selector.py": "b643c940521bd9d14139dbb258eb293ebc269e896225ac1f6ed9725091782c0d"
+ },
+ "config_sha256": "267a9925d121b393c014e7a6893c61aeb53d8fcf59d63fda5d84bd3801c8e294",
+ "cuda_initialized": false,
+ "environment": {
+  "CUDA_VISIBLE_DEVICES": "",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "numpy": "1.26.4",
+  "python": "3.9.23",
+  "sklearn": "1.5.2",
+  "threads": {
+   "actual_threads_verified_one": true,
+   "env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+   },
+   "env_all_one": true,
+   "passed": true,
+   "threadpoolctl": [
+    {
+     "internal_api": "openblas",
+     "num_threads": 1,
+     "prefix": "libopenblas",
+     "user_api": "blas"
+    },
+    {
+     "internal_api": "openblas",
+     "num_threads": 1,
+     "prefix": "libopenblas",
+     "user_api": "blas"
+    },
+    {
+     "internal_api": "openmp",
+     "num_threads": 1,
+     "prefix": "libgomp",
+     "user_api": "openmp"
+    }
+   ],
+   "threadpoolctl_error": null
+  }
+ },
+ "fail_closed_reasons": [],
+ "failure_reason": null,
+ "failure_stage": null,
+ "failure_type": null,
+ "gate2_started": false,
+ "git_revision": "9ffa38daa27d3442226de76030f491882155e00c",
+ "gpu_touched": false,
+ "helper_modules": [],
+ "hgb_finite_check": {
+  "compatibility": "validated on scikit-learn 1.5.2 only; other versions fail closed",
+  "method": "public check_is_fitted + n_iter_ + decision_function/predict_proba finite on training rows; sklearn 1.5.2 tree node values via _predictors[].nodes['value'/'num_threshold'] and _baseline_prediction",
+  "private_fields": [
+   "_predictors",
+   "_baseline_prediction"
+  ],
+  "sklearn_version_required": "1.5.2"
+ },
+ "inputs_read": {
+  "asset_index_fields_only": [
+   "key",
+   "chain_id",
+   "t_phys",
+   "in_union",
+   "in_natural",
+   "in_directed_nonoverlap"
+  ],
+  "config": "configs/gate1_train_287.json",
+  "features_read": false,
+  "labels_read": false,
+  "observation_files_read": false
+ },
+ "model_roles": {
+  "independent_blind": {
+   "group": "blind",
+   "paired_masking": false,
+   "replaces_primary_comparison": false,
+   "role": "supplementary_cpu_control_only"
+  },
+  "no_peek": {
+   "group": "nopeek",
+   "paired_masking": false,
+   "role": "Q1_direct_three_arms"
+  },
+  "shared_masked": {
+   "group": "informed",
+   "paired_masking": true,
+   "role": "primary_C1_blind_vs_informed"
+  }
+ },
+ "not_authorized": [
+  "S0",
+  "S2",
+  "cost_sensitive_selector",
+  "selective_peek",
+  "gpu",
+  "simulator",
+  "online_closed_loop",
+  "p2"
+ ],
+ "old_precheck": {
+  "path": "outputs/gate2_selector_cpu_prep/cpu_precheck.json",
+  "preserved": true,
+  "sha256": "3d68981b176307dd395fc68e9320a892ef6da0bd76df4a838ada4b9336115575"
+ },
+ "p2_started": false,
+ "passed": true,
+ "protocol": "gate2-offline-selector-cpu-prep-p1",
+ "real_data_fit": false,
+ "real_data_oof": false,
+ "real_data_pca": false,
+ "real_data_scoring": false,
+ "real_label_analysis": false,
+ "real_observation_npz_read": false,
+ "simulator_started": false,
+ "source_digest": {
+  "algorithm": "sha256(utf8(json.dumps([{path, sha256}, ...], sort_keys=True, separators=(',', ':'))))",
+  "excluded": [
+   "outputs/gate2_selector_cpu_prep/p1_cpu_precheck.json",
+   "outputs/gate2_selector_cpu_prep/cpu_precheck.json"
+  ],
+  "files": [
+   {
+    "path": "configs/gate1_train_287.json",
+    "sha256": "267a9925d121b393c014e7a6893c61aeb53d8fcf59d63fda5d84bd3801c8e294"
+   },
+   {
+    "path": "docs/gate2_offline_selector_spec_draft_v1.md",
+    "sha256": "dbb43427782734358afa272ce11d66c38e99fbcfcda54c1eba6af6adbeee0af1"
+   },
+   {
+    "path": "outputs/gate1b_m1_analysis/asset_index.jsonl",
+    "sha256": "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec450df59"
+   },
+   {
+    "path": "scripts/gate2_offline_selector.py",
+    "sha256": "b643c940521bd9d14139dbb258eb293ebc269e896225ac1f6ed9725091782c0d"
+   },
+   {
+    "path": "tests/test_gate2_offline_selector.py",
+    "sha256": "56aba659225d3379afeda58955490126dfc3129b557726215a40d499e913f66a"
+   }
+  ],
+  "source_digest_sha256": "91f14fbcc5d4f589b992b749fba3cba8b9cd522272e1a4a50973be0d93a66386"
+ },
+ "source_digest_sha256": "91f14fbcc5d4f589b992b749fba3cba8b9cd522272e1a4a50973be0d93a66386",
+ "spec_sha256": "dbb43427782734358afa272ce11d66c38e99fbcfcda54c1eba6af6adbeee0af1",
+ "stage": "gate2_selector_cpu_prep_p1",
+ "stop_point": "gate2_selector_cpu_prep_complete_awaiting_review",
+ "synthetic_only_fit": true,
+ "test_files_sha256": {
+  "tests/test_gate2_offline_selector.py": "56aba659225d3379afeda58955490126dfc3129b557726215a40d499e913f66a"
+ }
+}

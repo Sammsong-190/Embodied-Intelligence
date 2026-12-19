@@ -1,12 +1,13 @@
-# Gate 2 离线受信息限制选择器规格（草案 v1）
+# Gate 2 离线受信息限制选择器规格（待签字 v1）
 
-**状态：`draft_unapproved`**
+**状态：`awaiting_freeze_signoff`**
 
-- 本文件只是草案。训练、调参、交叉拟合、PCA、温度校准、任何模型拟合、新特征提取和 GPU 实验都**未获授权**。
-- 文档完成不代表下一阶段可以执行。实现需要双方复核本草案后另行授权。
-- 文中“推荐”表示草案作者的建议，“待确认”表示需要共同决定的事项。两者都不是冻结协议。本草案不创建任何名称含 frozen 的配置。
+- 本文件是双方讨论后的**待签字规格**，不是已冻结协议，也不表示 Gate 2 已启动。
+- 本状态**不授权**实现、训练、拟合、调参、交叉验证运行、PCA/标准化拟合、校准、预测、GPU、模拟器或新采集。
+- 签字前不得编写选择器、训练器或拟合脚本。实现需要双方共同签字后再另行授权。
 - 数据基础：M1 归档 `outputs/gate1b_m1_analysis/`（代码 `0456749`、归档 `5bd618f`）及勘误 `docs/gate1b_m1_analysis_errata_v1.md`。
-- 上位协议：`docs/gate1_4_protocol_v1.md`（信息集与因果实验、Gate 2–4 矩阵、三态标准）和 `docs/gate1b_execution_spec_v1.md`（第 5 节共享 Peek 前缀）。本草案与上位协议冲突的地方都单独标出（见 C.2）。
+- 上位协议：`docs/gate1_4_protocol_v1.md` 与 `docs/gate1b_execution_spec_v1.md`。本规格服从上位协议，不修改上述文件。
+- 原草案中“Blind 和 Informed 的元决策头都不读取 `I_return` 视觉”与冻结执行规格第 5 节冲突，本版将其降为**待授权补充分析**，不再作为主方案。
 
 ## A. 研究问题与结论边界
 
@@ -14,304 +15,419 @@
 
 | 编号 | 问题 | 动作集 | 信息集 |
 |---|---|---|---|
-| Q1 | 探视前的公开历史，能否支持学习型 No-Peek 在 Direct 三臂中有效选臂？ | direct_continue / direct_handoff / direct_repair | 探视前公开历史（B.1、B.2） |
-| Q2 | 在相同的 Peek 物理过程下，新增视觉输入能否改善受信息限制的选臂？ | peek_continue / peek_handoff / peek_repair | Blind 与 Informed 的信息差（C 节） |
+| Q1 | 探视前的公开历史，能否支持学习型 No-Peek 在 Direct 三臂中有效选臂？ | `direct_continue` / `direct_handoff` / `direct_repair` | 候选时刻之前的公开历史 |
+| Q2 | 在相同的 Peek 物理轨迹、相同的回位过程和共享 `I_return` 观测下，顶点视觉 `I_peek` 是否带来额外的可实现局部选臂收益？ | `peek_continue` / `peek_handoff` / `peek_repair` | Blind 与 Informed 的信息差；双方都使用 `I_return`，只有 Informed 增加 `I_peek` |
 | Q3 | 计入真实步数后，含 Peek 的策略是否有局部净收益潜力？ | 六臂，或“是否 Peek”加上臂选择 | 依具体设计而定 |
 
-Q3 的“选择性 Peek 门控”（先决定是否 Peek，再选臂）列为**后续候选范围**，不自动加入必跑矩阵。若获准，需要另写门控的信息集和成本口径。
+Q2 是本规格的主比较。Q3 的选择性 Peek 门控列为后续范围，首轮不加入。
 
 ### A.2 结论边界
 
 - 所有估计都来自 Train 287 开发集上的按链交叉拟合，**不是新的独立测试证据**，不能代替 Gate-Dev 或 Locked-Test。
-- 每个缓存候选是独立的单点反事实。结果是局部决策结果，**不能拼接成整链成功率**，也不能代替真实在线闭环（上位协议规定：策略改变访问状态时必须真实在线重跑）。
-- Q2 只能回答“在本实现的 Peek 物理过程和本缓存覆盖下，新视觉输入对选臂的增量作用”，不能外推到其他探视动作或部署延迟。
+- 每个缓存候选是独立的单点反事实。结果是局部决策结果，**不能拼接成整链成功率**，也不能代替真实在线闭环。
+- Q2 只能回答“在本实现的 Peek 物理过程和本缓存覆盖下，顶点视觉对选臂的增量作用”，不能外推到其他探视动作或部署延迟。
 
-## B. 输入白名单与决策时刻
+## B. 决策时刻、字段路径与输入白名单
 
-### B.0 决策时刻与可见组别
+### B.0 决策时刻
 
-- **决策时刻**：候选 `(chain_id, subtask_index, t_phys = t0)`。No-Peek 的决策在 t0 做出。Blind 和 Informed 的决策在共享 Peek 前缀结束、物理时间 t0+10 时做出。
-- **组别**：
-  - N = 学习型 No-Peek；
-  - B = Blind；
-  - I = Informed；
-  - L = 仅作离线标签或评分；
-  - A = 仅作审计元数据。
-- 只盘点已存在的字段，不重新提取特征。字段路径用 `chain.*` 表示 Gate 1A 封存链 `outputs/gate1a_287/chains/{chain_id}.json`，用 `atom.*` 表示候选原子 `outputs/gate1b_{natural_100|directed_187}/candidates/{key}.json`。
+- No-Peek 在候选时刻 `t0` 决策。
+- Blind 与 Informed 在共享 Peek 前缀结束、物理时间 `t0+10` 决策。
+- 只使用已经保存、可按字段名核验的量。不重新提取特征，不读取模型权重做推理。
+- `chain.*` 表示 `outputs/gate1a_287/chains/{chain_id}.json`。`atom.*` 表示 `outputs/gate1b_{natural_100|directed_187}/candidates/{key}.json`。
+- Peek/Return 观测文件位于对应群体的 `peek_obs/`：`{key}_return.npz` 同时保存 Peek 与 Return 的网格、token 均值和 Peek 本体字段。读取器必须按字段名分配，禁止整文件无筛选读入。
 
-### B.1 探视前公开历史（严格截止当前候选）
+### B.1 实际字段路径与语义
 
-截止规则：
-
-- 当前子任务只能使用 `t_phys <= t0` 的块；
-- 更早的子任务可以使用其全部公开字段；
-- 当前子任务 t0 之后的块和之后的子任务一律不可见。
-
-| 来源 | 字段 | 形状/类型 | 语义 | 组别 |
-|---|---|---|---|---|
-| `chain.subtasks[k].blocks[j]` | `detector_score` | float | 冻结 detector_v2 在块末的分数 | N B I |
-| 同上 | `detector_first_trigger` | bool | 该块是否首次触发 | N B I |
-| 同上 | `t_phys`, `t_det` | int | 物理时钟和检测时钟 | N B I |
-| 同上 | `tcp_pos`, `tcp_orn` | float[3], float[3] | 块末 TCP 位姿 | N B I |
-| 同上 | `delta_tcp_pos_prev_m`, `delta_tcp_orn_prev_rad` | float 或 None | 与上一块的位姿变化；首块为 None | N B I |
-| 同上 | `gripper_cmd_last` | float | 块末夹爪命令 | N B I |
-| 同上 | `command_bits` | uint32[10,7]（附 `command_bits_dtype` 和 `_shape`） | 块内 10 步动作命令的位表示 | N B I（是否解码使用待确认） |
-| 同上 | `static_grid_l1_start/prev`, `gripper_grid_l1_start/prev` | float 或 None | 历史视图网格相对起点和上一块的 L1 变化（标量） | N B I |
-| `chain.subtasks[k]`（k < 当前子任务） | `name`, `lang`, `handoff.t`, `handoff.score`, `t_det`, `t_phys` | str / int / float | 已完成子任务的指令及其 detector 交接时刻和分数 | N B I |
-| `atom.candidate` | `score`, `reason`, `uncertain`, `stall`, `forced_handoff`, `boundary_index`, `t_det` | 标量 | 候选规则 A 在 t0 的公开输出 | N B I |
-| `atom.candidate` | `candidate_kept`, `dropped_by_causal_cap`, `drop_reason` | 标量 | 因果上限的处理结果 | 待确认是否完全因果；暂列 A |
-
-**不可用（明确标注）**：
-
-- 历史时刻的原始 RGB 图像；
-- 历史 8×8×3 和 4×4×3 网格本体（只有 L1 标量）；
-- 历史 `valid_token_mean`、FLOWER token 或隐状态；
-- t0 时完整的 15 维 `robot_obs`（封存块只有 TCP 位姿和夹爪命令）。
-
-本草案不提议重新采集或补提取这些字段。
-
-### B.2 当前指令、本体、时间与预算
-
-| 来源 | 字段 | 语义 | 组别 |
+| 字段 | 实际路径 | 语义 | 主方案用途 |
 |---|---|---|---|
-| `chain.subtasks[si]` | `name`, `lang` | 当前子任务的指令 | N B I |
-| `chain.subtasks[si].blocks[t_phys==t0]` | `tcp_pos`, `tcp_orn`, `gripper_cmd_last` | t0 时的本体状态（有限子集） | N B I |
-| 派生量 | `t0`, `remaining = 360 − t0`, `subtask_index` | 时间与剩余预算 | N B I |
-| `chain.sequence` | 后续子任务名称、是否为最后一个子任务 | 指令序列 | **待确认**：在线部署时是否能提前知道后续指令。推荐只开放“是否最后一个子任务”。 |
+| `tcp_return_error_mm` | `atom.expansion.arms.shared_peek_prefix` 根节点 | 回位位置误差 | 仅审计/诊断，不进入主模型 |
+| `tcp_return_orn_error_rad` | 同上根节点 | 回位姿态误差 | 仅审计/诊断 |
+| `grasp_retained` | 同上根节点 | 夹爪逻辑标签前后是否一致 | 仅审计/诊断 |
+| `I_return_robot_obs` | `shared_peek_prefix.I_return.robot_obs`；NPZ 键名 `I_return_robot_obs` | 回位后的 15 维公开本体 | Blind 与 Informed 共用 |
+| `I_peek_robot_obs` | `shared_peek_prefix.I_peek.robot_obs`；NPZ 键名 `I_peek_robot_obs` | 顶点本体 | **不进入**主 Blind/Informed 比较 |
+| `I_peek.ee_pos` | `shared_peek_prefix.I_peek.ee_pos` | 顶点末端位置 | **不进入**主比较 |
+| `I_return.ee_pos` | `shared_peek_prefix.I_return.ee_pos` | 回位末端位置 | 不作为单独特征；与 `I_return_robot_obs[:3]` 重复 |
+| `I_peek_static_grid` / `I_peek_gripper_grid` / `I_peek_valid_token_mean` | 保存的 Peek 观测，位于 `{key}_return.npz` | 由 RGB 计算的网格；token 均值只接收 RGB 与语言指令 | 仅 Informed |
+| `I_return_static_grid` / `I_return_gripper_grid` / `I_return_valid_token_mean` | 保存的 Return 观测，位于同一 `{key}_return.npz` | 回位视觉 | Blind 与 Informed 共用 |
+| `contact_changed` / `max_block_drift_mm` / `max_block_orn_drift_rad` | `shared_peek_prefix` 根节点 | 接触与物块漂移 | 仅审计/诊断 |
 
-### B.3 Peek 之后共享的公开本体信息
+补充语义：
 
-| 来源 | 字段 | 形状 | 语义 | 组别 |
-|---|---|---|---|---|
-| `atom.expansion.arms.shared_peek_prefix.I_return` | `robot_obs`, `ee_pos` | float[15], float[3] | 回到控制位后的本体状态 | B I |
-| 同上 | `tcp_return_error_mm`, `tcp_return_orn_error_rad` | float | 回位误差，可由本体状态推出 | B I（待确认） |
-| `.../shared_peek_prefix.I_peek` | `robot_obs`, `ee_pos` | float[15], float[3] | 顶点处的本体状态 | **推荐只给 I**：采集器把它归入 `I_peek_derivatives`，Blind 记录将其屏蔽。待确认。 |
-| `.../shared_peek_prefix` | `contact_changed`, `max_block_drift_mm`, `max_block_orn_drift_rad` | bool / float | 来自仿真器接触和物体状态，属于特权信息 | L / A，**不进入决策** |
-| 同上 | `grasp_retained` | bool | 夹爪逻辑标签前后是否一致 | 待确认来源是否完全公开；暂列 A |
+- `I_peek_static_grid` 与 `I_peek_gripper_grid` 由 RGB 图像计算。
+- `I_peek_valid_token_mean` 的编码路径只接收 RGB 和语言指令，不接收 `robot_obs` 或 `ee_pos`。`I_return_valid_token_mean` 采用同一编码约束。
+- `{key}_stay.npz` 与 Peek-and-Stay 记录不进入主选择器数据。
+- NPZ 读取必须 `allow_pickle=False`，并在任何转换前断言 key、原始 float64、形状和有限性。
 
-### B.4 I_peek 视觉及其衍生量
+### B.2 探视前公开历史
 
-| 来源 | 字段 | 形状 | 语义 | 组别 |
-|---|---|---|---|---|
-| `{key}_return.npz` | `I_peek_static_grid` | float64[8,8,3] | 顶点静态相机的空间 RGB 均值网格（`spatial_rgb_features.compute_static_grid`） | I |
-| 同上 | `I_peek_gripper_grid` | float64[4,4,3] | 顶点腕部相机网格 | I |
-| 同上 | `I_peek_valid_token_mean` | float64[1024] | FLOWER 观测编码器 valid token 的均值（在顶点用当前指令编码） | I |
-| 同上 | `I_peek_robot_obs` | float64[15] | 见 B.3（本体，但按衍生量屏蔽） | I（待确认） |
-| `.../shared_peek_prefix.I_peek`、`.informed.I_peek_derivatives` | 与 NPZ 相同的字段，外加 `rgb_*_sha256` 和 `static_prefix` | — | 记录副本；哈希只作审计 | 数值同上；哈希为 A |
-| `{key}_I_peek_{static,gripper}.png` | 像素 | — | 原图；本草案不提议重新编码 | 不使用（A） |
+主方案固定使用最近 `L=3` 个块：当前块、前一块、前两块。所有历史特征必须满足 `t_phys <= t0`。每个块允许：
 
-### B.5 I_return 视觉及其衍生量
+- `detector_score`
+- `detector_first_trigger`
+- `t_phys`
+- `t_det`
+- `tcp_pos`
+- `tcp_orn`
+- `delta_tcp_pos_prev_m`
+- `delta_tcp_orn_prev_rad`
+- `gripper_cmd_last`
+- `static_grid_l1_start`
+- `static_grid_l1_prev`
+- `gripper_grid_l1_start`
+- `gripper_grid_l1_prev`
 
-| 来源 | 字段 | 形状 | 语义 | 组别 |
-|---|---|---|---|---|
-| `{key}_return.npz` | `I_return_static_grid`, `I_return_gripper_grid`, `I_return_valid_token_mean` | 同 B.4 | 回位后的视觉；也是下游 FLOWER 的执行观测 | **主比较：元决策头 B 和 I 都不读**；补充对照见 C.3 |
+允许增加严格由当前及历史公开块计算的前缀摘要：
 
-### B.6 读取规则
+- `detector_score` 的 first、max、mean、std
+- 相对当前时刻的 argmax 位置
+- `detector_score >= 0.5` 的块数
+- `detector_score >= 0.88` 的块数
+- 当前时刻之前是否已经触发
+- TCP 位移的 mean、max、sum
+- 视觉网格 L1 的 mean、max
 
-- `*_return.npz` 中同时存有 `I_peek_*` 和 `I_return_*`。读取器必须**按字段名**分配组别，不能整文件读入。
-- `*_stay.npz` 只是 Peek-and-Stay 诊断文件，**不进入主选择器数据**。
-- NPZ 读取器必须用 `allow_pickle=False`，并在任何转换之前断言 key 齐全、原始 dtype 为 float64、形状正确、值有限，配负例测试（见勘误第 3 节）。
+**不可使用：**
 
-### B.7 离线标签与审计元数据（禁止进入决策输入）
+- 历史 RGB
+- 历史视觉网格原始张量
+- 历史 token
+- 历史 FLOWER 隐状态
+- t0 时未保存的完整 `robot_obs`
+- 未来块和未来子任务字段
+- `command_bits`（首轮不解码）
 
-- **标签和评分（L）**：
-  - 所有 Oracle 字段（`oracle_*`、`oracle_steps`、`oracle_last`、`completed_by_oracle`、`oracle_any`、`true_completed_prefix_*`）；
-  - 各臂的分支结果（`cur_*`、`next_*`、`local_joint_ok`）；
-  - 成本字段 `cost_*` 和 `compute_*`；
-  - `first_failure_subtask`、`candidate_after_first_failure`、`post_failure_candidate_count`、`failure_mode`、`ff_stratum`。
-- **审计元数据（A）**：`chain_id`、文件路径、`natural/directed_candidate_index`、谱系、群体标记（`in_*`）、各类哈希、`feature_id`、`*_wall_seconds`、`rollout_seconds`、`step_rate`、`worker_*`、`boot`、`category`。
-- **禁止整体输入**：整段原子、整段封存链、`detector_rows`（计数）以及 `blind`/`informed` 嵌套记录，都不得未经筛选进入模型。所有输入必须逐字段经白名单映射。
+### B.3 当前任务与预算字段
 
-## C. 推荐的最小信息对照（待共同确认）
+允许：
 
-### C.1 推荐的主方案
+- 当前任务的公开名称和语言
+- `subtask_index`
+- 是否最后一个子任务
+- `t_phys`
+- `remaining = 360 - t_phys`
+- 已完成先序任务的公开统计摘要
+
+**后续任务名称可见性规则（写死）：** 上位协议没有证明在线部署时后续任务名称可见。因此主方案**不得**使用后续任务名称，只允许“是否最后一个子任务”。
+
+No-Peek 只能使用候选时刻之前的公开历史，在三个 Direct 动作中选择。本规格将“候选时刻之前的公开历史”解释为 B.2 的探视前公开块历史；当前任务指令与时间/预算字段按 B.3 进入 Blind/Informed。No-Peek 的动作掩码仍只使用公开预算。
+
+### B.4 任务编码
+
+固定采用：
+
+- 训练折内拟合当前任务名 one-hot
+- `handle_unknown="ignore"`
+- 未见任务编码为全零
+- 另加不依赖训练折的粗任务族编码
+
+任务族由当前任务名按第一个下划线前的前缀得到，与已归档 M1 分析器 `task_family(name) = name.split("_", 1)[0]` 一致。映射写死如下；运行时不得调整。未出现在下表中的名称编码为全零任务族向量。
+
+| 任务名 | 任务族 |
+|---|---|
+| `rotate_blue_block_left` / `rotate_blue_block_right` / `rotate_pink_block_left` / `rotate_pink_block_right` / `rotate_red_block_left` / `rotate_red_block_right` | `rotate` |
+| `push_blue_block_left` / `push_blue_block_right` / `push_pink_block_left` / `push_pink_block_right` / `push_red_block_left` / `push_red_block_right` / `push_into_drawer` | `push` |
+| `lift_blue_block_drawer` / `lift_blue_block_slider` / `lift_blue_block_table` / `lift_pink_block_slider` / `lift_pink_block_table` / `lift_red_block_drawer` / `lift_red_block_slider` / `lift_red_block_table` | `lift` |
+| `place_in_drawer` / `place_in_slider` | `place` |
+| `move_slider_left` / `move_slider_right` | `move` |
+| `open_drawer` | `open` |
+| `close_drawer` | `close` |
+| `turn_on_lightbulb` / `turn_off_lightbulb` / `turn_on_led` / `turn_off_led` | `turn` |
+| `stack_block` | `stack` |
+| `unstack_block` | `unstack` |
+
+任务族 one-hot 的类别顺序按上表族名的字典序固定：`close`, `lift`, `move`, `open`, `place`, `push`, `rotate`, `stack`, `turn`, `unstack`。
+
+### B.5 缺失值
+
+禁止用零值伪装没有保存的字段。未保存字段不得进入模型。
+
+对规格明确允许进入模型的合法可空字段，例如首块没有上一块差分：
+
+1. 用训练折非空值拟合标准化统计量；
+2. 标准化后的缺失值填 `0.0`；
+3. 同时加入显式 `is_present` 指示位。
+
+该规则只适用于合法缺失，不适用于审计字段或禁止字段。
+
+### B.6 主比较禁止进入双方模型的字段
+
+双方主模型都不得使用：
+
+- `I_peek_robot_obs`
+- `I_peek.ee_pos`
+- `tcp_return_error_mm`
+- `tcp_return_orn_error_rad`
+- `grasp_retained`
+- `contact_changed`
+- `max_block_drift_mm`
+- `max_block_orn_drift_rad`
+- 任意 Oracle 字段
+- 任意分支结果字段
+- 任意事后失败字段
+
+双方都使用 `I_return_robot_obs` 作为共享返回本体字段。
+
+### B.7 离线标签与审计元数据
+
+- 标签和评分：全部 Oracle 字段、各臂分支结果、成本字段、事后失败字段。它们可在训练折作为训练目标，并在动作确定后用于折外评分；禁止进入决策输入。
+- 审计元数据：`chain_id`、路径、群体标记、哈希、墙钟等。不进入模型。
+- 禁止把整段原子、整段封存链、`detector_rows` 或 `blind`/`informed` 嵌套记录未经白名单映射后整体输入。
+
+## C. 主信息对照
+
+### C.1 主方案（与冻结协议一致）
 
 | 组 | 信息 | 动作集 |
 |---|---|---|
-| No-Peek | B.1 + B.2 | Direct 三臂 |
-| Blind | B.1 + B.2 + B.3 中标为 B 的本体字段 | Peek 三臂 |
-| Informed | Blind 的全部信息 + B.4 | Peek 三臂 |
+| No-Peek | 候选时刻之前的公开历史（B.2） | `direct_continue` / `direct_handoff` / `direct_repair` |
+| Blind | 公开历史 + 当前任务指令及允许的时间/预算字段（B.3）+ 共享 Peek 完成后的 `I_return` 视觉 + `I_return_robot_obs` | `peek_continue` / `peek_handoff` / `peek_repair` |
+| Informed | Blind 的全部输入 + 顶点视觉 `I_peek` | 同上 Peek 三臂 |
 
-- 主比较中，Blind 和 Informed 的**元决策头都不读 I_return 视觉**。
-- 两组的下游 FLOWER 仍共享协议规定的回位观测和固定低层控制，物理轨迹与缓存分支完全相同。
-- 这一方案针对的是**顶点视觉输入的增量作用**。
+主比较表述为：
 
-### C.2 与上位协议的差异（必须共同确认）
+> 在相同的 Peek 物理轨迹、相同的回位过程和共享 `I_return` 观测下，顶点视觉 `I_peek` 是否带来额外的可实现局部选臂收益。
 
-`gate1b_execution_spec_v1.md` 第 5 节规定“Blind 与 Informed 共享同一物理探视轨迹和 `I_return`”。采集器的 `blind` 记录中 `I_return` 包含视觉网格和 `valid_token_mean`。
+双方主模型都使用 `I_return`。只有 Informed 增加 `I_peek`。下游 FLOWER 仍使用协议规定的回位观测。
 
-C.1 推荐让元决策头不读 I_return 视觉。这一点与采集时的 Blind 定义不同，需要明确确认以下二选一：
+### C.2 待授权补充分析
 
-- 把它作为主方案；
-- 或者保留协议原口径作为主方案，把 C.1 降为补充。
+原草案“Blind 和 Informed 的元决策头都不读取 `I_return` 视觉”降为待授权补充分析，记为 S0。S0 不自动加入首轮必跑矩阵，也不能代替 C.1。
 
-### C.3 补充对照（待确认，不自动加入必做）
+另一项联合对照 S2（同时比较 `I_peek` 与 `I_return` 都开放/都屏蔽）首轮不加入。
 
-| 对照 | 元决策头的信息 | 回答的问题 |
-|---|---|---|
-| S1 | B 和 I 都开放 I_return 视觉 | 已经有回位视觉时，顶点视觉的额外作用（与协议原口径一致） |
-| S2 | 同时开放 I_peek 和 I_return，对比两者都屏蔽 | 全部新增视觉输入的联合价值；须单独说明，不能与 C.1 混用 |
+### C.3 机制设计
 
-### C.4 机制设计
+- 主机制：一个共享模型。训练采用第 D 节的确定性成对遮蔽复制；推理时 Informed 开放 `I_peek`，Blind 将变换后的 `I_peek` 视觉块置零。
+- 补充设计：独立训练、预算和容量相近的 Blind 模型。该项不替代共享模型主对照。
+- 上位协议中的随机遮蔽训练不作为首轮主方法。
 
-- **主机制设计**（沿用上位协议）：一个共享模型，训练时随机遮蔽视觉输入；推理时分别开放（Informed）或屏蔽（Blind）。
-- **补充设计**：独立训练、校准，且预算和容量相近的 Blind 模型。
-- 这两项是原协议已有的设计。C.3 的新增对照不自动升级为本轮或下一轮的必做项。
+## D. 视觉预处理与遮蔽时序
 
-### C.5 泄漏检查要求
+所有标准化、PCA 和维度选择只使用训练折。PCA 不得使用验证折或全体数据拟合。
 
-- 特征白名单是组别检查的唯一依据。
-- 新图像及其派生缓存、拼接特征、归一化统计量（均值、方差）和预处理路径，都要纳入泄漏检查。
-- Blind 推理时任何 I_peek 派生量都必须是常数遮蔽值；读取器需要提供逐字段的零泄漏断言和变异测试：改变 I_peek 的值时，Blind 输出必须逐位不变。
+### D.1 固定预处理
 
-## D. 链级交叉验证与训练边界（待冻结）
+`I_return`：
 
-### D.1 推荐的分组方案
+- `I_return_static_grid` 与 `I_return_gripper_grid` 各自按特征块，在训练折拟合 `StandardScaler`
+- `I_return_valid_token_mean` 在训练折拟合独立的 `StandardScaler + PCA(n_components=32, svd_solver="full", random_state=0)`
 
-- 以唯一 `chain_id` 为分组单位，共 287 条链，其中 281 条有候选。
-- 折号由 `sha256("gate2-offline-v1:" + chain_id)` 决定：按哈希排序后轮流分配到 K 折，并按群体（Natural 非重叠 74 / 重叠 26 / Directed 非重叠 187）分层轮转。K 推荐为 5，待确认。
-- 同一条链的全部候选、全部兄弟分支、所有重复的群体引用必须在同一折。
-- Natural 与 Directed 重叠的 26 条链只保留一份物理样本，即 Natural 原子；Directed 引用不重复计入。
+`I_peek`：
 
-### D.2 报告与训练群体
+- `I_peek_static_grid` 与 `I_peek_gripper_grid` 各自按特征块，在训练折拟合 `StandardScaler`
+- `I_peek_valid_token_mean` 在训练折拟合独立的 `StandardScaler + PCA(n_components=32, svd_solver="full", random_state=0)`
 
-- Natural 是主要报告群体；Directed 非重叠单独列出。
-- **候选设计**：在折内用 Union 训练，再分别报告折外的 Natural 和 Directed 非重叠结果。
-- **可选**：只用 Natural 训练的敏感性分析。
-- 不计算 Natural 与 Directed 之间的差值区间，因为两者共享链，且不是独立样本。
+若训练折无法满足固定的 32 维设置，必须 fail closed 并记录原因。不得根据折内样本数自动改变组件数。
 
-### D.3 训练边界
+每个视觉块使用预先固定的块缩放：
 
-- 所有数据驱动的步骤都只能用训练折：预处理统计量、特征筛选、模型选择、超参数、校准、阈值，以及“最优固定臂”的选取。
-- 需要调参时，在训练折内部再做一次链级拆分（推荐内层 4 折，按同样的哈希规则）。
-- Oracle、分支结果、成本和事后审计标签：
-  - 获准拟合时，可以作为训练折的**训练目标**；
-  - 动作确定**之后**，可以作为折外**评分**信息；
-  - 禁止进入决策输入，也禁止参与验证样本的动作选择。
+```text
+scaled_block = standardized_block / sqrt(block_dimension)
+```
 
-### D.4 零候选链
+其中 `block_dimension` 是该块进入模型时的维度：两个网格块分别为展平后的 `8*8*3=192` 与 `4*4*3=48`；token 块为 PCA 后的 32。
 
-- 6 条零候选链（Natural 4、Directed 非重叠 2）保留在链清单中，作为“规则 A 未发出候选”的统计角色报告。
-- 它们不进入候选等权分母，也不计为局部成功或失败。
-- 链等权指标只覆盖在评价支持集中至少有一行的链，并报告覆盖链数。
+非视觉数值块同样只在训练折拟合 `StandardScaler`，再按各自块维度做同样的块缩放。
 
-## E. 动作支持集与预算
+### D.2 变换顺序
 
-### E.1 支持集
+遮蔽顺序固定为：
 
-- **推荐的主公共支持集**：871 行（Natural 282，Directed 非重叠 589）。这是 M1 中六臂都可执行的公共子集，排除了三个预算边界候选：Directed t=360 的两个和 Natural t=350 的一个。
-- **敏感性方案**：完整 874 行。合法动作只能由公开的时间、预算和已知动作规则决定，禁止根据分支成功标签决定动作是否可用。
+```text
+raw feature
+→ training-fold StandardScaler
+→ training-fold PCA where applicable
+→ block scaling
+→ I_peek mask
+```
 
-### E.2 预算边界
+Blind 的 `I_peek` 视觉块必须在上述变换之后全部置为 `0.0`，并加入固定的 `peek_visible` 指示位。Informed 推理时 `peek_visible=1` 且不遮蔽。
 
-| 情形 | 事实（M1 已记录，不改） | 选择器如何处理（待确认） |
-|---|---|---|
-| t=360（Directed 索引 180、243） | 无法执行 Peek；Direct Continue/Repair 没有预算；direct_handoff 可执行 | Peek 三臂全部遮蔽；无 Peek 的 peek_handoff **不算有效 Peek 动作**。推荐在 874 行敏感性中只允许 direct_handoff。 |
-| t=350（Natural `a34fb5fb…_s2_t350`） | Peek 本身可执行；之后当前任务没有续行预算；Peek Continue/Repair 按预算耗尽记为失败，Repair 被阻断 | 二选一待确认：(a) 用公开规则 `remaining − 10 == 0` 遮蔽 peek_continue/peek_repair；(b) 保留为合法动作并沿用 M1 记录的失败结果 |
-| Repair 实际预算截断 | 沿用冻结规则（固定退避加最多 30 步恢复，以 360 为限） | 不改 |
+### D.3 确定性成对样本复制
 
-不得把同一子任务的多个缓存候选串联起来，声称得到了遵守在线 Peek/Repair 预算的闭环轨迹。每个候选都是独立的单点反事实。
+共享模型训练采用确定性成对样本复制，不使用随机遮蔽采样作为主训练方法。
 
-## F. 模型与评价方案（只写设计；本轮不实现、不拟合、不比较）
+- 每个训练样本保留一份 `peek_visible=1` 的原始样本
+- 再复制一份 `peek_visible=0` 的 `I_peek` 全遮蔽样本
+- 两份样本权重均为 `0.5`
 
-### F.1 CPU 上可行的小模型候选
+### D.4 零泄漏变异检查
 
-| 编号 | 模型 | 训练目标 | 容量约束 |
-|---|---|---|---|
-| F1（推荐主） | 每个臂一个 L2 正则逻辑回归 | 该臂的 `local_joint_ok`（只用 True/False 行，None 排除并报告排除数） | 线性；正则强度 C ∈ {0.01, 0.1, 1}，有限网格 |
-| F2（补充） | 浅层梯度提升树 | 同 F1 | 深度 ≤ 3，树数 ≤ 200，学习率 ∈ {0.05, 0.1} |
-| F3（可选，成本） | 每个臂的线性回归或训练折均值 | 该臂的 `cost_arm_total_steps` | 线性或常数 |
+固定拟合参数后必须进行零泄漏变异检查。在 `peek_visible=0` 时，将原始 `I_peek` 替换为：
 
-- 1024 维 `valid_token_mean` 相对约 870 行样本维度很高。可以考虑折内降维，但 PCA 本轮**不授权**，是否使用待确认。
-- 随机种子 {0, 1, 2}，报告种子之间的差异。
+- 全零
+- 固定随机高斯扰动
 
-### F.2 遮蔽方式（共享模型）
+Blind 的变换后输入、预测概率和动作选择都必须逐位保持不变。任何差异都 fail closed。
 
-- 训练时以概率 p 把全部 I_peek 字段替换为常数遮蔽值，并输入遮蔽指示位（p 推荐 0.5，待确认）。
-- Blind 推理时全遮蔽，Informed 推理时全开放。
+## E. 首轮模型矩阵
 
-### F.3 选臂规则
+首轮只做纯 CPU 离线设计。本文件写入矩阵，但不实现、不拟合。
 
-- **主规则**：在合法动作掩码内，选预测成功率最高的臂。
-- **效用规则（待确认）**：见 G.3。
-- **平局**：先比预测成本低者，再按固定顺序 handoff > continue > repair。待确认。
-- 动作选择**只依赖拟合模型的输出和合法动作掩码**。折外的实际分支结果和成本只能在动作确定后用于评分。
+### E.1 主模型
 
-### F.4 基线与比较职责
+每个动作一个 L2 正则逻辑回归。候选正则强度：
 
-- **固定单臂**：六个固定臂都报告。
-- **“训练折选定固定臂”基线**：在每个训练折中选出训练集表现最好的固定臂，用到对应的验证折。
-- **学习型 No-Peek**：回答 Q1，与 Direct 固定臂比较。
-- **共享遮蔽模型的 Informed 对 Blind**：回答 Q2 的主机制问题。两者容量和训练预算相同，差别只在推理时的遮蔽。
-- **独立 Blind 对共享 Informed**：补充，检验遮蔽训练是否削弱了 Blind。要求参数量和训练轮数相近，并报告实际差异。
-- No-Peek 与 Peek 组的动作集和决策时刻都不同，它们之间的比较属于 Q3，不能当作 Q2 的证据。
+```text
+C ∈ {0.001, 0.01, 0.1, 1.0}
+```
 
-## G. 指标、成本与不确定性
+固定设置：
 
-### G.1 指标
+- 求解器：`sklearn.linear_model.LogisticRegression`，`penalty="l2"`，`solver="lbfgs"`
+- `max_iter=2000`
+- `tol=1e-4`
+- `fit_intercept=True`
+- `random_state=0`（`lbfgs` 本身确定；写入该值以便记录）
+- 非收敛：捕获并记录 `ConvergenceWarning`，该次拟合仍须检查参数有限性
+- 非有限参数或非有限预测：回退为训练折经验先验，并记录
 
-- **主要成功指标（候选）**：`local_joint_ok`。
-- **补充指标**：
-  - `cur_ok_at_handoff`（当前任务正确交接）；
-  - `next_event_unconditional`（无条件下一任务事件）；
-  - “以实际进入下一任务为条件”的指标，单独标注为条件指标。
-- **候选等权**：支持集内所有行等权。**链等权**：先算每条链内的均值，再在有行的链之间平均。主次关系待确认。
-- “最后一个子任务”与“两段任务”分层报告，作为诊断。
+每个动作头的训练目标是该动作的 `local_joint_ok`。
 
-### G.2 真实成本
+### E.2 补充模型
 
-- 使用单臂的 `cost_arm_total_steps`，包含该臂自己的 Peek（10 步）、退避、恢复、普通续行和下一任务步数。
-- 采集账本的总步数（`ledger.env_steps_total`）和采集墙钟都不是部署成本。
-- 已计入 Peek 臂的 10 步不得再扣一次。
+浅层 `HistGradientBoostingClassifier`，不替代主模型。固定候选网格：
 
-### G.3 效用（若采用，待确认）
+```text
+max_depth ∈ {2, 3}
+max_iter = 100
+learning_rate ∈ {0.05, 0.1}
+min_samples_leaf = 20
+l2_regularization ∈ {1.0, 10.0}
+random_state ∈ {0, 1, 2}
+```
 
-`U = 1[local_joint_ok] − λ · cost_arm_total_steps / 360`
+首轮不增加其他模型族。
 
-- 单位：成功按 1 计，成本按“占单个子任务 360 步上限的比例”计。
-- 候选权重网格 λ ∈ {0, 0.1, 0.25, 0.5}。网格和主要工作点都待确认，顾问举的例子不自动冻结。
-- 模型的预测误差（对数损失、Brier、校准曲线）与效用评价分开报告。
+### E.3 回退与选臂
 
-### G.4 配对与不确定性
+- 某动作训练折只有一个标签类别时，跳过拟合并输出训练折常数概率
+- 缺失标签从该动作的训练数据中剔除并记录数量
+- 非收敛必须记录警告
+- 参数或预测出现 NaN/Inf 时回退为训练折经验先验
+- 非法动作掩码的动作得分为负无穷
+- 平局固定使用 `handoff > continue > repair`
+- 首轮不使用成本预测器
+- 首轮固定 `lambda=0`
+- 真实步数成本只并列报告，不进入主动作选择
 
-- 所有方法都在相同的支持集上用链级配对评价。
-- **主区间**：固定 OOF 预测和动作后，做链聚类配对 bootstrap（B=2000，seed 0，按多重度加权，零分母重抽记为无效）。这个区间**条件于已拟合的模型**，不包含训练过程的不确定性。
-- **可选**：每次重抽后重新拟合（嵌套 bootstrap 或重复交叉拟合）来覆盖训练不确定性。成本较高，是否做待确认。
-- **限制**：
-  - 多重比较：列出全部比较，只指定一个主比较，其余作描述；
-  - 报告各折之间的差异；
-  - 样本量：Natural 只有 96 条有候选的链和 282 行，区间会较宽；Directed 非重叠是富集分布，不能代替自然分布的效力估计。
+动作选择只依赖拟合模型输出和合法动作掩码。折外分支结果和成本只能在动作确定后用于评分。
 
-## H. 继续标准与停止点
+## F. 链级交叉验证
 
-三态含义沿用 `gate1_4_protocol_v1.md`：
+固定使用唯一 `chain_id` 分组，共 287 条链。
 
-- **Proceed**：自然分布上的可实现收益显示出达到预设最小效应的潜力，效力和投入可承受，且扰动成本没有吞噬收益。
-- **Inconclusive**：不确定性较大，需要补充开发诊断或收缩主张。
-- **Retract/Pivot**：有充分证据表明在合理成本范围内收益上界仍低于最小效应，或净收益持续为负。
+- 外层 5 折
+- 训练折内使用 4 折链级内层交叉验证选参
+- 折号：对每条链计算 `int(sha256("gate2-offline-v1:" + chain_id).hexdigest(), 16) % 5` 作为外层折号；内层在该外层训练链上使用盐 `gate2-offline-v1-inner:` 同样取模 4
+- 同一链的所有候选、兄弟分支和群体引用必须在同一折
+- Natural 与 Directed 重叠的 26 条链只保留一份物理样本
+- Union 去重样本用于训练折
+- Natural 为主解释群体
+- Directed 非重叠单列为富集诊断群体
 
-补充限定：
+Natural 与 Directed 非重叠没有链重叠，但共享 Union 训练折。必须把这一点与 Natural 和完整 Directed 的 26 条物理重叠链区分开。不计算 Natural 与 Directed 之间的差值区间。
 
-- 点估计不占优或区间跨零，不能单独证明“无效”。
-- Informed 超过 Blind 的局部结果，仍需说明适用范围（本 Peek 实现、本缓存）和成本。
-- 全知事后上界不触发 Proceed。
-- 按 Oracle 翻转、接触或任务族筛选后的结果只作诊断，不用来分离物理贡献与视觉贡献。
-- 离线结果不能代替真实在线闭环。
+所有以下内容只能在训练折拟合：
 
-### H.1 待共同确认事项（不临时创造通过阈值）
+- 标准化
+- PCA
+- 任务名编码器
+- 特征选择
+- 模型参数
+- 超参数
+- 校准
+- 训练折选定固定臂
 
-1. 主比较采用 C.1（元决策头不读 I_return 视觉）还是协议原口径（S1）。见 C.2。
-2. I_peek 顶点处的 `robot_obs`/`ee_pos` 是否归为视觉衍生量，只给 Informed。
-3. `tcp_return_error_*`、`grasp_retained`、`candidate_kept`/`dropped_by_causal_cap` 是否属于公开信息。
-4. 后续子任务指令是否可见。
-5. `command_bits` 是否解码使用。
-6. 折数 K、分层方式和哈希盐。
-7. Union 训练还是只用 Natural 训练作为主设计。
-8. 871 行主支持集，以及 t=350 的处理方式（E.2 的 a 或 b）。
-9. 模型族、超参数网格、遮蔽概率 p、是否允许折内降维。
-10. 主要成功指标，以及候选等权与链等权的主次。
-11. 是否采用效用规则、λ 网格和主要工作点。
-12. 最小有意义效应、统计目标（双侧 α、效力目标）和主区间类型。
-13. 后续算力范围：CPU 拟合的预算上限，以及是否需要在线闭环和 GPU。
+折外数据只能在动作确定后用于评分。
 
-**停止点**：`m1_errata_complete_selector_spec_draft_awaiting_review`。`gate2_started=false`，既有阶段标志不变。双方复核本草案后，再另行授权实现。
+内层选参目标固定为候选等权 log-loss。
+
+- 每个动作头独立选参
+- 共享遮蔽模型同时优化 `peek_visible=1` 和 `peek_visible=0`
+- 共享模型目标为两种遮蔽状态 log-loss 的等权平均
+- 平局偏向更强正则，也就是更小的 `C`
+
+6 条零候选链保留在链清单中报告。它们不进入候选等权分母。链等权只覆盖评价支持集中至少有一行的链，并报告覆盖链数和零候选链数量。
+
+## G. 支持集与预算掩码
+
+首轮主支持集固定为 871 个六臂公共可执行候选：
+
+- Natural 282
+- Directed 非重叠 589
+
+874 行作为敏感性支持集。动作可用性只能由公开预算决定。
+
+固定为：
+
+- `t=360` 两个候选只开放 `direct_handoff`
+- 无 Peek 的 `peek_handoff` 不作为有效 Peek 动作
+- `t=350` 按公开预算遮蔽 `peek_continue` 和 `peek_repair`
+- 原 M1 中 t=350 的失败记录保留，不回写、不删除
+- 不得使用 Oracle 或分支结果决定动作掩码
+- 不得把同一子任务的多个候选串成一条新轨迹
+
+## H. 评价边界
+
+首轮主要指标为 `local_joint_ok`。
+
+并列报告：
+
+- `cur_ok_at_handoff`
+- `next_event_unconditional`
+- 条件于实际进入下一任务的指标
+- 单臂 `cost_arm_total_steps`
+- 决策翻转率
+- Informed 与 Blind 的不一致配对数
+
+候选等权为主指标。链等权必须并列报告，作为敏感性分析。
+
+固定 OOF 动作后使用按链聚类 bootstrap：
+
+- `B=2000`
+- `seed=0`
+- 按链重采样
+- 零分母重抽记为无效
+- 区间明确标记为条件于已拟合 OOF 模型
+- 不把该区间描述为包含全部训练不确定性
+
+同时报告：
+
+- 五折结果
+- 每折样本数
+- 三个随机种子结果
+- Natural 主结果
+- Directed 非重叠富集诊断结果
+- 零候选链数量及覆盖链数
+
+成本口径：使用单臂 `cost_arm_total_steps`。已计入 Peek 臂的 10 步不得再扣一次。采集账本总步数和墙钟不是部署成本。
+
+首轮不加入：
+
+- 非零成本权重
+- 成本预测器
+- Selective-Peek 门控
+- S2 全视觉联合对照
+- GPU 在线闭环
+- Locked-Test
+
+基线并列报告六个固定单臂，以及每个训练折选定的固定臂。学习型 No-Peek 只回答 Q1。No-Peek 与 Peek 组的比较属于 Q3，不能当作 Q2 证据。
+
+## I. 继续标准
+
+三态含义沿用 `gate1_4_protocol_v1.md`。点估计不占优或区间跨零不能单独证明无效。全知事后上界不触发 Proceed。离线结果不能代替真实在线闭环。本规格不新设通过阈值。
+
+## J. 仍待共同签字的事项
+
+本文件已按讨论写入主方案，但仍须双方签字后才能授权实现。签字时至少确认：
+
+1. 主比较采用 C.1，即 Blind 与 Informed 都读取共享 `I_return`，只有 Informed 增加 `I_peek`。
+2. No-Peek 特征是否仅限 B.2 探视前公开历史，还是同时纳入 B.3 当前任务与预算字段。
+3. 任务族映射采用 M1 前缀规则及 B.4 写死表。
+4. 外层/内层折号采用 F 节写死的哈希盐。
+5. 首轮固定 `lambda=0`，不以效用选臂。
+6. 最小有意义效应、统计目标和是否在签字后另开在线闭环。S0/S2、独立 Blind、成本敏感选择器和 GPU 运行均不因本文件自动获准。
+
+**停止点**：`gate2_selector_spec_awaiting_freeze_signoff`。`gate2_started=false`。本文件不授权实现或拟合。

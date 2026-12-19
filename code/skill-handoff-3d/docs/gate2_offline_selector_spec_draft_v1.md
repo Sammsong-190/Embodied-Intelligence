@@ -87,6 +87,19 @@ Q2 是本规格的主比较。Q3 的选择性 Peek 门控列为后续范围，�
 - TCP 位移的 mean、max、sum
 - 视觉网格 L1 的 mean、max
 
+**历史摘要边界定义（写死）：**
+
+1. 标准差使用总体标准差：`ddof=0`。
+2. `argmax` 出现并列时，取最早的历史块位置。
+3. “当前时刻之前是否已经触发”定义为：存在历史块满足 `t_phys < t0` 且 `detector_score` 达到对应触发条件。严格使用 `< t0`，不包含当前候选块。
+4. 以下差分字段只在存在前一块时参与聚合（只使用块索引 `j >= 1` 的非空值）：
+   - `delta_tcp_pos_prev_m`
+   - `delta_tcp_orn_prev_rad`
+   - `static_grid_l1_prev`
+   - `gripper_grid_l1_prev`
+   若聚合集合为空，禁止用零值伪装，必须沿用 B.5 合法缺失值处理和 `is_present` 规则。
+5. 所有前缀摘要只读取当前候选时刻之前的公开块，不读取未来块、不读取未来子任务、不读取 Oracle、分支结果、失败标签或成本标签；`L=3` 历史窗口仍严格满足 `t_phys <= t0`。
+
 **不可使用：**
 
 - 历史 RGB
@@ -221,7 +234,10 @@ No-Peek 使用 B.2 探视前公开历史加 B.3 当前任务与预算字段，�
 ### C.3 机制设计
 
 - 主机制：一个共享模型。训练采用第 D 节的确定性成对遮蔽复制；推理时 Informed 开放 `I_peek`，Blind 将变换后的 `I_peek` 视觉块置零。
-- 补充设计：独立训练、预算和容量相近的 Blind 模型。该项不替代共享模型主对照。
+- 补充设计（独立 Blind）：独立训练、预算和容量相近的 Blind 模型，**纳入首轮纯 CPU 离线实现矩阵**，作为协议要求的补充对照。
+  - 独立 Blind 不是 C.1 的主比较；C.1 的主比较仍然是共享模型下的 Blind 与 Informed。
+  - 独立 Blind 使用与主比较相同的数据支持集、链级折分、训练折预处理、指标和报告规则，不改变主比较的输入白名单。
+  - 独立 Blind 不授权 S0/S2 扩展、成本敏感选择器、Selective-Peek、GPU、模拟器或在线闭环；后续如需在线验证，必须另行签字。
 - 上位协议中的随机遮蔽训练不作为首轮主方法。
 
 ## D. 视觉预处理与遮蔽时序
@@ -250,7 +266,16 @@ scaled_block = standardized_block / sqrt(block_dimension)
 
 其中 `block_dimension` 是该块进入模型时的维度：两个网格块分别为展平后的 `8*8*3=192` 与 `4*4*3=48`；token 块为 PCA 后的 32。
 
-非视觉数值块同样只在训练折拟合 `StandardScaler`，再按各自块维度做同样的块缩放。
+**非视觉特征块与二值列预处理表（写死，不引入新特征，每个字段只归入唯一块，禁止同一字段出现两种缩放方式）：**
+
+| 块名称 | 包含字段 | 预处理与缩放 |
+|---|---|---|
+| `history_continuous` | B.2 中最近 `L=3` 个块的连续公开历史字段：`detector_score`、`t_det`、历史块 `t_phys`（仅前一块/前两块，当前块 `t_phys` 归入 `budget_continuous` 避免重复）、`tcp_pos`、`tcp_orn`、`delta_tcp_pos_prev_m`、`delta_tcp_orn_prev_rad`、`gripper_cmd_last`、`static_grid_l1_start`、`static_grid_l1_prev`、`gripper_grid_l1_start`、`gripper_grid_l1_prev` | 训练折拟合 `StandardScaler`，再按该块进入模型时的维度执行 `standardized_block / sqrt(block_dimension)`；合法可空字段按 B.5 处理 |
+| `prefix_summary_continuous` | B.2 允许的连续前缀摘要：`detector_score` 的 `first`、`max`、`mean`、`std`；TCP 位移的 `mean`、`max`、`sum`；视觉网格 L1 的 `mean`、`max` | 训练折拟合 `StandardScaler`，再按块维度执行平方根块缩放；空集合差分摘要按 B.5 处理 |
+| `prefix_summary_counts_continuous` | B.2 允许的离散计数与位置摘要：相对当前时刻的 `argmax` 位置、`detector_score >= 0.5` 的块数、`detector_score >= 0.88` 的块数 | 统一作为连续计数块处理：训练折拟合 `StandardScaler`，再按块维度执行平方根块缩放 |
+| `budget_continuous` | 当前候选时刻的 `t_phys`、`remaining = 360 - t_phys`，以及离散序号列 `subtask_index`（明确归入本块统一处理） | 训练折拟合 `StandardScaler`，再按块维度（3 维）执行平方根块缩放 |
+| `return_robot_obs_continuous` | `I_return_robot_obs`（15 维，仅 Blind 与 Informed） | 作为独立连续数值块，在训练折拟合独立的 `StandardScaler`，再按进入模型时的维度（15）执行平方根块缩放 |
+| `binary_and_onehot`（不缩放） | 任务名 one-hot、任务族 one-hot、`is_last_subtask`、`detector_first_trigger`、其他明确为布尔值的阈值触发指示（含“当前时刻之前是否已经触发”）、合法缺失对应的 `is_present`、`peek_visible` | **不做** `StandardScaler`，**不做**平方根块缩放，原样以 `0.0/1.0` 进入模型 |
 
 ### D.2 变换顺序
 
@@ -420,35 +445,58 @@ for stratum in (natural_only, overlap, directed_only):
 
 ### F.2 内层选参与平局规则
 
-内层选参目标固定为候选等权 log-loss：把 4 个内层验证折的预测合并，按候选行等权计算该动作头的平均 log-loss。
+内层选参目标固定为候选等权 log-loss：把 4 个内层验证折的预测合并，按候选行等权计算该动作头的平均 log-loss。每个动作头独立选参。
 
-- 每个动作头独立选参。
-- 共享遮蔽模型同时优化 `peek_visible=1` 和 `peek_visible=0`，目标为：
+**确定性 log-loss 计算与舍入规则（写死）：**
+
+1. 所有预测概率先转换为 `float64`。
+2. 对二分类概率执行裁剪：
 
 ```text
-0.5 * log_loss(peek_visible=1) + 0.5 * log_loss(peek_visible=0)
+p_clip = clip(p, 1e-15, 1 - 1e-15)
 ```
 
-- 平均 log-loss 以 float64 计算，四舍五入到 12 位小数后比较。相等即视为平局，按所属模型族的规则依次比较。
+3. 使用 `float64` 计算：
+
+```text
+loss = -mean(y * log(p_clip) + (1 - y) * log(1 - p_clip))
+```
+
+4. 共享遮蔽模型分别计算 `peek_visible=1` 和 `peek_visible=0` 的 `loss`，再使用等权平均：
+
+```text
+0.5 * loss_visible_1 + 0.5 * loss_visible_0
+```
+
+5. 排序时不得依赖未定义的语言默认舍入，固定使用：
+
+```text
+loss_key = Decimal(str(float(loss))).quantize(
+    Decimal("0.000000000001"),
+    rounding=ROUND_HALF_EVEN,
+)
+```
+
+6. 每次选参必须同时记录原始 `float64` `loss` 与 12 位小数后的 `loss_key`。先按 `loss_key` 升序排序，`loss_key` 相同才进入所属模型族的平局规则。
 
 **逻辑回归（E.1）排序规则**：
 
 ```text
-1. 内层平均 log-loss 升序
+1. loss_key 升序
 2. C 升序（较小的 C 表示更强正则）
 ```
 
 **HGB（E.2）排序规则**（HGB 没有 `C`，不能套用“更小 C”）：
 
 ```text
-1. 内层平均 log-loss 升序
+1. loss_key 升序
 2. max_depth 升序
 3. learning_rate 升序
 4. l2_regularization 降序
 5. random_state 升序
 ```
 
-`max_iter=100` 和 `min_samples_leaf=20` 是固定值，不参与排序。共享遮蔽模型使用上面的等权目标，再按所属模型族的规则排序。
+`max_iter=100` 和 `min_samples_leaf=20` 是固定值，不参与排序。共享遮蔽模型使用上面的等权目标计算 `loss` 和 `loss_key`，再按所属模型族的规则排序。
 
 
 ### F.3 零候选链
@@ -531,10 +579,11 @@ for stratum in (natural_only, overlap, directed_only):
 2. 三组共享 B.8 的公开基础字段；No-Peek 使用 B.2 加 B.3（本版已写入，待签字确认）。
 3. 任务族映射采用 M1 前缀规则及 B.4 写死表（本版补入数据中存在而原表遗漏的 `lift_pink_block_drawer`）。
 4. 外层和内层折号采用 F.1 的分层哈希轮转，并以每折链数表作为实现断言。
-5. F.2 的分模型族平局规则，以及 log-loss 按 12 位小数判定相等。
+5. F.2 的确定性 log-loss 裁剪/舍入（`loss_key`）与分模型族平局规则。
 6. HGB 种子敏感性按 H 节方式报告。
 7. “已完成先序任务的公开统计摘要”首轮不使用；若要使用，须另行写定具体字段并签字。
 8. 首轮固定 `lambda=0`，不以效用选臂。
-9. 最小有意义效应、统计目标，以及签字后是否另开在线闭环。S0/S2、独立 Blind、成本敏感选择器和 GPU 运行均不因本文件自动获准。
+9. 独立 Blind 纳入首轮纯 CPU 离线实现矩阵作为协议要求的补充对照（非 C.1 主比较，沿用同一支持集、折分、预处理、白名单与指标），且不授权 S0/S2、成本敏感选择器、Selective-Peek、GPU、模拟器或在线闭环。
+10. 最小有意义效应、统计目标，以及签字后是否另开在线闭环。S0/S2、成本敏感选择器、Selective-Peek 和 GPU 运行均不因本文件自动获准；后续如需在线验证，必须另行签字。
 
 **停止点**：`gate2_selector_spec_awaiting_freeze_signoff`。`gate2_started=false`。本文件不授权实现或拟合。

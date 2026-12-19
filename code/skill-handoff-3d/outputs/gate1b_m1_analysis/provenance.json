@@ -1,0 +1,123 @@
+{
+  "affected_n": 37,
+  "affected_set_equals_repair_manifest": true,
+  "behavioural_difference": {
+    "3f895a4+": "n_sub=len(sequence); next task from sequence[si+1] with annotations[name][0]",
+    "4444969": "n_sub=len(subtasks); next task from subtasks[si+1] (truncated candidates silently stop: the 37-atom defect)",
+    "769036b": "n_sub=len(sequence); next task from subtasks[si+1] (raises for truncated candidates; such candidates errored in the first launch and were not kept)",
+    "affected_condition": "subtask_index+1 == len(subtasks) < len(sequence)",
+    "file": "scripts/gate1b_4chain_gpu_batch.py"
+  },
+  "commit_roles": {
+    "3f895a4": "Natural repair-37 run source",
+    "4444969": "Natural resumed run HEAD (244 kept atoms)",
+    "769036b": "HEAD at first Natural launch (2 atoms kept)",
+    "8995dfd": "early Natural launch source binding (precheck git_revision)",
+    "a32587c": "Directed 187 source code revision",
+    "c8c2e1e": "Directed 187 run HEAD"
+  },
+  "core_and_runner_sha256_by_commit": {
+    "3f895a4": {
+      "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+      "scripts/gate1b_4chain_gpu_batch.py": "7e3195f1e4ac632133e3e8040b38583c8fde874a4be94f35833c6bc65268a4d4",
+      "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+      "scripts/gate1b_directed_187.py": null,
+      "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+      "scripts/gate1b_natural_100.py": "45ed1e50d4b62d44a3aa4be61b3d71f7d061ba079682d6a4c3ae0b7176d5190e",
+      "scripts/gate1b_real_loop.py": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
+      "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+    },
+    "4444969": {
+      "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+      "scripts/gate1b_4chain_gpu_batch.py": "976951218452052366001da7ff62cce582a68a9dc2213b2eddc2e97ae68edb90",
+      "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+      "scripts/gate1b_directed_187.py": null,
+      "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+      "scripts/gate1b_natural_100.py": "5813b090e464b2135cf52dd9495e1c8b64683637d66c1e7ae99616de5ae54f0d",
+      "scripts/gate1b_real_loop.py": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
+      "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+    },
+    "769036b": {
+      "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+      "scripts/gate1b_4chain_gpu_batch.py": "91b0b9a36b013126ae714c5a8fccb4a8998f0f5b98e58ebfb9635488f83197ca",
+      "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+      "scripts/gate1b_directed_187.py": null,
+      "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+      "scripts/gate1b_natural_100.py": "5c14582b723706a413799a7fed7ed9b15860a7fb0c59a462bd2df4a3d1dceb74",
+      "scripts/gate1b_real_loop.py": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
+      "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+    },
+    "8995dfd": {
+      "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+      "scripts/gate1b_4chain_gpu_batch.py": "91b0b9a36b013126ae714c5a8fccb4a8998f0f5b98e58ebfb9635488f83197ca",
+      "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+      "scripts/gate1b_directed_187.py": null,
+      "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+      "scripts/gate1b_natural_100.py": "5c14582b723706a413799a7fed7ed9b15860a7fb0c59a462bd2df4a3d1dceb74",
+      "scripts/gate1b_real_loop.py": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
+      "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+    },
+    "a32587c": {
+      "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+      "scripts/gate1b_4chain_gpu_batch.py": "7e3195f1e4ac632133e3e8040b38583c8fde874a4be94f35833c6bc65268a4d4",
+      "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+      "scripts/gate1b_directed_187.py": "4d1fb08ff79b6ef00b95c4fd7ebaf880f5ed57a36ab5b2685869035a07f17eed",
+      "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+      "scripts/gate1b_natural_100.py": "45ed1e50d4b62d44a3aa4be61b3d71f7d061ba079682d6a4c3ae0b7176d5190e",
+      "scripts/gate1b_real_loop.py": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
+      "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+    },
+    "c8c2e1e": {
+      "scripts/bullet_worker.py": "9353b70d7744d06aadfe27304fe8eadc0b833e172daa4823fd44a0cbde71fc0b",
+      "scripts/gate1b_4chain_gpu_batch.py": "7e3195f1e4ac632133e3e8040b38583c8fde874a4be94f35833c6bc65268a4d4",
+      "scripts/gate1b_4chain_gpu_prep.py": "80f15e49c5ca5e4c54f7005c89867f59f7cc2f682f7b707c85d9600257ea6a68",
+      "scripts/gate1b_directed_187.py": "4d1fb08ff79b6ef00b95c4fd7ebaf880f5ed57a36ab5b2685869035a07f17eed",
+      "scripts/gate1b_engineering_batch.py": "ca9f7c15056d2b1ef060d193ad6e144fab64034b573cdf27df9653e07ae2ff98",
+      "scripts/gate1b_natural_100.py": "45ed1e50d4b62d44a3aa4be61b3d71f7d061ba079682d6a4c3ae0b7176d5190e",
+      "scripts/gate1b_real_loop.py": "984ec1f3ed18c6946b3bc78b51a4b74f512f438599cfb84e0247467ea3bf2b94",
+      "src/skill_handoff_3d/worker_session.py": "d1b65f60d733bd78e1afe2f0c72fa7c9b9e4f18ae033ff4010beb5058e418d94"
+    }
+  },
+  "core_files_differing": {
+    "3f895a4_vs_c8c2e1e": [],
+    "4444969_vs_3f895a4": [
+      "scripts/gate1b_4chain_gpu_batch.py"
+    ],
+    "769036b_vs_4444969": [
+      "scripts/gate1b_4chain_gpu_batch.py"
+    ],
+    "8995dfd_vs_769036b": []
+  },
+  "directed_atom_provenance_tuples": {
+    "c8c2e1e5f95446d80e07f53dfe2bcd46ae893a82|a32587cc0265c3c9d5c788c4a8634d24001c6960|f41c917dc41993a5b4b720deb479e86e43cfaec50ece777217a3c1636a61721c": 591
+  },
+  "directed_session_next_task_mismatch": [],
+  "directed_session_next_task_name_lang_ok": 2483,
+  "lineage_counts": {
+    "directed_c8c2e1e": 591,
+    "natural_kept_4444969": 244,
+    "natural_kept_early_769036b": 2,
+    "natural_repair_3f895a4": 37
+  },
+  "natural_atom_level_provenance": "absent; Natural identities are linked by run-level evidence (pre-repair manifest, run log, repair fields)",
+  "natural_kept_246_subgroups": {
+    "natural_kept_4444969": 244,
+    "natural_kept_early_769036b": [
+      "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9_s0_t90.json",
+      "0522671286997ede541d00ce571b7b92b1479eb39eb66f642bdcedd2284d2fe1_s4_t90.json"
+    ],
+    "note": "first launch at HEAD 769036b completed 2 atoms before exit 143; the resumed 4444969 run reported skipped_existing=2. Both are non-truncated, so their next-task decision equals the repaired logic; name/lang comparability is checked below."
+  },
+  "retained_atoms_satisfying_condition": [],
+  "retained_next_task_name_lang_comparability": {
+    "checked": 192,
+    "mismatch": []
+  },
+  "statement": "core files are NOT byte-identical across the three data batches: gate1b_4chain_gpu_batch.py differs between 769036b/4444969 and 3f895a4; the other five core files are identical across all listed commits",
+  "three_groups": {
+    "directed_591": 591,
+    "natural_kept_246": 246,
+    "natural_repair_37": 37
+  },
+  "uniform_source_digest_for_all_874": "not constructed (would misstate history)"
+}

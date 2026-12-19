@@ -1,0 +1,3710 @@
+{
+  "interpretation": "total intervention difference of the current implementation; no information-restricted selector exists, so the value of visual information is not identified",
+  "populations": {
+    "directed_full": {
+      "continue": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 11.559220389805098,
+              "median": 10.0,
+              "n": 667,
+              "p90": 63.99999999999977
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 209,
+            "concordant_both0": 175,
+            "concordant_both1": 426,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                -0.04217136840043099,
+                0.007659342094329082
+              ],
+              "denominator": 667.0,
+              "estimate": -0.017991004497751123,
+              "limited_interval": false,
+              "numerator": -12.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6548499934359172,
+                0.7355160529351823
+              ],
+              "denominator": 667.0,
+              "estimate": 0.697151424287856,
+              "limited_interval": false,
+              "numerator": 465.0
+            },
+            "discordant_peek0_direct1": 39,
+            "discordant_peek1_direct0": 27,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6384135094715853,
+                0.7193263550242077
+              ],
+              "denominator": 667.0,
+              "estimate": 0.679160419790105,
+              "limited_interval": false,
+              "numerator": 453.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 11.559220389805098,
+              "median": 10.0,
+              "n": 667,
+              "p90": 63.99999999999977
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 209,
+            "concordant_both0": 230,
+            "concordant_both1": 338,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                -0.05124638798126259,
+                0.013847222222222217
+              ],
+              "denominator": 667.0,
+              "estimate": -0.019490254872563718,
+              "limited_interval": false,
+              "numerator": -13.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.5409468306196266,
+                0.6392276648483448
+              ],
+              "denominator": 667.0,
+              "estimate": 0.5907046476761619,
+              "limited_interval": false,
+              "numerator": 394.0
+            },
+            "discordant_peek0_direct1": 56,
+            "discordant_peek1_direct0": 43,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.5235882206050229,
+                0.6180819219727148
+              ],
+              "denominator": 667.0,
+              "estimate": 0.5712143928035982,
+              "limited_interval": false,
+              "numerator": 381.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 11.559220389805098,
+              "median": 10.0,
+              "n": 667,
+              "p90": 63.99999999999977
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 209,
+            "concordant_both0": 175,
+            "concordant_both1": 426,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                -0.04217136840043099,
+                0.007659342094329082
+              ],
+              "denominator": 667.0,
+              "estimate": -0.017991004497751123,
+              "limited_interval": false,
+              "numerator": -12.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6548499934359172,
+                0.7355160529351823
+              ],
+              "denominator": 667.0,
+              "estimate": 0.697151424287856,
+              "limited_interval": false,
+              "numerator": 465.0
+            },
+            "discordant_peek0_direct1": 39,
+            "discordant_peek1_direct0": 27,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6384135094715853,
+                0.7193263550242077
+              ],
+              "denominator": 667.0,
+              "estimate": 0.679160419790105,
+              "limited_interval": false,
+              "numerator": 453.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 11.559220389805098,
+              "median": 10.0,
+              "n": 667,
+              "p90": 63.99999999999977
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 209,
+            "concordant_both0": 230,
+            "concordant_both1": 338,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                -0.05124638798126259,
+                0.013847222222222217
+              ],
+              "denominator": 667.0,
+              "estimate": -0.019490254872563718,
+              "limited_interval": false,
+              "numerator": -13.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.5409468306196266,
+                0.6392276648483448
+              ],
+              "denominator": 667.0,
+              "estimate": 0.5907046476761619,
+              "limited_interval": false,
+              "numerator": 394.0
+            },
+            "discordant_peek0_direct1": 56,
+            "discordant_peek1_direct0": 43,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.5235882206050229,
+                0.6180819219727148
+              ],
+              "denominator": 667.0,
+              "estimate": 0.5712143928035982,
+              "limited_interval": false,
+              "numerator": 381.0
+            }
+          }
+        }
+      },
+      "handoff": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.935532233883059,
+              "median": 10.0,
+              "n": 667,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 209,
+            "concordant_both0": 142,
+            "concordant_both1": 479,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.034074074074074076,
+                0.07321056574159947
+              ],
+              "denominator": 667.0,
+              "estimate": 0.053973013493253376,
+              "limited_interval": false,
+              "numerator": 36.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6865183837203125,
+                0.7636939267720142
+              ],
+              "denominator": 667.0,
+              "estimate": 0.7256371814092953,
+              "limited_interval": false,
+              "numerator": 484.0
+            },
+            "discordant_peek0_direct1": 5,
+            "discordant_peek1_direct0": 41,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.7407378472222221,
+                0.8164556627111693
+              ],
+              "denominator": 667.0,
+              "estimate": 0.7796101949025487,
+              "limited_interval": false,
+              "numerator": 520.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.935532233883059,
+              "median": 10.0,
+              "n": 667,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 209,
+            "concordant_both0": 198,
+            "concordant_both1": 400,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.02511675516601625,
+                0.0759204281365585
+              ],
+              "denominator": 667.0,
+              "estimate": 0.049475262368815595,
+              "limited_interval": false,
+              "numerator": 33.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.5775553096598768,
+                0.6739562466286313
+              ],
+              "denominator": 667.0,
+              "estimate": 0.6266866566716641,
+              "limited_interval": false,
+              "numerator": 418.0
+            },
+            "discordant_peek0_direct1": 18,
+            "discordant_peek1_direct0": 51,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6294196516566992,
+                0.722226603575184
+              ],
+              "denominator": 667.0,
+              "estimate": 0.6761619190404797,
+              "limited_interval": false,
+              "numerator": 451.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.935532233883059,
+              "median": 10.0,
+              "n": 667,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 209,
+            "concordant_both0": 142,
+            "concordant_both1": 479,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.034074074074074076,
+                0.07321056574159947
+              ],
+              "denominator": 667.0,
+              "estimate": 0.053973013493253376,
+              "limited_interval": false,
+              "numerator": 36.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6865183837203125,
+                0.7636939267720142
+              ],
+              "denominator": 667.0,
+              "estimate": 0.7256371814092953,
+              "limited_interval": false,
+              "numerator": 484.0
+            },
+            "discordant_peek0_direct1": 5,
+            "discordant_peek1_direct0": 41,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.7407378472222221,
+                0.8164556627111693
+              ],
+              "denominator": 667.0,
+              "estimate": 0.7796101949025487,
+              "limited_interval": false,
+              "numerator": 520.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.935532233883059,
+              "median": 10.0,
+              "n": 667,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 209,
+            "concordant_both0": 198,
+            "concordant_both1": 400,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.02511675516601625,
+                0.0759204281365585
+              ],
+              "denominator": 667.0,
+              "estimate": 0.049475262368815595,
+              "limited_interval": false,
+              "numerator": 33.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.5775553096598768,
+                0.6739562466286313
+              ],
+              "denominator": 667.0,
+              "estimate": 0.6266866566716641,
+              "limited_interval": false,
+              "numerator": 418.0
+            },
+            "discordant_peek0_direct1": 18,
+            "discordant_peek1_direct0": 51,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6294196516566992,
+                0.722226603575184
+              ],
+              "denominator": 667.0,
+              "estimate": 0.6761619190404797,
+              "limited_interval": false,
+              "numerator": 451.0
+            }
+          }
+        }
+      },
+      "repair": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 3.214392803598201,
+              "median": 10.0,
+              "n": 667,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 209,
+            "concordant_both0": 200,
+            "concordant_both1": 432,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.0061536098310291856,
+                0.038349498699363396
+              ],
+              "denominator": 667.0,
+              "estimate": 0.022488755622188907,
+              "limited_interval": false,
+              "numerator": 15.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6235973137082412,
+                0.700602916304795
+              ],
+              "denominator": 667.0,
+              "estimate": 0.6626686656671664,
+              "limited_interval": false,
+              "numerator": 442.0
+            },
+            "discordant_peek0_direct1": 10,
+            "discordant_peek1_direct0": 25,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6471470398970399,
+                0.7234989483857508
+              ],
+              "denominator": 667.0,
+              "estimate": 0.6851574212893553,
+              "limited_interval": false,
+              "numerator": 457.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 3.214392803598201,
+              "median": 10.0,
+              "n": 667,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 209,
+            "concordant_both0": 275,
+            "concordant_both1": 331,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                -0.002976636013686912,
+                0.042885913458032485
+              ],
+              "denominator": 667.0,
+              "estimate": 0.019490254872563718,
+              "limited_interval": false,
+              "numerator": 13.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.48697911843964053,
+                0.5781510281802578
+              ],
+              "denominator": 667.0,
+              "estimate": 0.5322338830584707,
+              "limited_interval": false,
+              "numerator": 355.0
+            },
+            "discordant_peek0_direct1": 24,
+            "discordant_peek1_direct0": 37,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.5063477088948787,
+                0.5967853942652329
+              ],
+              "denominator": 667.0,
+              "estimate": 0.5517241379310345,
+              "limited_interval": false,
+              "numerator": 368.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 3.214392803598201,
+              "median": 10.0,
+              "n": 667,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 209,
+            "concordant_both0": 200,
+            "concordant_both1": 432,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.0061536098310291856,
+                0.038349498699363396
+              ],
+              "denominator": 667.0,
+              "estimate": 0.022488755622188907,
+              "limited_interval": false,
+              "numerator": 15.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6235973137082412,
+                0.700602916304795
+              ],
+              "denominator": 667.0,
+              "estimate": 0.6626686656671664,
+              "limited_interval": false,
+              "numerator": 442.0
+            },
+            "discordant_peek0_direct1": 10,
+            "discordant_peek1_direct0": 25,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.6471470398970399,
+                0.7234989483857508
+              ],
+              "denominator": 667.0,
+              "estimate": 0.6851574212893553,
+              "limited_interval": false,
+              "numerator": 457.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 3.214392803598201,
+              "median": 10.0,
+              "n": 667,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 209,
+            "concordant_both0": 275,
+            "concordant_both1": 331,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                -0.002976636013686912,
+                0.042885913458032485
+              ],
+              "denominator": 667.0,
+              "estimate": 0.019490254872563718,
+              "limited_interval": false,
+              "numerator": 13.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.48697911843964053,
+                0.5781510281802578
+              ],
+              "denominator": 667.0,
+              "estimate": 0.5322338830584707,
+              "limited_interval": false,
+              "numerator": 355.0
+            },
+            "discordant_peek0_direct1": 24,
+            "discordant_peek1_direct0": 37,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 667,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 209,
+              "ci95": [
+                0.5063477088948787,
+                0.5967853942652329
+              ],
+              "denominator": 667.0,
+              "estimate": 0.5517241379310345,
+              "limited_interval": false,
+              "numerator": 368.0
+            }
+          }
+        }
+      }
+    },
+    "directed_nonoverlap": {
+      "continue": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 12.207130730050935,
+              "median": 10.0,
+              "n": 589,
+              "p90": 70.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 185,
+            "concordant_both0": 157,
+            "concordant_both1": 372,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                -0.05098808811802233,
+                0.0036366954213669523
+              ],
+              "denominator": 589.0,
+              "estimate": -0.023769100169779286,
+              "limited_interval": false,
+              "numerator": -14.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6508212676236184,
+                0.7364170804687362
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6943972835314092,
+              "limited_interval": false,
+              "numerator": 409.0
+            },
+            "discordant_peek0_direct1": 37,
+            "discordant_peek1_direct0": 23,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6266402599620912,
+                0.7135510313143764
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6706281833616299,
+              "limited_interval": false,
+              "numerator": 395.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 12.207130730050935,
+              "median": 10.0,
+              "n": 589,
+              "p90": 70.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 185,
+            "concordant_both0": 211,
+            "concordant_both1": 288,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                -0.05604362099957807,
+                0.010348903919318777
+              ],
+              "denominator": 589.0,
+              "estimate": -0.023769100169779286,
+              "limited_interval": false,
+              "numerator": -14.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.5244961003570757,
+                0.6268431258835043
+              ],
+              "denominator": 589.0,
+              "estimate": 0.5772495755517827,
+              "limited_interval": false,
+              "numerator": 340.0
+            },
+            "discordant_peek0_direct1": 52,
+            "discordant_peek1_direct0": 38,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.5008304940374787,
+                0.601770306573957
+              ],
+              "denominator": 589.0,
+              "estimate": 0.5534804753820034,
+              "limited_interval": false,
+              "numerator": 326.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 12.207130730050935,
+              "median": 10.0,
+              "n": 589,
+              "p90": 70.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 185,
+            "concordant_both0": 157,
+            "concordant_both1": 372,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                -0.05098808811802233,
+                0.0036366954213669523
+              ],
+              "denominator": 589.0,
+              "estimate": -0.023769100169779286,
+              "limited_interval": false,
+              "numerator": -14.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6508212676236184,
+                0.7364170804687362
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6943972835314092,
+              "limited_interval": false,
+              "numerator": 409.0
+            },
+            "discordant_peek0_direct1": 37,
+            "discordant_peek1_direct0": 23,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6266402599620912,
+                0.7135510313143764
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6706281833616299,
+              "limited_interval": false,
+              "numerator": 395.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 12.207130730050935,
+              "median": 10.0,
+              "n": 589,
+              "p90": 70.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 185,
+            "concordant_both0": 211,
+            "concordant_both1": 288,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                -0.05604362099957807,
+                0.010348903919318777
+              ],
+              "denominator": 589.0,
+              "estimate": -0.023769100169779286,
+              "limited_interval": false,
+              "numerator": -14.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.5244961003570757,
+                0.6268431258835043
+              ],
+              "denominator": 589.0,
+              "estimate": 0.5772495755517827,
+              "limited_interval": false,
+              "numerator": 340.0
+            },
+            "discordant_peek0_direct1": 52,
+            "discordant_peek1_direct0": 38,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.5008304940374787,
+                0.601770306573957
+              ],
+              "denominator": 589.0,
+              "estimate": 0.5534804753820034,
+              "limited_interval": false,
+              "numerator": 326.0
+            }
+          }
+        }
+      },
+      "handoff": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.777589134125636,
+              "median": 10.0,
+              "n": 589,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 185,
+            "concordant_both0": 131,
+            "concordant_both1": 415,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.039723661485319514,
+                0.08108754687702054
+              ],
+              "denominator": 589.0,
+              "estimate": 0.059422750424448216,
+              "limited_interval": false,
+              "numerator": 35.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6701204529672561,
+                0.7524219646873652
+              ],
+              "denominator": 589.0,
+              "estimate": 0.7113752122241087,
+              "limited_interval": false,
+              "numerator": 419.0
+            },
+            "discordant_peek0_direct1": 4,
+            "discordant_peek1_direct0": 39,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.7312878842222302,
+                0.8081609816329679
+              ],
+              "denominator": 589.0,
+              "estimate": 0.7707979626485568,
+              "limited_interval": false,
+              "numerator": 454.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.777589134125636,
+              "median": 10.0,
+              "n": 589,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 185,
+            "concordant_both0": 184,
+            "concordant_both1": 342,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.029801324503311258,
+                0.08436398849338542
+              ],
+              "denominator": 589.0,
+              "estimate": 0.05602716468590832,
+              "limited_interval": false,
+              "numerator": 33.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.5573671815382996,
+                0.6555424071881353
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6061120543293718,
+              "limited_interval": false,
+              "numerator": 357.0
+            },
+            "discordant_peek0_direct1": 15,
+            "discordant_peek1_direct0": 48,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6141442927853608,
+                0.7096301785434884
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6621392190152802,
+              "limited_interval": false,
+              "numerator": 390.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.777589134125636,
+              "median": 10.0,
+              "n": 589,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 185,
+            "concordant_both0": 131,
+            "concordant_both1": 415,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.039723661485319514,
+                0.08108754687702054
+              ],
+              "denominator": 589.0,
+              "estimate": 0.059422750424448216,
+              "limited_interval": false,
+              "numerator": 35.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6701204529672561,
+                0.7524219646873652
+              ],
+              "denominator": 589.0,
+              "estimate": 0.7113752122241087,
+              "limited_interval": false,
+              "numerator": 419.0
+            },
+            "discordant_peek0_direct1": 4,
+            "discordant_peek1_direct0": 39,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.7312878842222302,
+                0.8081609816329679
+              ],
+              "denominator": 589.0,
+              "estimate": 0.7707979626485568,
+              "limited_interval": false,
+              "numerator": 454.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.777589134125636,
+              "median": 10.0,
+              "n": 589,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 185,
+            "concordant_both0": 184,
+            "concordant_both1": 342,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.029801324503311258,
+                0.08436398849338542
+              ],
+              "denominator": 589.0,
+              "estimate": 0.05602716468590832,
+              "limited_interval": false,
+              "numerator": 33.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.5573671815382996,
+                0.6555424071881353
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6061120543293718,
+              "limited_interval": false,
+              "numerator": 357.0
+            },
+            "discordant_peek0_direct1": 15,
+            "discordant_peek1_direct0": 48,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6141442927853608,
+                0.7096301785434884
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6621392190152802,
+              "limited_interval": false,
+              "numerator": 390.0
+            }
+          }
+        }
+      },
+      "repair": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 2.6825127334465195,
+              "median": 10.0,
+              "n": 589,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 185,
+            "concordant_both0": 179,
+            "concordant_both1": 378,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.007040717252906619,
+                0.04167365771812077
+              ],
+              "denominator": 589.0,
+              "estimate": 0.023769100169779286,
+              "limited_interval": false,
+              "numerator": 14.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6157802301219105,
+                0.6954351410615007
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6570458404074703,
+              "limited_interval": false,
+              "numerator": 387.0
+            },
+            "discordant_peek0_direct1": 9,
+            "discordant_peek1_direct0": 23,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6445448709285039,
+                0.7172433513635339
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6808149405772496,
+              "limited_interval": false,
+              "numerator": 401.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 2.6825127334465195,
+              "median": 10.0,
+              "n": 589,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 185,
+            "concordant_both0": 248,
+            "concordant_both1": 285,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                -0.0035211267605633804,
+                0.04491303668602074
+              ],
+              "denominator": 589.0,
+              "estimate": 0.02037351443123939,
+              "limited_interval": false,
+              "numerator": 12.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.4717285945072698,
+                0.569936584213014
+              ],
+              "denominator": 589.0,
+              "estimate": 0.5212224108658744,
+              "limited_interval": false,
+              "numerator": 307.0
+            },
+            "discordant_peek0_direct1": 22,
+            "discordant_peek1_direct0": 34,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.4949991610738255,
+                0.5850713315217391
+              ],
+              "denominator": 589.0,
+              "estimate": 0.5415959252971138,
+              "limited_interval": false,
+              "numerator": 319.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 2.6825127334465195,
+              "median": 10.0,
+              "n": 589,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 185,
+            "concordant_both0": 179,
+            "concordant_both1": 378,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.007040717252906619,
+                0.04167365771812077
+              ],
+              "denominator": 589.0,
+              "estimate": 0.023769100169779286,
+              "limited_interval": false,
+              "numerator": 14.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6157802301219105,
+                0.6954351410615007
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6570458404074703,
+              "limited_interval": false,
+              "numerator": 387.0
+            },
+            "discordant_peek0_direct1": 9,
+            "discordant_peek1_direct0": 23,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.6445448709285039,
+                0.7172433513635339
+              ],
+              "denominator": 589.0,
+              "estimate": 0.6808149405772496,
+              "limited_interval": false,
+              "numerator": 401.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 2.6825127334465195,
+              "median": 10.0,
+              "n": 589,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 185,
+            "concordant_both0": 248,
+            "concordant_both1": 285,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                -0.0035211267605633804,
+                0.04491303668602074
+              ],
+              "denominator": 589.0,
+              "estimate": 0.02037351443123939,
+              "limited_interval": false,
+              "numerator": 12.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.4717285945072698,
+                0.569936584213014
+              ],
+              "denominator": 589.0,
+              "estimate": 0.5212224108658744,
+              "limited_interval": false,
+              "numerator": 307.0
+            },
+            "discordant_peek0_direct1": 22,
+            "discordant_peek1_direct0": 34,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 589,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 185,
+              "ci95": [
+                0.4949991610738255,
+                0.5850713315217391
+              ],
+              "denominator": 589.0,
+              "estimate": 0.5415959252971138,
+              "limited_interval": false,
+              "numerator": 319.0
+            }
+          }
+        }
+      }
+    },
+    "natural": {
+      "continue": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 360.0,
+              "mean": 8.8339222614841,
+              "median": 10.0,
+              "n": 283,
+              "p90": 58.000000000000114
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 96,
+            "concordant_both0": 65,
+            "concordant_both1": 191,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.04794520547945205,
+                0.027877001047732743
+              ],
+              "denominator": 283.0,
+              "estimate": -0.01060070671378092,
+              "limited_interval": false,
+              "numerator": -3.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6642592690189465,
+                0.7836109880372175
+              ],
+              "denominator": 283.0,
+              "estimate": 0.7279151943462897,
+              "limited_interval": false,
+              "numerator": 206.0
+            },
+            "discordant_peek0_direct1": 15,
+            "discordant_peek1_direct0": 12,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 283,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6587209794950009,
+                0.7715378204261837
+              ],
+              "denominator": 283.0,
+              "estimate": 0.7173144876325088,
+              "limited_interval": false,
+              "numerator": 203.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 360.0,
+              "mean": 8.8339222614841,
+              "median": 10.0,
+              "n": 283,
+              "p90": 58.000000000000114
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 96,
+            "concordant_both0": 83,
+            "concordant_both1": 161,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.04895534290271132,
+                0.04332129963898917
+              ],
+              "denominator": 283.0,
+              "estimate": -0.0035335689045936395,
+              "limited_interval": false,
+              "numerator": -1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.5636928199189346,
+                0.7054545454545454
+              ],
+              "denominator": 283.0,
+              "estimate": 0.6395759717314488,
+              "limited_interval": false,
+              "numerator": 181.0
+            },
+            "discordant_peek0_direct1": 20,
+            "discordant_peek1_direct0": 19,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 283,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.5670047266366445,
+                0.7038362117762488
+              ],
+              "denominator": 283.0,
+              "estimate": 0.6360424028268551,
+              "limited_interval": false,
+              "numerator": 180.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 360.0,
+              "mean": 8.865248226950355,
+              "median": 10.0,
+              "n": 282,
+              "p90": 59.00000000000006
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 96,
+            "concordant_both0": 64,
+            "concordant_both1": 191,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.04794520547945205,
+                0.02788192570054469
+              ],
+              "denominator": 282.0,
+              "estimate": -0.010638297872340425,
+              "limited_interval": false,
+              "numerator": -3.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6666666666666666,
+                0.7844655627781328
+              ],
+              "denominator": 282.0,
+              "estimate": 0.7304964539007093,
+              "limited_interval": false,
+              "numerator": 206.0
+            },
+            "discordant_peek0_direct1": 15,
+            "discordant_peek1_direct0": 12,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 282,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6628776994078718,
+                0.7733812949640287
+              ],
+              "denominator": 282.0,
+              "estimate": 0.7198581560283688,
+              "limited_interval": false,
+              "numerator": 203.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 360.0,
+              "mean": 8.865248226950355,
+              "median": 10.0,
+              "n": 282,
+              "p90": 59.00000000000006
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 96,
+            "concordant_both0": 82,
+            "concordant_both1": 161,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.049131485958713035,
+                0.04363672438672439
+              ],
+              "denominator": 282.0,
+              "estimate": -0.0035460992907801418,
+              "limited_interval": false,
+              "numerator": -1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.5659722222222222,
+                0.7075853587227334
+              ],
+              "denominator": 282.0,
+              "estimate": 0.6418439716312057,
+              "limited_interval": false,
+              "numerator": 181.0
+            },
+            "discordant_peek0_direct1": 20,
+            "discordant_peek1_direct0": 19,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 282,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.5690221177290142,
+                0.7049933081404502
+              ],
+              "denominator": 282.0,
+              "estimate": 0.6382978723404256,
+              "limited_interval": false,
+              "numerator": 180.0
+            }
+          }
+        }
+      },
+      "handoff": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 320.0,
+              "mean": 9.151943462897526,
+              "median": 10.0,
+              "n": 283,
+              "p90": 18.000000000000114
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 96,
+            "concordant_both0": 57,
+            "concordant_both1": 211,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.007066515701985766,
+                0.05882895593661816
+              ],
+              "denominator": 283.0,
+              "estimate": 0.03180212014134275,
+              "limited_interval": false,
+              "numerator": 9.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.70470929546728,
+                0.8031515113030226
+              ],
+              "denominator": 283.0,
+              "estimate": 0.7561837455830389,
+              "limited_interval": false,
+              "numerator": 214.0
+            },
+            "discordant_peek0_direct1": 3,
+            "discordant_peek1_direct0": 12,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 283,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.7379224749327464,
+                0.8356668878566689
+              ],
+              "denominator": 283.0,
+              "estimate": 0.7879858657243817,
+              "limited_interval": false,
+              "numerator": 223.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 320.0,
+              "mean": 9.151943462897526,
+              "median": 10.0,
+              "n": 283,
+              "p90": 18.000000000000114
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 96,
+            "concordant_both0": 73,
+            "concordant_both1": 183,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.00349743013170575,
+                0.06909630963096307
+              ],
+              "denominator": 283.0,
+              "estimate": 0.03180212014134275,
+              "limited_interval": false,
+              "numerator": 9.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6137144343143853,
+                0.7394402875586854
+              ],
+              "denominator": 283.0,
+              "estimate": 0.6784452296819788,
+              "limited_interval": false,
+              "numerator": 192.0
+            },
+            "discordant_peek0_direct1": 9,
+            "discordant_peek1_direct0": 18,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 283,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6481973171259949,
+                0.7665538687248835
+              ],
+              "denominator": 283.0,
+              "estimate": 0.7102473498233216,
+              "limited_interval": false,
+              "numerator": 201.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 320.0,
+              "mean": 9.148936170212766,
+              "median": 10.0,
+              "n": 282,
+              "p90": 19.000000000000057
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 96,
+            "concordant_both0": 56,
+            "concordant_both1": 211,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.007066515701985766,
+                0.0590657290050639
+              ],
+              "denominator": 282.0,
+              "estimate": 0.031914893617021274,
+              "limited_interval": false,
+              "numerator": 9.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.709431677221388,
+                0.8054501729355815
+              ],
+              "denominator": 282.0,
+              "estimate": 0.7588652482269503,
+              "limited_interval": false,
+              "numerator": 214.0
+            },
+            "discordant_peek0_direct1": 3,
+            "discordant_peek1_direct0": 12,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 282,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.7413779506145981,
+                0.8378378378378378
+              ],
+              "denominator": 282.0,
+              "estimate": 0.7907801418439716,
+              "limited_interval": false,
+              "numerator": 223.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 320.0,
+              "mean": 9.148936170212766,
+              "median": 10.0,
+              "n": 282,
+              "p90": 19.000000000000057
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 96,
+            "concordant_both0": 72,
+            "concordant_both1": 183,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.0035097051138484507,
+                0.06921245903893303
+              ],
+              "denominator": 282.0,
+              "estimate": 0.031914893617021274,
+              "limited_interval": false,
+              "numerator": 9.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6165400059288004,
+                0.7420522401841888
+              ],
+              "denominator": 282.0,
+              "estimate": 0.6808510638297872,
+              "limited_interval": false,
+              "numerator": 192.0
+            },
+            "discordant_peek0_direct1": 9,
+            "discordant_peek1_direct0": 18,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 282,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6517139292196007,
+                0.768965801752589
+              ],
+              "denominator": 282.0,
+              "estimate": 0.7127659574468085,
+              "limited_interval": false,
+              "numerator": 201.0
+            }
+          }
+        }
+      },
+      "repair": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 340.0,
+              "mean": 10.070671378091873,
+              "median": 10.0,
+              "n": 283,
+              "p90": 18.000000000000114
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 96,
+            "concordant_both0": 79,
+            "concordant_both1": 191,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.01533468559837728,
+                0.039865407061569824
+              ],
+              "denominator": 283.0,
+              "estimate": 0.01060070671378092,
+              "limited_interval": false,
+              "numerator": 3.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6333239700374531,
+                0.7525810684161199
+              ],
+              "denominator": 283.0,
+              "estimate": 0.6925795053003534,
+              "limited_interval": false,
+              "numerator": 196.0
+            },
+            "discordant_peek0_direct1": 5,
+            "discordant_peek1_direct0": 8,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 283,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6477262617275962,
+                0.7611124654640012
+              ],
+              "denominator": 283.0,
+              "estimate": 0.7031802120141343,
+              "limited_interval": false,
+              "numerator": 199.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 340.0,
+              "mean": 10.070671378091873,
+              "median": 10.0,
+              "n": 283,
+              "p90": 18.000000000000114
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 96,
+            "concordant_both0": 98,
+            "concordant_both1": 164,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.029622707336523123,
+                0.03973809866589882
+              ],
+              "denominator": 283.0,
+              "estimate": 0.0035335689045936395,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.5445129764234461,
+                0.684648014440433
+              ],
+              "denominator": 283.0,
+              "estimate": 0.6148409893992933,
+              "limited_interval": false,
+              "numerator": 174.0
+            },
+            "discordant_peek0_direct1": 10,
+            "discordant_peek1_direct0": 11,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 283,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.5511536098865361,
+                0.6904823269513991
+              ],
+              "denominator": 283.0,
+              "estimate": 0.6183745583038869,
+              "limited_interval": false,
+              "numerator": 175.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 340.0,
+              "mean": 10.106382978723405,
+              "median": 10.0,
+              "n": 282,
+              "p90": 19.000000000000057
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 96,
+            "concordant_both0": 78,
+            "concordant_both1": 191,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.015393700787401576,
+                0.04015584927993682
+              ],
+              "denominator": 282.0,
+              "estimate": 0.010638297872340425,
+              "limited_interval": false,
+              "numerator": 3.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6363636363636364,
+                0.7535355576079427
+              ],
+              "denominator": 282.0,
+              "estimate": 0.6950354609929078,
+              "limited_interval": false,
+              "numerator": 196.0
+            },
+            "discordant_peek0_direct1": 5,
+            "discordant_peek1_direct0": 8,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 282,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.6517202330890304,
+                0.7630708191231331
+              ],
+              "denominator": 282.0,
+              "estimate": 0.7056737588652482,
+              "limited_interval": false,
+              "numerator": 199.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 340.0,
+              "mean": 10.106382978723405,
+              "median": 10.0,
+              "n": 282,
+              "p90": 19.000000000000057
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 96,
+            "concordant_both0": 97,
+            "concordant_both1": 164,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                -0.029813867148304234,
+                0.039870431893687684
+              ],
+              "denominator": 282.0,
+              "estimate": 0.0035460992907801418,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.5468151321639317,
+                0.6866240366728673
+              ],
+              "denominator": 282.0,
+              "estimate": 0.6170212765957447,
+              "limited_interval": false,
+              "numerator": 174.0
+            },
+            "discordant_peek0_direct1": 10,
+            "discordant_peek1_direct0": 11,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 282,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 96,
+              "ci95": [
+                0.5538950477960701,
+                0.6920155535350196
+              ],
+              "denominator": 282.0,
+              "estimate": 0.6205673758865248,
+              "limited_interval": false,
+              "numerator": 175.0
+            }
+          }
+        }
+      }
+    },
+    "overlap": {
+      "continue": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 300.0,
+              "mean": 6.666666666666667,
+              "median": 10.0,
+              "n": 78,
+              "p90": 40.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 24,
+            "concordant_both0": 18,
+            "concordant_both1": 54,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.022727272727272728,
+                0.08108108108108109
+              ],
+              "denominator": 78.0,
+              "estimate": 0.02564102564102564,
+              "limited_interval": false,
+              "numerator": 2.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.5897435897435898,
+                0.8222362869198311
+              ],
+              "denominator": 78.0,
+              "estimate": 0.717948717948718,
+              "limited_interval": false,
+              "numerator": 56.0
+            },
+            "discordant_peek0_direct1": 2,
+            "discordant_peek1_direct0": 4,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.631578947368421,
+                0.8350543786110797
+              ],
+              "denominator": 78.0,
+              "estimate": 0.7435897435897436,
+              "limited_interval": false,
+              "numerator": 58.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 300.0,
+              "mean": 6.666666666666667,
+              "median": 10.0,
+              "n": 78,
+              "p90": 40.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 24,
+            "concordant_both0": 19,
+            "concordant_both1": 50,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.05264912280701754,
+                0.08139534883720931
+              ],
+              "denominator": 78.0,
+              "estimate": 0.01282051282051282,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.5555128205128206,
+                0.8048859676908457
+              ],
+              "denominator": 78.0,
+              "estimate": 0.6923076923076923,
+              "limited_interval": false,
+              "numerator": 54.0
+            },
+            "discordant_peek0_direct1": 4,
+            "discordant_peek1_direct0": 5,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.571383363471971,
+                0.8125
+              ],
+              "denominator": 78.0,
+              "estimate": 0.7051282051282052,
+              "limited_interval": false,
+              "numerator": 55.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 300.0,
+              "mean": 6.666666666666667,
+              "median": 10.0,
+              "n": 78,
+              "p90": 40.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 24,
+            "concordant_both0": 18,
+            "concordant_both1": 54,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.022727272727272728,
+                0.08108108108108109
+              ],
+              "denominator": 78.0,
+              "estimate": 0.02564102564102564,
+              "limited_interval": false,
+              "numerator": 2.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.5897435897435898,
+                0.8222362869198311
+              ],
+              "denominator": 78.0,
+              "estimate": 0.717948717948718,
+              "limited_interval": false,
+              "numerator": 56.0
+            },
+            "discordant_peek0_direct1": 2,
+            "discordant_peek1_direct0": 4,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.631578947368421,
+                0.8350543786110797
+              ],
+              "denominator": 78.0,
+              "estimate": 0.7435897435897436,
+              "limited_interval": false,
+              "numerator": 58.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 300.0,
+              "mean": 6.666666666666667,
+              "median": 10.0,
+              "n": 78,
+              "p90": 40.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 24,
+            "concordant_both0": 19,
+            "concordant_both1": 50,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.05264912280701754,
+                0.08139534883720931
+              ],
+              "denominator": 78.0,
+              "estimate": 0.01282051282051282,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.5555128205128206,
+                0.8048859676908457
+              ],
+              "denominator": 78.0,
+              "estimate": 0.6923076923076923,
+              "limited_interval": false,
+              "numerator": 54.0
+            },
+            "discordant_peek0_direct1": 4,
+            "discordant_peek1_direct0": 5,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.571383363471971,
+                0.8125
+              ],
+              "denominator": 78.0,
+              "estimate": 0.7051282051282052,
+              "limited_interval": false,
+              "numerator": 55.0
+            }
+          }
+        }
+      },
+      "handoff": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 260.0,
+              "mean": 10.128205128205128,
+              "median": 10.0,
+              "n": 78,
+              "p90": 20.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 24,
+            "concordant_both0": 11,
+            "concordant_both1": 64,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.02702702702702703,
+                0.060240963855421686
+              ],
+              "denominator": 78.0,
+              "estimate": 0.01282051282051282,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.7285670194003527,
+                0.9268356199186992
+              ],
+              "denominator": 78.0,
+              "estimate": 0.8333333333333334,
+              "limited_interval": false,
+              "numerator": 65.0
+            },
+            "discordant_peek0_direct1": 1,
+            "discordant_peek1_direct0": 2,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.75,
+                0.9295938421225024
+              ],
+              "denominator": 78.0,
+              "estimate": 0.8461538461538461,
+              "limited_interval": false,
+              "numerator": 66.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 260.0,
+              "mean": 10.128205128205128,
+              "median": 10.0,
+              "n": 78,
+              "p90": 20.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 24,
+            "concordant_both0": 14,
+            "concordant_both1": 58,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.05747126436781609,
+                0.0641025641025641
+              ],
+              "denominator": 78.0,
+              "estimate": 0.0,
+              "limited_interval": false,
+              "numerator": 0.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.6447295321637427,
+                0.891566265060241
+              ],
+              "denominator": 78.0,
+              "estimate": 0.782051282051282,
+              "limited_interval": false,
+              "numerator": 61.0
+            },
+            "discordant_peek0_direct1": 3,
+            "discordant_peek1_direct0": 3,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.6627793717909997,
+                0.8902439024390244
+              ],
+              "denominator": 78.0,
+              "estimate": 0.782051282051282,
+              "limited_interval": false,
+              "numerator": 61.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 260.0,
+              "mean": 10.128205128205128,
+              "median": 10.0,
+              "n": 78,
+              "p90": 20.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 24,
+            "concordant_both0": 11,
+            "concordant_both1": 64,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.02702702702702703,
+                0.060240963855421686
+              ],
+              "denominator": 78.0,
+              "estimate": 0.01282051282051282,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.7285670194003527,
+                0.9268356199186992
+              ],
+              "denominator": 78.0,
+              "estimate": 0.8333333333333334,
+              "limited_interval": false,
+              "numerator": 65.0
+            },
+            "discordant_peek0_direct1": 1,
+            "discordant_peek1_direct0": 2,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.75,
+                0.9295938421225024
+              ],
+              "denominator": 78.0,
+              "estimate": 0.8461538461538461,
+              "limited_interval": false,
+              "numerator": 66.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 260.0,
+              "mean": 10.128205128205128,
+              "median": 10.0,
+              "n": 78,
+              "p90": 20.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 24,
+            "concordant_both0": 14,
+            "concordant_both1": 58,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.05747126436781609,
+                0.0641025641025641
+              ],
+              "denominator": 78.0,
+              "estimate": 0.0,
+              "limited_interval": false,
+              "numerator": 0.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.6447295321637427,
+                0.891566265060241
+              ],
+              "denominator": 78.0,
+              "estimate": 0.782051282051282,
+              "limited_interval": false,
+              "numerator": 61.0
+            },
+            "discordant_peek0_direct1": 3,
+            "discordant_peek1_direct0": 3,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.6627793717909997,
+                0.8902439024390244
+              ],
+              "denominator": 78.0,
+              "estimate": 0.782051282051282,
+              "limited_interval": false,
+              "numerator": 61.0
+            }
+          }
+        }
+      },
+      "repair": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 7.230769230769231,
+              "median": 10.0,
+              "n": 78,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 24,
+            "concordant_both0": 21,
+            "concordant_both1": 54,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.028985507246376812,
+                0.06153846153846154
+              ],
+              "denominator": 78.0,
+              "estimate": 0.01282051282051282,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.5616378274453256,
+                0.8148391812865495
+              ],
+              "denominator": 78.0,
+              "estimate": 0.7051282051282052,
+              "limited_interval": false,
+              "numerator": 55.0
+            },
+            "discordant_peek0_direct1": 1,
+            "discordant_peek1_direct0": 2,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.5890209508460919,
+                0.8192771084337349
+              ],
+              "denominator": 78.0,
+              "estimate": 0.717948717948718,
+              "limited_interval": false,
+              "numerator": 56.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 7.230769230769231,
+              "median": 10.0,
+              "n": 78,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 24,
+            "concordant_both0": 27,
+            "concordant_both1": 46,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.06174768518518518,
+                0.0759493670886076
+              ],
+              "denominator": 78.0,
+              "estimate": 0.01282051282051282,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.45454545454545453,
+                0.7469879518072289
+              ],
+              "denominator": 78.0,
+              "estimate": 0.6153846153846154,
+              "limited_interval": false,
+              "numerator": 48.0
+            },
+            "discordant_peek0_direct1": 2,
+            "discordant_peek1_direct0": 3,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.4687401107594937,
+                0.7619047619047619
+              ],
+              "denominator": 78.0,
+              "estimate": 0.6282051282051282,
+              "limited_interval": false,
+              "numerator": 49.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 7.230769230769231,
+              "median": 10.0,
+              "n": 78,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 24,
+            "concordant_both0": 21,
+            "concordant_both1": 54,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.028985507246376812,
+                0.06153846153846154
+              ],
+              "denominator": 78.0,
+              "estimate": 0.01282051282051282,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.5616378274453256,
+                0.8148391812865495
+              ],
+              "denominator": 78.0,
+              "estimate": 0.7051282051282052,
+              "limited_interval": false,
+              "numerator": 55.0
+            },
+            "discordant_peek0_direct1": 1,
+            "discordant_peek1_direct0": 2,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.5890209508460919,
+                0.8192771084337349
+              ],
+              "denominator": 78.0,
+              "estimate": 0.717948717948718,
+              "limited_interval": false,
+              "numerator": 56.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 330.0,
+              "mean": 7.230769230769231,
+              "median": 10.0,
+              "n": 78,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 24,
+            "concordant_both0": 27,
+            "concordant_both1": 46,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                -0.06174768518518518,
+                0.0759493670886076
+              ],
+              "denominator": 78.0,
+              "estimate": 0.01282051282051282,
+              "limited_interval": false,
+              "numerator": 1.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.45454545454545453,
+                0.7469879518072289
+              ],
+              "denominator": 78.0,
+              "estimate": 0.6153846153846154,
+              "limited_interval": false,
+              "numerator": 48.0
+            },
+            "discordant_peek0_direct1": 2,
+            "discordant_peek1_direct0": 3,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 78,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 24,
+              "ci95": [
+                0.4687401107594937,
+                0.7619047619047619
+              ],
+              "denominator": 78.0,
+              "estimate": 0.6282051282051282,
+              "limited_interval": false,
+              "numerator": 49.0
+            }
+          }
+        }
+      }
+    },
+    "union": {
+      "continue": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 360.0,
+              "mean": 11.112385321100918,
+              "median": 10.0,
+              "n": 872,
+              "p90": 68.99999999999977
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 281,
+            "concordant_both0": 222,
+            "concordant_both1": 563,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                -0.04055766204990378,
+                0.0035272770157280917
+              ],
+              "denominator": 872.0,
+              "estimate": -0.0194954128440367,
+              "limited_interval": false,
+              "numerator": -17.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6685956960211616,
+                0.7402334888661279
+              ],
+              "denominator": 872.0,
+              "estimate": 0.7052752293577982,
+              "limited_interval": false,
+              "numerator": 615.0
+            },
+            "discordant_peek0_direct1": 52,
+            "discordant_peek1_direct0": 35,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 872,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.652017962344163,
+                0.7210667658730158
+              ],
+              "denominator": 872.0,
+              "estimate": 0.6857798165137615,
+              "limited_interval": false,
+              "numerator": 598.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 360.0,
+              "mean": 11.112385321100918,
+              "median": 10.0,
+              "n": 872,
+              "p90": 68.99999999999977
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 281,
+            "concordant_both0": 294,
+            "concordant_both1": 449,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                -0.04535147991543341,
+                0.009425658174589454
+              ],
+              "denominator": 872.0,
+              "estimate": -0.017201834862385322,
+              "limited_interval": false,
+              "numerator": -15.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5552924446846514,
+                0.6418854620135389
+              ],
+              "denominator": 872.0,
+              "estimate": 0.5974770642201835,
+              "limited_interval": false,
+              "numerator": 521.0
+            },
+            "discordant_peek0_direct1": 72,
+            "discordant_peek1_direct0": 57,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 872,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5399761937494915,
+                0.6216239382239382
+              ],
+              "denominator": 872.0,
+              "estimate": 0.5802752293577982,
+              "limited_interval": false,
+              "numerator": 506.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 360.0,
+              "mean": 11.125143513203215,
+              "median": 10.0,
+              "n": 871,
+              "p90": 70.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 281,
+            "concordant_both0": 221,
+            "concordant_both1": 563,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                -0.04055766204990378,
+                0.003531429178169452
+              ],
+              "denominator": 871.0,
+              "estimate": -0.01951779563719862,
+              "limited_interval": false,
+              "numerator": -17.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6693932479205047,
+                0.7411137782982046
+              ],
+              "denominator": 871.0,
+              "estimate": 0.7060849598163031,
+              "limited_interval": false,
+              "numerator": 615.0
+            },
+            "discordant_peek0_direct1": 52,
+            "discordant_peek1_direct0": 35,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 871,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.652824634755863,
+                0.7215332691902943
+              ],
+              "denominator": 871.0,
+              "estimate": 0.6865671641791045,
+              "limited_interval": false,
+              "numerator": 598.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 360.0,
+              "mean": 11.125143513203215,
+              "median": 10.0,
+              "n": 871,
+              "p90": 70.0
+            },
+            "arms": [
+              "peek_continue",
+              "direct_continue"
+            ],
+            "chains": 281,
+            "concordant_both0": 293,
+            "concordant_both1": 449,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                -0.045455838245940634,
+                0.009425658174589454
+              ],
+              "denominator": 871.0,
+              "estimate": -0.01722158438576349,
+              "limited_interval": false,
+              "numerator": -15.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5555492208285823,
+                0.6421351032022227
+              ],
+              "denominator": 871.0,
+              "estimate": 0.5981630309988519,
+              "limited_interval": false,
+              "numerator": 521.0
+            },
+            "discordant_peek0_direct1": 72,
+            "discordant_peek1_direct0": 57,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 871,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5406029441018501,
+                0.6217801373313183
+              ],
+              "denominator": 871.0,
+              "estimate": 0.5809414466130884,
+              "limited_interval": false,
+              "numerator": 506.0
+            }
+          }
+        }
+      },
+      "handoff": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.899082568807339,
+              "median": 10.0,
+              "n": 872,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 281,
+            "concordant_both0": 188,
+            "concordant_both1": 626,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.03407692225611586,
+                0.06667243367935406
+              ],
+              "denominator": 872.0,
+              "estimate": 0.05045871559633028,
+              "limited_interval": false,
+              "numerator": 44.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6927480603591805,
+                0.7582958230345359
+              ],
+              "denominator": 872.0,
+              "estimate": 0.7259174311926605,
+              "limited_interval": false,
+              "numerator": 633.0
+            },
+            "discordant_peek0_direct1": 7,
+            "discordant_peek1_direct0": 51,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 872,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.745684196172599,
+                0.8059776704384014
+              ],
+              "denominator": 872.0,
+              "estimate": 0.7763761467889908,
+              "limited_interval": false,
+              "numerator": 677.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.899082568807339,
+              "median": 10.0,
+              "n": 872,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 281,
+            "concordant_both0": 257,
+            "concordant_both1": 525,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.02634395401236351,
+                0.07067198246511759
+              ],
+              "denominator": 872.0,
+              "estimate": 0.0481651376146789,
+              "limited_interval": false,
+              "numerator": 42.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5912254331003829,
+                0.6701363752332052
+              ],
+              "denominator": 872.0,
+              "estimate": 0.6295871559633027,
+              "limited_interval": false,
+              "numerator": 549.0
+            },
+            "discordant_peek0_direct1": 24,
+            "discordant_peek1_direct0": 66,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 872,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6409654584360982,
+                0.7160594667012402
+              ],
+              "denominator": 872.0,
+              "estimate": 0.6777522935779816,
+              "limited_interval": false,
+              "numerator": 591.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.897818599311137,
+              "median": 10.0,
+              "n": 871,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 281,
+            "concordant_both0": 187,
+            "concordant_both1": 626,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.03410276397792541,
+                0.06682483696188633
+              ],
+              "denominator": 871.0,
+              "estimate": 0.0505166475315729,
+              "limited_interval": false,
+              "numerator": 44.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6939234385011378,
+                0.7590528872099298
+              ],
+              "denominator": 871.0,
+              "estimate": 0.7267508610792193,
+              "limited_interval": false,
+              "numerator": 633.0
+            },
+            "discordant_peek0_direct1": 7,
+            "discordant_peek1_direct0": 51,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 871,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.7467280918111233,
+                0.8067967234260762
+              ],
+              "denominator": 871.0,
+              "estimate": 0.7772675086107922,
+              "limited_interval": false,
+              "numerator": 677.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 350.0,
+              "mean": 8.897818599311137,
+              "median": 10.0,
+              "n": 871,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_handoff",
+              "direct_handoff"
+            ],
+            "chains": 281,
+            "concordant_both0": 256,
+            "concordant_both1": 525,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.02643032877985693,
+                0.07067198246511759
+              ],
+              "denominator": 871.0,
+              "estimate": 0.04822043628013777,
+              "limited_interval": false,
+              "numerator": 42.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5922847365225197,
+                0.6701750714074657
+              ],
+              "denominator": 871.0,
+              "estimate": 0.6303099885189437,
+              "limited_interval": false,
+              "numerator": 549.0
+            },
+            "discordant_peek0_direct1": 24,
+            "discordant_peek1_direct0": 66,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 871,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6420319937329908,
+                0.7162125440658047
+              ],
+              "denominator": 871.0,
+              "estimate": 0.6785304247990815,
+              "limited_interval": false,
+              "numerator": 591.0
+            }
+          }
+        }
+      },
+      "repair": {
+        "S1_valid_peek_both_defined": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 340.0,
+              "mean": 5.080275229357798,
+              "median": 10.0,
+              "n": 872,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 281,
+            "concordant_both0": 258,
+            "concordant_both1": 569,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.005476301466059184,
+                0.034370109996318086
+              ],
+              "denominator": 872.0,
+              "estimate": 0.0194954128440367,
+              "limited_interval": false,
+              "numerator": 17.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6348645465253239,
+                0.7010335637300843
+              ],
+              "denominator": 872.0,
+              "estimate": 0.6685779816513762,
+              "limited_interval": false,
+              "numerator": 583.0
+            },
+            "discordant_peek0_direct1": 14,
+            "discordant_peek1_direct0": 31,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 872,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6561325820155771,
+                0.7205048769481759
+              ],
+              "denominator": 872.0,
+              "estimate": 0.6880733944954128,
+              "limited_interval": false,
+              "numerator": 600.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 340.0,
+              "mean": 5.080275229357798,
+              "median": 10.0,
+              "n": 872,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 281,
+            "concordant_both0": 346,
+            "concordant_both1": 449,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                -0.005911576025322027,
+                0.03518728717366629
+              ],
+              "denominator": 872.0,
+              "estimate": 0.014908256880733946,
+              "limited_interval": false,
+              "numerator": 13.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5116529882154882,
+                0.5922921070946406
+              ],
+              "denominator": 872.0,
+              "estimate": 0.551605504587156,
+              "limited_interval": false,
+              "numerator": 481.0
+            },
+            "discordant_peek0_direct1": 32,
+            "discordant_peek1_direct0": 45,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 872,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5265428504890546,
+                0.607802546557347
+              ],
+              "denominator": 872.0,
+              "estimate": 0.5665137614678899,
+              "limited_interval": false,
+              "numerator": 494.0
+            }
+          }
+        },
+        "S2_common_executable": {
+          "cur_ok_at_handoff": {
+            "arm_total_steps_difference": {
+              "max": 340.0,
+              "mean": 5.086107921928818,
+              "median": 10.0,
+              "n": 871,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 281,
+            "concordant_both0": 257,
+            "concordant_both1": 569,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.0054823060183317,
+                0.03448584478643731
+              ],
+              "denominator": 871.0,
+              "estimate": 0.01951779563719862,
+              "limited_interval": false,
+              "numerator": 17.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6357117587601078,
+                0.7016909236059936
+              ],
+              "denominator": 871.0,
+              "estimate": 0.669345579793341,
+              "limited_interval": false,
+              "numerator": 583.0
+            },
+            "discordant_peek0_direct1": 14,
+            "discordant_peek1_direct0": 31,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "cur_ok_at_handoff",
+            "pairs": 871,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.6565639445300462,
+                0.7206580864497328
+              ],
+              "denominator": 871.0,
+              "estimate": 0.6888633754305397,
+              "limited_interval": false,
+              "numerator": 600.0
+            }
+          },
+          "local_joint_ok": {
+            "arm_total_steps_difference": {
+              "max": 340.0,
+              "mean": 5.086107921928818,
+              "median": 10.0,
+              "n": 871,
+              "p90": 10.0
+            },
+            "arms": [
+              "peek_repair",
+              "direct_repair"
+            ],
+            "chains": 281,
+            "concordant_both0": 345,
+            "concordant_both1": 449,
+            "difference_peek_minus_direct": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                -0.005911576025322027,
+                0.035227272727272725
+              ],
+              "denominator": 871.0,
+              "estimate": 0.014925373134328358,
+              "limited_interval": false,
+              "numerator": 13.0
+            },
+            "direct_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5121048705915229,
+                0.5923862783290976
+              ],
+              "denominator": 871.0,
+              "estimate": 0.5522388059701493,
+              "limited_interval": false,
+              "numerator": 481.0
+            },
+            "discordant_peek0_direct1": 32,
+            "discordant_peek1_direct0": 45,
+            "interpretation": "total intervention difference of the current implementation (lift, return, time, budget, re-observation, cache reset); not a value of visual information",
+            "outcome": "local_joint_ok",
+            "pairs": 871,
+            "peek_rate": {
+              "bootstrap_invalid_zero_denominator": 0,
+              "bootstrap_valid": 2000,
+              "chains_with_rows": 281,
+              "ci95": [
+                0.5268900321216052,
+                0.6084973978790259
+              ],
+              "denominator": 871.0,
+              "estimate": 0.5671641791044776,
+              "limited_interval": false,
+              "numerator": 494.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "protocol": "gate1b-m1-cpu-analysis-v1",
+  "supports": {
+    "S1": "valid Peek and both arms defined (includes Natural t=350 budget exhaustion)",
+    "S2": "all six arms executed (common executable subset)"
+  }
+}

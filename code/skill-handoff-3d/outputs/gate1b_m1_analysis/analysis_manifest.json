@@ -1,0 +1,82 @@
+{
+  "analysis_head_revision": "0456749ad78ba1486ac076db1c518b60d25a91b7",
+  "analysis_source": {
+    "analysis_source_digest_sha256": "f75ff1a2c04dc08d83d07ef7b1fd83c12aa096d140c8bd0c2909ee2f53e041f8",
+    "files_sha256": {
+      "scripts/analyze_gate1b_m1.py": "891c301a08f83f7fb171343e3a62784981a7f0b4b354aebe5efefea96af9922c",
+      "scripts/m1_outcomes.py": "eeb9469e06bb35af47319362f9fd31283fc8161b884a035240be5c41b960090f",
+      "scripts/m1_stats.py": "01d360346e685e1e44787e0ad8bc8398771bc14058c3b433d92b56059e018913"
+    }
+  },
+  "finished_utc": "2026-12-19T09:57:10.915578+00:00",
+  "flags": {
+    "cross_fitted_policy_estimated": false,
+    "cuda_initialized": false,
+    "gate2_started": false,
+    "historical_stage_flags_modified": false,
+    "new_closed_loop_experiment": false,
+    "selector_trained": false,
+    "simulator_started": false
+  },
+  "gpu_recovery_evidence": "not re-queried; see outputs/gate1b_directed_187/runs/run20261218T075814Z_wrapper_evidence.json. Container PIDs (hold_gpu.py) and NVML compute-app PIDs live in different PID namespaces, so they are linked by memory/UUID, not by PID equality.",
+  "outputs": {
+    "asset_index.jsonl": {
+      "bytes": 1537473,
+      "sha256": "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec450df59"
+    },
+    "candidate_arm_outcomes.csv": {
+      "bytes": 2516521,
+      "sha256": "80282fc3e4329f9cb4345597092b68a9e23137fa1174b896554566b8a0eea777"
+    },
+    "chain_index.csv": {
+      "bytes": 66700,
+      "sha256": "b9b0c7a452463302625b0d1d8566f58d84d96dff8d0384d16b2506692f3d2169"
+    },
+    "data_dictionary.json": {
+      "bytes": 3941,
+      "sha256": "3946d0e85aa0c570e663b02118e921a98a75486330851c6c6fbe93846b7508cb"
+    },
+    "fixed_arm_summary.json": {
+      "bytes": 574237,
+      "sha256": "8b8cb4c1d6ec62173aec1a54fc5cf9e06aaef244963b5421da29f352b163fa84"
+    },
+    "oracle_upper_bounds.json": {
+      "bytes": 47332,
+      "sha256": "ee328643732ab83ec4445bf4adb5176897255e8a05ed0376c65ad9b65a5f5a4c"
+    },
+    "paired_contrasts.json": {
+      "bytes": 131088,
+      "sha256": "c7d6b0774350af918982b44c9d41e15c00cb27d261fd496b37b9c1e7ddcb5b7e"
+    },
+    "peek_perturbation.json": {
+      "bytes": 119050,
+      "sha256": "9035da038496568e12e0413f24eb97968147be076ec3a88755c65aa9144edf52"
+    },
+    "provenance.json": {
+      "bytes": 8098,
+      "sha256": "7aa99af377fbd3c6369281412008d97105864f3138c1139662d832d6e064f7bf"
+    },
+    "report.md": {
+      "bytes": 29472,
+      "sha256": "486f08fd8339a89753e320ea231533434fc1119ff8589d0b607bf2b98590643d"
+    },
+    "stay_return.json": {
+      "bytes": 82690,
+      "sha256": "d647d09adf7eb7adec981473b3be77673e5d8f45c056d746343fe1451003fd2d"
+    },
+    "validation.json": {
+      "bytes": 9134,
+      "sha256": "8f409eaea8a1ba691e0112652532efeaa2b5f1fb7303c3a6a67e03df604bbdba"
+    }
+  },
+  "protected_input_content_digest_sha256": "e83593b9bada07fed77164814762f64dfcac8c603bb1b0dcfba37c7cd91bec75",
+  "protected_input_files": 5868,
+  "protocol": "gate1b-m1-cpu-analysis-v1",
+  "rebuild_command": "cd code/skill-handoff-3d && CUDA_VISIBLE_DEVICES=\"\" /home/songhaoxuan/envs/flower_calvin/bin/python scripts/analyze_gate1b_m1.py",
+  "spec_sha256": "818956522aef85aa4cb30e4d611b6b9e37b294916e508ca04453ebebc79a828f",
+  "started_utc": "2026-12-19T09:56:01.885550+00:00",
+  "stop_point": "m1_cpu_analysis_complete_awaiting_review",
+  "test_files_sha256": {
+    "tests/test_gate1b_m1_analysis.py": "f9992a96481f8353b9195531120f071ab6a897f508edc627f1e423fecf026f56"
+  }
+}

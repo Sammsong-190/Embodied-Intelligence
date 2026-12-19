@@ -1,0 +1,3718 @@
+{
+  "expected_flips_independent_check": {
+    "expected": {
+      "directed_nonoverlap": {
+        "F_to_T": 39,
+        "T_to_F": 4
+      },
+      "natural": {
+        "F_to_T": 12,
+        "T_to_F": 3
+      }
+    },
+    "match": true,
+    "observed": {
+      "directed_nonoverlap": {
+        "F_to_T": 39,
+        "T_to_F": 4
+      },
+      "natural": {
+        "F_to_T": 12,
+        "T_to_F": 3
+      }
+    }
+  },
+  "field_meanings": {
+    "contact_changed": "contact count changed only",
+    "flips": "Oracle start->return flips are not visual information gain or recovery gain",
+    "grasp_retained": "gripper logic label equal before/after only",
+    "max_block_drift_mm": "max over blocks of start-to-end displacement",
+    "return": "return motion does not imply full physical state restoration",
+    "strata": "contact/flip/family strata are post-treatment or post-hoc; filtered differences are not purified visual effects"
+  },
+  "populations": {
+    "directed_full": {
+      "by_first_failure_stratum": {
+        "after_first_failure": {
+          "contact_changed_true": 6,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 41,
+          "max_block_drift_mm": {
+            "max": 56.06848095231787,
+            "mean": 5.323736263359137,
+            "median": 0.06725555316083821,
+            "n": 41,
+            "p90": 16.083114839163397
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.5710350739942338,
+            "mean": 0.0463089548180387,
+            "median": 0.0009825100433293048,
+            "n": 41,
+            "p90": 0.015545739644193549
+          },
+          "n": 41,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 40
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 20,
+            "FTT": 1,
+            "TTT": 20
+          },
+          "tcp_return_error_mm": {
+            "max": 27.003480957980937,
+            "mean": 16.474626131465577,
+            "median": 16.14932135296156,
+            "n": 41,
+            "p90": 19.70179310702659
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.06490730105328756,
+            "mean": 0.010426005381660934,
+            "median": 0.006992845944437996,
+            "n": 41,
+            "p90": 0.014240471587491105
+          }
+        },
+        "before_first_failure": {
+          "contact_changed_true": 44,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 152,
+          "max_block_drift_mm": {
+            "max": 44.78452788146052,
+            "mean": 6.678632367031006,
+            "median": 1.1757224230179424,
+            "n": 152,
+            "p90": 16.919315595407372
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6874647084608592,
+            "mean": 0.03973447849771672,
+            "median": 0.005674193364689887,
+            "n": 152,
+            "p90": 0.04041617695919324
+          },
+          "n": 152,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 5,
+            "T_to_F": 3,
+            "unchanged": 144
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 16,
+            "FTF": 1,
+            "FTT": 5,
+            "TTF": 3,
+            "TTT": 127
+          },
+          "tcp_return_error_mm": {
+            "max": 105.54605813992052,
+            "mean": 17.22583432272918,
+            "median": 16.254760008927562,
+            "n": 152,
+            "p90": 19.350979454862653
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.14446307354828003,
+            "mean": 0.01432075462599804,
+            "median": 0.009435231290787093,
+            "n": 152,
+            "p90": 0.03644507065690847
+          }
+        },
+        "chain_without_failure": {
+          "contact_changed_true": 89,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 315,
+          "max_block_drift_mm": {
+            "max": 83.75663623831697,
+            "mean": 6.68603871208837,
+            "median": 0.4251233888256611,
+            "n": 315,
+            "p90": 17.67191402229725
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.1376252948489372,
+            "mean": 0.027194790504555685,
+            "median": 0.002969197360266166,
+            "n": 315,
+            "p90": 0.039928606293730365
+          },
+          "n": 315,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 17,
+            "T_to_F": 2,
+            "unchanged": 296
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 23,
+            "FTF": 1,
+            "FTT": 17,
+            "TTF": 2,
+            "TTT": 272
+          },
+          "tcp_return_error_mm": {
+            "max": 78.68005110777487,
+            "mean": 16.64019847727669,
+            "median": 15.805997686978882,
+            "n": 315,
+            "p90": 21.2525572966787
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.12739322616242443,
+            "mean": 0.012616646075025054,
+            "median": 0.008258073435201622,
+            "n": 315,
+            "p90": 0.033537202098497844
+          }
+        },
+        "first_failure_subtask": {
+          "contact_changed_true": 27,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 159,
+          "max_block_drift_mm": {
+            "max": 63.82969481445348,
+            "mean": 5.276595681721101,
+            "median": 0.09748192579924378,
+            "n": 159,
+            "p90": 15.243040894834099
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.626853406430418,
+            "mean": 0.09489409393799508,
+            "median": 0.0021041678294363166,
+            "n": 159,
+            "p90": 0.13100412705727532
+          },
+          "n": 159,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 18,
+            "unchanged": 141
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 79,
+            "FTF": 2,
+            "FTT": 18,
+            "TTT": 60
+          },
+          "tcp_return_error_mm": {
+            "max": 153.17375468893056,
+            "mean": 17.777020223313425,
+            "median": 15.936250966630022,
+            "n": 159,
+            "p90": 19.915519562721297
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.28379702174792415,
+            "mean": 0.018750248620210012,
+            "median": 0.008680053270012493,
+            "n": 159,
+            "p90": 0.041419135164823394
+          }
+        }
+      },
+      "by_task_family": {
+        "close": {
+          "contact_changed_true": 21,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 23,
+          "max_block_drift_mm": {
+            "max": 41.01197029611537,
+            "mean": 10.747941065016795,
+            "median": 0.06725555316083821,
+            "n": 23,
+            "p90": 28.548767922026816
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.01756095756365268,
+            "mean": 0.001935818368845422,
+            "median": 0.0001731257745309483,
+            "n": 23,
+            "p90": 0.004912210187904597
+          },
+          "n": 23,
+          "oracle_flip_before_to_return": {
+            "unchanged": 23
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 23
+          },
+          "tcp_return_error_mm": {
+            "max": 15.740011829313893,
+            "mean": 14.241560182675066,
+            "median": 14.155701768274255,
+            "n": 23,
+            "p90": 14.751132157150973
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.00418855368601376,
+            "mean": 0.002590134198780879,
+            "median": 0.0025106514878946652,
+            "n": 23,
+            "p90": 0.0035906725131041014
+          }
+        },
+        "lift": {
+          "contact_changed_true": 10,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 191,
+          "max_block_drift_mm": {
+            "max": 55.83605304423784,
+            "mean": 13.940532590779743,
+            "median": 14.305354905201108,
+            "n": 191,
+            "p90": 20.710717785156685
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6217200924167046,
+            "mean": 0.03415470372380982,
+            "median": 0.011552891845464508,
+            "n": 191,
+            "p90": 0.043438983656715585
+          },
+          "n": 191,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 23,
+            "unchanged": 168
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 27,
+            "FTF": 3,
+            "FTT": 23,
+            "TTT": 138
+          },
+          "tcp_return_error_mm": {
+            "max": 153.17375468893056,
+            "mean": 17.943859810448096,
+            "median": 16.50082485294856,
+            "n": 191,
+            "p90": 23.229007424424143
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.220315750636124,
+            "mean": 0.018289219214338865,
+            "median": 0.00977973122429051,
+            "n": 191,
+            "p90": 0.039994854111270725
+          }
+        },
+        "move": {
+          "contact_changed_true": 50,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 70,
+          "max_block_drift_mm": {
+            "max": 0.10309535888018116,
+            "mean": 0.005537727197198745,
+            "median": 0.0017070527419501748,
+            "n": 70,
+            "p90": 0.012530668147791203
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0023706421473430814,
+            "mean": 0.0002026053708733092,
+            "median": 7.314897455483864e-05,
+            "n": 70,
+            "p90": 0.0006713316423408961
+          },
+          "n": 70,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 69
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 5,
+            "FTT": 1,
+            "TTT": 64
+          },
+          "tcp_return_error_mm": {
+            "max": 78.68005110777487,
+            "mean": 19.481186022722596,
+            "median": 16.54141647902236,
+            "n": 70,
+            "p90": 23.615173649662292
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.12739322616242443,
+            "mean": 0.017061151085473254,
+            "median": 0.012708888405579509,
+            "n": 70,
+            "p90": 0.020166659026790986
+          }
+        },
+        "open": {
+          "contact_changed_true": 15,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 17,
+          "max_block_drift_mm": {
+            "max": 0.024346526473792877,
+            "mean": 0.003433463197946371,
+            "median": 0.0004975148402903437,
+            "n": 17,
+            "p90": 0.01278986247990431
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0007245821870192862,
+            "mean": 7.956408630478728e-05,
+            "median": 1.4133780849060358e-05,
+            "n": 17,
+            "p90": 0.0001884201098011551
+          },
+          "n": 17,
+          "oracle_flip_before_to_return": {
+            "unchanged": 17
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 17
+          },
+          "tcp_return_error_mm": {
+            "max": 16.93581200632537,
+            "mean": 16.171330777535758,
+            "median": 16.313720407853147,
+            "n": 17,
+            "p90": 16.839204640346352
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.005502847408444239,
+            "mean": 0.003520850244884157,
+            "median": 0.0037163102636795873,
+            "n": 17,
+            "p90": 0.004409392446138052
+          }
+        },
+        "place": {
+          "contact_changed_true": 6,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 50,
+          "max_block_drift_mm": {
+            "max": 20.11007316095139,
+            "mean": 1.5688080790628194,
+            "median": 0.2567581546298188,
+            "n": 50,
+            "p90": 5.091142953477343
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.3109734053447155,
+            "mean": 0.02453607098771161,
+            "median": 0.0034774843544029613,
+            "n": 50,
+            "p90": 0.07053059651816872
+          },
+          "n": 50,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 5,
+            "unchanged": 45
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 3,
+            "FTT": 5,
+            "TTT": 42
+          },
+          "tcp_return_error_mm": {
+            "max": 114.47117821455913,
+            "mean": 22.25639196694806,
+            "median": 16.829576587649235,
+            "n": 50,
+            "p90": 23.497648477491
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.28379702174792415,
+            "mean": 0.01809009456518665,
+            "median": 0.0058503456345524426,
+            "n": 50,
+            "p90": 0.019816124337922635
+          }
+        },
+        "push": {
+          "contact_changed_true": 33,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 99,
+          "max_block_drift_mm": {
+            "max": 44.78452788146052,
+            "mean": 3.0033848528050817,
+            "median": 0.4513280535502356,
+            "n": 99,
+            "p90": 6.108247787035995
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6874647084608592,
+            "mean": 0.06890356066924525,
+            "median": 0.006320722408521196,
+            "n": 99,
+            "p90": 0.10335920933711297
+          },
+          "n": 99,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "T_to_F": 3,
+            "unchanged": 95
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 25,
+            "FTT": 1,
+            "TTF": 3,
+            "TTT": 70
+          },
+          "tcp_return_error_mm": {
+            "max": 36.077236986454494,
+            "mean": 15.545715128491658,
+            "median": 14.856339944487525,
+            "n": 99,
+            "p90": 18.5675712294369
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.06490730105328756,
+            "mean": 0.00851215912177066,
+            "median": 0.00600719835480993,
+            "n": 99,
+            "p90": 0.013339032722619232
+          }
+        },
+        "rotate": {
+          "contact_changed_true": 0,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 57,
+          "max_block_drift_mm": {
+            "max": 11.707889700966602,
+            "mean": 1.9004962421028504,
+            "median": 0.19225982310032166,
+            "n": 57,
+            "p90": 9.07517808857624
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.204778907914883,
+            "mean": 0.01764467301621228,
+            "median": 0.0023730628226047174,
+            "n": 57,
+            "p90": 0.045301388883364095
+          },
+          "n": 57,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 3,
+            "unchanged": 54
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 20,
+            "FTT": 3,
+            "TTT": 34
+          },
+          "tcp_return_error_mm": {
+            "max": 19.158760370165364,
+            "mean": 14.800289514114064,
+            "median": 15.17680480517787,
+            "n": 57,
+            "p90": 17.100265953921742
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.04415180656396794,
+            "mean": 0.02001024507861472,
+            "median": 0.015814863038084024,
+            "n": 57,
+            "p90": 0.042152136173003
+          }
+        },
+        "stack": {
+          "contact_changed_true": 10,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 113,
+          "max_block_drift_mm": {
+            "max": 63.82969481445348,
+            "mean": 4.6726005864481746,
+            "median": 0.06439896008564318,
+            "n": 113,
+            "p90": 15.885249099518422
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.626853406430418,
+            "mean": 0.12209036283412703,
+            "median": 0.0016133871773541886,
+            "n": 113,
+            "p90": 0.31284268791322223
+          },
+          "n": 113,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 7,
+            "unchanged": 106
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 44,
+            "FTF": 1,
+            "FTT": 7,
+            "TTT": 61
+          },
+          "tcp_return_error_mm": {
+            "max": 20.413114372089925,
+            "mean": 15.703096948776237,
+            "median": 16.56559419604882,
+            "n": 113,
+            "p90": 18.622260596102393
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.054000072710745924,
+            "mean": 0.009478724981794712,
+            "median": 0.008062181302921561,
+            "n": 113,
+            "p90": 0.012768180413315696
+          }
+        },
+        "turn": {
+          "contact_changed_true": 20,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 29,
+          "max_block_drift_mm": {
+            "max": 0.12298389888100171,
+            "mean": 0.008003164005193053,
+            "median": 0.001136831072241435,
+            "n": 29,
+            "p90": 0.011369908163036384
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.005228782788427165,
+            "mean": 0.00030190114455380136,
+            "median": 3.6296500356863255e-05,
+            "n": 29,
+            "p90": 0.00021200832620867473
+          },
+          "n": 29,
+          "oracle_flip_before_to_return": {
+            "T_to_F": 2,
+            "unchanged": 27
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 9,
+            "TTF": 2,
+            "TTT": 18
+          },
+          "tcp_return_error_mm": {
+            "max": 60.920843369426116,
+            "mean": 13.847345988720981,
+            "median": 9.40593011282514,
+            "n": 29,
+            "p90": 23.471811514409445
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.0570447417102274,
+            "mean": 0.01769426005349697,
+            "median": 0.01333604366361713,
+            "n": 29,
+            "p90": 0.0355086239433254
+          }
+        },
+        "unstack": {
+          "contact_changed_true": 1,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 18,
+          "max_block_drift_mm": {
+            "max": 83.75663623831697,
+            "mean": 14.21533816499683,
+            "median": 5.394655864376344,
+            "n": 18,
+            "p90": 41.649961095696355
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.1376252948489372,
+            "mean": 0.11945844856088783,
+            "median": 0.005369380394449863,
+            "n": 18,
+            "p90": 0.4148128383526582
+          },
+          "n": 18,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 17
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 5,
+            "FTT": 1,
+            "TTT": 12
+          },
+          "tcp_return_error_mm": {
+            "max": 25.008438878198895,
+            "mean": 16.504532457272862,
+            "median": 16.346690983714957,
+            "n": 18,
+            "p90": 21.271041157891364
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.051262113313739796,
+            "mean": 0.015599059227742327,
+            "median": 0.010005112184613557,
+            "n": 18,
+            "p90": 0.03507883432297975
+          }
+        }
+      },
+      "contact_changed_true": 166,
+      "grasp_retained_false": 0,
+      "grasp_retained_true": 667,
+      "max_block_drift_mm": {
+        "max": 83.75663623831697,
+        "mean": 6.264627007927929,
+        "median": 0.28113710322208646,
+        "n": 667,
+        "p90": 17.033019256274628
+      },
+      "max_block_orn_drift_rad": {
+        "max": 1.6874647084608592,
+        "mean": 0.047365558956924715,
+        "median": 0.0030741651777953932,
+        "n": 667,
+        "p90": 0.0605488871208902
+      },
+      "n": 667,
+      "oracle_flip_before_to_return": {
+        "F_to_T": 41,
+        "T_to_F": 5,
+        "unchanged": 621
+      },
+      "oracle_patterns_before_apex_return": {
+        "FFF": 138,
+        "FTF": 4,
+        "FTT": 41,
+        "TTF": 5,
+        "TTT": 479
+      },
+      "posthoc_descriptive_tcp_ge_80mm": {
+        "n": 3,
+        "note": "threshold added after viewing data; descriptive only, never an exclusion or acceptance gate"
+      },
+      "tcp_return_error_mm": {
+        "max": 153.17375468893056,
+        "mean": 17.034475598641553,
+        "median": 15.981700400621866,
+        "n": 667,
+        "p90": 20.831866145410288
+      },
+      "tcp_return_orn_error_rad": {
+        "max": 0.28379702174792415,
+        "mean": 0.014332464719709274,
+        "median": 0.00864217327238028,
+        "n": 667,
+        "p90": 0.03546046197586569
+      },
+      "top10_tcp_return_error": [
+        {
+          "contact_changed": false,
+          "key": "9dde665c6f928cfca25f9cc177b997d73a254d1a6b97bac0dfe7c56c85b4cfc3_s2_t170",
+          "max_block_drift_mm": 3.797521297307576e-09,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_blue_block_slider",
+          "tcp_return_error_mm": 153.17375468893056
+        },
+        {
+          "contact_changed": true,
+          "key": "4cf4411ef164eecd757c8dbeb59e978390672960eb349f0954da1722cbc7ee7b_s2_t100",
+          "max_block_drift_mm": 2.9234920520762217e-05,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 114.47117821455913
+        },
+        {
+          "contact_changed": true,
+          "key": "53af448e2c6c346d17b8550f8c764b17ce11c55f446318633816d9798d9088e6_s1_t30",
+          "max_block_drift_mm": 5.4302435142188825,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 105.54605813992052
+        },
+        {
+          "contact_changed": true,
+          "key": "93ee0412d1c63fb3718e8ae5907bc565d586a5e417952179feee3c8147443de5_s3_t70",
+          "max_block_drift_mm": 0.0038102237215978216,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 78.68005110777487
+        },
+        {
+          "contact_changed": true,
+          "key": "4cf4411ef164eecd757c8dbeb59e978390672960eb349f0954da1722cbc7ee7b_s2_t200",
+          "max_block_drift_mm": 0.0009047952996516037,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 69.2042355830522
+        },
+        {
+          "contact_changed": true,
+          "key": "771054059e7f921ff33aea4c0d077f760937c9f59d8042e85a92c20fb022f946_s1_t90",
+          "max_block_drift_mm": 0.001421293403154215,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 67.46675366803042
+        },
+        {
+          "contact_changed": true,
+          "key": "370d0f3f19e796415555eea2f8ab2d131a01625d4399a64503b321c374fe7326_s2_t70",
+          "max_block_drift_mm": 0.009502463811324847,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 67.2215295569029
+        },
+        {
+          "contact_changed": false,
+          "key": "a1f399bf729c552aa1c9c80fb022107787e8cf50f2b0c22bc1a4de6d59d2f8cd_s1_t110",
+          "max_block_drift_mm": 0.001612630466837022,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_red_block_slider",
+          "tcp_return_error_mm": 65.78882312979745
+        },
+        {
+          "contact_changed": false,
+          "key": "9d2cf958b07c6c7cb172993f30128ce731f9c7f61dabeb9748643667f9bdbe48_s2_t120",
+          "max_block_drift_mm": 1.2085793403376953e-08,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_blue_block_slider",
+          "tcp_return_error_mm": 64.79998646682549
+        },
+        {
+          "contact_changed": true,
+          "key": "64e77e2374be9574c5762c16dfe353efccab0e3e4812b2aeb64de0d1aa3b8644_s1_t60",
+          "max_block_drift_mm": 4.716280105439192e-10,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "turn_on_lightbulb",
+          "tcp_return_error_mm": 60.920843369426116
+        }
+      ]
+    },
+    "directed_nonoverlap": {
+      "by_first_failure_stratum": {
+        "after_first_failure": {
+          "contact_changed_true": 6,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 40,
+          "max_block_drift_mm": {
+            "max": 56.06848095231787,
+            "mean": 5.444839604601635,
+            "median": 0.057634324040571276,
+            "n": 40,
+            "p90": 16.17536298487603
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.5710350739942338,
+            "mean": 0.04741146634580571,
+            "median": 0.0009102142054357709,
+            "n": 40,
+            "p90": 0.017576040919272527
+          },
+          "n": 40,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 39
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 19,
+            "FTT": 1,
+            "TTT": 20
+          },
+          "tcp_return_error_mm": {
+            "max": 27.003480957980937,
+            "mean": 16.483985172399223,
+            "median": 16.16858842915879,
+            "n": 40,
+            "p90": 19.771070374334624
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.06490730105328756,
+            "mean": 0.010512670233339554,
+            "median": 0.007017238505652241,
+            "n": 40,
+            "p90": 0.014267729820391784
+          }
+        },
+        "before_first_failure": {
+          "contact_changed_true": 42,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 145,
+          "max_block_drift_mm": {
+            "max": 31.130864843238093,
+            "mean": 6.3831746722830545,
+            "median": 0.7874650680152222,
+            "n": 145,
+            "p90": 16.82803443203556
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.8547486010408378,
+            "mean": 0.028829168726723045,
+            "median": 0.005617396955009793,
+            "n": 145,
+            "p90": 0.03686761873984284
+          },
+          "n": 145,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 5,
+            "T_to_F": 3,
+            "unchanged": 137
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 16,
+            "FTF": 1,
+            "FTT": 5,
+            "TTF": 3,
+            "TTT": 120
+          },
+          "tcp_return_error_mm": {
+            "max": 105.54605813992052,
+            "mean": 17.232234812424707,
+            "median": 16.272055059410885,
+            "n": 145,
+            "p90": 19.33410159309269
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.14446307354828003,
+            "mean": 0.01443728875022178,
+            "median": 0.009490060134256281,
+            "n": 145,
+            "p90": 0.03654403160113967
+          }
+        },
+        "chain_without_failure": {
+          "contact_changed_true": 74,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 261,
+          "max_block_drift_mm": {
+            "max": 83.75663623831697,
+            "mean": 6.558568748569722,
+            "median": 0.4153421213353481,
+            "n": 261,
+            "p90": 17.21855352037761
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.1376252948489372,
+            "mean": 0.02918461637661151,
+            "median": 0.002792639452969654,
+            "n": 261,
+            "p90": 0.041298725755000015
+          },
+          "n": 261,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 16,
+            "T_to_F": 1,
+            "unchanged": 244
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 19,
+            "FTF": 1,
+            "FTT": 16,
+            "TTF": 1,
+            "TTT": 224
+          },
+          "tcp_return_error_mm": {
+            "max": 78.68005110777487,
+            "mean": 16.682892602831803,
+            "median": 15.820679236184121,
+            "n": 261,
+            "p90": 21.24262641001572
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.12739322616242443,
+            "mean": 0.012840913217572301,
+            "median": 0.008253949247914326,
+            "n": 261,
+            "p90": 0.033938742722981585
+          }
+        },
+        "first_failure_subtask": {
+          "contact_changed_true": 26,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 143,
+          "max_block_drift_mm": {
+            "max": 63.82969481445348,
+            "mean": 5.618821437035427,
+            "median": 0.09748192579924378,
+            "n": 143,
+            "p90": 15.432366330299795
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.626853406430418,
+            "mean": 0.10290348430958994,
+            "median": 0.002136275447732105,
+            "n": 143,
+            "p90": 0.14389497330872225
+          },
+          "n": 143,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 17,
+            "unchanged": 126
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 73,
+            "FTF": 2,
+            "FTT": 17,
+            "TTT": 51
+          },
+          "tcp_return_error_mm": {
+            "max": 153.17375468893056,
+            "mean": 17.858222354821514,
+            "median": 15.936250966630022,
+            "n": 143,
+            "p90": 20.154045609829577
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.28379702174792415,
+            "mean": 0.01841214983951977,
+            "median": 0.00866186054662478,
+            "n": 143,
+            "p90": 0.04128585695917079
+          }
+        }
+      },
+      "by_task_family": {
+        "close": {
+          "contact_changed_true": 17,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 19,
+          "max_block_drift_mm": {
+            "max": 41.01197029611537,
+            "mean": 9.145650719665321,
+            "median": 0.022339143427530402,
+            "n": 19,
+            "p90": 24.576992132377736
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.01074766557829083,
+            "mean": 0.0012836946076175463,
+            "median": 0.0001645261224200158,
+            "n": 19,
+            "p90": 0.004088926419116901
+          },
+          "n": 19,
+          "oracle_flip_before_to_return": {
+            "unchanged": 19
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 19
+          },
+          "tcp_return_error_mm": {
+            "max": 15.740011829313893,
+            "mean": 14.289409914973016,
+            "median": 14.257641445974892,
+            "n": 19,
+            "p90": 14.795883611493466
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.00418855368601376,
+            "mean": 0.0026382700970470703,
+            "median": 0.00248735067414198,
+            "n": 19,
+            "p90": 0.0036556231880717775
+          }
+        },
+        "lift": {
+          "contact_changed_true": 10,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 167,
+          "max_block_drift_mm": {
+            "max": 55.83605304423784,
+            "mean": 14.1238988829707,
+            "median": 14.305354905201108,
+            "n": 167,
+            "p90": 20.47841928753401
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6217200924167046,
+            "mean": 0.03728188963410562,
+            "median": 0.012433720665148064,
+            "n": 167,
+            "p90": 0.05133216124137784
+          },
+          "n": 167,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 21,
+            "unchanged": 146
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 22,
+            "FTF": 3,
+            "FTT": 21,
+            "TTT": 121
+          },
+          "tcp_return_error_mm": {
+            "max": 153.17375468893056,
+            "mean": 17.909050773199894,
+            "median": 16.412095480759266,
+            "n": 167,
+            "p90": 23.110028330658317
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.220315750636124,
+            "mean": 0.018001641877827053,
+            "median": 0.00977973122429051,
+            "n": 167,
+            "p90": 0.04008676611909871
+          }
+        },
+        "move": {
+          "contact_changed_true": 46,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 63,
+          "max_block_drift_mm": {
+            "max": 0.10309535888018116,
+            "mean": 0.006007858726001587,
+            "median": 0.0017073407791368558,
+            "n": 63,
+            "p90": 0.017982603757396395
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0023706421473430814,
+            "mean": 0.0002161844438710885,
+            "median": 7.624049195904876e-05,
+            "n": 63,
+            "p90": 0.0007296083270128748
+          },
+          "n": 63,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 62
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 5,
+            "FTT": 1,
+            "TTT": 57
+          },
+          "tcp_return_error_mm": {
+            "max": 78.68005110777487,
+            "mean": 19.823934835854825,
+            "median": 16.51860785959511,
+            "n": 63,
+            "p90": 25.43381173813641
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.12739322616242443,
+            "mean": 0.017717626128628896,
+            "median": 0.012861749321829225,
+            "n": 63,
+            "p90": 0.02028198879743193
+          }
+        },
+        "open": {
+          "contact_changed_true": 15,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 17,
+          "max_block_drift_mm": {
+            "max": 0.024346526473792877,
+            "mean": 0.003433463197946371,
+            "median": 0.0004975148402903437,
+            "n": 17,
+            "p90": 0.01278986247990431
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0007245821870192862,
+            "mean": 7.956408630478728e-05,
+            "median": 1.4133780849060358e-05,
+            "n": 17,
+            "p90": 0.0001884201098011551
+          },
+          "n": 17,
+          "oracle_flip_before_to_return": {
+            "unchanged": 17
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 17
+          },
+          "tcp_return_error_mm": {
+            "max": 16.93581200632537,
+            "mean": 16.171330777535758,
+            "median": 16.313720407853147,
+            "n": 17,
+            "p90": 16.839204640346352
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.005502847408444239,
+            "mean": 0.003520850244884157,
+            "median": 0.0037163102636795873,
+            "n": 17,
+            "p90": 0.004409392446138052
+          }
+        },
+        "place": {
+          "contact_changed_true": 6,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 46,
+          "max_block_drift_mm": {
+            "max": 20.11007316095139,
+            "mean": 1.6460646888717216,
+            "median": 0.1831140588730429,
+            "n": 46,
+            "p90": 5.2418543138069165
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.3109734053447155,
+            "mean": 0.025030458969305336,
+            "median": 0.0034774843544029613,
+            "n": 46,
+            "p90": 0.07272760949848253
+          },
+          "n": 46,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 5,
+            "unchanged": 41
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 3,
+            "FTT": 5,
+            "TTT": 38
+          },
+          "tcp_return_error_mm": {
+            "max": 114.47117821455913,
+            "mean": 22.76784190931029,
+            "median": 16.862267531577594,
+            "n": 46,
+            "p90": 26.11449834925542
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.28379702174792415,
+            "mean": 0.019124265122501684,
+            "median": 0.006286908896183255,
+            "n": 46,
+            "p90": 0.021590323359730802
+          }
+        },
+        "push": {
+          "contact_changed_true": 30,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 83,
+          "max_block_drift_mm": {
+            "max": 31.130864843238093,
+            "mean": 2.792076128397002,
+            "median": 0.4513280535502356,
+            "n": 83,
+            "p90": 7.855741909160562
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.9030733592914172,
+            "mean": 0.059331464883128286,
+            "median": 0.0064631041043331965,
+            "n": 83,
+            "p90": 0.09376137040593294
+          },
+          "n": 83,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "T_to_F": 3,
+            "unchanged": 79
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 24,
+            "FTT": 1,
+            "TTF": 3,
+            "TTT": 55
+          },
+          "tcp_return_error_mm": {
+            "max": 36.077236986454494,
+            "mean": 15.667823569995011,
+            "median": 14.959682392440815,
+            "n": 83,
+            "p90": 19.18932647057792
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.06490730105328756,
+            "mean": 0.00883632732855105,
+            "median": 0.006010278507160195,
+            "n": 83,
+            "p90": 0.01394512409392503
+          }
+        },
+        "rotate": {
+          "contact_changed_true": 0,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 51,
+          "max_block_drift_mm": {
+            "max": 11.707889700966602,
+            "mean": 2.0723090173516217,
+            "median": 0.1466297283649744,
+            "n": 51,
+            "p90": 9.661944768008535
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.204778907914883,
+            "mean": 0.019297634856163537,
+            "median": 0.0038235793655411587,
+            "n": 51,
+            "p90": 0.04673634100473684
+          },
+          "n": 51,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 3,
+            "unchanged": 48
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 17,
+            "FTT": 3,
+            "TTT": 31
+          },
+          "tcp_return_error_mm": {
+            "max": 19.158760370165364,
+            "mean": 14.746930689992078,
+            "median": 15.042499927006666,
+            "n": 51,
+            "p90": 17.246409103910114
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.04415180656396794,
+            "mean": 0.02044792086286302,
+            "median": 0.015814863038084024,
+            "n": 51,
+            "p90": 0.04224942744683147
+          }
+        },
+        "stack": {
+          "contact_changed_true": 9,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 105,
+          "max_block_drift_mm": {
+            "max": 63.82969481445348,
+            "mean": 4.8447047517129755,
+            "median": 0.06439896008564318,
+            "n": 105,
+            "p90": 15.687383359873461
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.626853406430418,
+            "mean": 0.12808479783897334,
+            "median": 0.0016133871773541886,
+            "n": 105,
+            "p90": 0.3055261703097311
+          },
+          "n": 105,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 7,
+            "unchanged": 98
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 42,
+            "FTF": 1,
+            "FTT": 7,
+            "TTT": 55
+          },
+          "tcp_return_error_mm": {
+            "max": 20.413114372089925,
+            "mean": 15.659307120062634,
+            "median": 16.6233486585619,
+            "n": 105,
+            "p90": 18.541004219812752
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.054000072710745924,
+            "mean": 0.009637501204530238,
+            "median": 0.008087311802854722,
+            "n": 105,
+            "p90": 0.012923017161927605
+          }
+        },
+        "turn": {
+          "contact_changed_true": 14,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 23,
+          "max_block_drift_mm": {
+            "max": 0.016585331678404435,
+            "mean": 0.001973320497940655,
+            "median": 0.0009771253038958656,
+            "n": 23,
+            "p90": 0.0041249692282051996
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0003774140661640321,
+            "mean": 5.074980194956227e-05,
+            "median": 3.6296500356863255e-05,
+            "n": 23,
+            "p90": 7.126722271022368e-05
+          },
+          "n": 23,
+          "oracle_flip_before_to_return": {
+            "T_to_F": 1,
+            "unchanged": 22
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 9,
+            "TTF": 1,
+            "TTT": 13
+          },
+          "tcp_return_error_mm": {
+            "max": 38.86111488394758,
+            "mean": 12.858675192198678,
+            "median": 9.40593011282514,
+            "n": 23,
+            "p90": 21.09502876842262
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.04952863856484021,
+            "mean": 0.017027928566713847,
+            "median": 0.013096720399172972,
+            "n": 23,
+            "p90": 0.033218229649486404
+          }
+        },
+        "unstack": {
+          "contact_changed_true": 1,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 15,
+          "max_block_drift_mm": {
+            "max": 83.75663623831697,
+            "mean": 13.589869326848222,
+            "median": 0.6107566655084438,
+            "n": 15,
+            "p90": 38.73383843119018
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.1376252948489372,
+            "mean": 0.10889801198756874,
+            "median": 0.004134727672085284,
+            "n": 15,
+            "p90": 0.26085870515894816
+          },
+          "n": 15,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 14
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 5,
+            "FTT": 1,
+            "TTT": 9
+          },
+          "tcp_return_error_mm": {
+            "max": 25.008438878198895,
+            "mean": 16.0028739357131,
+            "median": 15.644750296564553,
+            "n": 15,
+            "p90": 20.86333788501289
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.051262113313739796,
+            "mean": 0.013753861188323495,
+            "median": 0.007367853217387255,
+            "n": 15,
+            "p90": 0.030700917814147584
+          }
+        }
+      },
+      "contact_changed_true": 148,
+      "grasp_retained_false": 0,
+      "grasp_retained_true": 589,
+      "max_block_drift_mm": {
+        "max": 83.75663623831697,
+        "mean": 6.211599016193331,
+        "median": 0.2767615025398756,
+        "n": 589,
+        "p90": 16.868088890574697
+      },
+      "max_block_orn_drift_rad": {
+        "max": 1.626853406430418,
+        "mean": 0.04823271859044828,
+        "median": 0.0030741651777953932,
+        "n": 589,
+        "p90": 0.06068512585716606
+      },
+      "n": 589,
+      "oracle_flip_before_to_return": {
+        "F_to_T": 39,
+        "T_to_F": 4,
+        "unchanged": 546
+      },
+      "oracle_patterns_before_apex_return": {
+        "FFF": 127,
+        "FTF": 4,
+        "FTT": 39,
+        "TTF": 4,
+        "TTT": 415
+      },
+      "posthoc_descriptive_tcp_ge_80mm": {
+        "n": 3,
+        "note": "threshold added after viewing data; descriptive only, never an exclusion or acceptance gate"
+      },
+      "tcp_return_error_mm": {
+        "max": 153.17375468893056,
+        "mean": 17.08997321014623,
+        "median": 16.008213274001854,
+        "n": 589,
+        "p90": 20.827561351951694
+      },
+      "tcp_return_orn_error_rad": {
+        "max": 0.28379702174792415,
+        "mean": 0.014428403149326717,
+        "median": 0.008680053270012493,
+        "n": 589,
+        "p90": 0.0360593011079622
+      },
+      "top10_tcp_return_error": [
+        {
+          "contact_changed": false,
+          "key": "9dde665c6f928cfca25f9cc177b997d73a254d1a6b97bac0dfe7c56c85b4cfc3_s2_t170",
+          "max_block_drift_mm": 3.797521297307576e-09,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_blue_block_slider",
+          "tcp_return_error_mm": 153.17375468893056
+        },
+        {
+          "contact_changed": true,
+          "key": "4cf4411ef164eecd757c8dbeb59e978390672960eb349f0954da1722cbc7ee7b_s2_t100",
+          "max_block_drift_mm": 2.9234920520762217e-05,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 114.47117821455913
+        },
+        {
+          "contact_changed": true,
+          "key": "53af448e2c6c346d17b8550f8c764b17ce11c55f446318633816d9798d9088e6_s1_t30",
+          "max_block_drift_mm": 5.4302435142188825,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 105.54605813992052
+        },
+        {
+          "contact_changed": true,
+          "key": "93ee0412d1c63fb3718e8ae5907bc565d586a5e417952179feee3c8147443de5_s3_t70",
+          "max_block_drift_mm": 0.0038102237215978216,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 78.68005110777487
+        },
+        {
+          "contact_changed": true,
+          "key": "4cf4411ef164eecd757c8dbeb59e978390672960eb349f0954da1722cbc7ee7b_s2_t200",
+          "max_block_drift_mm": 0.0009047952996516037,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 69.2042355830522
+        },
+        {
+          "contact_changed": true,
+          "key": "771054059e7f921ff33aea4c0d077f760937c9f59d8042e85a92c20fb022f946_s1_t90",
+          "max_block_drift_mm": 0.001421293403154215,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 67.46675366803042
+        },
+        {
+          "contact_changed": true,
+          "key": "370d0f3f19e796415555eea2f8ab2d131a01625d4399a64503b321c374fe7326_s2_t70",
+          "max_block_drift_mm": 0.009502463811324847,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 67.2215295569029
+        },
+        {
+          "contact_changed": false,
+          "key": "9d2cf958b07c6c7cb172993f30128ce731f9c7f61dabeb9748643667f9bdbe48_s2_t120",
+          "max_block_drift_mm": 1.2085793403376953e-08,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_blue_block_slider",
+          "tcp_return_error_mm": 64.79998646682549
+        },
+        {
+          "contact_changed": true,
+          "key": "a2eeedf9743e35354217c437d7ee709d7dc7e80fcbaaec526706c8394eaa1935_s2_t90",
+          "max_block_drift_mm": 3.2293569047596518,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_blue_block_slider",
+          "tcp_return_error_mm": 54.82686747656563
+        },
+        {
+          "contact_changed": true,
+          "key": "976114b18a113d14a3586ea7f776db4a470de80e2dded77b59289bde1ba082c9_s4_t100",
+          "max_block_drift_mm": 3.763527548701612e-10,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "turn_on_lightbulb",
+          "tcp_return_error_mm": 38.86111488394758
+        }
+      ]
+    },
+    "natural": {
+      "by_first_failure_stratum": {
+        "after_first_failure": {
+          "contact_changed_true": 3,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 13,
+          "max_block_drift_mm": {
+            "max": 29.76088367866144,
+            "mean": 4.708632861569428,
+            "median": 0.47960261365923845,
+            "n": 13,
+            "p90": 14.004649166055604
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.3063887636195953,
+            "mean": 0.030370962259987318,
+            "median": 0.006755128835935406,
+            "n": 13,
+            "p90": 0.02984441183775039
+          },
+          "n": 13,
+          "oracle_flip_before_to_return": {
+            "unchanged": 13
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 7,
+            "TTT": 6
+          },
+          "tcp_return_error_mm": {
+            "max": 23.997336675252953,
+            "mean": 14.788559933223846,
+            "median": 16.100264494119692,
+            "n": 13,
+            "p90": 18.032410616540055
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.06537795544296233,
+            "mean": 0.013611261548790046,
+            "median": 0.006959411314516091,
+            "n": 13,
+            "p90": 0.028418278706571414
+          }
+        },
+        "before_first_failure": {
+          "contact_changed_true": 24,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 58,
+          "max_block_drift_mm": {
+            "max": 44.78452788146052,
+            "mean": 7.287640020503893,
+            "median": 1.1734278865087322,
+            "n": 58,
+            "p90": 20.88648631831406
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6874647084608592,
+            "mean": 0.060754655994300674,
+            "median": 0.0010179954812160664,
+            "n": 58,
+            "p90": 0.03844136779965958
+          },
+          "n": 58,
+          "oracle_flip_before_to_return": {
+            "T_to_F": 1,
+            "unchanged": 57
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 2,
+            "TTF": 1,
+            "TTT": 55
+          },
+          "tcp_return_error_mm": {
+            "max": 38.230050786379465,
+            "mean": 16.634452274872686,
+            "median": 16.06687251527257,
+            "n": 58,
+            "p90": 19.636995493911424
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.04454498732345809,
+            "mean": 0.012172814260509705,
+            "median": 0.00811700296828579,
+            "n": 58,
+            "p90": 0.0302209212553508
+          }
+        },
+        "chain_without_failure": {
+          "contact_changed_true": 48,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 147,
+          "max_block_drift_mm": {
+            "max": 43.9110414487521,
+            "mean": 5.755416413172983,
+            "median": 0.3898776288694158,
+            "n": 147,
+            "p90": 18.28976157847752
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.4333809575463449,
+            "mean": 0.016675480131425207,
+            "median": 0.0022695871160705247,
+            "n": 147,
+            "p90": 0.03526084551023174
+          },
+          "n": 147,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 4,
+            "T_to_F": 2,
+            "unchanged": 141
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 16,
+            "FTT": 4,
+            "TTF": 2,
+            "TTT": 125
+          },
+          "tcp_return_error_mm": {
+            "max": 75.6244368224026,
+            "mean": 17.523666467391543,
+            "median": 15.77638353390618,
+            "n": 147,
+            "p90": 21.63538650980423
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.12158191807261047,
+            "mean": 0.013012198574136706,
+            "median": 0.008342480469714657,
+            "n": 147,
+            "p90": 0.028386314217206284
+          }
+        },
+        "first_failure_subtask": {
+          "contact_changed_true": 12,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 65,
+          "max_block_drift_mm": {
+            "max": 93.90233279309138,
+            "mean": 6.071887041605124,
+            "median": 0.02356866071692585,
+            "n": 65,
+            "p90": 15.340924546229019
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.7510476639758286,
+            "mean": 0.05393483470440017,
+            "median": 0.0005333597285625551,
+            "n": 65,
+            "p90": 0.16977359677051498
+          },
+          "n": 65,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 8,
+            "unchanged": 57
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 31,
+            "FFT": 1,
+            "FTF": 1,
+            "FTT": 7,
+            "TTT": 25
+          },
+          "tcp_return_error_mm": {
+            "max": 83.89041864198461,
+            "mean": 19.035155792086215,
+            "median": 16.428293108072765,
+            "n": 65,
+            "p90": 20.203808280159805
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.16302311902824979,
+            "mean": 0.02187604667296852,
+            "median": 0.009566918384210542,
+            "n": 65,
+            "p90": 0.050474389144776324
+          }
+        }
+      },
+      "by_task_family": {
+        "close": {
+          "contact_changed_true": 12,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 14,
+          "max_block_drift_mm": {
+            "max": 29.543404143879915,
+            "mean": 8.018204768883916,
+            "median": 0.016041544122415523,
+            "n": 14,
+            "p90": 26.64611506789939
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.01756095756365268,
+            "mean": 0.0020641480375484106,
+            "median": 0.00021149322953337572,
+            "n": 14,
+            "p90": 0.0053400771863486305
+          },
+          "n": 14,
+          "oracle_flip_before_to_return": {
+            "unchanged": 14
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 14
+          },
+          "tcp_return_error_mm": {
+            "max": 14.926168995680182,
+            "mean": 14.124591940441816,
+            "median": 14.059831986479761,
+            "n": 14,
+            "p90": 14.519613066895356
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.005667927989945755,
+            "mean": 0.0028468798242688997,
+            "median": 0.0026493364032978677,
+            "n": 14,
+            "p90": 0.003842711020189886
+          }
+        },
+        "lift": {
+          "contact_changed_true": 3,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 71,
+          "max_block_drift_mm": {
+            "max": 24.320196128856278,
+            "mean": 13.77913600205218,
+            "median": 15.112552372100911,
+            "n": 71,
+            "p90": 21.03176423495598
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.2535517302136792,
+            "mean": 0.021509507895275715,
+            "median": 0.00816711308243328,
+            "n": 71,
+            "p90": 0.04096963314194607
+          },
+          "n": 71,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 6,
+            "unchanged": 65
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 13,
+            "FTF": 1,
+            "FTT": 6,
+            "TTT": 51
+          },
+          "tcp_return_error_mm": {
+            "max": 71.82059865154478,
+            "mean": 18.01444712978676,
+            "median": 16.984007241010715,
+            "n": 71,
+            "p90": 22.969162649606698
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.10481429543993112,
+            "mean": 0.015508783070926886,
+            "median": 0.007759960660122532,
+            "n": 71,
+            "p90": 0.038306208891113476
+          }
+        },
+        "move": {
+          "contact_changed_true": 21,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 34,
+          "max_block_drift_mm": {
+            "max": 0.11546866832414082,
+            "mean": 0.007781204859030268,
+            "median": 0.002074625138360096,
+            "n": 34,
+            "p90": 0.01933785731986413
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.001016996792397416,
+            "mean": 0.0001670027879953164,
+            "median": 8.019082948593875e-05,
+            "n": 34,
+            "p90": 0.00041270132566889134
+          },
+          "n": 34,
+          "oracle_flip_before_to_return": {
+            "unchanged": 34
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 5,
+            "TTT": 29
+          },
+          "tcp_return_error_mm": {
+            "max": 75.6244368224026,
+            "mean": 19.38853022404468,
+            "median": 17.296411986910748,
+            "n": 34,
+            "p90": 19.099202739915516
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.12158191807261047,
+            "mean": 0.01699344649074085,
+            "median": 0.012977121185992799,
+            "n": 34,
+            "p90": 0.01681968369163897
+          }
+        },
+        "open": {
+          "contact_changed_true": 9,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 12,
+          "max_block_drift_mm": {
+            "max": 0.09225469913857465,
+            "mean": 0.010004776384286705,
+            "median": 0.002342640267288941,
+            "n": 12,
+            "p90": 0.005938564142093419
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0031223221886881244,
+            "mean": 0.00032265548921232005,
+            "median": 4.6060608057361084e-05,
+            "n": 12,
+            "p90": 0.00017874494360713546
+          },
+          "n": 12,
+          "oracle_flip_before_to_return": {
+            "unchanged": 12
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 12
+          },
+          "tcp_return_error_mm": {
+            "max": 19.445361252647363,
+            "mean": 15.976756604830536,
+            "median": 16.04431696377317,
+            "n": 12,
+            "p90": 16.924279279119908
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.023070650797748754,
+            "mean": 0.005557754315205434,
+            "median": 0.0038559262335614644,
+            "n": 12,
+            "p90": 0.006928963012110434
+          }
+        },
+        "place": {
+          "contact_changed_true": 7,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 26,
+          "max_block_drift_mm": {
+            "max": 93.90233279309138,
+            "mean": 10.065741775028588,
+            "median": 0.028278045228573398,
+            "n": 26,
+            "p90": 27.47086318863628
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.7510476639758286,
+            "mean": 0.08644142582922817,
+            "median": 0.0005192753523200461,
+            "n": 26,
+            "p90": 0.319610317783014
+          },
+          "n": 26,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 3,
+            "unchanged": 23
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 14,
+            "FFT": 1,
+            "FTT": 2,
+            "TTT": 9
+          },
+          "tcp_return_error_mm": {
+            "max": 83.89041864198461,
+            "mean": 25.175005879920036,
+            "median": 16.66816399857985,
+            "n": 26,
+            "p90": 66.37392713216647
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.16302311902824979,
+            "mean": 0.031742768836176896,
+            "median": 0.0100234049803157,
+            "n": 26,
+            "p90": 0.08782598460208153
+          }
+        },
+        "push": {
+          "contact_changed_true": 22,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 65,
+          "max_block_drift_mm": {
+            "max": 44.78452788146052,
+            "mean": 3.5379997963532674,
+            "median": 1.3348358816263728,
+            "n": 65,
+            "p90": 5.666373414828794
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6874647084608592,
+            "mean": 0.05977955706870151,
+            "median": 0.0066138941459397095,
+            "n": 65,
+            "p90": 0.09183843128164085
+          },
+          "n": 65,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 2,
+            "unchanged": 63
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 14,
+            "FTT": 2,
+            "TTT": 49
+          },
+          "tcp_return_error_mm": {
+            "max": 24.7364253569961,
+            "mean": 15.084325402877022,
+            "median": 14.231979400175458,
+            "n": 65,
+            "p90": 18.118515059037165
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.06537795544296233,
+            "mean": 0.007705446378948399,
+            "median": 0.005299821099948901,
+            "n": 65,
+            "p90": 0.011643319908724603
+          }
+        },
+        "rotate": {
+          "contact_changed_true": 0,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 26,
+          "max_block_drift_mm": {
+            "max": 10.673304364706805,
+            "mean": 1.2271736392527037,
+            "median": 0.10618826930663179,
+            "n": 26,
+            "p90": 2.2135612181733384
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.055657495302330925,
+            "mean": 0.010048349362349909,
+            "median": 0.0009733199117554607,
+            "n": 26,
+            "p90": 0.03815231122997193
+          },
+          "n": 26,
+          "oracle_flip_before_to_return": {
+            "unchanged": 26
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 8,
+            "TTT": 18
+          },
+          "tcp_return_error_mm": {
+            "max": 17.563313138974724,
+            "mean": 15.220024258138112,
+            "median": 15.280436237051116,
+            "n": 26,
+            "p90": 16.780499851882823
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.04254105457734126,
+            "mean": 0.023557740583943,
+            "median": 0.019535563708069158,
+            "n": 26,
+            "p90": 0.041054615840774245
+          }
+        },
+        "stack": {
+          "contact_changed_true": 1,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 18,
+          "max_block_drift_mm": {
+            "max": 17.134930271835763,
+            "mean": 1.1923318363478457,
+            "median": 0.020753279461172867,
+            "n": 18,
+            "p90": 1.5324502008102852
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.33539321135285094,
+            "mean": 0.023216000433946782,
+            "median": 0.0004223589959039347,
+            "n": 18,
+            "p90": 0.02354549300345403
+          },
+          "n": 18,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 17
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 2,
+            "FTT": 1,
+            "TTT": 15
+          },
+          "tcp_return_error_mm": {
+            "max": 19.902825909274725,
+            "mean": 17.139240338732147,
+            "median": 17.474136526838755,
+            "n": 18,
+            "p90": 19.380226575594104
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.012303651268838586,
+            "mean": 0.008785501044782621,
+            "median": 0.009322090169598066,
+            "n": 18,
+            "p90": 0.01211725633887814
+          }
+        },
+        "turn": {
+          "contact_changed_true": 11,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 12,
+          "max_block_drift_mm": {
+            "max": 0.12298389888100171,
+            "mean": 0.017490354651663344,
+            "median": 0.0017074265157843364,
+            "n": 12,
+            "p90": 0.04817812341243521
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.005228782788427165,
+            "mean": 0.000722857236691287,
+            "median": 4.419922348052033e-05,
+            "n": 12,
+            "p90": 0.0021084398826375314
+          },
+          "n": 12,
+          "oracle_flip_before_to_return": {
+            "T_to_F": 3,
+            "unchanged": 9
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTF": 3,
+            "TTT": 9
+          },
+          "tcp_return_error_mm": {
+            "max": 60.920843369426116,
+            "mean": 18.48243415660813,
+            "median": 12.532580996835627,
+            "n": 12,
+            "p90": 36.913503549216955
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.0570447417102274,
+            "mean": 0.01925555229973033,
+            "median": 0.015655041205707796,
+            "n": 12,
+            "p90": 0.03325581050971261
+          }
+        },
+        "unstack": {
+          "contact_changed_true": 1,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 5,
+          "max_block_drift_mm": {
+            "max": 36.06337731641532,
+            "mean": 17.67968655882703,
+            "median": 14.996514551853666,
+            "n": 5,
+            "p90": 33.565994563266834
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.9630946859092969,
+            "mean": 0.2978123278608365,
+            "median": 0.06777809546474756,
+            "n": 5,
+            "p90": 0.7512091945641162
+          },
+          "n": 5,
+          "oracle_flip_before_to_return": {
+            "unchanged": 5
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 5
+          },
+          "tcp_return_error_mm": {
+            "max": 21.64552338753758,
+            "mean": 16.312999451432272,
+            "median": 17.240259214463475,
+            "n": 5,
+            "p90": 20.328079292085835
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.0377390480563088,
+            "mean": 0.020876559476808106,
+            "median": 0.019232304882359223,
+            "n": 5,
+            "p90": 0.030775162891995826
+          }
+        }
+      },
+      "contact_changed_true": 87,
+      "grasp_retained_false": 0,
+      "grasp_retained_true": 283,
+      "max_block_drift_mm": {
+        "max": 93.90233279309138,
+        "mean": 6.094043176079116,
+        "median": 0.22482192395469736,
+        "n": 283,
+        "p90": 18.001724312189907
+      },
+      "max_block_orn_drift_rad": {
+        "max": 1.6874647084608592,
+        "mean": 0.034896298205493954,
+        "median": 0.001368495830863281,
+        "n": 283,
+        "p90": 0.05463370691899429
+      },
+      "n": 283,
+      "oracle_flip_before_to_return": {
+        "F_to_T": 12,
+        "T_to_F": 3,
+        "unchanged": 268
+      },
+      "oracle_patterns_before_apex_return": {
+        "FFF": 56,
+        "FFT": 1,
+        "FTF": 1,
+        "FTT": 11,
+        "TTF": 3,
+        "TTT": 211
+      },
+      "posthoc_descriptive_tcp_ge_80mm": {
+        "n": 2,
+        "note": "threshold added after viewing data; descriptive only, never an exclusion or acceptance gate"
+      },
+      "tcp_return_error_mm": {
+        "max": 83.89041864198461,
+        "mean": 17.562945612249777,
+        "median": 15.981700400621866,
+        "n": 283,
+        "p90": 21.03210165242215
+      },
+      "tcp_return_orn_error_rad": {
+        "max": 0.16302311902824979,
+        "mean": 0.014903554245176266,
+        "median": 0.008485972190361095,
+        "n": 283,
+        "p90": 0.03607507899203104
+      },
+      "top10_tcp_return_error": [
+        {
+          "contact_changed": false,
+          "key": "88d8aa454f0a0bac18f04bf8947a7cb860adcef097451f1c673015a267bfab5e_s2_t290",
+          "max_block_drift_mm": 8.534476246392478e-06,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 83.89041864198461
+        },
+        {
+          "contact_changed": true,
+          "key": "3be0c31c10040d462096e5997b83697bdb47a32e9156b9ba0ab1b7902e8adc14_s2_t60",
+          "max_block_drift_mm": 86.4818965379318,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 82.43400100897328
+        },
+        {
+          "contact_changed": true,
+          "key": "4940d56333863023e9a40b3f2168f3e1a864644d90069bf46f824250267ce9f5_s2_t80",
+          "max_block_drift_mm": 0.0044378479975192816,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 75.6244368224026
+        },
+        {
+          "contact_changed": false,
+          "key": "1ad2b7a71c43c5c2c97959de9094990c95d9146e132c7be0e51ac63e5c8e0fcd_s3_t70",
+          "max_block_drift_mm": 24.320196128856278,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_red_block_slider",
+          "tcp_return_error_mm": 71.82059865154478
+        },
+        {
+          "contact_changed": false,
+          "key": "88e0868b175f7b2b0d459e0f446973467a2a0d2714e5eb4602a656b957232f9c_s1_t250",
+          "max_block_drift_mm": 0.05218158996731263,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 70.98900367351017
+        },
+        {
+          "contact_changed": false,
+          "key": "a1f399bf729c552aa1c9c80fb022107787e8cf50f2b0c22bc1a4de6d59d2f8cd_s1_t110",
+          "max_block_drift_mm": 0.001612630466837022,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_red_block_slider",
+          "tcp_return_error_mm": 65.78882312979745
+        },
+        {
+          "contact_changed": false,
+          "key": "323a71cd9563ab079914f95c398c71aaf4022541ebd42da43266f77dad1ac631_s2_t30",
+          "max_block_drift_mm": 2.328067459148958,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 61.75885059082277
+        },
+        {
+          "contact_changed": true,
+          "key": "64e77e2374be9574c5762c16dfe353efccab0e3e4812b2aeb64de0d1aa3b8644_s1_t60",
+          "max_block_drift_mm": 4.716280105439192e-10,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "turn_on_lightbulb",
+          "tcp_return_error_mm": 60.920843369426116
+        },
+        {
+          "contact_changed": true,
+          "key": "5e503a1745ce0ca93db40587804b1cc5cb0b6d384b7c0bf20abe57a9f9e5dccc_s4_t110",
+          "max_block_drift_mm": 0.011521658462350376,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 46.11016649022918
+        },
+        {
+          "contact_changed": true,
+          "key": "4940d56333863023e9a40b3f2168f3e1a864644d90069bf46f824250267ce9f5_s2_t90",
+          "max_block_drift_mm": 0.0016709448797763995,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 42.30442184849193
+        }
+      ]
+    },
+    "overlap": {
+      "by_first_failure_stratum": {
+        "after_first_failure": {
+          "contact_changed_true": 0,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 1,
+          "max_block_drift_mm": {
+            "max": 0.47960261365923845,
+            "mean": 0.47960261365923845,
+            "median": 0.47960261365923845,
+            "n": 1,
+            "p90": 0.47960261365923845
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0022084937073583457,
+            "mean": 0.0022084937073583457,
+            "median": 0.0022084937073583457,
+            "n": 1,
+            "p90": 0.0022084937073583457
+          },
+          "n": 1,
+          "oracle_flip_before_to_return": {
+            "unchanged": 1
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 1
+          },
+          "tcp_return_error_mm": {
+            "max": 16.100264494119692,
+            "mean": 16.100264494119692,
+            "median": 16.100264494119692,
+            "n": 1,
+            "p90": 16.100264494119692
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.006959411314516091,
+            "mean": 0.006959411314516091,
+            "median": 0.006959411314516091,
+            "n": 1,
+            "p90": 0.006959411314516091
+          }
+        },
+        "before_first_failure": {
+          "contact_changed_true": 2,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 7,
+          "max_block_drift_mm": {
+            "max": 44.78452788146052,
+            "mean": 12.798827472524279,
+            "median": 5.4251250193504825,
+            "n": 7,
+            "p90": 31.642595149101762
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6874647084608592,
+            "mean": 0.2656301808968713,
+            "median": 0.014291274446567706,
+            "n": 7,
+            "p90": 0.7496633671996062
+          },
+          "n": 7,
+          "oracle_flip_before_to_return": {
+            "unchanged": 7
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 7
+          },
+          "tcp_return_error_mm": {
+            "max": 24.66214986860146,
+            "mean": 17.093252750464636,
+            "median": 15.817446330920106,
+            "n": 7,
+            "p90": 20.876007836785515
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.028277522768204853,
+            "mean": 0.011906833481363469,
+            "median": 0.007737122207474921,
+            "n": 7,
+            "p90": 0.021155068150886504
+          }
+        },
+        "chain_without_failure": {
+          "contact_changed_true": 15,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 54,
+          "max_block_drift_mm": {
+            "max": 36.06337731641532,
+            "mean": 7.3021435357618465,
+            "median": 1.312007314638889,
+            "n": 54,
+            "p90": 20.5184748406794
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.4333809575463449,
+            "mean": 0.01757729878961923,
+            "median": 0.0031067406751738268,
+            "n": 54,
+            "p90": 0.0310877433291957
+          },
+          "n": 54,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "T_to_F": 1,
+            "unchanged": 52
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 4,
+            "FTT": 1,
+            "TTF": 1,
+            "TTT": 48
+          },
+          "tcp_return_error_mm": {
+            "max": 60.920843369426116,
+            "mean": 16.43384353709365,
+            "median": 14.78154999301864,
+            "n": 54,
+            "p90": 20.919054522575838
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.0570447417102274,
+            "mean": 0.011532688219380041,
+            "median": 0.008300276952458139,
+            "n": 54,
+            "p90": 0.023214162687163423
+          }
+        },
+        "first_failure_subtask": {
+          "contact_changed_true": 1,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 16,
+          "max_block_drift_mm": {
+            "max": 17.134930271835763,
+            "mean": 2.217952993599306,
+            "median": 0.1113222274564983,
+            "n": 16,
+            "p90": 8.23283133480549
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.33539321135285094,
+            "mean": 0.023310167491865916,
+            "median": 0.0005366183745467757,
+            "n": 16,
+            "p90": 0.00859267782468866
+          },
+          "n": 16,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 15
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 6,
+            "FTT": 1,
+            "TTT": 9
+          },
+          "tcp_return_error_mm": {
+            "max": 65.78882312979745,
+            "mean": 17.051276172959852,
+            "median": 15.81836718355736,
+            "n": 16,
+            "p90": 18.133354346983673
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.10481429543993112,
+            "mean": 0.02177200647262908,
+            "median": 0.010007894627251107,
+            "n": 16,
+            "p90": 0.056628068834736686
+          }
+        }
+      },
+      "by_task_family": {
+        "close": {
+          "contact_changed_true": 4,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 4,
+          "max_block_drift_mm": {
+            "max": 29.543404143879915,
+            "mean": 18.3588202054363,
+            "median": 21.945511310990877,
+            "n": 4,
+            "p90": 28.05144981110026
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.01756095756365268,
+            "mean": 0.005033406234677831,
+            "median": 0.0012635144869549404,
+            "n": 4,
+            "p90": 0.0129436793598573
+          },
+          "n": 4,
+          "oracle_flip_before_to_return": {
+            "unchanged": 4
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 4
+          },
+          "tcp_return_error_mm": {
+            "max": 14.374513383831694,
+            "mean": 14.0142739542598,
+            "median": 13.980157693820093,
+            "n": 4,
+            "p90": 14.294835252724786
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.0029703478527517016,
+            "mean": 0.002361488682016466,
+            "median": 0.0025191236660739493,
+            "n": 4,
+            "p90": 0.0028375222502021614
+          }
+        },
+        "lift": {
+          "contact_changed_true": 0,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 24,
+          "max_block_drift_mm": {
+            "max": 22.881306660862577,
+            "mean": 12.664608807617682,
+            "median": 14.632936788918139,
+            "n": 24,
+            "p90": 21.19131229717352
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.07477962569192045,
+            "mean": 0.012394701764668128,
+            "median": 0.007208199273032868,
+            "n": 24,
+            "p90": 0.03108774332919569
+          },
+          "n": 24,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 2,
+            "unchanged": 22
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 5,
+            "FTT": 2,
+            "TTT": 17
+          },
+          "tcp_return_error_mm": {
+            "max": 65.78882312979745,
+            "mean": 18.186072694633516,
+            "median": 16.85878855990582,
+            "n": 24,
+            "p90": 23.995987627620394
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.10481429543993112,
+            "mean": 0.020290278180900238,
+            "median": 0.009485144513030373,
+            "n": 24,
+            "p90": 0.038336180269576685
+          }
+        },
+        "move": {
+          "contact_changed_true": 4,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 7,
+          "max_block_drift_mm": {
+            "max": 0.0034168044078175643,
+            "mean": 0.0013065434379731715,
+            "median": 0.0008378321285230204,
+            "n": 7,
+            "p90": 0.003069853358212623
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0001967615230103258,
+            "mean": 8.03937138932958e-05,
+            "median": 2.6468891984687275e-05,
+            "n": 7,
+            "p90": 0.0001920818123881752
+          },
+          "n": 7,
+          "oracle_flip_before_to_return": {
+            "unchanged": 7
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 7
+          },
+          "tcp_return_error_mm": {
+            "max": 18.901827294608356,
+            "mean": 16.39644670453252,
+            "median": 16.738522416232605,
+            "n": 7,
+            "p90": 18.558145128008785
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.016071160892304842,
+            "mean": 0.011152875697072498,
+            "median": 0.01174866612757636,
+            "n": 7,
+            "p90": 0.014373285727693384
+          }
+        },
+        "place": {
+          "contact_changed_true": 0,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 4,
+          "max_block_drift_mm": {
+            "max": 2.198891240452117,
+            "mean": 0.6803570662604437,
+            "median": 0.25894595497092426,
+            "n": 4,
+            "p90": 1.6235649992831083
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.06672768105257128,
+            "mean": 0.018850609199383743,
+            "median": 0.004256569720249571,
+            "n": 4,
+            "p90": 0.04900757506952696
+          },
+          "n": 4,
+          "oracle_flip_before_to_return": {
+            "unchanged": 4
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 4
+          },
+          "tcp_return_error_mm": {
+            "max": 21.354581071133452,
+            "mean": 16.37471762978235,
+            "median": 14.78154999301864,
+            "n": 4,
+            "p90": 19.40522490120707
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.012091085179974632,
+            "mean": 0.0061971331560637935,
+            "median": 0.005287243819173385,
+            "n": 4,
+            "p90": 0.010130615665641437
+          }
+        },
+        "push": {
+          "contact_changed_true": 3,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 16,
+          "max_block_drift_mm": {
+            "max": 44.78452788146052,
+            "mean": 4.099548860671995,
+            "median": 0.4542556883816158,
+            "n": 16,
+            "p90": 4.426022008596625
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6874647084608592,
+            "mean": 0.11855880755972702,
+            "median": 0.004993523078580113,
+            "n": 16,
+            "p90": 0.0739112002240995
+          },
+          "n": 16,
+          "oracle_flip_before_to_return": {
+            "unchanged": 16
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 1,
+            "TTT": 15
+          },
+          "tcp_return_error_mm": {
+            "max": 17.864875875456868,
+            "mean": 14.912277588193021,
+            "median": 13.950542926127614,
+            "n": 16,
+            "p90": 17.207667548172097
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.028277522768204853,
+            "mean": 0.006830536549097372,
+            "median": 0.0046752358805601454,
+            "n": 16,
+            "p90": 0.010007894627251107
+          }
+        },
+        "rotate": {
+          "contact_changed_true": 0,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 6,
+          "max_block_drift_mm": {
+            "max": 1.4700645386952298,
+            "mean": 0.4400876524882933,
+            "median": 0.31711134571655586,
+            "n": 6,
+            "p90": 0.9908885831294109
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.014291274446567706,
+            "mean": 0.003594497376626604,
+            "median": 0.0008442385623008575,
+            "n": 6,
+            "p90": 0.009627011132103163
+          },
+          "n": 6,
+          "oracle_flip_before_to_return": {
+            "unchanged": 6
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 3,
+            "TTT": 3
+          },
+          "tcp_return_error_mm": {
+            "max": 16.73512469321002,
+            "mean": 15.253839519150944,
+            "median": 15.579252602899867,
+            "n": 6,
+            "p90": 16.63794835433191
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.024450517347865006,
+            "mean": 0.016290000912504165,
+            "median": 0.015439043994837982,
+            "n": 6,
+            "p90": 0.022791471568764113
+          }
+        },
+        "stack": {
+          "contact_changed_true": 1,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 8,
+          "max_block_drift_mm": {
+            "max": 17.134930271835763,
+            "mean": 2.4137334173476632,
+            "median": 0.13852991518526817,
+            "n": 8,
+            "p90": 6.124707135664683
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.33539321135285094,
+            "mean": 0.04341340339551928,
+            "median": 0.001248737304711273,
+            "n": 8,
+            "p90": 0.10546640856881143
+          },
+          "n": 8,
+          "oracle_flip_before_to_return": {
+            "unchanged": 8
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 2,
+            "TTT": 6
+          },
+          "tcp_return_error_mm": {
+            "max": 19.902825909274725,
+            "mean": 16.2778384506423,
+            "median": 16.332929345084256,
+            "n": 8,
+            "p90": 19.334409176080918
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.012234710969843743,
+            "mean": 0.007394787058390953,
+            "median": 0.007163261609147736,
+            "n": 8,
+            "p90": 0.01211725633887814
+          }
+        },
+        "turn": {
+          "contact_changed_true": 6,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 6,
+          "max_block_drift_mm": {
+            "max": 0.12298389888100171,
+            "mean": 0.03111756411632725,
+            "median": 0.005820606496207394,
+            "n": 6,
+            "p90": 0.08752644203756614
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.005228782788427165,
+            "mean": 0.0012646479578700513,
+            "median": 4.074160926487334e-05,
+            "n": 6,
+            "p90": 0.003749184952248845
+          },
+          "n": 6,
+          "oracle_flip_before_to_return": {
+            "T_to_F": 1,
+            "unchanged": 5
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTF": 1,
+            "TTT": 5
+          },
+          "tcp_return_error_mm": {
+            "max": 60.920843369426116,
+            "mean": 17.637250708723148,
+            "median": 8.912342423000904,
+            "n": 6,
+            "p90": 37.536440968527685
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.0570447417102274,
+            "mean": 0.02024853075283227,
+            "median": 0.01523398076301485,
+            "n": 6,
+            "p90": 0.03805955704050237
+          }
+        },
+        "unstack": {
+          "contact_changed_true": 0,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 3,
+          "max_block_drift_mm": {
+            "max": 36.06337731641532,
+            "mean": 17.342682355739885,
+            "median": 14.996514551853666,
+            "n": 3,
+            "p90": 31.85000476350299
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.4333809575463449,
+            "mean": 0.17226063142748327,
+            "median": 0.06777809546474756,
+            "n": 3,
+            "p90": 0.36026038513002545
+          },
+          "n": 3,
+          "oracle_flip_before_to_return": {
+            "unchanged": 3
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 3
+          },
+          "tcp_return_error_mm": {
+            "max": 21.64552338753758,
+            "mean": 19.01282506507167,
+            "median": 18.351913148908217,
+            "n": 3,
+            "p90": 20.986801339811706
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.0377390480563088,
+            "mean": 0.024825049424836473,
+            "median": 0.020329335145526355,
+            "n": 3,
+            "p90": 0.03425710547415231
+          }
+        }
+      },
+      "contact_changed_true": 18,
+      "grasp_retained_false": 0,
+      "grasp_retained_true": 78,
+      "max_block_drift_mm": {
+        "max": 44.78452788146052,
+        "mean": 6.665056330128944,
+        "median": 0.45236300124244977,
+        "n": 78,
+        "p90": 19.83408898164394
+      },
+      "max_block_orn_drift_rad": {
+        "max": 1.6874647084608592,
+        "mean": 0.04081739198070193,
+        "median": 0.0031067406751738268,
+        "n": 78,
+        "p90": 0.033395557071740196
+      },
+      "n": 78,
+      "oracle_flip_before_to_return": {
+        "F_to_T": 2,
+        "T_to_F": 1,
+        "unchanged": 75
+      },
+      "oracle_patterns_before_apex_return": {
+        "FFF": 11,
+        "FTT": 2,
+        "TTF": 1,
+        "TTT": 64
+      },
+      "posthoc_descriptive_tcp_ge_80mm": {
+        "n": 0,
+        "note": "threshold added after viewing data; descriptive only, never an exclusion or acceptance gate"
+      },
+      "tcp_return_error_mm": {
+        "max": 65.78882312979745,
+        "mean": 16.61539748099727,
+        "median": 15.498615362530696,
+        "n": 78,
+        "p90": 20.33835245783234
+      },
+      "tcp_return_orn_error_rad": {
+        "max": 0.10481429543993112,
+        "mean": 0.01360800657811087,
+        "median": 0.008300276952458139,
+        "n": 78,
+        "p90": 0.02559861897396695
+      },
+      "top10_tcp_return_error": [
+        {
+          "contact_changed": false,
+          "key": "a1f399bf729c552aa1c9c80fb022107787e8cf50f2b0c22bc1a4de6d59d2f8cd_s1_t110",
+          "max_block_drift_mm": 0.001612630466837022,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_red_block_slider",
+          "tcp_return_error_mm": 65.78882312979745
+        },
+        {
+          "contact_changed": true,
+          "key": "64e77e2374be9574c5762c16dfe353efccab0e3e4812b2aeb64de0d1aa3b8644_s1_t60",
+          "max_block_drift_mm": 4.716280105439192e-10,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "turn_on_lightbulb",
+          "tcp_return_error_mm": 60.920843369426116
+        },
+        {
+          "contact_changed": false,
+          "key": "6d901eb3fd7482fa1ba983e7fc64e8df75d0e67aa4aaf01544c7907e3f3a6c78_s0_t70",
+          "max_block_drift_mm": 22.881306660862577,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "lift_red_block_slider",
+          "tcp_return_error_mm": 24.66214986860146
+        },
+        {
+          "contact_changed": false,
+          "key": "b48cdc8671694346ae6a11b982f5e23c869a31036fe25fa22a07cfdec6b7195a_s4_t50",
+          "max_block_drift_mm": 21.940121835424474,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "lift_red_block_drawer",
+          "tcp_return_error_mm": 24.140532249159474
+        },
+        {
+          "contact_changed": false,
+          "key": "b377a2faf72cd2543f71cf969f98abad5002fd62491f39e38f29ae41cf4c43f7_s1_t70",
+          "max_block_drift_mm": 21.259690038123896,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "lift_pink_block_slider",
+          "tcp_return_error_mm": 23.658716844029204
+        },
+        {
+          "contact_changed": false,
+          "key": "37e8db419dc944afdbe383fdd9add5942d46e24e20eba93cc66cfedb2878d550_s4_t100",
+          "max_block_drift_mm": 21.03176423495598,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "lift_red_block_slider",
+          "tcp_return_error_mm": 22.969162649606698
+        },
+        {
+          "contact_changed": false,
+          "key": "aacf16e7d67990ab9b62b8057614ff4434ddaecaa1893011870604ee23de9aa4_s3_t30",
+          "max_block_drift_mm": 14.996514551853666,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "unstack_block",
+          "tcp_return_error_mm": 21.64552338753758
+        },
+        {
+          "contact_changed": false,
+          "key": "64e77e2374be9574c5762c16dfe353efccab0e3e4812b2aeb64de0d1aa3b8644_s4_t50",
+          "max_block_drift_mm": 0.00464511464780899,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "place_in_drawer",
+          "tcp_return_error_mm": 21.354581071133452
+        },
+        {
+          "contact_changed": false,
+          "key": "73148e303c075bcc1df0ee61fe40534380ebcce2d2738d4b8f186dea06a8864a_s3_t20",
+          "max_block_drift_mm": 0.0021976958762838076,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "stack_block",
+          "tcp_return_error_mm": 19.902825909274725
+        },
+        {
+          "contact_changed": false,
+          "key": "35c265ef8e8d16038608618d2cca34f001c61b223103a385facf46cde96abff4_s4_t60",
+          "max_block_drift_mm": 17.48589187368393,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "lift_blue_block_table",
+          "tcp_return_error_mm": 19.21289157448702
+        }
+      ]
+    },
+    "union": {
+      "by_first_failure_stratum": {
+        "after_first_failure": {
+          "contact_changed_true": 9,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 53,
+          "max_block_drift_mm": {
+            "max": 56.06848095231787,
+            "mean": 5.264260592159773,
+            "median": 0.28004450624359745,
+            "n": 53,
+            "p90": 16.04217877275967
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.5710350739942338,
+            "mean": 0.043231720060604974,
+            "median": 0.0021916243088857964,
+            "n": 53,
+            "p90": 0.029844411837750422
+          },
+          "n": 53,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 52
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 26,
+            "FTT": 1,
+            "TTT": 26
+          },
+          "tcp_return_error_mm": {
+            "max": 27.003480957980937,
+            "mean": 16.068126151469414,
+            "median": 16.14932135296156,
+            "n": 53,
+            "p90": 19.631649015152714
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.06537795544296233,
+            "mean": 0.011272702065431184,
+            "median": 0.006992845944437996,
+            "n": 53,
+            "p90": 0.01869369375968187
+          }
+        },
+        "before_first_failure": {
+          "contact_changed_true": 66,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 203,
+          "max_block_drift_mm": {
+            "max": 44.78452788146052,
+            "mean": 6.641593343203294,
+            "median": 0.8622482340154385,
+            "n": 203,
+            "p90": 17.081685765504997
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6874647084608592,
+            "mean": 0.03795073651745951,
+            "median": 0.004259836294768398,
+            "n": 203,
+            "p90": 0.03704910922075652
+          },
+          "n": 203,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 5,
+            "T_to_F": 4,
+            "unchanged": 194
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 18,
+            "FTF": 1,
+            "FTT": 5,
+            "TTF": 4,
+            "TTT": 175
+          },
+          "tcp_return_error_mm": {
+            "max": 105.54605813992052,
+            "mean": 17.061439801695563,
+            "median": 16.272055059410885,
+            "n": 203,
+            "p90": 19.39063665837341
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.14446307354828003,
+            "mean": 0.01379029603887547,
+            "median": 0.009317187075315895,
+            "n": 203,
+            "p90": 0.03625690081706055
+          }
+        },
+        "chain_without_failure": {
+          "contact_changed_true": 122,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 408,
+          "max_block_drift_mm": {
+            "max": 83.75663623831697,
+            "mean": 6.269197686551779,
+            "median": 0.40260987510238194,
+            "n": 408,
+            "p90": 17.920109934000198
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.1376252948489372,
+            "mean": 0.024677648170625267,
+            "median": 0.0026287789505341826,
+            "n": 408,
+            "p90": 0.04031005739091571
+          },
+          "n": 408,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 20,
+            "T_to_F": 3,
+            "unchanged": 385
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 35,
+            "FTF": 1,
+            "FTT": 20,
+            "TTF": 3,
+            "TTT": 349
+          },
+          "tcp_return_error_mm": {
+            "max": 78.68005110777487,
+            "mean": 16.98581848050406,
+            "median": 15.813752081994588,
+            "n": 408,
+            "p90": 21.32629561529137
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.12739322616242443,
+            "mean": 0.012902626323981535,
+            "median": 0.008300276952458139,
+            "n": 408,
+            "p90": 0.03396416959320083
+          }
+        },
+        "first_failure_subtask": {
+          "contact_changed_true": 38,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 208,
+          "max_block_drift_mm": {
+            "max": 93.90233279309138,
+            "mean": 5.760404438463459,
+            "median": 0.08075830077770116,
+            "n": 208,
+            "p90": 15.493863306256605
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.626853406430418,
+            "mean": 0.08760078130796815,
+            "median": 0.0016462307386225232,
+            "n": 208,
+            "p90": 0.15014613009438815
+          },
+          "n": 208,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 25,
+            "unchanged": 183
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 104,
+            "FFT": 1,
+            "FTF": 3,
+            "FTT": 24,
+            "TTT": 76
+          },
+          "tcp_return_error_mm": {
+            "max": 153.17375468893056,
+            "mean": 18.226014053966733,
+            "median": 16.06625239855523,
+            "n": 208,
+            "p90": 20.23954067463844
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.28379702174792415,
+            "mean": 0.019494617599972505,
+            "median": 0.009049267383398287,
+            "n": 208,
+            "p90": 0.042703410111371465
+          }
+        }
+      },
+      "by_task_family": {
+        "close": {
+          "contact_changed_true": 29,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 33,
+          "max_block_drift_mm": {
+            "max": 41.01197029611537,
+            "mean": 8.667340316303513,
+            "median": 0.01964678919554128,
+            "n": 33,
+            "p90": 26.942671072654388
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.01756095756365268,
+            "mean": 0.0016147960627397309,
+            "median": 0.0001645261224200158,
+            "n": 33,
+            "p90": 0.004912210187904597
+          },
+          "n": 33,
+          "oracle_flip_before_to_return": {
+            "unchanged": 33
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 33
+          },
+          "tcp_return_error_mm": {
+            "max": 15.740011829313893,
+            "mean": 14.219487137899172,
+            "median": 14.155701768274255,
+            "n": 33,
+            "p90": 14.751132157150973
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.005667927989945755,
+            "mean": 0.00272677119344421,
+            "median": 0.0025544059539396096,
+            "n": 33,
+            "p90": 0.003774371971194781
+          }
+        },
+        "lift": {
+          "contact_changed_true": 13,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 238,
+          "max_block_drift_mm": {
+            "max": 55.83605304423784,
+            "mean": 14.021049452108446,
+            "median": 14.578437630998593,
+            "n": 238,
+            "p90": 20.68939084630418
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6217200924167046,
+            "mean": 0.03257668331705973,
+            "median": 0.011606736167885533,
+            "n": 238,
+            "p90": 0.04642832742320084
+          },
+          "n": 238,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 27,
+            "unchanged": 211
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 35,
+            "FTF": 4,
+            "FTT": 27,
+            "TTT": 172
+          },
+          "tcp_return_error_mm": {
+            "max": 153.17375468893056,
+            "mean": 17.940492543442193,
+            "median": 16.631583020120587,
+            "n": 238,
+            "p90": 23.106626794859405
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.220315750636124,
+            "mean": 0.017257973914424064,
+            "median": 0.009138037646305707,
+            "n": 238,
+            "p90": 0.039501687842678906
+          }
+        },
+        "move": {
+          "contact_changed_true": 67,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 97,
+          "max_block_drift_mm": {
+            "max": 0.11546866832414082,
+            "mean": 0.006629443968506486,
+            "median": 0.0017910895524978704,
+            "n": 97,
+            "p90": 0.02003970480349201
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0023706421473430814,
+            "mean": 0.00019894551294556012,
+            "median": 7.900590606627384e-05,
+            "n": 97,
+            "p90": 0.0006229723387345455
+          },
+          "n": 97,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 96
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 10,
+            "FTT": 1,
+            "TTT": 86
+          },
+          "tcp_return_error_mm": {
+            "max": 78.68005110777487,
+            "mean": 19.671318786354362,
+            "median": 16.857572904873663,
+            "n": 97,
+            "p90": 21.836101218476553
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.12739322616242443,
+            "mean": 0.017463789966894943,
+            "median": 0.012861749321829225,
+            "n": 97,
+            "p90": 0.020014900982471023
+          }
+        },
+        "open": {
+          "contact_changed_true": 24,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 29,
+          "max_block_drift_mm": {
+            "max": 0.09225469913857465,
+            "mean": 0.006152627275052717,
+            "median": 0.0008998920038122508,
+            "n": 29,
+            "p90": 0.012193292657087731
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.0031223221886881244,
+            "mean": 0.00018015363233549048,
+            "median": 3.1877216572258126e-05,
+            "n": 29,
+            "p90": 0.0002085279191600443
+          },
+          "n": 29,
+          "oracle_flip_before_to_return": {
+            "unchanged": 29
+          },
+          "oracle_patterns_before_apex_return": {
+            "TTT": 29
+          },
+          "tcp_return_error_mm": {
+            "max": 19.445361252647363,
+            "mean": 16.090817326761183,
+            "median": 16.25348571138151,
+            "n": 29,
+            "p90": 16.91722404652559
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.023070650797748754,
+            "mean": 0.0043637071015688225,
+            "median": 0.0037445533302198405,
+            "n": 29,
+            "p90": 0.004812621564624783
+          }
+        },
+        "place": {
+          "contact_changed_true": 13,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 72,
+          "max_block_drift_mm": {
+            "max": 93.90233279309138,
+            "mean": 4.686503636650591,
+            "median": 0.04860801098105452,
+            "n": 72,
+            "p90": 7.887490089679366
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.7510476639758286,
+            "mean": 0.04720664144649969,
+            "median": 0.001088419494536282,
+            "n": 72,
+            "p90": 0.11087238305444058
+          },
+          "n": 72,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 8,
+            "unchanged": 64
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 17,
+            "FFT": 1,
+            "FTT": 7,
+            "TTT": 47
+          },
+          "tcp_return_error_mm": {
+            "max": 114.47117821455913,
+            "mean": 23.63709556536381,
+            "median": 16.829576587649235,
+            "n": 72,
+            "p90": 45.08660542436416
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.28379702174792415,
+            "mean": 0.02368094701910662,
+            "median": 0.006972667869216832,
+            "n": 72,
+            "p90": 0.07732786917040106
+          }
+        },
+        "push": {
+          "contact_changed_true": 52,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 148,
+          "max_block_drift_mm": {
+            "max": 44.78452788146052,
+            "mean": 3.1196777393237403,
+            "median": 0.6147290407594694,
+            "n": 148,
+            "p90": 6.031896315446405
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.6874647084608592,
+            "mean": 0.059528262126792186,
+            "median": 0.006538499125136453,
+            "n": 148,
+            "p90": 0.09481560309035396
+          },
+          "n": 148,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 3,
+            "T_to_F": 3,
+            "unchanged": 142
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 38,
+            "FTT": 3,
+            "TTF": 3,
+            "TTT": 104
+          },
+          "tcp_return_error_mm": {
+            "max": 36.077236986454494,
+            "mean": 15.41155748308508,
+            "median": 14.539358221619851,
+            "n": 148,
+            "p90": 18.817213929722378
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.06537795544296233,
+            "mean": 0.008339656641225561,
+            "median": 0.00561077753164284,
+            "n": 148,
+            "p90": 0.013039437960924117
+          }
+        },
+        "rotate": {
+          "contact_changed_true": 0,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 77,
+          "max_block_drift_mm": {
+            "max": 11.707889700966602,
+            "mean": 1.7869386299415972,
+            "median": 0.12242387475574053,
+            "n": 77,
+            "p90": 9.075178088576248
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.204778907914883,
+            "mean": 0.01617449949461608,
+            "median": 0.0014476266546303975,
+            "n": 77,
+            "p90": 0.04543275847310724
+          },
+          "n": 77,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 3,
+            "unchanged": 74
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 25,
+            "FTT": 3,
+            "TTT": 49
+          },
+          "tcp_return_error_mm": {
+            "max": 19.158760370165364,
+            "mean": 14.906676570145278,
+            "median": 15.17680480517787,
+            "n": 77,
+            "p90": 17.100265953921742
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.04415180656396794,
+            "mean": 0.021497989859591324,
+            "median": 0.017760072067145395,
+            "n": 77,
+            "p90": 0.04215131431712976
+          }
+        },
+        "stack": {
+          "contact_changed_true": 10,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 123,
+          "max_block_drift_mm": {
+            "max": 63.82969481445348,
+            "mean": 4.310211154342468,
+            "median": 0.051816252713291946,
+            "n": 123,
+            "p90": 14.117174100428919
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.626853406430418,
+            "mean": 0.11273814456018895,
+            "median": 0.0011617024457909102,
+            "n": 123,
+            "p90": 0.2090536650923969
+          },
+          "n": 123,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 8,
+            "unchanged": 115
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 44,
+            "FTF": 1,
+            "FTT": 8,
+            "TTT": 70
+          },
+          "tcp_return_error_mm": {
+            "max": 20.413114372089925,
+            "mean": 15.875882713038658,
+            "median": 16.731522286616986,
+            "n": 123,
+            "p90": 18.68282421452872
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.054000072710745924,
+            "mean": 0.00951281825432327,
+            "median": 0.008150041525371543,
+            "n": 123,
+            "p90": 0.012605029918682304
+          }
+        },
+        "turn": {
+          "contact_changed_true": 25,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 35,
+          "max_block_drift_mm": {
+            "max": 0.12298389888100171,
+            "mean": 0.00729344649350272,
+            "median": 0.001136831072241435,
+            "n": 35,
+            "p90": 0.011922641339983872
+          },
+          "max_block_orn_drift_rad": {
+            "max": 0.005228782788427165,
+            "mean": 0.0002811866367181536,
+            "median": 3.884332308974157e-05,
+            "n": 35,
+            "p90": 0.00035717178733841396
+          },
+          "n": 35,
+          "oracle_flip_before_to_return": {
+            "T_to_F": 4,
+            "unchanged": 31
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 9,
+            "TTF": 4,
+            "TTT": 22
+          },
+          "tcp_return_error_mm": {
+            "max": 60.920843369426116,
+            "mean": 14.786821122853349,
+            "median": 10.20902606469368,
+            "n": 35,
+            "p90": 29.458962525092367
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.0570447417102274,
+            "mean": 0.017791685275176643,
+            "median": 0.014240471587491105,
+            "n": 35,
+            "p90": 0.034462710218033044
+          }
+        },
+        "unstack": {
+          "contact_changed_true": 2,
+          "grasp_retained_false": 0,
+          "grasp_retained_true": 20,
+          "max_block_drift_mm": {
+            "max": 83.75663623831697,
+            "mean": 14.61232363484292,
+            "median": 8.185810911586692,
+            "n": 20,
+            "p90": 37.925571909509024
+          },
+          "max_block_orn_drift_rad": {
+            "max": 1.1376252948489372,
+            "mean": 0.15612659095588569,
+            "median": 0.00748744616766628,
+            "n": 20,
+            "p90": 0.48635233038264086
+          },
+          "n": 20,
+          "oracle_flip_before_to_return": {
+            "F_to_T": 1,
+            "unchanged": 19
+          },
+          "oracle_patterns_before_apex_return": {
+            "FFF": 5,
+            "FTT": 1,
+            "TTT": 14
+          },
+          "tcp_return_error_mm": {
+            "max": 25.008438878198895,
+            "mean": 16.080405314642896,
+            "median": 16.346690983714957,
+            "n": 20,
+            "p90": 21.164046235135306
+          },
+          "tcp_return_orn_error_rad": {
+            "max": 0.051262113313739796,
+            "mean": 0.015534535760444649,
+            "median": 0.011022220732047373,
+            "n": 20,
+            "p90": 0.034318773256314314
+          }
+        }
+      },
+      "contact_changed_true": 235,
+      "grasp_retained_false": 0,
+      "grasp_retained_true": 872,
+      "max_block_drift_mm": {
+        "max": 93.90233279309138,
+        "mean": 6.173447292853512,
+        "median": 0.2661474109605606,
+        "n": 872,
+        "p90": 17.115819274196323
+      },
+      "max_block_orn_drift_rad": {
+        "max": 1.6874647084608592,
+        "mean": 0.04390449958936792,
+        "median": 0.0025359877783883147,
+        "n": 872,
+        "p90": 0.058547840588850895
+      },
+      "n": 872,
+      "oracle_flip_before_to_return": {
+        "F_to_T": 51,
+        "T_to_F": 7,
+        "unchanged": 814
+      },
+      "oracle_patterns_before_apex_return": {
+        "FFF": 183,
+        "FFT": 1,
+        "FTF": 5,
+        "FTT": 50,
+        "TTF": 7,
+        "TTT": 626
+      },
+      "posthoc_descriptive_tcp_ge_80mm": {
+        "n": 5,
+        "note": "threshold added after viewing data; descriptive only, never an exclusion or acceptance gate"
+      },
+      "tcp_return_error_mm": {
+        "max": 153.17375468893056,
+        "mean": 17.243472281012405,
+        "median": 16.007015935246145,
+        "n": 872,
+        "p90": 20.842628129056777
+      },
+      "tcp_return_orn_error_rad": {
+        "max": 0.28379702174792415,
+        "mean": 0.014582609296259541,
+        "median": 0.008637183926090843,
+        "n": 872,
+        "p90": 0.03636114907487889
+      },
+      "top10_tcp_return_error": [
+        {
+          "contact_changed": false,
+          "key": "9dde665c6f928cfca25f9cc177b997d73a254d1a6b97bac0dfe7c56c85b4cfc3_s2_t170",
+          "max_block_drift_mm": 3.797521297307576e-09,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_blue_block_slider",
+          "tcp_return_error_mm": 153.17375468893056
+        },
+        {
+          "contact_changed": true,
+          "key": "4cf4411ef164eecd757c8dbeb59e978390672960eb349f0954da1722cbc7ee7b_s2_t100",
+          "max_block_drift_mm": 2.9234920520762217e-05,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 114.47117821455913
+        },
+        {
+          "contact_changed": true,
+          "key": "53af448e2c6c346d17b8550f8c764b17ce11c55f446318633816d9798d9088e6_s1_t30",
+          "max_block_drift_mm": 5.4302435142188825,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 105.54605813992052
+        },
+        {
+          "contact_changed": false,
+          "key": "88d8aa454f0a0bac18f04bf8947a7cb860adcef097451f1c673015a267bfab5e_s2_t290",
+          "max_block_drift_mm": 8.534476246392478e-06,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 83.89041864198461
+        },
+        {
+          "contact_changed": true,
+          "key": "3be0c31c10040d462096e5997b83697bdb47a32e9156b9ba0ab1b7902e8adc14_s2_t60",
+          "max_block_drift_mm": 86.4818965379318,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 82.43400100897328
+        },
+        {
+          "contact_changed": true,
+          "key": "93ee0412d1c63fb3718e8ae5907bc565d586a5e417952179feee3c8147443de5_s3_t70",
+          "max_block_drift_mm": 0.0038102237215978216,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 78.68005110777487
+        },
+        {
+          "contact_changed": true,
+          "key": "4940d56333863023e9a40b3f2168f3e1a864644d90069bf46f824250267ce9f5_s2_t80",
+          "max_block_drift_mm": 0.0044378479975192816,
+          "oracle_after_return": true,
+          "oracle_before_peek": true,
+          "task": "move_slider_right",
+          "tcp_return_error_mm": 75.6244368224026
+        },
+        {
+          "contact_changed": false,
+          "key": "1ad2b7a71c43c5c2c97959de9094990c95d9146e132c7be0e51ac63e5c8e0fcd_s3_t70",
+          "max_block_drift_mm": 24.320196128856278,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "lift_red_block_slider",
+          "tcp_return_error_mm": 71.82059865154478
+        },
+        {
+          "contact_changed": false,
+          "key": "88e0868b175f7b2b0d459e0f446973467a2a0d2714e5eb4602a656b957232f9c_s1_t250",
+          "max_block_drift_mm": 0.05218158996731263,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 70.98900367351017
+        },
+        {
+          "contact_changed": true,
+          "key": "4cf4411ef164eecd757c8dbeb59e978390672960eb349f0954da1722cbc7ee7b_s2_t200",
+          "max_block_drift_mm": 0.0009047952996516037,
+          "oracle_after_return": false,
+          "oracle_before_peek": false,
+          "task": "place_in_slider",
+          "tcp_return_error_mm": 69.2042355830522
+        }
+      ]
+    }
+  },
+  "protocol": "gate1b-m1-cpu-analysis-v1"
+}

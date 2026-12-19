@@ -1,0 +1,1395 @@
+{
+  "populations": {
+    "directed_full": {
+      "cur_ok_at_handoff": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 80,
+            "1": 589
+          },
+          "best_direct3": {
+            "0": 88,
+            "1": 581
+          },
+          "best_peek3": {
+            "0": 91,
+            "1": 576,
+            "na_no_valid_peek": 2
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 88,
+            "001": 13,
+            "010": 85,
+            "011": 16,
+            "100": 17,
+            "101": 65,
+            "110": 35,
+            "111": 348
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 80,
+            "at_least_one_success": 587,
+            "both_families_success": 568,
+            "only_direct_success": 11,
+            "only_peek_success": 8
+          },
+          "peek3_bit_patterns": {
+            "000": 91,
+            "001": 7,
+            "010": 89,
+            "011": 27,
+            "100": 8,
+            "101": 41,
+            "110": 22,
+            "111": 382
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7796101949025487,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.0777118851168879,
+                0.12340556868925669
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 667.0,
+              "estimate": 0.1004497751124438,
+              "fixed_arm_means": [
+                0.697151424287856,
+                0.7256371814092953,
+                0.6626686656671664,
+                0.679160419790105,
+                0.7796101949025487,
+                0.6851574212893553
+              ],
+              "upper_bound_ci95": [
+                0.8495525584297708,
+                0.9069427234332361
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8800599700149925
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.7256371814092953,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.11609735778602322,
+                0.16718286342078928
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 667.0,
+              "estimate": 0.1424287856071964,
+              "fixed_arm_means": [
+                0.697151424287856,
+                0.7256371814092953,
+                0.6626686656671664
+              ],
+              "upper_bound_ci95": [
+                0.8379151925815287,
+                0.8963454078033931
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8680659670164917
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7796101949025487,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.0637951598363497,
+                0.10669433315498009
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 667.0,
+              "estimate": 0.08395802098950533,
+              "fixed_arm_means": [
+                0.679160419790105,
+                0.7796101949025487,
+                0.6851574212893553
+              ],
+              "upper_bound_ci95": [
+                0.8325790133404961,
+                0.8919669727437503
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.863568215892054
+            }
+          },
+          "support_chains": 209,
+          "support_rows": 667,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "cur_ok_at_handoff"
+      },
+      "local_joint_ok": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 118,
+            "1": 551
+          },
+          "best_direct3": {
+            "0": 140,
+            "1": 529
+          },
+          "best_peek3": {
+            "0": 138,
+            "1": 529,
+            "na_no_valid_peek": 2
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 139,
+            "001": 23,
+            "010": 95,
+            "011": 16,
+            "100": 31,
+            "101": 56,
+            "110": 47,
+            "111": 260
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 117,
+            "at_least_one_success": 550,
+            "both_families_success": 507,
+            "only_direct_success": 21,
+            "only_peek_success": 22
+          },
+          "peek3_bit_patterns": {
+            "000": 138,
+            "001": 18,
+            "010": 101,
+            "011": 29,
+            "100": 18,
+            "101": 42,
+            "110": 42,
+            "111": 279
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.6761619190404797,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.12005560177451532,
+                0.17647488192357236
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 667.0,
+              "estimate": 0.14842578710644683,
+              "fixed_arm_means": [
+                0.5907046476761619,
+                0.6266866566716641,
+                0.5322338830584707,
+                0.5712143928035982,
+                0.6761619190404797,
+                0.5517241379310345
+              ],
+              "upper_bound_ci95": [
+                0.7865209745753091,
+                0.8608575563823928
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8245877061469266
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.6266866566716641,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.13661866805226971,
+                0.192189071814456
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 667.0,
+              "estimate": 0.1649175412293854,
+              "fixed_arm_means": [
+                0.5907046476761619,
+                0.6266866566716641,
+                0.5322338830584707
+              ],
+              "upper_bound_ci95": [
+                0.7511664074650077,
+                0.829724596830091
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.7916041979010495
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.6761619190404797,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.09180594494711346,
+                0.14218768112442043
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 667.0,
+              "estimate": 0.11694152923538237,
+              "fixed_arm_means": [
+                0.5712143928035982,
+                0.6761619190404797,
+                0.5517241379310345
+              ],
+              "upper_bound_ci95": [
+                0.7550082783198483,
+                0.830455371803894
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.7931034482758621
+            }
+          },
+          "support_chains": 209,
+          "support_rows": 667,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "local_joint_ok"
+      }
+    },
+    "directed_nonoverlap": {
+      "cur_ok_at_handoff": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 73,
+            "1": 518
+          },
+          "best_direct3": {
+            "0": 81,
+            "1": 510
+          },
+          "best_peek3": {
+            "0": 84,
+            "1": 505,
+            "na_no_valid_peek": 2
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 81,
+            "001": 13,
+            "010": 73,
+            "011": 13,
+            "100": 17,
+            "101": 59,
+            "110": 31,
+            "111": 302
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 73,
+            "at_least_one_success": 516,
+            "both_families_success": 497,
+            "only_direct_success": 11,
+            "only_peek_success": 8
+          },
+          "peek3_bit_patterns": {
+            "000": 84,
+            "001": 7,
+            "010": 78,
+            "011": 25,
+            "100": 8,
+            "101": 36,
+            "110": 18,
+            "111": 333
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7707979626485568,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.08125707441627847,
+                0.1306532663316583
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 589.0,
+              "estimate": 0.10526315789473695,
+              "fixed_arm_means": [
+                0.6943972835314092,
+                0.7113752122241087,
+                0.6570458404074703,
+                0.6706281833616299,
+                0.7707979626485568,
+                0.6808149405772496
+              ],
+              "upper_bound_ci95": [
+                0.8452380952380952,
+                0.9040655460728675
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8760611205432938
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.7113752122241087,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.12248322147651014,
+                0.17474134168770847
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 589.0,
+              "estimate": 0.15110356536502545,
+              "fixed_arm_means": [
+                0.6943972835314092,
+                0.7113752122241087,
+                0.6570458404074703
+              ],
+              "upper_bound_ci95": [
+                0.8305290077597111,
+                0.8925510419748911
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8624787775891342
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7707979626485568,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.06435378504901566,
+                0.11072535691716624
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 589.0,
+              "estimate": 0.08658743633276744,
+              "fixed_arm_means": [
+                0.6706281833616299,
+                0.7707979626485568,
+                0.6808149405772496
+              ],
+              "upper_bound_ci95": [
+                0.8250339599113858,
+                0.8872148498406888
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8573853989813243
+            }
+          },
+          "support_chains": 185,
+          "support_rows": 589,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "cur_ok_at_handoff"
+      },
+      "local_joint_ok": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 109,
+            "1": 482
+          },
+          "best_direct3": {
+            "0": 131,
+            "1": 460
+          },
+          "best_peek3": {
+            "0": 128,
+            "1": 461,
+            "na_no_valid_peek": 2
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 130,
+            "001": 23,
+            "010": 82,
+            "011": 14,
+            "100": 30,
+            "101": 49,
+            "110": 40,
+            "111": 221
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 108,
+            "at_least_one_success": 481,
+            "both_families_success": 439,
+            "only_direct_success": 20,
+            "only_peek_success": 22
+          },
+          "peek3_bit_patterns": {
+            "000": 128,
+            "001": 18,
+            "010": 89,
+            "011": 28,
+            "100": 17,
+            "101": 36,
+            "110": 36,
+            "111": 237
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.6621392190152802,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.12541849579905215,
+                0.18525309145654728
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 589.0,
+              "estimate": 0.15449915110356538,
+              "fixed_arm_means": [
+                0.5772495755517827,
+                0.6061120543293718,
+                0.5212224108658744,
+                0.5534804753820034,
+                0.6621392190152802,
+                0.5415959252971138
+              ],
+              "upper_bound_ci95": [
+                0.7750737493402147,
+                0.8542109777015437
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8166383701188455
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.6061120543293718,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.14379703710216282,
+                0.20035323493318793
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 589.0,
+              "estimate": 0.17317487266553488,
+              "fixed_arm_means": [
+                0.5772495755517827,
+                0.6061120543293718,
+                0.5212224108658744
+              ],
+              "upper_bound_ci95": [
+                0.7345265640795238,
+                0.8194461382113821
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.7792869269949066
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.6621392190152802,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.09597808418545759,
+                0.1480207955883686
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 589.0,
+              "estimate": 0.1205432937181663,
+              "fixed_arm_means": [
+                0.5534804753820034,
+                0.6621392190152802,
+                0.5415959252971138
+              ],
+              "upper_bound_ci95": [
+                0.7404831336469206,
+                0.8219196012335939
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.7826825127334465
+            }
+          },
+          "support_chains": 185,
+          "support_rows": 589,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "local_joint_ok"
+      }
+    },
+    "natural": {
+      "cur_ok_at_handoff": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 30,
+            "1": 253
+          },
+          "best_direct3": {
+            "0": 34,
+            "1": 249
+          },
+          "best_peek3": {
+            "0": 33,
+            "1": 250
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 33,
+            "001": 2,
+            "010": 32,
+            "011": 9,
+            "100": 5,
+            "101": 28,
+            "110": 16,
+            "111": 157
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 29,
+            "at_least_one_success": 253,
+            "both_families_success": 246,
+            "only_direct_success": 3,
+            "only_peek_success": 4
+          },
+          "peek3_bit_patterns": {
+            "000": 32,
+            "001": 1,
+            "010": 34,
+            "011": 12,
+            "100": 4,
+            "101": 22,
+            "110": 13,
+            "111": 164
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7907801418439716,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.0688405797101449,
+                0.14236220991561174
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 282.0,
+              "estimate": 0.1063829787234043,
+              "fixed_arm_means": [
+                0.7304964539007093,
+                0.7588652482269503,
+                0.6950354609929078,
+                0.7198581560283688,
+                0.7907801418439716,
+                0.7056737588652482
+              ],
+              "upper_bound_ci95": [
+                0.8561151079136691,
+                0.9340287316849817
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8971631205673759
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.7588652482269503,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.0868052279874213,
+                0.15505384128133187
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 282.0,
+              "estimate": 0.12411347517730498,
+              "fixed_arm_means": [
+                0.7304964539007093,
+                0.7588652482269503,
+                0.6950354609929078
+              ],
+              "upper_bound_ci95": [
+                0.8374519743115149,
+                0.9228070175438596
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8829787234042553
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7907801418439716,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.06014503925428714,
+                0.13
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 282.0,
+              "estimate": 0.0957446808510638,
+              "fixed_arm_means": [
+                0.7198581560283688,
+                0.7907801418439716,
+                0.7056737588652482
+              ],
+              "upper_bound_ci95": [
+                0.8417259242798811,
+                0.9250168918918918
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8865248226950354
+            }
+          },
+          "support_chains": 96,
+          "support_rows": 282,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "cur_ok_at_handoff"
+      },
+      "local_joint_ok": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 40,
+            "1": 243
+          },
+          "best_direct3": {
+            "0": 47,
+            "1": 236
+          },
+          "best_peek3": {
+            "0": 44,
+            "1": 239
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 46,
+            "001": 8,
+            "010": 33,
+            "011": 14,
+            "100": 10,
+            "101": 26,
+            "110": 19,
+            "111": 126
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 39,
+            "at_least_one_success": 243,
+            "both_families_success": 232,
+            "only_direct_success": 4,
+            "only_peek_success": 7
+          },
+          "peek3_bit_patterns": {
+            "000": 43,
+            "001": 5,
+            "010": 40,
+            "011": 14,
+            "100": 6,
+            "101": 27,
+            "110": 18,
+            "111": 129
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7127659574468085,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.1072790891620436,
+                0.18867924528301894
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 282.0,
+              "estimate": 0.14893617021276595,
+              "fixed_arm_means": [
+                0.6418439716312057,
+                0.6808510638297872,
+                0.6170212765957447,
+                0.6382978723404256,
+                0.7127659574468085,
+                0.6205673758865248
+              ],
+              "upper_bound_ci95": [
+                0.8075257768113909,
+                0.9081133021390373
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8617021276595744
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.6808510638297872,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.11475262941418417,
+                0.19333870967741923
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 282.0,
+              "estimate": 0.15602836879432624,
+              "fixed_arm_means": [
+                0.6418439716312057,
+                0.6808510638297872,
+                0.6170212765957447
+              ],
+              "upper_bound_ci95": [
+                0.778562030075188,
+                0.8880316083674292
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8368794326241135
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7127659574468085,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.09467611585165739,
+                0.17434596873896155
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 282.0,
+              "estimate": 0.13475177304964536,
+              "fixed_arm_means": [
+                0.6382978723404256,
+                0.7127659574468085,
+                0.6205673758865248
+              ],
+              "upper_bound_ci95": [
+                0.7896636595814797,
+                0.8972622271993334
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8475177304964538
+            }
+          },
+          "support_chains": 96,
+          "support_rows": 282,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "local_joint_ok"
+      }
+    },
+    "overlap": {
+      "cur_ok_at_handoff": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 7,
+            "1": 71
+          },
+          "best_direct3": {
+            "0": 7,
+            "1": 71
+          },
+          "best_peek3": {
+            "0": 7,
+            "1": 71
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 7,
+            "010": 12,
+            "011": 3,
+            "101": 6,
+            "110": 4,
+            "111": 46
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 7,
+            "at_least_one_success": 71,
+            "both_families_success": 71,
+            "only_direct_success": 0,
+            "only_peek_success": 0
+          },
+          "peek3_bit_patterns": {
+            "000": 7,
+            "010": 11,
+            "011": 2,
+            "101": 5,
+            "110": 4,
+            "111": 49
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.8461538461538461,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.012345679012345734,
+                0.11904761904761896
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 78.0,
+              "estimate": 0.0641025641025641,
+              "fixed_arm_means": [
+                0.717948717948718,
+                0.8333333333333334,
+                0.7051282051282052,
+                0.7435897435897436,
+                0.8461538461538461,
+                0.717948717948718
+              ],
+              "upper_bound_ci95": [
+                0.821917808219178,
+                0.9775280898876404
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.9102564102564102
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.8333333333333334,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.02221611721611725,
+                0.13888888888888884
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 78.0,
+              "estimate": 0.07692307692307687,
+              "fixed_arm_means": [
+                0.717948717948718,
+                0.8333333333333334,
+                0.7051282051282052
+              ],
+              "upper_bound_ci95": [
+                0.821917808219178,
+                0.9775280898876404
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.9102564102564102
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.8461538461538461,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.01265822784810133,
+                0.125
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 78.0,
+              "estimate": 0.0641025641025641,
+              "fixed_arm_means": [
+                0.7435897435897436,
+                0.8461538461538461,
+                0.717948717948718
+              ],
+              "upper_bound_ci95": [
+                0.821917808219178,
+                0.9775280898876404
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.9102564102564102
+            }
+          },
+          "support_chains": 24,
+          "support_rows": 78,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "cur_ok_at_handoff"
+      },
+      "local_joint_ok": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 9,
+            "1": 69
+          },
+          "best_direct3": {
+            "0": 9,
+            "1": 69
+          },
+          "best_peek3": {
+            "0": 10,
+            "1": 68
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 9,
+            "010": 13,
+            "011": 2,
+            "100": 1,
+            "101": 7,
+            "110": 7,
+            "111": 39
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 9,
+            "at_least_one_success": 69,
+            "both_families_success": 68,
+            "only_direct_success": 1,
+            "only_peek_success": 0
+          },
+          "peek3_bit_patterns": {
+            "000": 10,
+            "010": 12,
+            "011": 1,
+            "100": 1,
+            "101": 6,
+            "110": 6,
+            "111": 42
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.782051282051282,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.02941176470588236,
+                0.15069687798661993
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 78.0,
+              "estimate": 0.10256410256410253,
+              "fixed_arm_means": [
+                0.6923076923076923,
+                0.782051282051282,
+                0.6153846153846154,
+                0.7051282051282052,
+                0.782051282051282,
+                0.6282051282051282
+              ],
+              "upper_bound_ci95": [
+                0.782608695652174,
+                0.9638766832034017
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8846153846153846
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.782051282051282,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.04080943188086039,
+                0.17105263157894735
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 78.0,
+              "estimate": 0.10256410256410253,
+              "fixed_arm_means": [
+                0.6923076923076923,
+                0.782051282051282,
+                0.6153846153846154
+              ],
+              "upper_bound_ci95": [
+                0.782608695652174,
+                0.9638766832034017
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8846153846153846
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.782051282051282,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.025316455696202552,
+                0.15068493150684925
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 78.0,
+              "estimate": 0.08974358974358976,
+              "fixed_arm_means": [
+                0.7051282051282052,
+                0.782051282051282,
+                0.6282051282051282
+              ],
+              "upper_bound_ci95": [
+                0.7530794839783604,
+                0.9634146341463414
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8717948717948718
+            }
+          },
+          "support_chains": 24,
+          "support_rows": 78,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "local_joint_ok"
+      }
+    },
+    "union": {
+      "cur_ok_at_handoff": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 103,
+            "1": 771
+          },
+          "best_direct3": {
+            "0": 115,
+            "1": 759
+          },
+          "best_peek3": {
+            "0": 117,
+            "1": 755,
+            "na_no_valid_peek": 2
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 114,
+            "001": 15,
+            "010": 105,
+            "011": 22,
+            "100": 22,
+            "101": 87,
+            "110": 47,
+            "111": 459
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 102,
+            "at_least_one_success": 769,
+            "both_families_success": 743,
+            "only_direct_success": 14,
+            "only_peek_success": 12
+          },
+          "peek3_bit_patterns": {
+            "000": 116,
+            "001": 8,
+            "010": 112,
+            "011": 37,
+            "100": 12,
+            "101": 58,
+            "110": 31,
+            "111": 497
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7772675086107922,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.08457142857142852,
+                0.12633531075127574
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 871.0,
+              "estimate": 0.10562571756601613,
+              "fixed_arm_means": [
+                0.7060849598163031,
+                0.7267508610792193,
+                0.669345579793341,
+                0.6865671641791045,
+                0.7772675086107922,
+                0.6888633754305397
+              ],
+              "upper_bound_ci95": [
+                0.8587674292145289,
+                0.9066518814963784
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8828932261768083
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.7267508610792193,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.11805360486891388,
+                0.16225622225875388
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 871.0,
+              "estimate": 0.1423650975889782,
+              "fixed_arm_means": [
+                0.7060849598163031,
+                0.7267508610792193,
+                0.669345579793341
+              ],
+              "upper_bound_ci95": [
+                0.8442607100806087,
+                0.8953632988207033
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8691159586681975
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.7772675086107922,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.0706938592633877,
+                0.10882303457036255
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 871.0,
+              "estimate": 0.08955223880597019,
+              "fixed_arm_means": [
+                0.6865671641791045,
+                0.7772675086107922,
+                0.6888633754305397
+              ],
+              "upper_bound_ci95": [
+                0.8421052631578947,
+                0.8919571241933568
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8668197474167624
+            }
+          },
+          "support_chains": 281,
+          "support_rows": 871,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "cur_ok_at_handoff"
+      },
+      "local_joint_ok": {
+        "available_action_sets": {
+          "best_all6": {
+            "0": 149,
+            "1": 725
+          },
+          "best_direct3": {
+            "0": 178,
+            "1": 696
+          },
+          "best_peek3": {
+            "0": 172,
+            "1": 700,
+            "na_no_valid_peek": 2
+          }
+        },
+        "available_action_sets_note": "per-candidate available actions; unknown kept as its own category, never counted as failure or dropped",
+        "caveat": "omniscient post-hoc local upper bound on this cache; not a deployable policy, not realised information gain, not whole-chain gain; never triggers Proceed",
+        "common_action_set": {
+          "direct3_bit_patterns": {
+            "000": 176,
+            "001": 31,
+            "010": 115,
+            "011": 28,
+            "100": 40,
+            "101": 75,
+            "110": 59,
+            "111": 347
+          },
+          "excluded_unknown_outcome_rows": 0,
+          "family_success_counts": {
+            "all_fail": 147,
+            "at_least_one_success": 724,
+            "both_families_success": 671,
+            "only_direct_success": 24,
+            "only_peek_success": 29
+          },
+          "peek3_bit_patterns": {
+            "000": 171,
+            "001": 23,
+            "010": 129,
+            "011": 42,
+            "100": 23,
+            "101": 63,
+            "110": 54,
+            "111": 366
+          },
+          "selection_gap": {
+            "all6": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair",
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.6785304247990815,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.12726992143658813,
+                0.17740158556588295
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 871.0,
+              "estimate": 0.1526980482204362,
+              "fixed_arm_means": [
+                0.5981630309988519,
+                0.6303099885189437,
+                0.5522388059701493,
+                0.5809414466130884,
+                0.6785304247990815,
+                0.5671641791044776
+              ],
+              "upper_bound_ci95": [
+                0.8004804870892019,
+                0.8620736405116313
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8312284730195177
+            },
+            "direct3": {
+              "arms": [
+                "direct_continue",
+                "direct_handoff",
+                "direct_repair"
+              ],
+              "best_fixed_arm_mean": 0.6303099885189437,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.14302734372270903,
+                0.1905819729728378
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 871.0,
+              "estimate": 0.1676234213547647,
+              "fixed_arm_means": [
+                0.5981630309988519,
+                0.6303099885189437,
+                0.5522388059701493
+              ],
+              "upper_bound_ci95": [
+                0.7645737910772463,
+                0.8329589093701996
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.7979334098737084
+            },
+            "peek3": {
+              "arms": [
+                "peek_continue",
+                "peek_handoff",
+                "peek_repair"
+              ],
+              "best_fixed_arm_mean": 0.6785304247990815,
+              "bootstrap_invalid_zero_denominator": 0,
+              "ci95": [
+                0.10241297468354424,
+                0.14831814299821183
+              ],
+              "definition": "mean over candidates of max_a Y minus max over arms of mean Y, same rows and weights",
+              "denominator": 871.0,
+              "estimate": 0.1251435132032147,
+              "fixed_arm_means": [
+                0.5809414466130884,
+                0.6785304247990815,
+                0.5671641791044776
+              ],
+              "upper_bound_ci95": [
+                0.7711758587830615,
+                0.8355041391498466
+              ],
+              "upper_bound_mean_of_per_candidate_max": 0.8036739380022963
+            }
+          },
+          "support_chains": 281,
+          "support_rows": 871,
+          "upper_bound_not_less_than_any_fixed_arm": true
+        },
+        "outcome": "local_joint_ok"
+      }
+    }
+  },
+  "protocol": "gate1b-m1-cpu-analysis-v1"
+}

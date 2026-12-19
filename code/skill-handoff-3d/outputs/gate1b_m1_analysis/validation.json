@@ -1,0 +1,306 @@
+{
+  "analysis_source": {
+    "analysis_source_digest_sha256": "f75ff1a2c04dc08d83d07ef7b1fd83c12aa096d140c8bd0c2909ee2f53e041f8",
+    "files_sha256": {
+      "scripts/analyze_gate1b_m1.py": "891c301a08f83f7fb171343e3a62784981a7f0b4b354aebe5efefea96af9922c",
+      "scripts/m1_outcomes.py": "eeb9469e06bb35af47319362f9fd31283fc8161b884a035240be5c41b960090f",
+      "scripts/m1_stats.py": "01d360346e685e1e44787e0ad8bc8398771bc14058c3b433d92b56059e018913"
+    }
+  },
+  "checks": {
+    "bootstrap_multiplicity_and_zero_denominator": {
+      "passed": true
+    },
+    "budget_boundaries": {
+      "candidates_in_350_359": [
+        "a34fb5fbf5a674f15efc5416b0ac8d34886ac49bf39e17002bd171bf8b2a83c5_s2_t350"
+      ],
+      "natural_t350": {
+        "key": "a34fb5fbf5a674f15efc5416b0ac8d34886ac49bf39e17002bd171bf8b2a83c5_s2_t350",
+        "peek_continue": {
+          "cur_event": "insufficient_observation",
+          "cur_ok_at_handoff": false,
+          "cur_reached_phys_limit": true,
+          "current_continuation_steps": 0
+        },
+        "peek_handoff_t_end": 360,
+        "peek_repair_blocked": true,
+        "statuses": {
+          "direct_continue": "executed",
+          "direct_handoff": "executed",
+          "direct_repair": "executed",
+          "peek_continue": "executed_budget_exhausted_after_peek",
+          "peek_handoff": "executed",
+          "peek_repair": "executed_budget_exhausted_after_peek"
+        },
+        "valid_peek": true
+      },
+      "passed": true,
+      "t360": [
+        {
+          "direct_handoff_cur_ok": true,
+          "direct_handoff_source": "gate1a_block_at_t_cand.oracle_last",
+          "directed_candidate_index": 180,
+          "key": "48b1738a5c56179e5439761d3fcd898b47ef0d0b542e942597477f324361c1f7_s3_t360",
+          "peek_handoff_cur_ok_no_peek": true,
+          "peek_handoff_peek_executed": false,
+          "peek_handoff_ran_next": true,
+          "sealed_oracle_last": true,
+          "shared_oracle_before_peek": null,
+          "statuses": {
+            "direct_continue": "not_executable_no_current_budget",
+            "direct_handoff": "executed",
+            "direct_repair": "not_executable_no_current_budget",
+            "peek_continue": "not_executable_peek_insufficient_budget",
+            "peek_handoff": "handoff_without_peek_insufficient_budget",
+            "peek_repair": "not_executable_peek_insufficient_budget"
+          },
+          "valid_peek": false
+        },
+        {
+          "direct_handoff_cur_ok": true,
+          "direct_handoff_source": "gate1a_block_at_t_cand.oracle_last",
+          "directed_candidate_index": 243,
+          "key": "5a997fa8ca72f962a8e40428dd1a21b58d53cf3a0b444662385886a5cc925204_s3_t360",
+          "peek_handoff_cur_ok_no_peek": true,
+          "peek_handoff_peek_executed": false,
+          "peek_handoff_ran_next": true,
+          "sealed_oracle_last": true,
+          "shared_oracle_before_peek": null,
+          "statuses": {
+            "direct_continue": "not_executable_no_current_budget",
+            "direct_handoff": "executed",
+            "direct_repair": "not_executable_no_current_budget",
+            "peek_continue": "not_executable_peek_insufficient_budget",
+            "peek_handoff": "handoff_without_peek_insufficient_budget",
+            "peek_repair": "not_executable_peek_insufficient_budget"
+          },
+          "valid_peek": false
+        }
+      ]
+    },
+    "camera_inventory": {
+      "inventory": {
+        "prefix_rgb_gripper_sha256_present": 0,
+        "prefix_rgb_static_sha256_present": 6178
+      },
+      "note": "per-arm prefix stores only the static-camera hash; Peek and continuation blocks store both cameras; gripper prefix alignment was asserted in-run but cannot be re-verified from atoms",
+      "passed": true
+    },
+    "common_executable_subset_871": {
+      "n": 871,
+      "passed": true
+    },
+    "cpu_only": {
+      "cuda_initialized": false,
+      "passed": true,
+      "simulator_modules": [],
+      "torch_imported": false
+    },
+    "directed_index_recomputed_eq_workset": {
+      "passed": true
+    },
+    "directed_keys_recomputed_eq_disk": {
+      "disk": 591,
+      "passed": true,
+      "recomputed": 591
+    },
+    "early_natural_atoms_identified": {
+      "atoms": [
+        "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9_s0_t90.json",
+        "0522671286997ede541d00ce571b7b92b1479eb39eb66f642bdcedd2284d2fe1_s4_t90.json"
+      ],
+      "passed": true,
+      "resume_head": "4444969",
+      "resume_utc": "2026-12-17T10:45:32+00:00"
+    },
+    "five_other_core_files_identical_across_commits": {
+      "passed": true
+    },
+    "gate1a_chain_sha_vs_manifest": {
+      "n": 287,
+      "passed": true
+    },
+    "last_task_vs_next_not_run_distinct": {
+      "counts": {
+        "next_not_run_no_current_handoff": 308,
+        "next_not_run_truncated_at_360": 324,
+        "no_next_task_last_in_sequence": 954,
+        "not_executable": 8,
+        "ran_next": 3650
+      },
+      "passed": true
+    },
+    "lineage": {
+      "affected": 37,
+      "directed_session_bad": 0,
+      "kept_violation": 0,
+      "name_lang_mismatch": 0,
+      "passed": true
+    },
+    "missing_raw_fields_not_coerced": {
+      "note": "unknown Oracle values stay None in outcome rows; required-field absences are fatal issues",
+      "passed": true,
+      "unknown_oracle_fields": {}
+    },
+    "natural_directed_disjoint": {
+      "passed": true
+    },
+    "natural_keys_recomputed_eq_disk": {
+      "disk": 283,
+      "passed": true,
+      "recomputed": 283
+    },
+    "no_fatal_issues": {
+      "n": 0,
+      "passed": true,
+      "sample": []
+    },
+    "no_future_label_leakage_mutation": {
+      "checked": 874,
+      "passed": true
+    },
+    "peek_npz_png_vs_records": {
+      "passed": true,
+      "totals": {
+        "npz_checked": 932,
+        "png_checked": 3488,
+        "vtm_missing": 0,
+        "vtm_present": 1744
+      }
+    },
+    "population_counts": {
+      "expected": {
+        "directed_full": {
+          "candidates": 669,
+          "chains": 213,
+          "valid_peek": 667,
+          "with": 209,
+          "zero": 4
+        },
+        "directed_nonoverlap": {
+          "candidates": 591,
+          "chains": 187,
+          "valid_peek": 589,
+          "with": 185,
+          "zero": 2
+        },
+        "natural": {
+          "candidates": 283,
+          "chains": 100,
+          "valid_peek": 283,
+          "with": 96,
+          "zero": 4
+        },
+        "overlap": {
+          "candidates": 78,
+          "chains": 26,
+          "valid_peek": 78,
+          "with": 24,
+          "zero": 2
+        },
+        "union": {
+          "candidates": 874,
+          "chains": 287,
+          "valid_peek": 872,
+          "with": 281,
+          "zero": 6
+        }
+      },
+      "observed": {
+        "directed_full": {
+          "candidates": 669,
+          "chains": 213,
+          "valid_peek": 667,
+          "with": 209,
+          "zero": 4
+        },
+        "directed_nonoverlap": {
+          "candidates": 591,
+          "chains": 187,
+          "valid_peek": 589,
+          "with": 185,
+          "zero": 2
+        },
+        "natural": {
+          "candidates": 283,
+          "chains": 100,
+          "valid_peek": 283,
+          "with": 96,
+          "zero": 4
+        },
+        "overlap": {
+          "candidates": 78,
+          "chains": 26,
+          "valid_peek": 78,
+          "with": 24,
+          "zero": 2
+        },
+        "union": {
+          "candidates": 874,
+          "chains": 287,
+          "valid_peek": 872,
+          "with": 281,
+          "zero": 6
+        }
+      },
+      "passed": true
+    },
+    "pre_declared_denominators": {
+      "expected": {
+        "direct_continue_repair_current_budget": 872,
+        "direct_handoff_recorded": 874,
+        "peek_and_stay_chains": 60,
+        "peek_continue_repair_post_peek_budget": 871,
+        "peek_reference_valid": 2616,
+        "valid_peek": 872
+      },
+      "observed": {
+        "direct_continue_repair_current_budget": 872,
+        "direct_handoff_recorded": 874,
+        "peek_and_stay_chains": 60,
+        "peek_continue_repair_post_peek_budget": 871,
+        "peek_reference_valid": 2616,
+        "valid_peek": 872
+      },
+      "passed": true
+    },
+    "prefix_rgb_static_vs_gate1a_all_arms": {
+      "mismatches": 0,
+      "passed": true
+    },
+    "protected_inputs_unchanged": {
+      "diff": {
+        "content_sha256": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "metadata_size_mtime_ns": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "unchanged": true
+      },
+      "files": 5868,
+      "passed": true
+    },
+    "repair_alias_counted_once": {
+      "passed": true
+    },
+    "stay_return_60_pairs": {
+      "pairs": 60,
+      "passed": true
+    },
+    "upper_bound_ge_fixed_arms_same_support": {
+      "passed": true
+    }
+  },
+  "cuda_initialized": false,
+  "passed": true,
+  "protocol": "gate1b-m1-cpu-analysis-v1",
+  "simulator_started": false,
+  "unknown_oracle_issue_count": 0,
+  "unknown_oracle_issue_sample": []
+}

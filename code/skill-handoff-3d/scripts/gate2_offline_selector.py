@@ -48,6 +48,9 @@ OLD_PRECHECK_SHA256 = "3d68981b176307dd395fc68e9320a892ef6da0bd76df4a838ada4b933
 PRECHECK_OUT = "outputs/gate2_selector_cpu_prep/p1_cpu_precheck.json"
 PROTOCOL = "gate2-offline-selector-cpu-prep-p1"
 STOP_POINT = "gate2_selector_cpu_prep_complete_awaiting_review"
+P3A_PRECHECK_OUT = "outputs/gate2_selector_cpu_prep/p3a_synthetic_precheck.json"
+P3A_PROTOCOL = "gate2-offline-selector-p3a-synthetic"
+P3A_STOP_POINT = "gate2_p3a_synthetic_ready_awaiting_review"
 CODE_FILES = ("scripts/gate2_offline_selector.py",)
 TEST_FILES = ("tests/test_gate2_offline_selector.py",)
 HELPER_MODULES = ()  # no Gate 2 helper module in this round
@@ -654,6 +657,60 @@ def load_label_csv(path, candidate_keys, actions) -> dict:
     if extra:
         _fail(f"csv_unexpected_candidate:{extra[0][0]}:{extra[0][1]}")
     return {a: [seen[(k, a)] for k in candidate_keys] for a in actions}
+
+
+def load_label_csv_universe(path, universe_keys, selected_keys=None, actions=KNOWN_ACTIONS) -> dict:
+    """Validate the complete candidate/action universe before returning a strict subset.
+
+    The real M1 CSV is a Union table.  Callers must validate that complete table first
+    and only then slice a population such as main_871.  Extra rows are therefore an
+    integrity error, never silently ignored.
+    """
+    path = Path(path)
+    if not path.is_file():
+        _fail("csv_missing")
+    universe_keys = tuple(universe_keys)
+    selected_keys = universe_keys if selected_keys is None else tuple(selected_keys)
+    actions = tuple(actions)
+    if not universe_keys or len(set(universe_keys)) != len(universe_keys):
+        _fail("csv_universe_keys_invalid")
+    if any(k not in set(universe_keys) for k in selected_keys):
+        _fail("csv_selected_key_outside_universe")
+    if len(set(actions)) != len(actions) or any(a not in KNOWN_ACTIONS for a in actions):
+        _fail("csv_actions_invalid")
+    expected = {(k, a) for k in universe_keys for a in actions}
+    seen = {}
+    try:
+        with path.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            if reader.fieldnames is None:
+                _fail("csv_missing_header")
+            for col in CSV_LABEL_COLUMNS:
+                if col not in reader.fieldnames:
+                    _fail(f"csv_missing_field:{col}")
+            for i, row in enumerate(reader):
+                key, arm = row.get("key"), row.get("arm")
+                if key in (None, "") or arm in (None, ""):
+                    _fail(f"csv_missing_field:row={i}")
+                if key not in set(universe_keys):
+                    _fail(f"csv_unexpected_candidate:{key}:{arm}")
+                if arm not in actions:
+                    _fail(f"csv_unexpected_arm:{key}:{arm}")
+                pair = (key, arm)
+                if pair in seen:
+                    _fail(f"csv_duplicate_candidate_action:{key}:{arm}")
+                seen[pair] = normalize_binary_label(row.get("local_joint_ok"))
+    except FailClosed:
+        raise
+    except Exception as exc:
+        _fail(f"csv_unreadable:{type(exc).__name__}", exc)
+    missing = sorted(expected - set(seen))
+    extra = sorted(set(seen) - expected)
+    if missing:
+        _fail(f"csv_candidate_action_missing:{missing[0][0]}:{missing[0][1]}")
+    if extra:
+        _fail(f"csv_unexpected_candidate:{extra[0][0]}:{extra[0][1]}")
+    return {a: [seen[(k, a)] for k in selected_keys] for a in actions}
 
 
 # ---------------------------------------------------------------- B.2 summaries
@@ -1293,6 +1350,26 @@ def choose_action(scores: dict, legal: list, action_set: str | None = None) -> s
     return min(tied, key=lambda a: ACTION_KIND_PRIORITY.index(a.split("_", 1)[1]))
 
 
+def actions_from_probabilities(records, probabilities: dict, action_set: str) -> list:
+    """Choose one legal action per record from a probability block."""
+    actions = PEEK_ACTIONS if action_set == "peek" else DIRECT_ACTIONS if action_set == "direct" else None
+    if actions is None:
+        _fail(f"unknown_action_set:{action_set}")
+    if set(probabilities) != set(actions):
+        _fail(f"probability_actions_mismatch:{action_set}")
+    n = len(records)
+    if any(np.asarray(probabilities[a]).shape != (n,) for a in actions):
+        _fail("probability_length_mismatch")
+    chosen = []
+    for i, rec in enumerate(records):
+        legal = legal_actions(rec["t_phys"], action_set)
+        if not legal:
+            chosen.append(None)
+        else:
+            chosen.append(choose_action({a: float(probabilities[a][i]) for a in actions}, legal, action_set))
+    return chosen
+
+
 def support_sets(asset_rows: list) -> dict:
     rows = [r for r in asset_rows if r.get("in_union") is True]
     main = [r for r in rows if len(legal_actions(r["t_phys"], "six")) == 6]
@@ -1312,6 +1389,52 @@ def support_sets(asset_rows: list) -> dict:
 
 def _normalize_action_labels(labels) -> list:
     return normalize_label_sequence(labels)
+
+
+def mask_action_labels(records, labels_by_action, action_set: str) -> tuple[dict, dict]:
+    """Apply public-budget legality before any fit or inner-CV loss is computed.
+
+    A recorded False for an action that could not legally execute is not a failure
+    label.  It becomes a legal missing value and is excluded from that action head.
+    Raw encodings are still normalized first so malformed labels cannot bypass the
+    strict label contract by hiding behind an illegal action.
+    """
+    if action_set == "direct":
+        actions = DIRECT_ACTIONS
+    elif action_set == "peek":
+        actions = PEEK_ACTIONS
+    else:
+        _fail(f"unknown_action_set:{action_set}")
+    if not isinstance(records, list) or not records:
+        _fail("empty_label_mask_records")
+    masked = {}
+    audit = {}
+    for action in actions:
+        if action not in labels_by_action:
+            _fail(f"missing_action_labels:{action}")
+        values = list(labels_by_action[action])
+        if len(values) != len(records):
+            _fail(f"label_length_mismatch:{action}")
+        out = []
+        masked_keys = []
+        legal_count = 0
+        for i, (rec, raw) in enumerate(zip(records, values)):
+            value = normalize_binary_label(raw)
+            legal = legal_actions(rec["t_phys"], action_set)
+            if action not in legal:
+                out.append(None)
+                masked_keys.append(i)
+            else:
+                out.append(value)
+                legal_count += 1
+        masked[action] = out
+        audit[action] = {
+            "n_total": len(records),
+            "n_legal": legal_count,
+            "n_masked": len(masked_keys),
+            "masked_indices": masked_keys,
+        }
+    return masked, audit
 
 
 def _train_matrix(pipe, records, paired):
@@ -1371,11 +1494,17 @@ def inner_cv_select(cache, labels, family, hgb_grid=None) -> list:
                 "fallback": head.fit_audit["fallback_reason"],
                 "zero_labelled_validation": len(ok) == 0,
             }
-            per_fold.append(fold_rec)
             ys.extend(lab[j] for j in ok)
-            p1.extend(head.predict_proba(c["Xva1"])[ok])
+            p1_all = head.predict_proba(c["Xva1"])
+            pred1 = dict(head.prediction_audits[-1])
+            fold_rec["prediction_visible_1"] = pred1
+            p1.extend(p1_all[ok])
             if paired:
-                p0.extend(head.predict_proba(c["Xva0"])[ok])
+                p0_all = head.predict_proba(c["Xva0"])
+                pred0 = dict(head.prediction_audits[-1])
+                fold_rec["prediction_visible_0"] = pred0
+                p0.extend(p0_all[ok])
+            per_fold.append(fold_rec)
         if not ys:
             _fail("no_labelled_inner_validation_rows")
         l1 = log_loss_f64(ys, p1)
@@ -1408,6 +1537,8 @@ def _jsonable_rank(ranked: list) -> list:
             "per_inner_fold_fit_status": [f["fit_status"] for f in r["per_inner_fold"]],
             "per_inner_fold_warnings": [f["warnings"] for f in r["per_inner_fold"]],
             "per_inner_fold_fallback": [f["fallback"] for f in r["per_inner_fold"]],
+            "per_inner_fold_prediction_visible_1": [f.get("prediction_visible_1") for f in r["per_inner_fold"]],
+            "per_inner_fold_prediction_visible_0": [f.get("prediction_visible_0") for f in r["per_inner_fold"]],
         }
         if "combined_loss" in r:
             item["loss_visible_1"] = r["loss_visible_1"]
@@ -1422,6 +1553,7 @@ def fit_predict_outer_fold(records, labels_by_action, chain_ids, outer, k, model
     group, paired = role["group"], role["paired_masking"]
     actions = DIRECT_ACTIONS if model_name == "no_peek" else PEEK_ACTIONS
     action_set = "direct" if model_name == "no_peek" else "peek"
+    masked_labels, label_mask = mask_action_labels(records, labels_by_action, action_set)
     folds = row_folds(chain_ids, outer["fold_of"])
     tr_idx = [i for i, f in enumerate(folds) if f != k]
     va_idx = [i for i, f in enumerate(folds) if f == k]
@@ -1436,12 +1568,13 @@ def fit_predict_outer_fold(records, labels_by_action, chain_ids, outer, k, model
     vis_key = {"shared_masked": None, "independent_blind": "independent_blind", "no_peek": "no_peek"}[model_name]
     out = {
         "validation_rows": va_idx, "selected": {}, "probs": {}, "probs_peek_masked": {},
-        "head_info": {}, "heads": {}, "audit": {}, "actions": [],
+        "head_info": {}, "heads": {}, "audit": {}, "actions": [], "actions_peek_masked": [],
+        "label_mask": label_mask,
         "pipeline_digest": pipe.fitted_state_digest(),
         "inner_pipeline_digests": [c["pipe_digest"]["sha256"] for c in cache["folds"]],
     }
     for a in actions:
-        lab_tr = _normalize_action_labels([labels_by_action[a][i] for i in tr_idx])
+        lab_tr = _normalize_action_labels([masked_labels[a][i] for i in tr_idx])
         ranked = inner_cv_select(cache, lab_tr, family, hgb_grid)
         best = ranked[0]
         y_fit = _labels_for(lab_tr, paired)
@@ -1468,15 +1601,9 @@ def fit_predict_outer_fold(records, labels_by_action, chain_ids, outer, k, model
             "prediction": pred_block,
         }
     # actions from visible predictions
-    chosen = []
-    for i, rec in enumerate(va):
-        scores = {a: float(out["probs"][a][i]) for a in actions}
-        legal = legal_actions(rec["t_phys"], action_set)
-        if not legal:
-            chosen.append(None)  # t=360 has no peek arm; recorded, not selected
-        else:
-            chosen.append(choose_action(scores, legal, action_set))
-    out["actions"] = chosen
+    out["actions"] = actions_from_probabilities(va, out["probs"], action_set)
+    if paired:
+        out["actions_peek_masked"] = actions_from_probabilities(va, out["probs_peek_masked"], "peek")
     out["pipeline"] = pipe
     out["heads_layout"] = pipe.layout
     return out
@@ -1587,21 +1714,13 @@ def zero_leak_check(fold_out: dict, records: list) -> dict:
         # all columns except none: full matrix must match, which implies public features match
         public_same = public_same and base.tobytes() == X[n].tobytes()
     P = {n: {a: heads[a].predict_proba(X[n]) for a in heads} for n in X}
-    A = {}
-    for n in X:
-        acts = []
-        for i in range(len(records)):
-            legal = legal_actions(records[i]["t_phys"], "peek")
-            if not legal:
-                acts.append(None)
-            else:
-                acts.append(choose_action({a: float(P[n][a][i]) for a in heads}, legal, "peek"))
-        A[n] = acts
+    A = {n: actions_from_probabilities(records, P[n], "peek") for n in X}
     same_X = all(X["original"].tobytes() == X[n].tobytes() for n in X)
     same_P = all(P["original"][a].tobytes() == P[n][a].tobytes() for n in P for a in heads)
     same_A = all(A["original"] == A[n] for n in A)
     return {
         "features_bitwise_equal": same_X, "probs_bitwise_equal": same_P, "actions_equal": same_A,
+        "masked_actions_bitwise_equal": same_A,
         "peek_blocks_all_zero": peek_zero, "peek_visible_indicator_zero": indicator_zero,
         "public_features_equal": public_same, "variants": list(variants), "n_rows": len(records),
         "passed": bool(same_X and same_P and same_A and peek_zero and indicator_zero and public_same),
@@ -1641,7 +1760,10 @@ def _selection_signature(fold_out: dict) -> dict:
         "ranks": {a: [(c["params"], c["loss_key"], c["rank"]) for c in fold_out["audit"][a]["selection"]]
                   for a in fold_out["audit"]},
         "probs": {a: fold_out["probs"][a].tobytes().hex() for a in fold_out["probs"]},
+        "probs_peek_masked": {a: fold_out["probs_peek_masked"][a].tobytes().hex()
+                              for a in fold_out.get("probs_peek_masked", {})},
         "actions": list(fold_out["actions"]),
+        "actions_peek_masked": list(fold_out.get("actions_peek_masked", [])),
     }
 
 
@@ -1769,6 +1891,17 @@ def self_test(hgb_grid=None) -> dict:
     shared = fit_predict_outer_fold([restrict(r, "informed") for r in records], labels, chain_ids, outer, 0,
                                     "shared_masked", "lr")
     conn = informed_connectivity_check(shared["pipeline"], [restrict(records[i], "informed") for i in shared["validation_rows"][:8]])
+    edge_records = [record for record in (
+        {**restrict(records[0], "informed"), "t_phys": 350},
+        {**restrict(records[1], "informed"), "t_phys": 360},
+    )]
+    edge_labels = {a: [False, True] for a in PEEK_ACTIONS}
+    edge_masked, edge_mask_audit = mask_action_labels(edge_records, edge_labels, "peek")
+    shared_audit_present = all(
+        all(item.get("per_inner_fold_prediction_visible_1") for item in c["audit"][a]["selection"])
+        and all(item.get("per_inner_fold_prediction_visible_0") for item in c["audit"][a]["selection"])
+        for a in PEEK_ACTIONS for c in (shared,)
+    )
     rep.update({
         "five_fold": {k: five[k] for k in ("n_combinations", "all_passed", "zero_leak_all_passed", "hgb_grid_size",
                                            "hgb_grid_is_official", "official_hgb_grid_size")},
@@ -1777,6 +1910,9 @@ def self_test(hgb_grid=None) -> dict:
         "label_mutation": label_mut,
         "feature_mutation": feat_mut,
         "informed_connectivity": conn,
+        "budget_label_mask": {"labels": edge_masked, "audit": edge_mask_audit},
+        "shared_masked_actions": list(shared["actions_peek_masked"]),
+        "inner_prediction_audits_present": shared_audit_present,
         "layout_dims": {b["block"]: b["dim"] for b in shared["heads_layout"]},
     })
     dims = rep["layout_dims"]
@@ -1784,6 +1920,10 @@ def self_test(hgb_grid=None) -> dict:
         rep["fake_outer_counts"] == list(EXPECTED_OUTER_COUNTS)
         and five["all_passed"] and five["zero_leak_all_passed"]
         and full["passed"] and label_mut["passed"] and feat_mut["passed"] and conn["passed"]
+        and edge_masked["peek_handoff"] == [False, None]
+        and edge_masked["peek_continue"] == [None, None]
+        and edge_masked["peek_repair"] == [None, None]
+        and shared_audit_present
         and dims.get("I_peek_static_grid") == 192 and dims.get("I_peek_gripper_grid") == 48
         and dims.get("I_peek_valid_token_mean") == 32
     )
@@ -2039,6 +2179,104 @@ def cpu_precheck() -> dict:
     return rep
 
 
+def p3a_precheck() -> dict:
+    """Pure-synthetic P3-A gate.  It never opens real Gate 1B observation or label files."""
+    reasons = []
+    checks = {}
+
+    def check(name, ok, **detail):
+        checks[name] = {"passed": bool(ok), **detail}
+        if not ok:
+            reasons.append(name)
+
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
+        reasons.append("cuda_visible_devices_not_empty")
+        return {
+            "protocol": P3A_PROTOCOL,
+            "passed": False,
+            "fail_closed_reasons": reasons,
+            "stop_point": P3A_STOP_POINT,
+            "gate2_started": False,
+            "real_data_fit": False,
+            "real_data_pca": False,
+            "real_data_oof": False,
+            "real_data_scoring": False,
+            "gpu_touched": False,
+            "cuda_initialized": False,
+        }
+
+    try:
+        threads = thread_audit()
+        check("single_thread", threads["passed"], **threads)
+        st = self_test()
+        check("synthetic_self_test", st["passed"], summary=st)
+        tests = run_unit_tests()
+        check("isolated_unit_tests", tests["ok"], result=tests)
+        mods = forbidden_runtime_modules()
+        check("no_forbidden_runtime_modules", not mods, modules=mods)
+        dirty = code_dirty_report()
+        check("code_dirty_false", dirty["code_dirty"] is False, **dirty)
+        digest = source_digest()
+        check("source_digest_recorded", bool(digest.get("source_digest_sha256")),
+              source_digest_sha256=digest.get("source_digest_sha256"))
+        spec_sha = _sha256(ROOT / SPEC_PATH)
+        check("spec_sha256_recorded", spec_sha == SPEC_SHA256, sha256=spec_sha)
+    except Exception as exc:
+        reasons.append(f"{type(exc).__name__}:{exc}")
+        dirty = code_dirty_report()
+        digest = source_digest()
+        tests = {"ok": False, "error": str(exc)}
+        st = {"passed": False, "error": str(exc)}
+
+    dirty = code_dirty_report()
+    digest = source_digest()
+    rep = {
+        "protocol": P3A_PROTOCOL,
+        "stop_point": P3A_STOP_POINT,
+        "passed": not reasons and dirty["code_dirty"] is False,
+        "fail_closed_reasons": reasons,
+        "code_dirty": dirty["code_dirty"],
+        "code_dirty_detail": dirty["detail"],
+        "git_revision": _git("rev-parse", "HEAD"),
+        "source_digest": digest,
+        "source_digest_sha256": digest["source_digest_sha256"],
+        "spec_sha256": _sha256(ROOT / SPEC_PATH),
+        "config_sha256": _sha256(ROOT / CONFIG_PATH),
+        "code_files_sha256": {f: _sha256(ROOT / f) for f in CODE_FILES},
+        "test_files_sha256": {f: _sha256(ROOT / f) for f in TEST_FILES},
+        "synthetic_self_test": st,
+        "unit_tests": tests,
+        "environment": {
+            "CUDA_VISIBLE_DEVICES": os.environ.get("CUDA_VISIBLE_DEVICES"),
+            "PYTHONDONTWRITEBYTECODE": os.environ.get("PYTHONDONTWRITEBYTECODE"),
+            "threads": thread_audit(),
+            "python": sys.version.split()[0],
+            "numpy": np.__version__,
+        },
+        "inputs_read": {
+            "real_atom_json": False,
+            "real_chain_json": False,
+            "real_candidate_arm_outcomes_csv": False,
+            "real_return_npz": False,
+            "real_stay_npz": False,
+            "real_labels": False,
+            "real_features": False,
+            "synthetic_records_only": True,
+        },
+        "flags": {
+            "real_data_fit": False,
+            "real_data_pca": False,
+            "real_data_oof": False,
+            "real_data_scoring": False,
+            "gpu_touched": False,
+            "cuda_initialized": False,
+            "gate2_started": False,
+        },
+        "checks": checks,
+    }
+    return rep
+
+
 def _failure_report(stage, ftype, reason, reasons, checks) -> dict:
     dirty = None
     digest = None
@@ -2085,6 +2323,7 @@ def main(argv=None) -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--self-test", action="store_true")
     g.add_argument("--cpu-precheck", action="store_true")
+    g.add_argument("--p3a-precheck", action="store_true")
     args = ap.parse_args(argv)
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         print("refusing: CUDA_VISIBLE_DEVICES must be empty", file=sys.stderr)
@@ -2092,6 +2331,19 @@ def main(argv=None) -> int:
     # numeric libs already imported; env was forced at module import. Re-assert.
     for var in THREAD_VARS:
         os.environ[var] = "1"
+    if args.p3a_precheck:
+        try:
+            rep = p3a_precheck()
+            atomic_write_json(ROOT / P3A_PRECHECK_OUT, rep)
+        except Exception as exc:
+            print(f"p3a precheck aborted before durable report: {type(exc).__name__}: {exc}", file=sys.stderr)
+            traceback.print_exc()
+            return 1
+        print(json.dumps({"passed": rep["passed"], "fail_closed_reasons": rep["fail_closed_reasons"],
+                          "out": P3A_PRECHECK_OUT, "code_dirty": rep.get("code_dirty"),
+                          "git_revision": rep.get("git_revision"),
+                          "stop_point": rep.get("stop_point")}, indent=1))
+        return 0 if rep.get("passed") else 1
     if args.self_test:
         try:
             rep = self_test()

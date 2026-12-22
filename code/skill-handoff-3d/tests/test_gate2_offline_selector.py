@@ -267,6 +267,17 @@ class TestMasks(unittest.TestCase):
                 for t, n in ((340, True), (350, True), (360, False))]
         self.assertEqual(g.support_sets(rows)["counts"]["main"], 1)
 
+    def test_budget_label_mask_excludes_illegal_labels(self):
+        records = [record(t0=350, group="informed"), record(t0=360, group="informed")]
+        labels = {a: [False, True] for a in g.PEEK_ACTIONS}
+        masked, audit = g.mask_action_labels(records, labels, "peek")
+        self.assertEqual(masked["peek_handoff"], [False, None])
+        self.assertEqual(masked["peek_continue"], [None, None])
+        self.assertEqual(masked["peek_repair"], [None, None])
+        self.assertEqual(audit["peek_handoff"]["n_masked"], 1)
+        self.assertEqual(audit["peek_continue"]["n_masked"], 2)
+        self.assertEqual(audit["peek_repair"]["n_masked"], 2)
+
 
 class TestSummaries(unittest.TestCase):
     def test_13_std_ddof0(self):
@@ -398,6 +409,31 @@ class TestMasking(unittest.TestCase):
         res = fitted("independent_blind")
         self.assertEqual(res["probs_peek_masked"], {})
         self.assertEqual(sorted(res["selected"]), sorted(g.PEEK_ACTIONS))
+
+    def test_28_shared_masked_outputs_visible_zero_actions(self):
+        res = fitted("shared_masked")
+        self.assertEqual(set(res["probs_peek_masked"]), set(g.PEEK_ACTIONS))
+        self.assertEqual(len(res["actions_peek_masked"]), len(res["validation_rows"]))
+        sig = g._selection_signature(res)
+        self.assertEqual(set(sig["probs_peek_masked"]), set(g.PEEK_ACTIONS))
+        self.assertEqual(sig["actions_peek_masked"], res["actions_peek_masked"])
+
+    def test_29_zero_leak_covers_masked_actions(self):
+        records, _, _, _ = synthetic()
+        rep = g.zero_leak_check(fitted("shared_masked"),
+                                [g.restrict(records[i], "informed") for i in fitted("shared_masked")["validation_rows"]])
+        self.assertTrue(rep["masked_actions_bitwise_equal"])
+
+    def test_30_inner_prediction_audits_are_serialized(self):
+        res = fitted("shared_masked")
+        for action in g.PEEK_ACTIONS:
+            ranked = res["audit"][action]["selection"]
+            self.assertTrue(ranked)
+            for candidate in ranked:
+                self.assertEqual(len(candidate["per_inner_fold_prediction_visible_1"]), g.N_INNER)
+                self.assertEqual(len(candidate["per_inner_fold_prediction_visible_0"]), g.N_INNER)
+                self.assertTrue(all(x is not None for x in candidate["per_inner_fold_prediction_visible_1"]))
+                self.assertTrue(all(x is not None for x in candidate["per_inner_fold_prediction_visible_0"]))
 
 
 class TestRuntimeHygiene(unittest.TestCase):
@@ -736,6 +772,25 @@ class TestP1MaskAndFiles(unittest.TestCase):
                 w.writeheader()
                 w.writerow({"key": "c_s0_t20", "arm": "peek_continue"})
             expect_fail(self, lambda: g.load_label_csv(missing, keys, g.PEEK_ACTIONS), "csv_missing_field")
+
+    def test_csv_universe_validation_then_slice(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "universe.csv"
+            keys = ["c_s0_t20", "c_s0_t30"]
+            rows = [{"key": k, "arm": a, "local_joint_ok": "True"}
+                    for k in keys for a in g.KNOWN_ACTIONS]
+            with path.open("w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=["key", "arm", "local_joint_ok"])
+                w.writeheader()
+                w.writerows(rows)
+            got = g.load_label_csv_universe(path, keys, [keys[1]])
+            self.assertEqual(set(got), set(g.KNOWN_ACTIONS))
+            self.assertEqual({a: values[0] for a, values in got.items()},
+                             {a: True for a in g.KNOWN_ACTIONS})
+            extra = dict(rows[0], key="unknown_s0_t20")
+            with path.open("a", newline="") as f:
+                csv.DictWriter(f, fieldnames=["key", "arm", "local_joint_ok"]).writerow(extra)
+            expect_fail(self, lambda: g.load_label_csv_universe(path, keys), "csv_unexpected_candidate")
 
 
 class TestP1IsolationAndAudit(unittest.TestCase):

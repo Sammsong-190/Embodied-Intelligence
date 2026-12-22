@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
-import audit_gate2_real_interface as p2  # noqa: E402
+import gate2_real_interface_audit as p2  # noqa: E402
 import gate2_offline_selector as g2  # noqa: E402
 
 
@@ -509,6 +509,59 @@ class TestGate2RealInterfaceP2(unittest.TestCase):
         disk = json.loads(out_path.read_text(encoding="utf-8"))
         self.assertFalse(disk["passed"])
         self.assertEqual(disk["failure_stage"], "env_and_runtime")
+
+    # Extra 27. Zero-candidate chain coverage and data-file source binding
+    def test_27_zero_candidate_chain_is_checked_and_bound(self):
+        troot, fx = self._make_env()
+        rep = self._run(troot, fx)
+        self.assertTrue(rep["passed"], rep["fail_closed_reasons"])
+        history = rep["checks"]["history_chains"]
+        self.assertEqual(history["expected_chain_count"], 4)
+        self.assertEqual(history["zero_candidate_chain_count"], 1)
+        self.assertEqual(history["zero_candidate_chains_checked"], 1)
+        source_paths = {entry["path"] for entry in rep["source_digest"]["files"]}
+        self.assertIn("outputs/gate1a_287/chains/chain_zero_003.json", source_paths)
+        self.assertIn("outputs/gate1b_natural_100/candidates/chain_nat_000_s0_t30.json", source_paths)
+        self.assertIn("outputs/gate1b_natural_100/peek_obs/chain_nat_000_s0_t30_return.npz", source_paths)
+
+    # Extra 28. A wrong but approved-directory NPZ reference must fail closed
+    def test_28_npz_filename_and_directory_binding(self):
+        troot, fx = self._make_env()
+        nat_atom = sorted((troot / p2.NAT_CAND_DIR).glob("*.json"))[0]
+        obj = json.loads(nat_atom.read_text(encoding="utf-8"))
+        key = nat_atom.stem
+        obj["expansion"]["arms"]["shared_peek_prefix"]["peek_obs_files"]["npz"] = str(
+            troot / p2.NAT_PEEK_DIR / f"{key}_wrong.npz"
+        )
+        nat_atom.write_text(json.dumps(obj), encoding="utf-8")
+        lines = []
+        for raw in (troot / p2.ASSET_INDEX_PATH).read_text(encoding="utf-8").splitlines():
+            row = json.loads(raw)
+            if row["key"] == key:
+                row["atom_sha256"] = p2._sha256(nat_atom)
+            lines.append(json.dumps(row, sort_keys=True))
+        (troot / p2.ASSET_INDEX_PATH).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        rep = self._run(troot, fx)
+        self.assertFalse(rep["passed"])
+        self.assertIn("npz:npz_filename_mismatch", rep["fail_closed_reasons"])
+
+        troot2, fx2 = self._make_env()
+        nat_atom2 = sorted((troot2 / p2.NAT_CAND_DIR).glob("*.json"))[0]
+        obj2 = json.loads(nat_atom2.read_text(encoding="utf-8"))
+        key2 = nat_atom2.stem
+        directed_npz = sorted((troot2 / p2.DIR_PEEK_DIR).glob("*_return.npz"))[0]
+        obj2["expansion"]["arms"]["shared_peek_prefix"]["peek_obs_files"]["npz"] = str(directed_npz)
+        nat_atom2.write_text(json.dumps(obj2), encoding="utf-8")
+        lines2 = []
+        for raw in (troot2 / p2.ASSET_INDEX_PATH).read_text(encoding="utf-8").splitlines():
+            row = json.loads(raw)
+            if row["key"] == key2:
+                row["atom_sha256"] = p2._sha256(nat_atom2)
+            lines2.append(json.dumps(row, sort_keys=True))
+        (troot2 / p2.ASSET_INDEX_PATH).write_text("\n".join(lines2) + "\n", encoding="utf-8")
+        rep2 = self._run(troot2, fx2)
+        self.assertFalse(rep2["passed"])
+        self.assertIn("npz:npz_source_directory_mismatch", rep2["fail_closed_reasons"])
 
 
 if __name__ == "__main__":

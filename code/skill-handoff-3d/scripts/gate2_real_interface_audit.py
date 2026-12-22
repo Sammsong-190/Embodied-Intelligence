@@ -52,7 +52,7 @@ P1_SOURCE_COMMIT = "9ffa38daa27d3442226de76030f491882155e00c"
 P1_REPORT_COMMIT = "68ab73dc2858c54ef062b59c65a6e58c4d40bc26"
 FROZEN_SPEC_COMMIT = "88f3c9200e3d48f7f3d9722313e08be3b52d1456"
 
-P2_SCRIPT_PATH = "scripts/audit_gate2_real_interface.py"
+P2_SCRIPT_PATH = "scripts/gate2_real_interface_audit.py"
 P2_TEST_PATH = "tests/test_gate2_real_interface.py"
 P1_SCRIPT_PATH = "scripts/gate2_offline_selector.py"
 P1_TEST_PATH = "tests/test_gate2_offline_selector.py"
@@ -69,7 +69,8 @@ OLD_PRECHECK_PATH = g2.OLD_PRECHECK_PATH
 OLD_PRECHECK_SHA256 = g2.OLD_PRECHECK_SHA256
 P1_PRECHECK_PATH = "outputs/gate2_selector_cpu_prep/p1_cpu_precheck.json"
 P1_PRECHECK_SHA256 = "b5aad5f9dcdb024c8fc017319715c7135f7f695de93c871a123564d9664f3b1c"
-P2_OUT_PATH = "outputs/gate2_selector_cpu_prep/p2_real_interface_precheck.json"
+LEGACY_P2_OUT_PATH = "outputs/gate2_selector_cpu_prep/p2_real_interface_precheck.json"
+P2_OUT_PATH = "outputs/gate2_selector_cpu_prep/p2_real_interface_precheck_v2.json"
 
 NAT_CAND_DIR = "outputs/gate1b_natural_100/candidates"
 DIR_CAND_DIR = "outputs/gate1b_directed_187/candidates"
@@ -77,14 +78,28 @@ NAT_PEEK_DIR = "outputs/gate1b_natural_100/peek_obs"
 DIR_PEEK_DIR = "outputs/gate1b_directed_187/peek_obs"
 GATE1A_CHAINS_DIR = "outputs/gate1a_287/chains"
 
-SOURCE_DIGEST_FILES = tuple(sorted((
+SOURCE_DIGEST_STATIC_FILES = tuple(sorted((
     CONFIG_PATH,
     SPEC_PATH,
     ASSET_INDEX_PATH,
+    CSV_OUTCOMES_PATH,
+    CHAIN_INDEX_PATH,
     P2_SCRIPT_PATH,
     P1_SCRIPT_PATH,
+    P1_TEST_PATH,
     P2_TEST_PATH,
 )))
+# Kept as a public compatibility name for synthetic callers. Real runs use the
+# discovered input manifest below so every file actually read or scanned is bound.
+SOURCE_DIGEST_FILES = SOURCE_DIGEST_STATIC_FILES
+
+SOURCE_DIGEST_DATA_GLOBS = (
+    GATE1A_CHAINS_DIR + "/*.json",
+    NAT_CAND_DIR + "/*.json",
+    DIR_CAND_DIR + "/*.json",
+    NAT_PEEK_DIR + "/*.npz",
+    DIR_PEEK_DIR + "/*.npz",
+)
 
 EXPECTED_PROTECTED_EXTRA = {
     "docs/gate1_4_protocol_v1.md": "0a4da34090c161d44a4983506e1bb4f400c791632e86a42203dfb3fb58b42311",
@@ -160,7 +175,11 @@ FORBIDDEN_P2_MODULES = (
 
 
 def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _safe_sha(path: Path) -> str | None:
@@ -256,9 +275,27 @@ def _p2_base_flags() -> dict:
     }
 
 
-def compute_source_digest(root: Path = ROOT, files: tuple[str, ...] = SOURCE_DIGEST_FILES) -> dict:
+def discover_source_digest_files(root: Path = ROOT) -> tuple[str, ...]:
+    """Return a deterministic manifest of code and every P2 data file read or scanned."""
     root = Path(root)
-    sorted_files = sorted(set(files))
+    files = set(SOURCE_DIGEST_STATIC_FILES)
+    for pattern in SOURCE_DIGEST_DATA_GLOBS:
+        matches = sorted(root.glob(pattern))
+        directory = pattern.rsplit("/", 1)[0]
+        parent = (root / directory).resolve()
+        if not parent.is_dir():
+            raise g2.FailClosed(f"source_digest_input_dir_missing:{directory}")
+        for path in matches:
+            if not path.is_file():
+                raise g2.FailClosed(f"source_digest_input_not_file:{_rel_str(path, root)}")
+            files.add(_rel_str(path, root))
+    return tuple(sorted(files))
+
+
+def compute_source_digest(root: Path = ROOT, files: tuple[str, ...] | None = None) -> dict:
+    root = Path(root)
+    resolved_files = discover_source_digest_files(root) if files is None else tuple(files)
+    sorted_files = sorted(set(resolved_files))
     entries = []
     for rel in sorted_files:
         p = root / rel
@@ -271,7 +308,7 @@ def compute_source_digest(root: Path = ROOT, files: tuple[str, ...] = SOURCE_DIG
         "algorithm": "sha256(utf8(json.dumps([{path, sha256}, ...], sort_keys=True, separators=(',', ':'))))",
         "files": entries,
         "source_digest_sha256": digest,
-        "excluded": [P2_OUT_PATH, P1_PRECHECK_PATH, OLD_PRECHECK_PATH],
+        "excluded": [P2_OUT_PATH, LEGACY_P2_OUT_PATH, P1_PRECHECK_PATH, OLD_PRECHECK_PATH],
     }
 
 
@@ -352,7 +389,7 @@ def atomic_write_p2_report(
     path: Path,
     payload: dict,
     root: Path = ROOT,
-    protected_rel_paths: tuple[str, ...] = (OLD_PRECHECK_PATH, P1_PRECHECK_PATH),
+    protected_rel_paths: tuple[str, ...] = (OLD_PRECHECK_PATH, P1_PRECHECK_PATH, LEGACY_P2_OUT_PATH),
 ) -> None:
     path = Path(path)
     resolved = path.resolve()
@@ -440,6 +477,10 @@ def audit_workset(root: Path, expected_counts: dict | None = EXPECTED_REAL_COUNT
     disk_tuple_to_paths: dict[tuple, list[str]] = defaultdict(list)
     nat_indices: list[int] = []
     dir_indices: list[int] = []
+    atom_metadata_presence: dict[str, Counter] = {
+        "natural": Counter(),
+        "directed_nonoverlap": Counter(),
+    }
 
     for source_tag, cand_dir in (("natural", nat_dir), ("directed_nonoverlap", dir_dir)):
         for fp in sorted(cand_dir.glob("*.json")):
@@ -464,6 +505,14 @@ def audit_workset(root: Path, expected_counts: dict | None = EXPECTED_REAL_COUNT
             if type(si) is not int or type(t_phys) is not int:
                 anomalies["atom_invalid_subtask_or_t_phys"].append(rel)
                 continue
+
+            if "t_det" not in cand or type(cand.get("t_det")) is not int or cand.get("t_det") != t_phys:
+                anomalies["atom_t_det_mismatch"].append({
+                    "key": f"{cid}_s{si}_t{t_phys}",
+                    "t_phys": t_phys,
+                    "t_det": cand.get("t_det"),
+                    "path": rel,
+                })
 
             key = f"{cid}_s{si}_t{t_phys}"
             tup = (cid, si, t_phys)
@@ -641,6 +690,41 @@ def audit_workset(root: Path, expected_counts: dict | None = EXPECTED_REAL_COUNT
                         "source": "asset_index_dir_has_nat_idx", "key": key,
                     })
 
+            atom_cand = disk["atom"].get("candidate", {})
+            # These fields are present in the sealed atom schema and are also
+            # copied into asset_index.jsonl. Keep the check strict. Fields
+            # derived from chain JSON are reported explicitly below because
+            # they are not stored in Natural atoms.
+            for field in (
+                "candidate_after_first_failure",
+                "peek_and_stay_selected",
+            ):
+                if field not in atom_cand:
+                    anomalies["atom_required_metadata_missing"].append({
+                        "key": key, "field": field, "path": disk["atom_path"],
+                    })
+                else:
+                    atom_metadata_presence[disk["source"]][field] += 1
+                    if type(atom_cand[field]) is not type(row.get(field)) or atom_cand[field] != row.get(field):
+                        anomalies["atom_asset_metadata_mismatch"].append({
+                            "key": key, "field": field,
+                            "atom": atom_cand[field], "asset_index": row.get(field),
+                        })
+
+            if disk["source"] == "directed_nonoverlap":
+                for field in (
+                    "n_sequence",
+                    "n_sealed_subtasks",
+                    "truncated_sequence_last_executed",
+                ):
+                    if field in atom_cand:
+                        atom_metadata_presence[disk["source"]][field] += 1
+                        if type(atom_cand[field]) is not type(row.get(field)) or atom_cand[field] != row.get(field):
+                            anomalies["atom_asset_metadata_mismatch"].append({
+                                "key": key, "field": field,
+                                "atom": atom_cand[field], "asset_index": row.get(field),
+                            })
+
         candidates_by_key[key] = row
 
     for key in sorted(set(disk_atoms_by_key) - set(candidates_by_key)):
@@ -662,6 +746,7 @@ def audit_workset(root: Path, expected_counts: dict | None = EXPECTED_REAL_COUNT
     read_counts["chain_index_csv"] += 1
     cand_count_per_chain = Counter(r["chain_id"] for r in candidates_by_key.values())
     seen_ci_chains: set[str] = set()
+    chain_index_rows: dict[str, dict] = {}
     with ci_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         for i, crow in enumerate(reader):
@@ -673,6 +758,7 @@ def audit_workset(root: Path, expected_counts: dict | None = EXPECTED_REAL_COUNT
                 anomalies["chain_index_duplicate_chain_id"].append(cid)
                 continue
             seen_ci_chains.add(cid)
+            chain_index_rows[cid] = dict(crow)
             if cid not in union_set:
                 anomalies["chain_index_chain_not_in_config"].append(cid)
                 continue
@@ -776,6 +862,30 @@ def audit_workset(root: Path, expected_counts: dict | None = EXPECTED_REAL_COUNT
         "anomaly_counts": anomaly_counts,
         "anomalies": {k: v[:25] for k, v in sorted(anomalies.items())},
         "read_counts": dict(read_counts),
+        "atom_metadata_contract": {
+            "required_and_checked": [
+                "candidate.chain_id",
+                "candidate.subtask_index",
+                "candidate.t_phys",
+                "candidate.t_det",
+                "candidate_after_first_failure",
+                "peek_and_stay_selected",
+                "natural_candidate_index_or_directed_candidate_index",
+            ],
+            "derived_from_chain_or_asset_index": [
+                "task",
+                "n_sequence",
+                "n_sealed_subtasks",
+                "is_last_subtask",
+                "truncated_sequence_last_executed",
+                "valid_peek",
+                "gate1a_sha256",
+            ],
+            "presence_by_source": {
+                source: dict(sorted(counter.items()))
+                for source, counter in atom_metadata_presence.items()
+            },
+        },
     }
     sets_meta = {
         "union": union_set,
@@ -784,6 +894,7 @@ def audit_workset(root: Path, expected_counts: dict | None = EXPECTED_REAL_COUNT
         "overlap": overlap_set,
         "directed_nonoverlap": dir_only_set,
         "directed_full": dir_set,
+        "chain_index_rows": chain_index_rows,
     }
     return report, candidates_by_key, disk_atoms_by_key, sets_meta
 
@@ -1037,13 +1148,120 @@ def audit_arm_outcomes_and_labels(
 def audit_history_chains(
     root: Path,
     candidates_by_key: dict[str, dict],
+    expected_chain_ids: set[str] | None = None,
+    chain_index_rows: dict[str, dict] | None = None,
 ) -> tuple[dict, dict[str, list[dict]], dict[str, dict]]:
-    """Verify Gate 1A chain structural integrity and complete public prefix 10..t_phys."""
+    """Verify all expected Gate 1A chains and candidate prefixes 10..t_phys."""
     root = Path(root)
     anomalies: dict[str, list] = defaultdict(list)
     chain_cache: dict[str, dict] = {}
     projected_prefixes: dict[str, list[dict]] = {}
     chain_meta: dict[str, dict] = {}
+    chain_file_consistency_checked: set[str] = set()
+
+    candidate_chain_ids = {r["chain_id"] for r in candidates_by_key.values()}
+    chain_ids_to_read = set(expected_chain_ids or candidate_chain_ids)
+    chain_index_rows = chain_index_rows or {}
+
+    def load_chain(cid: str, context_key: str | None = None) -> dict | None:
+        if cid in chain_cache:
+            return chain_cache[cid]
+        cpath = _assert_approved_data_path(
+            root / GATE1A_CHAINS_DIR / f"{cid}.json",
+            root,
+            (GATE1A_CHAINS_DIR,),
+        )
+        if not cpath.is_file():
+            anomalies["chain_file_missing"].append({
+                "key": context_key, "chain_id": cid,
+            })
+            return None
+        raw_bytes = cpath.read_bytes()
+        sha = hashlib.sha256(raw_bytes).hexdigest()
+        chain_obj = json.loads(raw_bytes.decode("utf-8"))
+        chain_cache[cid] = {"obj": chain_obj, "sha256": sha}
+        return chain_cache[cid]
+
+    def check_chain_file_binding(cid: str, context_key: str | None = None) -> None:
+        if cid in chain_file_consistency_checked or cid not in chain_cache:
+            return
+        entry = chain_cache[cid]
+        chain_obj = entry["obj"]
+        sha = entry["sha256"]
+        if chain_obj.get("chain_id") != cid:
+            anomalies["chain_file_top_chain_id_mismatch"].append({
+                "key": context_key, "chain_id": cid,
+                "file_chain_id": chain_obj.get("chain_id"),
+            })
+        ci = chain_index_rows.get(cid)
+        if ci is not None:
+            expected_sha = ci.get("gate1a_sha256")
+            if expected_sha and expected_sha != sha:
+                anomalies["chain_index_gate1a_sha256_mismatch"].append({
+                    "chain_id": cid, "index": expected_sha, "disk": sha,
+                })
+            for field, actual in (
+                ("n_sequence", len(chain_obj.get("sequence", [])) if isinstance(chain_obj.get("sequence"), list) else None),
+                ("n_sealed_subtasks", len(chain_obj.get("subtasks", [])) if isinstance(chain_obj.get("subtasks"), list) else None),
+            ):
+                raw_expected = ci.get(field)
+                if raw_expected not in (None, ""):
+                    try:
+                        expected = _strict_int_str(raw_expected, f"chain_index.{field}")
+                    except g2.FailClosed:
+                        anomalies["chain_index_invalid_count"].append({
+                            "chain_id": cid, "field": field, "raw": raw_expected,
+                        })
+                    else:
+                        if actual != expected:
+                            anomalies["chain_index_chain_structure_mismatch"].append({
+                                "chain_id": cid, "field": field,
+                                "index": expected, "disk": actual,
+                            })
+        chain_file_consistency_checked.add(cid)
+
+    # Explicitly inspect chains that have no candidate atom. They participate
+    # in the fixed fold universe and must not disappear from the P2 audit.
+    zero_candidate_chain_ids = sorted(chain_ids_to_read - candidate_chain_ids)
+    for cid in zero_candidate_chain_ids:
+        entry = load_chain(cid)
+        if entry is None:
+            continue
+        check_chain_file_binding(cid)
+        chain_obj = entry["obj"]
+        seq = chain_obj.get("sequence")
+        subtasks = chain_obj.get("subtasks")
+        if not isinstance(seq, list) or not seq or any(type(n) is not str or not n for n in seq):
+            anomalies["zero_candidate_chain_invalid_sequence"].append(cid)
+            continue
+        if not isinstance(subtasks, list) or not subtasks:
+            anomalies["zero_candidate_chain_invalid_subtasks"].append(cid)
+            continue
+        if len(subtasks) > len(seq):
+            anomalies["zero_candidate_chain_subtasks_longer_than_sequence"].append(cid)
+        for idx, sub in enumerate(subtasks):
+            if not isinstance(sub, dict):
+                anomalies["zero_candidate_chain_subtask_not_dict"].append({"chain_id": cid, "idx": idx})
+                continue
+            if idx < len(seq) and sub.get("name") != seq[idx]:
+                anomalies["zero_candidate_chain_subtask_name_mismatch"].append({
+                    "chain_id": cid, "idx": idx,
+                    "subtask_name": sub.get("name"), "sequence_name": seq[idx],
+                })
+            if "index" in sub and sub["index"] != idx:
+                anomalies["zero_candidate_chain_subtask_index_mismatch"].append({
+                    "chain_id": cid, "idx": idx, "subtask_index": sub["index"],
+                })
+        ci = chain_index_rows.get(cid)
+        if ci is not None:
+            try:
+                n_candidates = _strict_int_str(ci.get("n_candidates", ""), "chain_index.n_candidates")
+            except g2.FailClosed:
+                n_candidates = None
+            if n_candidates != 0:
+                anomalies["zero_candidate_chain_count_mismatch"].append({
+                    "chain_id": cid, "n_candidates": ci.get("n_candidates"),
+                })
 
     truncated_last_executed_keys: list[str] = []
     full_seq_last_subtask_keys: list[str] = []
@@ -1055,19 +1273,9 @@ def audit_history_chains(
         t_phys = cand["t_phys"]
         cand_task = cand.get("task")
 
-        if cid not in chain_cache:
-            cpath = _assert_approved_data_path(
-                root / GATE1A_CHAINS_DIR / f"{cid}.json",
-                root,
-                (GATE1A_CHAINS_DIR,),
-            )
-            if not cpath.is_file():
-                anomalies["chain_file_missing"].append({"key": key, "chain_id": cid})
-                continue
-            raw_bytes = cpath.read_bytes()
-            sha = hashlib.sha256(raw_bytes).hexdigest()
-            chain_obj = json.loads(raw_bytes.decode("utf-8"))
-            chain_cache[cid] = {"obj": chain_obj, "sha256": sha}
+        if cid not in chain_cache and load_chain(cid, context_key=key) is None:
+            continue
+        check_chain_file_binding(cid, context_key=key)
 
         sealed = chain_cache[cid]["obj"]
         sha = chain_cache[cid]["sha256"]
@@ -1246,6 +1454,9 @@ def audit_history_chains(
             chain_meta[k]["is_last_subtask"] is False for k in truncated_last_executed_keys if k in chain_meta
         ),
         "full_sequence_last_subtask_count": len(full_seq_last_subtask_keys),
+        "expected_chain_count": len(chain_ids_to_read),
+        "zero_candidate_chain_count": len(zero_candidate_chain_ids),
+        "zero_candidate_chains_checked": len([cid for cid in zero_candidate_chain_ids if cid in chain_cache]),
         "anomaly_counts": anomaly_counts,
         "anomalies": {k: v[:25] for k, v in sorted(anomalies.items())},
         "read_counts": {"gate1a_chains": len(chain_cache)},
@@ -1386,6 +1597,21 @@ def audit_peek_npz(
             anomalies["unapproved_npz_path"].append({"key": key, "reason": exc.reason})
             continue
 
+        expected_peek_dir = root / (NAT_PEEK_DIR if disk["source"] == "natural" else DIR_PEEK_DIR)
+        if npz_path.parent != expected_peek_dir.resolve():
+            anomalies["npz_source_directory_mismatch"].append({
+                "key": key,
+                "path": _rel_str(npz_path, root),
+                "expected_directory": expected_peek_dir.relative_to(root).as_posix(),
+            })
+        expected_name = f"{key}_return.npz"
+        if npz_path.name != expected_name:
+            anomalies["npz_filename_mismatch"].append({
+                "key": key,
+                "path": _rel_str(npz_path, root),
+                "expected_name": expected_name,
+            })
+
         res_str = str(npz_path)
         if res_str in referenced_return_paths:
             counts["duplicate_reference"] += 1
@@ -1452,6 +1678,8 @@ def audit_peek_npz(
         "pickle_or_object_count": counts["pickle_or_object"],
         "unreadable_file_count": counts["unreadable_file"],
         "duplicate_reference_count": counts["duplicate_reference"],
+        "source_directory_binding_checked": True,
+        "filename_binding_checked": True,
         "selector_keys_verified": list(SELECTOR_NPZ_KEYS),
         "i_peek_robot_obs_excluded_from_selector_load": True,
         "allow_pickle": False,
@@ -1753,7 +1981,7 @@ def run_p2_audit(
     root: Path = ROOT,
     out_path: Path | None = None,
     expected_source_digest: str | None = None,
-    source_files: tuple[str, ...] = SOURCE_DIGEST_FILES,
+    source_files: tuple[str, ...] | None = None,
     expected_protected_map: dict[str, str] | None = None,
     expected_counts: dict | None = EXPECTED_REAL_COUNTS,
     check_git_dirty: bool = True,
@@ -1859,7 +2087,12 @@ def run_p2_audit(
 
         stage = "history_chains"
         _maybe_hook(stage)
-        chains_rep, projected_prefixes, chain_meta = audit_history_chains(root, candidates_by_key)
+        chains_rep, projected_prefixes, chain_meta = audit_history_chains(
+            root,
+            candidates_by_key,
+            expected_chain_ids=sets_meta.get("union", set()),
+            chain_index_rows=sets_meta.get("chain_index_rows", {}),
+        )
         checks["history_chains"] = chains_rep
         for k, v in chains_rep["read_counts"].items():
             read_counts[k] += v
@@ -2066,18 +2299,21 @@ def build_synthetic_fixture(root: Path) -> dict:
         (SPEC_PATH, "synthetic frozen spec v1\n"),
         (P2_SCRIPT_PATH, "# synthetic p2 script\n"),
         (P1_SCRIPT_PATH, "# synthetic p1 script\n"),
+        (P1_TEST_PATH, "# synthetic p1 test\n"),
         (P2_TEST_PATH, "# synthetic p2 test\n"),
         (OLD_PRECHECK_PATH, '{"archived": true}\n'),
         (P1_PRECHECK_PATH, '{"p1": true}\n'),
     ):
         (root / rel).write_text(content, encoding="utf-8")
 
-    c_nat, c_ov, c_dir = "chain_nat_000", "chain_ov_001", "chain_dir_002"
+    c_nat, c_ov, c_dir, c_zero = (
+        "chain_nat_000", "chain_ov_001", "chain_dir_002", "chain_zero_003",
+    )
     cfg = {
         "sets": {
-            "natural_ids": [c_nat, c_ov],
+            "natural_ids": [c_nat, c_ov, c_zero],
             "directed_ids": [c_ov, c_dir],
-            "union_ids": [c_nat, c_ov, c_dir],
+            "union_ids": [c_nat, c_ov, c_dir, c_zero],
         }
     }
     (root / CONFIG_PATH).write_text(json.dumps(cfg, indent=1), encoding="utf-8")
@@ -2119,6 +2355,7 @@ def build_synthetic_fixture(root: Path) -> dict:
         c_nat: (5, {0: 60, 1: 40, 2: 30, 3: 30, 4: 40}),
         c_ov: (3, {0: 40, 1: 40, 2: 350}),
         c_dir: (4, {0: 40, 1: 40, 2: 40, 3: 360}),
+        c_zero: (1, {0: 40}),
     }
     chain_shas = {}
     for cid, (n_sub, max_ts) in chain_specs.items():
@@ -2193,7 +2430,14 @@ def build_synthetic_fixture(root: Path) -> dict:
             write_valid_npz(stay_npz)
             arms["peek_and_stay"] = {"peek_obs_files": {"npz": str(stay_npz)}}
 
-        cand_obj = {"chain_id": cid, "subtask_index": si, "t_phys": t_phys, "t_det": t_phys}
+        cand_obj = {
+            "chain_id": cid,
+            "subtask_index": si,
+            "t_phys": t_phys,
+            "t_det": t_phys,
+            "candidate_after_first_failure": False,
+            "peek_and_stay_selected": bool(cd["stay"]),
+        }
         atom_obj = {"chain_id": cid, "candidate": cand_obj, "expansion": {"arms": arms}}
         if src == "natural":
             cand_obj["natural_candidate_index"] = cidx
@@ -2227,6 +2471,8 @@ def build_synthetic_fixture(root: Path) -> dict:
             "n_sealed_subtasks": n_sub,
             "truncated_sequence_last_executed": (si == n_sub - 1 and n_sub < len(seq)),
             "valid_peek": valid_peek,
+            "candidate_after_first_failure": False,
+            "peek_and_stay_selected": bool(cd["stay"]),
         })
 
         for arm in g2.KNOWN_ACTIONS:
@@ -2272,10 +2518,10 @@ def build_synthetic_fixture(root: Path) -> dict:
             ],
         )
         w.writeheader()
-        for cid in (c_nat, c_ov, c_dir):
+        for cid in (c_nat, c_ov, c_dir, c_zero):
             w.writerow({
                 "chain_id": cid,
-                "in_natural": str(cid in (c_nat, c_ov)),
+                "in_natural": str(cid in (c_nat, c_ov, c_zero)),
                 "in_directed_full": str(cid in (c_ov, c_dir)),
                 "in_directed_nonoverlap": str(cid == c_dir),
                 "in_overlap": str(cid == c_ov),
@@ -2292,11 +2538,11 @@ def build_synthetic_fixture(root: Path) -> dict:
         P1_PRECHECK_PATH: _sha256(root / P1_PRECHECK_PATH),
     }
     expected_counts = {
-        "union_chains": 3,
-        "natural_chains": 2,
+        "union_chains": 4,
+        "natural_chains": 3,
         "directed_full_chains": 2,
         "directed_nonoverlap_chains": 1,
-        "natural_only_chains": 1,
+        "natural_only_chains": 2,
         "overlap_chains": 1,
         "directed_only_chains": 1,
         "unique_candidates": 5,
@@ -2314,7 +2560,7 @@ def build_synthetic_fixture(root: Path) -> dict:
     return {
         "expected_protected_map": protected_map,
         "expected_counts": expected_counts,
-        "source_files": SOURCE_DIGEST_FILES,
+        "source_files": discover_source_digest_files(root),
         "chains": {"nat": c_nat, "ov": c_ov, "dir": c_dir},
     }
 

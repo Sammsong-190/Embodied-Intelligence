@@ -46,6 +46,17 @@ ASSET_INDEX_SHA256 = "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec4
 OLD_PRECHECK_PATH = "outputs/gate2_selector_cpu_prep/cpu_precheck.json"
 OLD_PRECHECK_SHA256 = "3d68981b176307dd395fc68e9320a892ef6da0bd76df4a838ada4b9336115575"
 PRECHECK_OUT = "outputs/gate2_selector_cpu_prep/p1_cpu_precheck.json"
+PRECHECK_OUT_SHA256 = "b5aad5f9dcdb024c8fc017319715c7135f7f695de93c871a123564d9664f3b1c"
+LEGACY_P2_PRECHECK_PATH = "outputs/gate2_selector_cpu_prep/p2_real_interface_precheck.json"
+LEGACY_P2_PRECHECK_SHA256 = "4cc9eb164da45583ba045758202f0969150f8451933a7e6beeeacadbaef89b11"
+P2_PRECHECK_V2_PATH = "outputs/gate2_selector_cpu_prep/p2_real_interface_precheck_v2.json"
+P2_PRECHECK_V2_SHA256 = "d437b82feab2752a79148090df9ac837f9cd58ffdc45b7de09b782744cbd4117"
+PROTECTED_PRECHECK_SHA256 = {
+    OLD_PRECHECK_PATH: OLD_PRECHECK_SHA256,
+    PRECHECK_OUT: PRECHECK_OUT_SHA256,
+    LEGACY_P2_PRECHECK_PATH: LEGACY_P2_PRECHECK_SHA256,
+    P2_PRECHECK_V2_PATH: P2_PRECHECK_V2_SHA256,
+}
 PROTOCOL = "gate2-offline-selector-cpu-prep-p1"
 STOP_POINT = "gate2_selector_cpu_prep_complete_awaiting_review"
 P3A_PRECHECK_OUT = "outputs/gate2_selector_cpu_prep/p3a_synthetic_precheck.json"
@@ -659,26 +670,39 @@ def load_label_csv(path, candidate_keys, actions) -> dict:
     return {a: [seen[(k, a)] for k in candidate_keys] for a in actions}
 
 
-def load_label_csv_universe(path, universe_keys, selected_keys=None, actions=KNOWN_ACTIONS) -> dict:
-    """Validate the complete candidate/action universe before returning a strict subset.
+def load_label_csv_universe(path, universe_keys, selected_keys=None, actions=KNOWN_ACTIONS, *,
+                            selected_actions=None) -> dict:
+    """Validate the complete six-arm CSV universe before returning a strict slice.
 
-    The real M1 CSV is a Union table.  Callers must validate that complete table first
-    and only then slice a population such as main_871.  Extra rows are therefore an
-    integrity error, never silently ignored.
+    ``actions`` is retained as a compatibility argument and must remain the complete
+    ``KNOWN_ACTIONS`` tuple.  Callers that need only Peek outputs use ``selected_actions``
+    after the full six-arm table has passed integrity checks.
     """
     path = Path(path)
     if not path.is_file():
         _fail("csv_missing")
-    universe_keys = tuple(universe_keys)
-    selected_keys = universe_keys if selected_keys is None else tuple(selected_keys)
-    actions = tuple(actions)
-    if not universe_keys or len(set(universe_keys)) != len(universe_keys):
+    try:
+        universe_keys = tuple(universe_keys)
+        selected_keys = universe_keys if selected_keys is None else tuple(selected_keys)
+        requested_universe_actions = tuple(actions)
+        output_actions = KNOWN_ACTIONS if selected_actions is None else tuple(selected_actions)
+    except Exception as exc:
+        _fail(f"csv_universe_arguments_invalid:{type(exc).__name__}", exc)
+    if (not universe_keys or any(type(k) is not str or k == "" for k in universe_keys)
+            or len(set(universe_keys)) != len(universe_keys)):
         _fail("csv_universe_keys_invalid")
-    if any(k not in set(universe_keys) for k in selected_keys):
+    if (not selected_keys or any(type(k) is not str or k == "" for k in selected_keys)
+            or len(set(selected_keys)) != len(selected_keys)):
+        _fail("csv_selected_keys_invalid")
+    universe_set = set(universe_keys)
+    if any(k not in universe_set for k in selected_keys):
         _fail("csv_selected_key_outside_universe")
-    if len(set(actions)) != len(actions) or any(a not in KNOWN_ACTIONS for a in actions):
-        _fail("csv_actions_invalid")
-    expected = {(k, a) for k in universe_keys for a in actions}
+    if requested_universe_actions != KNOWN_ACTIONS:
+        _fail("csv_universe_requires_all_known_actions")
+    if (not output_actions or len(set(output_actions)) != len(output_actions)
+            or any(a not in KNOWN_ACTIONS for a in output_actions)):
+        _fail("csv_selected_actions_invalid")
+    expected = {(k, a) for k in universe_keys for a in KNOWN_ACTIONS}
     seen = {}
     try:
         with path.open("r", encoding="utf-8", newline="") as f:
@@ -692,9 +716,9 @@ def load_label_csv_universe(path, universe_keys, selected_keys=None, actions=KNO
                 key, arm = row.get("key"), row.get("arm")
                 if key in (None, "") or arm in (None, ""):
                     _fail(f"csv_missing_field:row={i}")
-                if key not in set(universe_keys):
+                if key not in universe_set:
                     _fail(f"csv_unexpected_candidate:{key}:{arm}")
-                if arm not in actions:
+                if arm not in KNOWN_ACTIONS:
                     _fail(f"csv_unexpected_arm:{key}:{arm}")
                 pair = (key, arm)
                 if pair in seen:
@@ -710,7 +734,7 @@ def load_label_csv_universe(path, universe_keys, selected_keys=None, actions=KNO
         _fail(f"csv_candidate_action_missing:{missing[0][0]}:{missing[0][1]}")
     if extra:
         _fail(f"csv_unexpected_candidate:{extra[0][0]}:{extra[0][1]}")
-    return {a: [seen[(k, a)] for k in selected_keys] for a in actions}
+    return {a: [seen[(k, a)] for k in selected_keys] for a in output_actions}
 
 
 # ---------------------------------------------------------------- B.2 summaries
@@ -1105,7 +1129,17 @@ def _hgb_params_finite(model) -> bool:
     return True
 
 
+def _binary_classes_valid(model) -> bool:
+    try:
+        classes = np.asarray(getattr(model, "classes_"))
+    except Exception:
+        return False
+    return bool(classes.shape == (2,) and np.array_equal(classes, np.asarray([0, 1])))
+
+
 def _model_finite(model, family: str, X: np.ndarray) -> bool:
+    if not _binary_classes_valid(model):
+        return False
     if family == "lr":
         return bool(np.all(np.isfinite(model.coef_)) and np.all(np.isfinite(model.intercept_)))
     if family == "hgb":
@@ -1192,6 +1226,12 @@ class BinaryHead:
             audit["prediction_status"] = self.fit_audit["fit_status"] if self.fit_audit else "prior"
             self.prediction_audits.append(audit)
             return p
+        if not _binary_classes_valid(self.model):
+            audit["prediction_status"] = "fallback_prior_invalid_model_classes"
+            audit["prediction_fallback_count"] = n
+            audit["prediction_fallback_reason"] = "model_classes_not_binary_0_1"
+            self.prediction_audits.append(audit)
+            return np.full(n, self.prior, dtype=np.float64)
         p = self.model.predict_proba(X)[:, 1].astype(np.float64)
         if p.shape != (n,) or not np.all(np.isfinite(p)) or np.any(p < 0.0) or np.any(p > 1.0):
             audit["prediction_status"] = "fallback_prior_nonfinite_predictions"
@@ -1350,23 +1390,53 @@ def choose_action(scores: dict, legal: list, action_set: str | None = None) -> s
     return min(tied, key=lambda a: ACTION_KIND_PRIORITY.index(a.split("_", 1)[1]))
 
 
+def _validated_probability_arrays(probabilities: dict, actions: tuple, n: int) -> dict:
+    if not isinstance(probabilities, dict):
+        _fail("probabilities_not_dict")
+    if set(probabilities) != set(actions):
+        _fail("probability_actions_mismatch")
+    arrays = {}
+    for action in actions:
+        try:
+            arr = np.asarray(probabilities[action])
+        except Exception as exc:
+            _fail(f"probability_array_unreadable:{action}", exc)
+        if arr.shape != (n,):
+            _fail(f"probability_length_mismatch:{action}")
+        if arr.dtype.kind == "b":
+            _fail(f"invalid_action_prob_bool:{action}")
+        if arr.dtype.kind not in "iuf":
+            _fail(f"invalid_action_prob_dtype:{action}:{arr.dtype}")
+        for i, raw in enumerate(arr):
+            if type(raw) is bool or type(raw) is np.bool_:
+                _fail(f"invalid_action_prob_bool:{action}:{i}")
+            if not isinstance(raw, (int, float, np.integer, np.floating)):
+                _fail(f"invalid_action_prob_type:{action}:{i}")
+            value = float(raw)
+            if not math.isfinite(value):
+                _fail(f"non_finite_action_prob:{action}:{i}")
+            if not (0.0 <= value <= 1.0):
+                _fail(f"action_prob_out_of_range:{action}:{i}")
+        arrays[action] = arr
+    return arrays
+
+
 def actions_from_probabilities(records, probabilities: dict, action_set: str) -> list:
-    """Choose one legal action per record from a probability block."""
+    """Validate every probability, including masked rows, before choosing legal actions."""
     actions = PEEK_ACTIONS if action_set == "peek" else DIRECT_ACTIONS if action_set == "direct" else None
     if actions is None:
         _fail(f"unknown_action_set:{action_set}")
-    if set(probabilities) != set(actions):
-        _fail(f"probability_actions_mismatch:{action_set}")
-    n = len(records)
-    if any(np.asarray(probabilities[a]).shape != (n,) for a in actions):
-        _fail("probability_length_mismatch")
+    if not isinstance(records, (list, tuple)):
+        _fail("records_not_sequence")
+    arrays = _validated_probability_arrays(probabilities, actions, len(records))
     chosen = []
     for i, rec in enumerate(records):
         legal = legal_actions(rec["t_phys"], action_set)
         if not legal:
             chosen.append(None)
         else:
-            chosen.append(choose_action({a: float(probabilities[a][i]) for a in actions}, legal, action_set))
+            scores = {a: float(arrays[a][i]) for a in actions}
+            chosen.append(choose_action(scores, legal, action_set))
     return chosen
 
 
@@ -1537,8 +1607,17 @@ def _jsonable_rank(ranked: list) -> list:
             "per_inner_fold_fit_status": [f["fit_status"] for f in r["per_inner_fold"]],
             "per_inner_fold_warnings": [f["warnings"] for f in r["per_inner_fold"]],
             "per_inner_fold_fallback": [f["fallback"] for f in r["per_inner_fold"]],
+            "per_inner_fold_fit_fallback": [f["fallback"] for f in r["per_inner_fold"]],
             "per_inner_fold_prediction_visible_1": [f.get("prediction_visible_1") for f in r["per_inner_fold"]],
             "per_inner_fold_prediction_visible_0": [f.get("prediction_visible_0") for f in r["per_inner_fold"]],
+            "per_inner_fold_prediction_fallback_visible_1": [
+                (f.get("prediction_visible_1") or {}).get("prediction_fallback_reason")
+                for f in r["per_inner_fold"]
+            ],
+            "per_inner_fold_prediction_fallback_visible_0": [
+                (f.get("prediction_visible_0") or {}).get("prediction_fallback_reason")
+                for f in r["per_inner_fold"]
+            ],
         }
         if "combined_loss" in r:
             item["loss_visible_1"] = r["loss_visible_1"]
@@ -1553,7 +1632,16 @@ def fit_predict_outer_fold(records, labels_by_action, chain_ids, outer, k, model
     group, paired = role["group"], role["paired_masking"]
     actions = DIRECT_ACTIONS if model_name == "no_peek" else PEEK_ACTIONS
     action_set = "direct" if model_name == "no_peek" else "peek"
-    masked_labels, label_mask = mask_action_labels(records, labels_by_action, action_set)
+    if not isinstance(labels_by_action, dict) or not set(actions) <= set(labels_by_action):
+        _fail("missing_action_labels_for_outer_fold")
+    n_records = len(records)
+    for action in actions:
+        try:
+            n_labels = len(labels_by_action[action])
+        except Exception as exc:
+            _fail(f"label_length_unreadable:{action}", exc)
+        if n_labels != n_records:
+            _fail(f"label_length_mismatch:{action}")
     folds = row_folds(chain_ids, outer["fold_of"])
     tr_idx = [i for i, f in enumerate(folds) if f != k]
     va_idx = [i for i, f in enumerate(folds) if f == k]
@@ -1561,6 +1649,8 @@ def fit_predict_outer_fold(records, labels_by_action, chain_ids, outer, k, model
         _fail("outer_fold_empty")
     inner = build_inner_folds(outer, k)
     tr = [records[i] for i in tr_idx]
+    train_labels = {a: [labels_by_action[a][i] for i in tr_idx] for a in actions}
+    masked_labels, label_mask = mask_action_labels(tr, train_labels, action_set)
     cache = build_inner_cache(tr, [chain_ids[i] for i in tr_idx], inner["fold_of"], group, paired)
     pipe = FeaturePipeline(group).fit(tr)
     Xtr, wtr = _train_matrix(pipe, tr, paired)
@@ -1570,11 +1660,12 @@ def fit_predict_outer_fold(records, labels_by_action, chain_ids, outer, k, model
         "validation_rows": va_idx, "selected": {}, "probs": {}, "probs_peek_masked": {},
         "head_info": {}, "heads": {}, "audit": {}, "actions": [], "actions_peek_masked": [],
         "label_mask": label_mask,
+        "label_mask_scope": "outer_train_only",
         "pipeline_digest": pipe.fitted_state_digest(),
         "inner_pipeline_digests": [c["pipe_digest"]["sha256"] for c in cache["folds"]],
     }
     for a in actions:
-        lab_tr = _normalize_action_labels([masked_labels[a][i] for i in tr_idx])
+        lab_tr = _normalize_action_labels(masked_labels[a])
         ranked = inner_cv_select(cache, lab_tr, family, hgb_grid)
         best = ranked[0]
         y_fit = _labels_for(lab_tr, paired)
@@ -1626,6 +1717,34 @@ def _syn_block(t, rng, first):
         "gripper_grid_l1_start": float(rng.random()),
         "gripper_grid_l1_prev": None if first else float(rng.random()),
     }
+
+
+def synthetic_boundary_record(t0: int, group: str, seed: int = 0) -> dict:
+    """Build a fully schema-valid synthetic record at a budget boundary."""
+    if group not in GROUP_KEYS:
+        _fail(f"unknown_group:{group}")
+    rng = np.random.default_rng(seed)
+    blocks = [_syn_block(t, rng, first=(t == BLOCK_STRIDE))
+              for t in range(BLOCK_STRIDE, t0 + 1, BLOCK_STRIDE)]
+    rec = {
+        "task_name": "open_drawer", "subtask_index": 1, "is_last_subtask": False,
+        "t_phys": t0, "prefix_blocks": blocks,
+    }
+    if group in ("blind", "informed"):
+        rec.update({
+            "I_return_static_grid": rng.random((8, 8, 3)),
+            "I_return_gripper_grid": rng.random((4, 4, 3)),
+            "I_return_valid_token_mean": rng.normal(size=1024),
+            "I_return_robot_obs": rng.normal(size=15),
+        })
+    if group == "informed":
+        rec.update({
+            "I_peek_static_grid": rng.random((8, 8, 3)),
+            "I_peek_gripper_grid": rng.random((4, 4, 3)),
+            "I_peek_valid_token_mean": rng.normal(size=1024),
+        })
+    validate_record(rec, group)
+    return rec
 
 
 def synthetic_records(n_chains: int = 60, per_chain: int = 2, seed: int = 0):
@@ -1718,12 +1837,22 @@ def zero_leak_check(fold_out: dict, records: list) -> dict:
     same_X = all(X["original"].tobytes() == X[n].tobytes() for n in X)
     same_P = all(P["original"][a].tobytes() == P[n][a].tobytes() for n in P for a in heads)
     same_A = all(A["original"] == A[n] for n in A)
+    stored_probs = fold_out.get("probs_peek_masked")
+    stored_probs_match = (isinstance(stored_probs, dict) and set(stored_probs) == set(heads)
+                          and all(np.asarray(stored_probs[a]).shape == P["original"][a].shape
+                                  and np.asarray(stored_probs[a]).tobytes() == P["original"][a].tobytes()
+                                  for a in heads))
+    stored_actions = fold_out.get("actions_peek_masked")
+    stored_actions_match = isinstance(stored_actions, list) and stored_actions == A["original"]
     return {
         "features_bitwise_equal": same_X, "probs_bitwise_equal": same_P, "actions_equal": same_A,
         "masked_actions_bitwise_equal": same_A,
+        "stored_masked_probs_bitwise_equal": stored_probs_match,
+        "stored_masked_actions_equal": stored_actions_match,
         "peek_blocks_all_zero": peek_zero, "peek_visible_indicator_zero": indicator_zero,
         "public_features_equal": public_same, "variants": list(variants), "n_rows": len(records),
-        "passed": bool(same_X and same_P and same_A and peek_zero and indicator_zero and public_same),
+        "passed": bool(same_X and same_P and same_A and stored_probs_match and stored_actions_match
+                       and peek_zero and indicator_zero and public_same),
     }
 
 
@@ -1891,10 +2020,10 @@ def self_test(hgb_grid=None) -> dict:
     shared = fit_predict_outer_fold([restrict(r, "informed") for r in records], labels, chain_ids, outer, 0,
                                     "shared_masked", "lr")
     conn = informed_connectivity_check(shared["pipeline"], [restrict(records[i], "informed") for i in shared["validation_rows"][:8]])
-    edge_records = [record for record in (
-        {**restrict(records[0], "informed"), "t_phys": 350},
-        {**restrict(records[1], "informed"), "t_phys": 360},
-    )]
+    edge_records = [
+        synthetic_boundary_record(350, "informed", seed=350),
+        synthetic_boundary_record(360, "nopeek", seed=360),
+    ]
     edge_labels = {a: [False, True] for a in PEEK_ACTIONS}
     edge_masked, edge_mask_audit = mask_action_labels(edge_records, edge_labels, "peek")
     shared_audit_present = all(
@@ -1954,7 +2083,8 @@ def source_digest(root: Path | None = None) -> dict:
         "algorithm": "sha256(utf8(json.dumps([{path, sha256}, ...], sort_keys=True, separators=(',', ':'))))",
         "files": entries,
         "source_digest_sha256": digest,
-        "excluded": [PRECHECK_OUT, OLD_PRECHECK_PATH],
+        "excluded": [PRECHECK_OUT, OLD_PRECHECK_PATH, P3A_PRECHECK_OUT,
+                     LEGACY_P2_PRECHECK_PATH, P2_PRECHECK_V2_PATH],
     }
 
 
@@ -2014,8 +2144,12 @@ def run_unit_tests() -> dict:
 
 def atomic_write_json(path: Path, payload: dict) -> None:
     path = Path(path)
-    if path.resolve() == (ROOT / OLD_PRECHECK_PATH).resolve():
+    resolved = path.resolve()
+    if resolved == (ROOT / OLD_PRECHECK_PATH).resolve():
         _fail("refusing_to_overwrite_archived_cpu_precheck")
+    protected = {(ROOT / rel).resolve() for rel in PROTECTED_PRECHECK_SHA256}
+    if resolved in protected:
+        _fail("refusing_to_overwrite_protected_precheck")
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
     try:
@@ -2179,71 +2313,77 @@ def cpu_precheck() -> dict:
     return rep
 
 
-def p3a_precheck() -> dict:
-    """Pure-synthetic P3-A gate.  It never opens real Gate 1B observation or label files."""
-    reasons = []
-    checks = {}
-
-    def check(name, ok, **detail):
-        checks[name] = {"passed": bool(ok), **detail}
-        if not ok:
-            reasons.append(name)
-
-    if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
-        reasons.append("cuda_visible_devices_not_empty")
-        return {
-            "protocol": P3A_PROTOCOL,
-            "passed": False,
-            "fail_closed_reasons": reasons,
-            "stop_point": P3A_STOP_POINT,
-            "gate2_started": False,
-            "real_data_fit": False,
-            "real_data_pca": False,
-            "real_data_oof": False,
-            "real_data_scoring": False,
-            "gpu_touched": False,
-            "cuda_initialized": False,
-        }
-
+def protected_artifact_audit() -> dict:
+    """Verify protected M1 files and archived Gate 2 precheck reports by content hash."""
+    manifest_path = ROOT / "outputs/gate1b_m1_review/review_manifest.json"
+    m1_missing, m1_mismatch = [], []
+    report_missing, report_mismatch = [], []
     try:
-        threads = thread_audit()
-        check("single_thread", threads["passed"], **threads)
-        st = self_test()
-        check("synthetic_self_test", st["passed"], summary=st)
-        tests = run_unit_tests()
-        check("isolated_unit_tests", tests["ok"], result=tests)
-        mods = forbidden_runtime_modules()
-        check("no_forbidden_runtime_modules", not mods, modules=mods)
-        dirty = code_dirty_report()
-        check("code_dirty_false", dirty["code_dirty"] is False, **dirty)
-        digest = source_digest()
-        check("source_digest_recorded", bool(digest.get("source_digest_sha256")),
-              source_digest_sha256=digest.get("source_digest_sha256"))
-        spec_sha = _sha256(ROOT / SPEC_PATH)
-        check("spec_sha256_recorded", spec_sha == SPEC_SHA256, sha256=spec_sha)
+        manifest = json.loads(manifest_path.read_text())
+        protected = manifest["protected_files_sha256"]["after"]
+        for rel, expected in protected.items():
+            path = ROOT / rel
+            if not path.is_file():
+                m1_missing.append(rel)
+            elif _sha256(path) != expected:
+                m1_mismatch.append(rel)
+        manifest_error = None
     except Exception as exc:
-        reasons.append(f"{type(exc).__name__}:{exc}")
-        dirty = code_dirty_report()
-        digest = source_digest()
-        tests = {"ok": False, "error": str(exc)}
-        st = {"passed": False, "error": str(exc)}
+        protected = {}
+        manifest_error = f"{type(exc).__name__}:{exc}"
+        m1_missing.append("outputs/gate1b_m1_review/review_manifest.json")
+    for rel, expected in PROTECTED_PRECHECK_SHA256.items():
+        path = ROOT / rel
+        if not path.is_file():
+            report_missing.append(rel)
+        elif _sha256(path) != expected:
+            report_mismatch.append(rel)
+    return {
+        "passed": not manifest_error and not m1_missing and not m1_mismatch
+                   and not report_missing and not report_mismatch,
+        "m1_expected_count": len(protected),
+        "m1_missing": m1_missing,
+        "m1_mismatch": m1_mismatch,
+        "precheck_report_missing": report_missing,
+        "precheck_report_mismatch": report_mismatch,
+        "manifest_error": manifest_error,
+    }
 
-    dirty = code_dirty_report()
-    digest = source_digest()
-    rep = {
+
+def _safe_dirty_report() -> dict:
+    try:
+        return code_dirty_report()
+    except Exception as exc:
+        return {"code_dirty": True, "detail": [f"dirty_check_failed:{type(exc).__name__}:{exc}"]}
+
+
+def _safe_source_digest() -> dict:
+    try:
+        return source_digest()
+    except Exception as exc:
+        return {"source_digest_sha256": None, "files": [],
+                "error": f"{type(exc).__name__}:{exc}"}
+
+
+def _p3a_report(reasons, checks, st, tests, dirty=None, digest=None) -> dict:
+    dirty = _safe_dirty_report() if dirty is None else dirty
+    digest = _safe_source_digest() if digest is None else digest
+    code_sha = {f: _safe_sha(f) for f in CODE_FILES}
+    test_sha = {f: _safe_sha(f) for f in TEST_FILES}
+    return {
         "protocol": P3A_PROTOCOL,
         "stop_point": P3A_STOP_POINT,
-        "passed": not reasons and dirty["code_dirty"] is False,
-        "fail_closed_reasons": reasons,
-        "code_dirty": dirty["code_dirty"],
-        "code_dirty_detail": dirty["detail"],
-        "git_revision": _git("rev-parse", "HEAD"),
+        "passed": not reasons and dirty.get("code_dirty") is False,
+        "fail_closed_reasons": list(reasons),
+        "code_dirty": dirty.get("code_dirty"),
+        "code_dirty_detail": dirty.get("detail", []),
+        "git_revision": _git("rev-parse", "HEAD") if not dirty.get("git_error") else None,
         "source_digest": digest,
-        "source_digest_sha256": digest["source_digest_sha256"],
-        "spec_sha256": _sha256(ROOT / SPEC_PATH),
-        "config_sha256": _sha256(ROOT / CONFIG_PATH),
-        "code_files_sha256": {f: _sha256(ROOT / f) for f in CODE_FILES},
-        "test_files_sha256": {f: _sha256(ROOT / f) for f in TEST_FILES},
+        "source_digest_sha256": digest.get("source_digest_sha256"),
+        "spec_sha256": _safe_sha(SPEC_PATH),
+        "config_sha256": _safe_sha(CONFIG_PATH),
+        "code_files_sha256": code_sha,
+        "test_files_sha256": test_sha,
         "synthetic_self_test": st,
         "unit_tests": tests,
         "environment": {
@@ -2261,6 +2401,7 @@ def p3a_precheck() -> dict:
             "real_stay_npz": False,
             "real_labels": False,
             "real_features": False,
+            "protected_hash_manifest": True,
             "synthetic_records_only": True,
         },
         "flags": {
@@ -2274,7 +2415,50 @@ def p3a_precheck() -> dict:
         },
         "checks": checks,
     }
-    return rep
+
+
+def p3a_precheck() -> dict:
+    """Pure-synthetic P3-A gate.  It never opens real Gate 1B observation or label files."""
+    reasons = []
+    checks = {}
+    st = {"passed": False, "not_run": True}
+    tests = {"ok": False, "not_run": True}
+
+    def check(name, ok, **detail):
+        checks[name] = {"passed": bool(ok), **detail}
+        if not ok:
+            reasons.append(name)
+
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
+        check("cuda_visible_devices_empty", False,
+              value=os.environ.get("CUDA_VISIBLE_DEVICES"))
+        return _p3a_report(reasons, checks, st, tests)
+
+    try:
+        threads = thread_audit()
+        check("single_thread", threads["passed"], **threads)
+        st = self_test()
+        check("synthetic_self_test", st["passed"], summary=st)
+        tests = run_unit_tests()
+        check("isolated_unit_tests", tests["ok"], result=tests)
+        mods = forbidden_runtime_modules()
+        check("no_forbidden_runtime_modules", not mods, modules=mods)
+        dirty = _safe_dirty_report()
+        check("code_dirty_false", dirty["code_dirty"] is False, **dirty)
+        digest = _safe_source_digest()
+        check("source_digest_recorded", bool(digest.get("source_digest_sha256")),
+              source_digest_sha256=digest.get("source_digest_sha256"))
+        spec_sha = _safe_sha(SPEC_PATH)
+        check("spec_sha256_recorded", spec_sha == SPEC_SHA256, sha256=spec_sha)
+        protected = protected_artifact_audit()
+        check("protected_hashes", protected["passed"], **protected)
+    except Exception as exc:
+        reasons.append(f"{type(exc).__name__}:{exc}")
+        checks["structured_exception"] = {
+            "passed": False, "type": type(exc).__name__, "message": str(exc),
+        }
+
+    return _p3a_report(reasons, checks, st, tests)
 
 
 def _failure_report(stage, ftype, reason, reasons, checks) -> dict:

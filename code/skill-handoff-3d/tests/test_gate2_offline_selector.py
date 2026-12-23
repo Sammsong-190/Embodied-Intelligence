@@ -254,6 +254,8 @@ class TestWhitelist(unittest.TestCase):
 class TestMasks(unittest.TestCase):
     def test_11_t360_direct_handoff_only(self):
         self.assertEqual(g.legal_actions(360, "six"), ["direct_handoff"])
+        g.validate_record(g.synthetic_boundary_record(350, "informed", seed=350), "informed")
+        g.validate_record(g.synthetic_boundary_record(360, "nopeek", seed=360), "nopeek")
         self.assertEqual(g.legal_actions(360, "peek"), [])
         self.assertEqual(g.choose_action({"direct_continue": 0.9, "direct_handoff": 0.1, "direct_repair": 0.9},
                                          g.legal_actions(360, "direct"), "direct"), "direct_handoff")
@@ -268,7 +270,7 @@ class TestMasks(unittest.TestCase):
         self.assertEqual(g.support_sets(rows)["counts"]["main"], 1)
 
     def test_budget_label_mask_excludes_illegal_labels(self):
-        records = [record(t0=350, group="informed"), record(t0=360, group="informed")]
+        records = [record(t0=350, group="informed"), record(t0=360, group="nopeek")]
         labels = {a: [False, True] for a in g.PEEK_ACTIONS}
         masked, audit = g.mask_action_labels(records, labels, "peek")
         self.assertEqual(masked["peek_handoff"], [False, None])
@@ -277,6 +279,26 @@ class TestMasks(unittest.TestCase):
         self.assertEqual(audit["peek_handoff"]["n_masked"], 1)
         self.assertEqual(audit["peek_continue"]["n_masked"], 2)
         self.assertEqual(audit["peek_repair"]["n_masked"], 2)
+
+    def test_actions_from_probabilities_validates_masked_and_no_legal_rows(self):
+        edge350 = [{"t_phys": 350}]
+        expect_fail(self, lambda: g.actions_from_probabilities(
+            edge350, {"peek_continue": [np.nan], "peek_handoff": [0.5], "peek_repair": [0.5]}, "peek"),
+            "non_finite_action_prob")
+        expect_fail(self, lambda: g.actions_from_probabilities(
+            edge350, {"peek_continue": [999.0], "peek_handoff": [True], "peek_repair": [0.5]}, "peek"),
+            "action_prob_out_of_range")
+        expect_fail(self, lambda: g.actions_from_probabilities(
+            edge350, {"peek_continue": [0.5], "peek_handoff": [np.bool_(True)], "peek_repair": [0.5]}, "peek"),
+            "invalid_action_prob_bool")
+        expect_fail(self, lambda: g.actions_from_probabilities(
+            [{"t_phys": 360}], {"peek_continue": [np.inf], "peek_handoff": [0.5], "peek_repair": [0.5]}, "peek"),
+            "non_finite_action_prob")
+        expect_fail(self, lambda: g.actions_from_probabilities(
+            edge350, [0.5, 0.5, 0.5], "peek"), "probabilities_not_dict")
+        expect_fail(self, lambda: g.actions_from_probabilities(
+            edge350, {"peek_continue": ["0.5"], "peek_handoff": [0.5], "peek_repair": [0.5]}, "peek"),
+            "invalid_action_prob_dtype")
 
 
 class TestSummaries(unittest.TestCase):
@@ -417,6 +439,10 @@ class TestMasking(unittest.TestCase):
         sig = g._selection_signature(res)
         self.assertEqual(set(sig["probs_peek_masked"]), set(g.PEEK_ACTIONS))
         self.assertEqual(sig["actions_peek_masked"], res["actions_peek_masked"])
+        records, _, _, _ = synthetic()
+        rep = g.zero_leak_check(res, [g.restrict(records[i], "informed") for i in res["validation_rows"]])
+        self.assertTrue(rep["stored_masked_probs_bitwise_equal"])
+        self.assertTrue(rep["stored_masked_actions_equal"])
 
     def test_29_zero_leak_covers_masked_actions(self):
         records, _, _, _ = synthetic()
@@ -434,6 +460,26 @@ class TestMasking(unittest.TestCase):
                 self.assertEqual(len(candidate["per_inner_fold_prediction_visible_0"]), g.N_INNER)
                 self.assertTrue(all(x is not None for x in candidate["per_inner_fold_prediction_visible_1"]))
                 self.assertTrue(all(x is not None for x in candidate["per_inner_fold_prediction_visible_0"]))
+
+    def test_prediction_fallback_audit_is_distinct_from_fit(self):
+        X = np.zeros((4, 3), dtype=np.float64)
+        head = g.BinaryHead("lr", {"C": 1.0}).fit(X, [True, False, True, False])
+        original_predict = head.model.predict_proba
+        head.model.predict_proba = lambda Z: np.full((len(Z), 2), np.nan, dtype=np.float64)
+        try:
+            out = head.predict_proba(X[:2])
+        finally:
+            head.model.predict_proba = original_predict
+        self.assertTrue(np.all(np.isfinite(out)))
+        audit = head.prediction_audits[-1]
+        self.assertEqual(audit["prediction_status"], "fallback_prior_nonfinite_predictions")
+        self.assertEqual(audit["prediction_fallback_reason"], "nonfinite_or_out_of_range_predictions")
+        self.assertIsNone(head.fit_audit["fallback_reason"])
+        head.model.classes_ = np.asarray([0, 2])
+        out = head.predict_proba(X[:2])
+        self.assertTrue(np.all(np.isfinite(out)))
+        self.assertEqual(head.prediction_audits[-1]["prediction_status"],
+                         "fallback_prior_invalid_model_classes")
 
 
 class TestRuntimeHygiene(unittest.TestCase):
@@ -787,6 +833,14 @@ class TestP1MaskAndFiles(unittest.TestCase):
             self.assertEqual(set(got), set(g.KNOWN_ACTIONS))
             self.assertEqual({a: values[0] for a, values in got.items()},
                              {a: True for a in g.KNOWN_ACTIONS})
+            peek = g.load_label_csv_universe(path, keys, [keys[1]], selected_actions=g.PEEK_ACTIONS)
+            self.assertEqual(set(peek), set(g.PEEK_ACTIONS))
+            for bad_keys, reason in (([keys[0], keys[0]], "csv_selected_keys_invalid"),
+                                     ([], "csv_selected_keys_invalid")):
+                expect_fail(self, lambda bad_keys=bad_keys: g.load_label_csv_universe(
+                    path, keys, bad_keys), reason)
+            expect_fail(self, lambda: g.load_label_csv_universe(path, keys, [keys[1]], actions=g.PEEK_ACTIONS),
+                        "csv_universe_requires_all_known_actions")
             extra = dict(rows[0], key="unknown_s0_t20")
             with path.open("a", newline="") as f:
                 csv.DictWriter(f, fieldnames=["key", "arm", "local_joint_ok"]).writerow(extra)
@@ -840,7 +894,9 @@ class TestP1IsolationAndAudit(unittest.TestCase):
         self.assertEqual(sum(1 for r in sel if r["selected"]), 1)
         for key in ("params", "raw_loss", "loss_key", "rank", "selected", "per_inner_fold_counts",
                     "per_inner_fold_fit_status", "per_inner_fold_warnings", "per_inner_fold_fallback",
-                    "loss_visible_1", "loss_visible_0", "combined_loss"):
+                    "per_inner_fold_fit_fallback", "per_inner_fold_prediction_fallback_visible_1",
+                    "per_inner_fold_prediction_fallback_visible_0", "loss_visible_1", "loss_visible_0",
+                    "combined_loss"):
             self.assertIn(key, sel[0])
         self.assertAlmostEqual(sel[0]["combined_loss"], 0.5 * sel[0]["loss_visible_1"] + 0.5 * sel[0]["loss_visible_0"])
         fit_audit = fit["audit"]["peek_continue"]["fit"]
@@ -848,6 +904,21 @@ class TestP1IsolationAndAudit(unittest.TestCase):
         self.assertAlmostEqual(fit_audit["weight_sum_after_pairing"], fit_audit["weight_sum_before_pairing"])
         self.assertIn("shared_visible_1", fit["audit"]["peek_continue"]["prediction"])
         self.assertIn("shared_visible_0", fit["audit"]["peek_continue"]["prediction"])
+
+    def test_outer_validation_labels_are_not_read_or_normalized(self):
+        records, chain_ids, labels, outer = synthetic()
+        base = g.fit_predict_outer_fold(
+            [g.restrict(r, "informed") for r in records], labels, chain_ids, outer, 0,
+            "shared_masked", "lr", g.SYNTHETIC_HGB_SMOKE_GRID)
+        mutated = {a: list(v) for a, v in labels.items()}
+        for i in base["validation_rows"]:
+            for a in g.PEEK_ACTIONS:
+                mutated[a][i] = "1"
+        again = g.fit_predict_outer_fold(
+            [g.restrict(r, "informed") for r in records], mutated, chain_ids, outer, 0,
+            "shared_masked", "lr", g.SYNTHETIC_HGB_SMOKE_GRID)
+        self.assertEqual(g._selection_signature(base), g._selection_signature(again))
+        self.assertEqual(again["label_mask_scope"], "outer_train_only")
 
     def test_five_fold_thirty_combos_smoke_grid(self):
         if "five" not in _CACHE:
@@ -912,6 +983,12 @@ class TestP1Provenance(unittest.TestCase):
             g.atomic_write_json(old, {"passed": True})
         self.assertEqual(cm.exception.reason, "refusing_to_overwrite_archived_cpu_precheck")
         self.assertEqual(hashlib.sha256(old.read_bytes()).hexdigest(), before)
+        for rel in (g.PRECHECK_OUT, g.LEGACY_P2_PRECHECK_PATH, g.P2_PRECHECK_V2_PATH):
+            with self.assertRaises(g.FailClosed) as cm:
+                g.atomic_write_json(ROOT / rel, {"tampered": True})
+            self.assertEqual(cm.exception.reason, "refusing_to_overwrite_protected_precheck")
+        self.assertTrue(g.protected_artifact_audit()["passed"])
+        self.assertIn(g.P3A_PRECHECK_OUT, g.source_digest()["excluded"])
         self.assertNotEqual(g.PRECHECK_OUT, g.OLD_PRECHECK_PATH)
         # gate1/gate1b sources must not import the selector
         hits = []

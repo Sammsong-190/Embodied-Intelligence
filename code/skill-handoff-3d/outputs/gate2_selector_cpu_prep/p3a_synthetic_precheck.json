@@ -18,13 +18,22 @@
     "failed_tests": [],
     "failures": 0,
     "ok": true,
-    "ran": 58,
+    "ran": 61,
     "skipped": 0
    }
   },
   "no_forbidden_runtime_modules": {
    "modules": [],
    "passed": true
+  },
+  "protected_hashes": {
+   "m1_expected_count": 18,
+   "m1_mismatch": [],
+   "m1_missing": [],
+   "manifest_error": null,
+   "passed": true,
+   "precheck_report_mismatch": [],
+   "precheck_report_missing": []
   },
   "single_thread": {
    "actual_threads_verified_one": true,
@@ -48,7 +57,7 @@
   },
   "source_digest_recorded": {
    "passed": true,
-   "source_digest_sha256": "dad8ddbdf4681ebf5a9ca0167ad265ecc61737565696cb6cf40cabf78dffd270"
+   "source_digest_sha256": "049a9ae7815b1724fd81f3aab639c9bd6af604b27d78a6079ffe1bc40d3551a5"
   },
   "spec_sha256_recorded": {
    "passed": true,
@@ -331,7 +340,7 @@
  "code_dirty": false,
  "code_dirty_detail": [],
  "code_files_sha256": {
-  "scripts/gate2_offline_selector.py": "202fe3c71e32095cc965b6340507e21ca988b8b8456b6247e563ac63fd0cbdda"
+  "scripts/gate2_offline_selector.py": "ec31cab2c28b75e2c668593cd8b1be833ce8aea015c3a73b9872b839e344a9db"
  },
  "config_sha256": "267a9925d121b393c014e7a6893c61aeb53d8fcf59d63fda5d84bd3801c8e294",
  "environment": {
@@ -351,16 +360,16 @@
    "passed": true,
    "threadpoolctl": [
     {
-     "internal_api": "openblas",
-     "num_threads": 1,
-     "prefix": "libopenblas",
-     "user_api": "blas"
-    },
-    {
      "internal_api": "openmp",
      "num_threads": 1,
      "prefix": "libgomp",
      "user_api": "openmp"
+    },
+    {
+     "internal_api": "openblas",
+     "num_threads": 1,
+     "prefix": "libopenblas",
+     "user_api": "blas"
     },
     {
      "internal_api": "openblas",
@@ -382,8 +391,9 @@
   "real_data_pca": false,
   "real_data_scoring": false
  },
- "git_revision": "f1fd395382857dea8a40366265c836ee98b00a01",
+ "git_revision": "738727c778c717b6e504f22cce50287c9d7b43aa",
  "inputs_read": {
+  "protected_hash_manifest": true,
   "real_atom_json": false,
   "real_candidate_arm_outcomes_csv": false,
   "real_chain_json": false,
@@ -399,7 +409,10 @@
   "algorithm": "sha256(utf8(json.dumps([{path, sha256}, ...], sort_keys=True, separators=(',', ':'))))",
   "excluded": [
    "outputs/gate2_selector_cpu_prep/p1_cpu_precheck.json",
-   "outputs/gate2_selector_cpu_prep/cpu_precheck.json"
+   "outputs/gate2_selector_cpu_prep/cpu_precheck.json",
+   "outputs/gate2_selector_cpu_prep/p3a_synthetic_precheck.json",
+   "outputs/gate2_selector_cpu_prep/p2_real_interface_precheck.json",
+   "outputs/gate2_selector_cpu_prep/p2_real_interface_precheck_v2.json"
   ],
   "files": [
    {
@@ -416,16 +429,16 @@
    },
    {
     "path": "scripts/gate2_offline_selector.py",
-    "sha256": "202fe3c71e32095cc965b6340507e21ca988b8b8456b6247e563ac63fd0cbdda"
+    "sha256": "ec31cab2c28b75e2c668593cd8b1be833ce8aea015c3a73b9872b839e344a9db"
    },
    {
     "path": "tests/test_gate2_offline_selector.py",
-    "sha256": "d5aafa56d095e2a474c6caff8c8ac632a2347f63ae0650a9cc3a1e971e0d9627"
+    "sha256": "405c2447169099ddb45a65dc3f37c73581bb74d9ca7c2b64e989d45ec0866e20"
    }
   ],
-  "source_digest_sha256": "dad8ddbdf4681ebf5a9ca0167ad265ecc61737565696cb6cf40cabf78dffd270"
+  "source_digest_sha256": "049a9ae7815b1724fd81f3aab639c9bd6af604b27d78a6079ffe1bc40d3551a5"
  },
- "source_digest_sha256": "dad8ddbdf4681ebf5a9ca0167ad265ecc61737565696cb6cf40cabf78dffd270",
+ "source_digest_sha256": "049a9ae7815b1724fd81f3aab639c9bd6af604b27d78a6079ffe1bc40d3551a5",
  "spec_sha256": "dbb43427782734358afa272ce11d66c38e99fbcfcda54c1eba6af6adbeee0af1",
  "stop_point": "gate2_p3a_synthetic_ready_awaiting_review",
  "synthetic_self_test": {
@@ -699,14 +712,14 @@
   "synthetic_only": true
  },
  "test_files_sha256": {
-  "tests/test_gate2_offline_selector.py": "d5aafa56d095e2a474c6caff8c8ac632a2347f63ae0650a9cc3a1e971e0d9627"
+  "tests/test_gate2_offline_selector.py": "405c2447169099ddb45a65dc3f37c73581bb74d9ca7c2b64e989d45ec0866e20"
  },
  "unit_tests": {
   "errors": 0,
   "failed_tests": [],
   "failures": 0,
   "ok": true,
-  "ran": 58,
+  "ran": 61,
   "skipped": 0
  }
 }

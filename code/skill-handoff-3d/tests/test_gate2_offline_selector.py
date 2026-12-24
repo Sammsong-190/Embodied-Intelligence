@@ -3,8 +3,10 @@
 Synthetic fixtures and approved structural config/index checks only. No real labels, NPZ contents,
 scaler/PCA/model fits on real data. Tests never call cpu_precheck() against the live worktree.
 """
+import contextlib
 import csv
 import hashlib
+import io
 import json
 import math
 import os
@@ -13,6 +15,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from collections import deque
+from unittest import mock
 from decimal import Decimal
 from pathlib import Path
 
@@ -269,6 +273,17 @@ class TestMasks(unittest.TestCase):
                 for t, n in ((340, True), (350, True), (360, False))]
         self.assertEqual(g.support_sets(rows)["counts"]["main"], 1)
 
+    def test_t360_direct_mask_keeps_only_handoff(self):
+        records = [{"t_phys": 360}]
+        labels = {a: [False] for a in g.DIRECT_ACTIONS}
+        masked, audit = g.mask_action_labels(records, labels, "direct")
+        self.assertEqual(masked, {
+            "direct_continue": [None], "direct_handoff": [False], "direct_repair": [None],
+        })
+        self.assertEqual(audit["direct_handoff"]["n_legal"], 1)
+        self.assertEqual(audit["direct_continue"]["n_masked"], 1)
+        self.assertEqual(audit["direct_repair"]["n_masked"], 1)
+
     def test_budget_label_mask_excludes_illegal_labels(self):
         records = [record(t0=350, group="informed"), record(t0=360, group="nopeek")]
         labels = {a: [False, True] for a in g.PEEK_ACTIONS}
@@ -279,6 +294,8 @@ class TestMasks(unittest.TestCase):
         self.assertEqual(audit["peek_handoff"]["n_masked"], 1)
         self.assertEqual(audit["peek_continue"]["n_masked"], 2)
         self.assertEqual(audit["peek_repair"]["n_masked"], 2)
+        malformed = {a: ["1", False] for a in g.PEEK_ACTIONS}
+        expect_fail(self, lambda: g.mask_action_labels(records, malformed, "peek"), "illegal_label")
 
     def test_actions_from_probabilities_validates_masked_and_no_legal_rows(self):
         edge350 = [{"t_phys": 350}]
@@ -298,7 +315,19 @@ class TestMasks(unittest.TestCase):
             edge350, [0.5, 0.5, 0.5], "peek"), "probabilities_not_dict")
         expect_fail(self, lambda: g.actions_from_probabilities(
             edge350, {"peek_continue": ["0.5"], "peek_handoff": [0.5], "peek_repair": [0.5]}, "peek"),
-            "invalid_action_prob_dtype")
+            "invalid_action_prob_type")
+        for mixed in ([0.5, True], [np.float64(0.5), np.bool_(True)], [0, True], (0.5, False)):
+            with self.subTest(mixed=repr(mixed)):
+                expect_fail(self, lambda mixed=mixed: g.actions_from_probabilities(
+                    [{"t_phys": 340}, {"t_phys": 340}],
+                    {"peek_continue": mixed, "peek_handoff": [0.5, 0.5],
+                     "peek_repair": [0.5, 0.5]}, "peek"), "invalid_action_prob_bool")
+        for unsupported in (deque([0.5, True]), iter([0.5, True])):
+            with self.subTest(unsupported=type(unsupported).__name__):
+                expect_fail(self, lambda unsupported=unsupported: g.actions_from_probabilities(
+                    [{"t_phys": 340}, {"t_phys": 340}],
+                    {"peek_continue": unsupported, "peek_handoff": [0.5, 0.5],
+                     "peek_repair": [0.5, 0.5]}, "peek"), "invalid_action_prob_container")
 
 
 class TestSummaries(unittest.TestCase):
@@ -905,6 +934,52 @@ class TestP1IsolationAndAudit(unittest.TestCase):
         self.assertIn("shared_visible_1", fit["audit"]["peek_continue"]["prediction"])
         self.assertIn("shared_visible_0", fit["audit"]["peek_continue"]["prediction"])
 
+    def test_t350_masked_training_labels_do_not_change_fit_or_inner_selection(self):
+        records, chain_ids, labels, outer = synthetic()
+        idx = next(i for i, cid in enumerate(chain_ids) if outer["fold_of"][cid] != 0)
+        recs = [g.restrict(r, "informed") for r in records]
+        recs[idx] = g.synthetic_boundary_record(350, "informed", seed=35001)
+        baseline_labels = {a: list(v) for a, v in labels.items()}
+        flipped_labels = {a: list(v) for a, v in labels.items()}
+        for action in ("peek_continue", "peek_repair"):
+            baseline_labels[action][idx] = False
+            flipped_labels[action][idx] = True
+
+        base = g.fit_predict_outer_fold(recs, baseline_labels, chain_ids, outer, 0,
+                                        "shared_masked", "lr", g.SYNTHETIC_HGB_SMOKE_GRID)
+        flipped = g.fit_predict_outer_fold(recs, flipped_labels, chain_ids, outer, 0,
+                                           "shared_masked", "lr", g.SYNTHETIC_HGB_SMOKE_GRID)
+        self.assertEqual(g._selection_signature(base), g._selection_signature(flipped))
+        self.assertEqual(base["pipeline_digest"], flipped["pipeline_digest"])
+        self.assertEqual(base["inner_pipeline_digests"], flipped["inner_pipeline_digests"])
+        train_idx = [i for i, fold in enumerate(g.row_folds(chain_ids, outer["fold_of"])) if fold != 0]
+        local_idx = train_idx.index(idx)
+        for action in ("peek_continue", "peek_repair"):
+            self.assertIn(local_idx, base["label_mask"][action]["masked_indices"])
+            self.assertEqual(base["audit"][action]["selection"], flipped["audit"][action]["selection"])
+            head_a, head_b = base["heads"][action].model, flipped["heads"][action].model
+            self.assertEqual(head_a.coef_.tobytes(), head_b.coef_.tobytes())
+            self.assertEqual(head_a.intercept_.tobytes(), head_b.intercept_.tobytes())
+
+    def test_t350_masked_labels_do_not_change_hgb_fit_or_inner_selection(self):
+        records, chain_ids, labels, outer = synthetic()
+        idx = next(i for i, cid in enumerate(chain_ids) if outer["fold_of"][cid] != 0)
+        recs = [g.restrict(r, "informed") for r in records]
+        recs[idx] = g.synthetic_boundary_record(350, "informed", seed=35002)
+        baseline_labels = {a: list(v) for a, v in labels.items()}
+        flipped_labels = {a: list(v) for a, v in labels.items()}
+        for action in ("peek_continue", "peek_repair"):
+            baseline_labels[action][idx] = False
+            flipped_labels[action][idx] = True
+
+        base = g.fit_predict_outer_fold(recs, baseline_labels, chain_ids, outer, 0,
+                                        "shared_masked", "hgb", g.SYNTHETIC_HGB_SMOKE_GRID)
+        flipped = g.fit_predict_outer_fold(recs, flipped_labels, chain_ids, outer, 0,
+                                           "shared_masked", "hgb", g.SYNTHETIC_HGB_SMOKE_GRID)
+        self.assertEqual(g._selection_signature(base), g._selection_signature(flipped))
+        self.assertEqual(base["pipeline_digest"], flipped["pipeline_digest"])
+        self.assertEqual(base["inner_pipeline_digests"], flipped["inner_pipeline_digests"])
+
     def test_outer_validation_labels_are_not_read_or_normalized(self):
         records, chain_ids, labels, outer = synthetic()
         base = g.fit_predict_outer_fold(
@@ -999,6 +1074,85 @@ class TestP1Provenance(unittest.TestCase):
             if "gate2_offline_selector" in text:
                 hits.append(p.name)
         self.assertEqual(hits, [])
+
+
+class TestP3AFailClosedReporting(unittest.TestCase):
+    def test_manifest_pin_and_exact_m1_count_fail_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            path = root / g.REVIEW_MANIFEST_PATH
+            path.parent.mkdir(parents=True)
+
+            for count in (0, 17):
+                payload = {"protected_files_sha256": {"after": {
+                    f"synthetic/file_{i}.json": "0" * 64 for i in range(count)}}}
+                path.write_text(json.dumps(payload))
+                local_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+                with mock.patch.object(g, "ROOT", root), mock.patch.object(g, "REVIEW_MANIFEST_SHA256", local_sha):
+                    report = g.protected_artifact_audit()
+                self.assertFalse(report["passed"])
+                self.assertFalse(report["m1_count_match"])
+                self.assertIn("review_manifest_protected_count_mismatch", report["manifest_error"])
+
+            payload = {"protected_files_sha256": {"after": {"synthetic/file.json": "0" * 64}}}
+            path.write_text(json.dumps(payload))
+            with mock.patch.object(g, "ROOT", root):
+                report = g.protected_artifact_audit()
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["review_manifest_sha256_match"])
+            self.assertIn("review_manifest_sha256_mismatch", report["manifest_error"])
+
+    def test_report_survives_git_thread_and_digest_exceptions(self):
+        with mock.patch.object(g, "_git", side_effect=OSError("git unavailable")), \
+             mock.patch.object(g, "thread_audit", side_effect=RuntimeError("thread probe failed")), \
+             mock.patch.object(g, "source_digest", side_effect=OSError("digest failed")):
+            report = g._p3a_report(["injected_failure"], {}, {"passed": False}, {"ok": False})
+        self.assertFalse(report["passed"])
+        self.assertIsNone(report["git_revision"])
+        self.assertFalse(report["environment"]["threads"]["passed"])
+        self.assertIn("thread probe failed", report["environment"]["threads"]["error"])
+        self.assertIn("digest failed", report["source_digest"]["error"])
+        self.assertEqual(report["failure_stage"], "checks")
+        self.assertEqual(report["failure_type"], "FailClosed")
+        self.assertEqual(report["asset_index_sha256"], g._safe_sha(g.ASSET_INDEX_PATH))
+
+    def test_thread_exception_returns_structured_p3a_failure(self):
+        with mock.patch.dict(os.environ, {"CUDA_VISIBLE_DEVICES": ""}), \
+             mock.patch.object(g, "thread_audit", side_effect=RuntimeError("thread probe failed")):
+            report = g.p3a_precheck()
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["failure_stage"], "environment")
+        self.assertEqual(report["failure_type"], "RuntimeError")
+        self.assertIn("thread probe failed", report["failure_reason"])
+
+    def test_cuda_refusal_preserves_precheck_and_archived_reports(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            output = root / g.P3A_PRECHECK_OUT
+            output.parent.mkdir(parents=True, exist_ok=True)
+            original_output = b'{"previous": true}\n'
+            output.write_bytes(original_output)
+
+            protected = {}
+            originals = {}
+            for i, rel in enumerate(g.PROTECTED_PRECHECK_SHA256):
+                payload = f"archived-report-{i}".encode()
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(payload)
+                protected[rel] = hashlib.sha256(payload).hexdigest()
+                originals[rel] = payload
+
+            with mock.patch.object(g, "ROOT", root), \
+                 mock.patch.object(g, "PROTECTED_PRECHECK_SHA256", protected), \
+                 mock.patch.dict(os.environ, {"CUDA_VISIBLE_DEVICES": "0"}), \
+                 contextlib.redirect_stderr(io.StringIO()):
+                rc = g.main(["--p3a-precheck"])
+
+            self.assertEqual(rc, 2)
+            self.assertEqual(output.read_bytes(), original_output)
+            for rel, payload in originals.items():
+                self.assertEqual((root / rel).read_bytes(), payload)
 
 
 if __name__ == "__main__":

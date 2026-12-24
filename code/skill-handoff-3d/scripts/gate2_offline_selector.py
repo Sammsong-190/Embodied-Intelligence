@@ -51,6 +51,8 @@ LEGACY_P2_PRECHECK_PATH = "outputs/gate2_selector_cpu_prep/p2_real_interface_pre
 LEGACY_P2_PRECHECK_SHA256 = "4cc9eb164da45583ba045758202f0969150f8451933a7e6beeeacadbaef89b11"
 P2_PRECHECK_V2_PATH = "outputs/gate2_selector_cpu_prep/p2_real_interface_precheck_v2.json"
 P2_PRECHECK_V2_SHA256 = "d437b82feab2752a79148090df9ac837f9cd58ffdc45b7de09b782744cbd4117"
+REVIEW_MANIFEST_PATH = "outputs/gate1b_m1_review/review_manifest.json"
+REVIEW_MANIFEST_SHA256 = "37e4315935491685feee502b14f17db02fea7d12db6aaed92ebcdf1c081636bc"
 PROTECTED_PRECHECK_SHA256 = {
     OLD_PRECHECK_PATH: OLD_PRECHECK_SHA256,
     PRECHECK_OUT: PRECHECK_OUT_SHA256,
@@ -1397,8 +1399,17 @@ def _validated_probability_arrays(probabilities: dict, actions: tuple, n: int) -
         _fail("probability_actions_mismatch")
     arrays = {}
     for action in actions:
+        raw_values = probabilities[action]
+        if not isinstance(raw_values, (np.ndarray, list, tuple)):
+            _fail(f"invalid_action_prob_container:{action}:{type(raw_values).__name__}")
+        if isinstance(raw_values, (list, tuple)):
+            for i, raw in enumerate(raw_values):
+                if type(raw) is bool or type(raw) is np.bool_:
+                    _fail(f"invalid_action_prob_bool:{action}:{i}")
+                if not isinstance(raw, (int, float, np.integer, np.floating)):
+                    _fail(f"invalid_action_prob_type:{action}:{i}")
         try:
-            arr = np.asarray(probabilities[action])
+            arr = np.asarray(raw_values)
         except Exception as exc:
             _fail(f"probability_array_unreadable:{action}", exc)
         if arr.shape != (n,):
@@ -2314,34 +2325,49 @@ def cpu_precheck() -> dict:
 
 
 def protected_artifact_audit() -> dict:
-    """Verify protected M1 files and archived Gate 2 precheck reports by content hash."""
-    manifest_path = ROOT / "outputs/gate1b_m1_review/review_manifest.json"
+    """Verify the pinned M1 manifest, its exact protected set and archived reports."""
+    manifest_path = ROOT / REVIEW_MANIFEST_PATH
     m1_missing, m1_mismatch = [], []
     report_missing, report_mismatch = [], []
+    manifest_sha = _safe_sha(REVIEW_MANIFEST_PATH)
+    manifest_sha_match = manifest_sha == REVIEW_MANIFEST_SHA256
+    manifest_error = None
+    protected = {}
     try:
+        if not manifest_sha_match:
+            _fail("review_manifest_sha256_mismatch")
         manifest = json.loads(manifest_path.read_text())
         protected = manifest["protected_files_sha256"]["after"]
+        if not isinstance(protected, dict) or len(protected) != 18:
+            _fail("review_manifest_protected_count_mismatch")
         for rel, expected in protected.items():
+            if not isinstance(rel, str) or not isinstance(expected, str):
+                _fail("review_manifest_protected_entry_invalid")
             path = ROOT / rel
             if not path.is_file():
                 m1_missing.append(rel)
             elif _sha256(path) != expected:
                 m1_mismatch.append(rel)
-        manifest_error = None
     except Exception as exc:
-        protected = {}
         manifest_error = f"{type(exc).__name__}:{exc}"
-        m1_missing.append("outputs/gate1b_m1_review/review_manifest.json")
+        if not m1_missing:
+            m1_missing.append(REVIEW_MANIFEST_PATH)
     for rel, expected in PROTECTED_PRECHECK_SHA256.items():
         path = ROOT / rel
         if not path.is_file():
             report_missing.append(rel)
         elif _sha256(path) != expected:
             report_mismatch.append(rel)
+    count_match = isinstance(protected, dict) and len(protected) == 18
     return {
-        "passed": not manifest_error and not m1_missing and not m1_mismatch
+        "passed": manifest_sha_match and count_match and not manifest_error
+                   and not m1_missing and not m1_mismatch
                    and not report_missing and not report_mismatch,
-        "m1_expected_count": len(protected),
+        "review_manifest_sha256": manifest_sha,
+        "review_manifest_sha256_expected": REVIEW_MANIFEST_SHA256,
+        "review_manifest_sha256_match": manifest_sha_match,
+        "m1_expected_count": len(protected) if isinstance(protected, dict) else None,
+        "m1_count_match": count_match,
         "m1_missing": m1_missing,
         "m1_mismatch": m1_mismatch,
         "precheck_report_missing": report_missing,
@@ -2354,7 +2380,24 @@ def _safe_dirty_report() -> dict:
     try:
         return code_dirty_report()
     except Exception as exc:
-        return {"code_dirty": True, "detail": [f"dirty_check_failed:{type(exc).__name__}:{exc}"]}
+        return {"code_dirty": True, "git_error": True,
+                "detail": [f"dirty_check_failed:{type(exc).__name__}:{exc}"]}
+
+
+def _safe_git_head() -> str | None:
+    try:
+        return _git("rev-parse", "HEAD")
+    except Exception:
+        return None
+
+
+def _safe_thread_audit() -> dict:
+    try:
+        return thread_audit()
+    except Exception as exc:
+        return {"passed": False, "error": f"{type(exc).__name__}:{exc}",
+                "env": {k: os.environ.get(k) for k in THREAD_VARS},
+                "threadpoolctl": None, "actual_threads_verified_one": False}
 
 
 def _safe_source_digest() -> dict:
@@ -2365,11 +2408,14 @@ def _safe_source_digest() -> dict:
                 "error": f"{type(exc).__name__}:{exc}"}
 
 
-def _p3a_report(reasons, checks, st, tests, dirty=None, digest=None) -> dict:
+def _p3a_report(reasons, checks, st, tests, dirty=None, digest=None, failure=None) -> dict:
     dirty = _safe_dirty_report() if dirty is None else dirty
     digest = _safe_source_digest() if digest is None else digest
     code_sha = {f: _safe_sha(f) for f in CODE_FILES}
     test_sha = {f: _safe_sha(f) for f in TEST_FILES}
+    if failure is None and reasons:
+        failure = {"stage": "checks", "type": "FailClosed", "reason": reasons[0]}
+    failure = failure or {}
     return {
         "protocol": P3A_PROTOCOL,
         "stop_point": P3A_STOP_POINT,
@@ -2377,11 +2423,12 @@ def _p3a_report(reasons, checks, st, tests, dirty=None, digest=None) -> dict:
         "fail_closed_reasons": list(reasons),
         "code_dirty": dirty.get("code_dirty"),
         "code_dirty_detail": dirty.get("detail", []),
-        "git_revision": _git("rev-parse", "HEAD") if not dirty.get("git_error") else None,
+        "git_revision": _safe_git_head(),
         "source_digest": digest,
         "source_digest_sha256": digest.get("source_digest_sha256"),
         "spec_sha256": _safe_sha(SPEC_PATH),
         "config_sha256": _safe_sha(CONFIG_PATH),
+        "asset_index_sha256": _safe_sha(ASSET_INDEX_PATH),
         "code_files_sha256": code_sha,
         "test_files_sha256": test_sha,
         "synthetic_self_test": st,
@@ -2389,7 +2436,7 @@ def _p3a_report(reasons, checks, st, tests, dirty=None, digest=None) -> dict:
         "environment": {
             "CUDA_VISIBLE_DEVICES": os.environ.get("CUDA_VISIBLE_DEVICES"),
             "PYTHONDONTWRITEBYTECODE": os.environ.get("PYTHONDONTWRITEBYTECODE"),
-            "threads": thread_audit(),
+            "threads": _safe_thread_audit(),
             "python": sys.version.split()[0],
             "numpy": np.__version__,
         },
@@ -2414,51 +2461,74 @@ def _p3a_report(reasons, checks, st, tests, dirty=None, digest=None) -> dict:
             "gate2_started": False,
         },
         "checks": checks,
+        "failure_stage": failure.get("stage"),
+        "failure_type": failure.get("type"),
+        "failure_reason": failure.get("reason"),
     }
 
 
 def p3a_precheck() -> dict:
-    """Pure-synthetic P3-A gate.  It never opens real Gate 1B observation or label files."""
+    """Pure-synthetic P3-A gate. It never opens real Gate 1B observation or label files."""
     reasons = []
     checks = {}
     st = {"passed": False, "not_run": True}
     tests = {"ok": False, "not_run": True}
+    stage = "environment"
+    failure = None
+    dirty = None
+    digest = None
 
     def check(name, ok, **detail):
+        nonlocal failure
         checks[name] = {"passed": bool(ok), **detail}
         if not ok:
             reasons.append(name)
+            if failure is None:
+                failure = {"stage": stage, "type": "FailClosed", "reason": name}
 
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
-        check("cuda_visible_devices_empty", False,
-              value=os.environ.get("CUDA_VISIBLE_DEVICES"))
-        return _p3a_report(reasons, checks, st, tests)
+        reason = "cuda_visible_devices_not_empty"
+        check(reason, False, value=os.environ.get("CUDA_VISIBLE_DEVICES"))
+        return _p3a_report(reasons, checks, st, tests,
+                           failure={"stage": stage, "type": "FailClosed", "reason": reason})
 
     try:
+        stage = "environment"
         threads = thread_audit()
         check("single_thread", threads["passed"], **threads)
+        stage = "synthetic_self_test"
         st = self_test()
         check("synthetic_self_test", st["passed"], summary=st)
+        stage = "unit_tests"
         tests = run_unit_tests()
         check("isolated_unit_tests", tests["ok"], result=tests)
+        stage = "runtime_modules"
         mods = forbidden_runtime_modules()
         check("no_forbidden_runtime_modules", not mods, modules=mods)
+        stage = "provenance"
         dirty = _safe_dirty_report()
         check("code_dirty_false", dirty["code_dirty"] is False, **dirty)
         digest = _safe_source_digest()
         check("source_digest_recorded", bool(digest.get("source_digest_sha256")),
-              source_digest_sha256=digest.get("source_digest_sha256"))
+              source_digest_sha256=digest.get("source_digest_sha256"), error=digest.get("error"))
         spec_sha = _safe_sha(SPEC_PATH)
-        check("spec_sha256_recorded", spec_sha == SPEC_SHA256, sha256=spec_sha)
+        config_sha = _safe_sha(CONFIG_PATH)
+        asset_index_sha = _safe_sha(ASSET_INDEX_PATH)
+        check("spec_sha256", spec_sha == SPEC_SHA256, sha256=spec_sha)
+        check("config_sha256", config_sha == CONFIG_SHA256, sha256=config_sha)
+        check("asset_index_sha256", asset_index_sha == ASSET_INDEX_SHA256, sha256=asset_index_sha)
+        stage = "protected_hashes"
         protected = protected_artifact_audit()
         check("protected_hashes", protected["passed"], **protected)
     except Exception as exc:
-        reasons.append(f"{type(exc).__name__}:{exc}")
+        reason = f"{type(exc).__name__}:{exc}"
+        reasons.append(reason)
         checks["structured_exception"] = {
             "passed": False, "type": type(exc).__name__, "message": str(exc),
         }
+        failure = {"stage": stage, "type": type(exc).__name__, "reason": reason}
 
-    return _p3a_report(reasons, checks, st, tests)
+    return _p3a_report(reasons, checks, st, tests, dirty=dirty, digest=digest, failure=failure)
 
 
 def _failure_report(stage, ftype, reason, reasons, checks) -> dict:
@@ -2509,13 +2579,10 @@ def main(argv=None) -> int:
     g.add_argument("--cpu-precheck", action="store_true")
     g.add_argument("--p3a-precheck", action="store_true")
     args = ap.parse_args(argv)
-    if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
-        print("refusing: CUDA_VISIBLE_DEVICES must be empty", file=sys.stderr)
-        return 2
-    # numeric libs already imported; env was forced at module import. Re-assert.
-    for var in THREAD_VARS:
-        os.environ[var] = "1"
     if args.p3a_precheck:
+        if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
+            print("refusing: CUDA_VISIBLE_DEVICES must be empty", file=sys.stderr)
+            return 2
         try:
             rep = p3a_precheck()
             atomic_write_json(ROOT / P3A_PRECHECK_OUT, rep)
@@ -2528,6 +2595,12 @@ def main(argv=None) -> int:
                           "git_revision": rep.get("git_revision"),
                           "stop_point": rep.get("stop_point")}, indent=1))
         return 0 if rep.get("passed") else 1
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
+        print("refusing: CUDA_VISIBLE_DEVICES must be empty", file=sys.stderr)
+        return 2
+    # numeric libs already imported; env was forced at module import. Re-assert.
+    for var in THREAD_VARS:
+        os.environ[var] = "1"
     if args.self_test:
         try:
             rep = self_test()

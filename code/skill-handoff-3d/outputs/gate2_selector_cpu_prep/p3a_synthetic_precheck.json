@@ -1,5 +1,10 @@
 {
+ "asset_index_sha256": "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec450df59",
  "checks": {
+  "asset_index_sha256": {
+   "passed": true,
+   "sha256": "91a4e1e8f03447b4c40afbd3dbfe8cb3ae9114da46c17a550822d87ec450df59"
+  },
   "code_dirty_false": {
    "code_dirty": false,
    "detail": [],
@@ -11,6 +16,10 @@
     "tests/test_gate2_offline_selector.py"
    ]
   },
+  "config_sha256": {
+   "passed": true,
+   "sha256": "267a9925d121b393c014e7a6893c61aeb53d8fcf59d63fda5d84bd3801c8e294"
+  },
   "isolated_unit_tests": {
    "passed": true,
    "result": {
@@ -18,7 +27,7 @@
     "failed_tests": [],
     "failures": 0,
     "ok": true,
-    "ran": 61,
+    "ran": 68,
     "skipped": 0
    }
   },
@@ -27,13 +36,17 @@
    "passed": true
   },
   "protected_hashes": {
+   "m1_count_match": true,
    "m1_expected_count": 18,
    "m1_mismatch": [],
    "m1_missing": [],
    "manifest_error": null,
    "passed": true,
    "precheck_report_mismatch": [],
-   "precheck_report_missing": []
+   "precheck_report_missing": [],
+   "review_manifest_sha256": "37e4315935491685feee502b14f17db02fea7d12db6aaed92ebcdf1c081636bc",
+   "review_manifest_sha256_expected": "37e4315935491685feee502b14f17db02fea7d12db6aaed92ebcdf1c081636bc",
+   "review_manifest_sha256_match": true
   },
   "single_thread": {
    "actual_threads_verified_one": true,
@@ -56,10 +69,11 @@
    "threadpoolctl_error": null
   },
   "source_digest_recorded": {
+   "error": null,
    "passed": true,
-   "source_digest_sha256": "049a9ae7815b1724fd81f3aab639c9bd6af604b27d78a6079ffe1bc40d3551a5"
+   "source_digest_sha256": "d222192ad916b315b7c02127d5e74a9fca44aefd6bbe8eb26fc4ab77de910b91"
   },
-  "spec_sha256_recorded": {
+  "spec_sha256": {
    "passed": true,
    "sha256": "dbb43427782734358afa272ce11d66c38e99fbcfcda54c1eba6af6adbeee0af1"
   },
@@ -340,7 +354,7 @@
  "code_dirty": false,
  "code_dirty_detail": [],
  "code_files_sha256": {
-  "scripts/gate2_offline_selector.py": "ec31cab2c28b75e2c668593cd8b1be833ce8aea015c3a73b9872b839e344a9db"
+  "scripts/gate2_offline_selector.py": "5b5e4c75ec3797a571dd6ac011ba6f426482cd4468d8dc6a8c2ff1689305e4cf"
  },
  "config_sha256": "267a9925d121b393c014e7a6893c61aeb53d8fcf59d63fda5d84bd3801c8e294",
  "environment": {
@@ -360,16 +374,16 @@
    "passed": true,
    "threadpoolctl": [
     {
-     "internal_api": "openmp",
-     "num_threads": 1,
-     "prefix": "libgomp",
-     "user_api": "openmp"
-    },
-    {
      "internal_api": "openblas",
      "num_threads": 1,
      "prefix": "libopenblas",
      "user_api": "blas"
+    },
+    {
+     "internal_api": "openmp",
+     "num_threads": 1,
+     "prefix": "libgomp",
+     "user_api": "openmp"
     },
     {
      "internal_api": "openblas",
@@ -382,6 +396,9 @@
   }
  },
  "fail_closed_reasons": [],
+ "failure_reason": null,
+ "failure_stage": null,
+ "failure_type": null,
  "flags": {
   "cuda_initialized": false,
   "gate2_started": false,
@@ -391,7 +408,7 @@
   "real_data_pca": false,
   "real_data_scoring": false
  },
- "git_revision": "738727c778c717b6e504f22cce50287c9d7b43aa",
+ "git_revision": "9e7b5682f27431a30f58c1121a16199d8c7bc50a",
  "inputs_read": {
   "protected_hash_manifest": true,
   "real_atom_json": false,
@@ -429,16 +446,16 @@
    },
    {
     "path": "scripts/gate2_offline_selector.py",
-    "sha256": "ec31cab2c28b75e2c668593cd8b1be833ce8aea015c3a73b9872b839e344a9db"
+    "sha256": "5b5e4c75ec3797a571dd6ac011ba6f426482cd4468d8dc6a8c2ff1689305e4cf"
    },
    {
     "path": "tests/test_gate2_offline_selector.py",
-    "sha256": "405c2447169099ddb45a65dc3f37c73581bb74d9ca7c2b64e989d45ec0866e20"
+    "sha256": "9227ef5f386b7dbd1dd2f8a440f01cf6356ef72a511f99f1aa48400633986971"
    }
   ],
-  "source_digest_sha256": "049a9ae7815b1724fd81f3aab639c9bd6af604b27d78a6079ffe1bc40d3551a5"
+  "source_digest_sha256": "d222192ad916b315b7c02127d5e74a9fca44aefd6bbe8eb26fc4ab77de910b91"
  },
- "source_digest_sha256": "049a9ae7815b1724fd81f3aab639c9bd6af604b27d78a6079ffe1bc40d3551a5",
+ "source_digest_sha256": "d222192ad916b315b7c02127d5e74a9fca44aefd6bbe8eb26fc4ab77de910b91",
  "spec_sha256": "dbb43427782734358afa272ce11d66c38e99fbcfcda54c1eba6af6adbeee0af1",
  "stop_point": "gate2_p3a_synthetic_ready_awaiting_review",
  "synthetic_self_test": {
@@ -712,14 +729,14 @@
   "synthetic_only": true
  },
  "test_files_sha256": {
-  "tests/test_gate2_offline_selector.py": "405c2447169099ddb45a65dc3f37c73581bb74d9ca7c2b64e989d45ec0866e20"
+  "tests/test_gate2_offline_selector.py": "9227ef5f386b7dbd1dd2f8a440f01cf6356ef72a511f99f1aa48400633986971"
  },
  "unit_tests": {
   "errors": 0,
   "failed_tests": [],
   "failures": 0,
   "ok": true,
-  "ran": 61,
+  "ran": 68,
   "skipped": 0
  }
 }

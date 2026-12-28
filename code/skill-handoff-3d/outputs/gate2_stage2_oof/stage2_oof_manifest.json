@@ -1,0 +1,12 @@
+{
+ "files_sha256": {
+  "outputs/gate2_stage2_oof/stage2_oof_predictions.jsonl": "67bef49cb26e568cc8acc2af2547db7422b2ff21034e9dc6a825ab234dcd67ab",
+  "outputs/gate2_stage2_oof/stage2_oof_report.md": "9d0e49618681f222d420e4ecddf6390186748c727da5415ffb14e178c5e8a4fb",
+  "outputs/gate2_stage2_oof/stage2_oof_summary.json": "f43fba0cb15d092f4e1bb115f13350bcd82e29a2fd1bca3dcab7b34e0ee94cfb"
+ },
+ "git_revision": "4c7ce4a9a4a6b7c04f68468dc23c9de5a5aa483f",
+ "protocol": "gate2-stage2-formal-cpu-oof-v1",
+ "spec_sha256": "d7eb708b59a34a34fe98a8faef61d96d9d1e42892f3a2cbd467c633d8e77d427",
+ "stage1_report_sha256": "de2554fdbfb0e1f3408a5582396174f6100d9905dae1ac46674f4cc0f80d649e",
+ "stop_point": "gate2_stage2_oof_complete_awaiting_review"
+}

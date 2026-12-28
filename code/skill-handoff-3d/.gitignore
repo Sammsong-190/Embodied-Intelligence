@@ -58,3 +58,4 @@ logs/*.lock
 /outputs/gate1b_natural_100/candidates/
 /outputs/gate1b_natural_100/peek_obs/
 /outputs/gate1b_natural_100/legacy_7b579d1_atoms/
+/outputs/gate3_fold0_closedloop/

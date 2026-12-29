@@ -57,3 +57,19 @@ def stall_flag(blocks_public: list) -> bool:
         if not (tcp_n <= EPS_TCP and vis <= EPS_VIS):
             return False
     return True
+
+
+def online_matrix(pipeline, record, t_phys):
+    """Keep Gate 2's detector-grid prefix, correct only the separate budget block."""
+    t_det = record["t_phys"]
+    offset = t_phys - t_det
+    if offset not in (0, 4) or t_phys > 360:
+        raise RuntimeError("unexpected physical/detector clock offset")
+    x = pipeline.transform([record], 1)
+    if offset:
+        name = "budget_continuous"
+        layout = next(b for b in pipeline.layout if b["block"] == name)
+        vals = np.asarray([[t_phys, 360 - t_phys, record["subtask_index"]]], dtype=np.float64)
+        z = pipeline.scalers[name].transform(vals, np.zeros_like(vals, dtype=bool))
+        x[:, layout["start"]:layout["end"]] = pipeline._block_scale(z, layout["dim"])
+    return x

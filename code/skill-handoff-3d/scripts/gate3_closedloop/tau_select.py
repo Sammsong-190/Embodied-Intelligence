@@ -88,3 +88,49 @@ def select_tau_star(plan=None) -> dict:
         "run_arm4": run_arm4,
         "skip_reason": None if run_arm4 else "tau_star equals 0.88 or differs by less than 0.02",
     }
+
+
+def select_first_crossing(plan=None):
+    """One observed starting state per archived training subtask.
+
+    Gate 1A stops at the first 0.88 crossing, so higher thresholds are censored.
+    This estimates current correctness only, never a counterfactual chain score.
+    """
+    plan = plan or load_fold_plan()
+    if set(plan["train_chains"]) & set(plan["fold0"]) or len(plan["train_chains"]) != 228:
+        raise RuntimeError("invalid threshold calibration split")
+    grid = [t for t in TAUS if t < .88] + [.88]
+    table = {t: dict(tau=t, n=0, correct=0, wrong=0, timeout=0, earlier=0,
+                     won=0, lost=0, steps_saved=0) for t in grid}
+    for cid in plan["train_chains"]:
+        if plan["outer"]["fold_of"][cid] not in (1, 2, 3, 4):
+            raise RuntimeError("invalid first-crossing chain")
+        path = CHAIN_DIR / f"{cid}.json"
+        assert_allowed_path(path)
+        rec = json.loads(path.read_text())
+        if not rec["sealed"] or rec["chain_id"] != cid:
+            raise RuntimeError("invalid calibration record")
+        for s in rec["subtasks"]:
+            for tau, stats in table.items():
+                b = next((x for x in s["blocks"] if x["detector_score"] >= tau), None)
+                ok = bool(b and b["oracle_last"])
+                old = bool(s["oracle_at_handoff"])
+                t = b["t_phys"] if b else 360
+                if tau == .88 and (ok != old or t != s["t_phys"] or bool(b) != bool(s["handoff"])):
+                    raise RuntimeError("Gate 1A first crossing changed")
+                stats["n"] += 1
+                stats["correct"] += int(ok)
+                stats["wrong"] += int(bool(b) and not ok)
+                stats["timeout"] += int(not b)
+                stats["won"] += int(ok and not old)
+                stats["lost"] += int(old and not ok)
+                stats["earlier"] += int(t < s["t_phys"])
+                stats["steps_saved"] += s["t_phys"] - t
+    tau = min(grid, key=lambda t: (-table[t]["correct"], abs(t - .88), t))
+    if tau != .65 or table[tau]["n"] != 1003:
+        raise RuntimeError("reviewed first-crossing selection drift")
+    return dict(tau_star=tau, table=list(table.values()), selection_folds=[1, 2, 3, 4],
+                n_chains=228, fold0_labels_used=False, grid=grid,
+                criterion="Maximize correct current handoffs at first crossing per archived subtask",
+                tie_break="closest to 0.88, then smaller tau",
+                limitation="Gate 1A stops at 0.88. No downstream counterfactual is inferred.")

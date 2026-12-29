@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import sys
+import tempfile
 import threading
 from pathlib import Path
 
@@ -21,53 +22,71 @@ OUT = ROOT / "outputs/gate3_fold0_closedloop"
 def cpu_gate0() -> dict:
     from gate3_closedloop.isolation import assert_train_eval_disjoint, load_fold_plan
     from gate3_closedloop.models import fit_fold0_family, parity_against_archive, save_bundle
-    from gate3_closedloop.tau_select import select_tau_star
+    from gate3_closedloop.tau_select import select_tau_star, select_first_crossing
 
     plan = load_fold_plan()
     assert_train_eval_disjoint(plan["train_chains"], plan["fold0"])
     reports = {}
     saved = {}
-    for family, name in (("lr", "fold0_no_peek_lr"), ("hgb", "fold0_no_peek_hgb")):
-        bundle = fit_fold0_family(family, plan)
-        saved[name] = save_bundle(bundle, name)
-        reports[family] = parity_against_archive(bundle, plan)
-        if not reports[family]["passed"]:
-            raise RuntimeError(f"parity failed for {family}: {reports[family]}")
-    tau = select_tau_star(plan)
+    with tempfile.TemporaryDirectory(prefix="gate3_gate0_") as tmpdir:
+        for family, name in (("lr", "fold0_no_peek_lr"), ("hgb", "fold0_no_peek_hgb")):
+            bundle = fit_fold0_family(family, plan)
+            saved[name] = save_bundle(bundle, name, directory=tmpdir)
+            reports[family] = parity_against_archive(bundle, plan)
+            if not reports[family]["passed"]:
+                raise RuntimeError(f"parity failed for {family}: {reports[family]}")
+    candidate_tau = select_tau_star(plan)
+    tau = select_first_crossing(plan)
     payload = {
         "passed": True,
         "fold0_n": len(plan["fold0"]),
         "train_eval_disjoint": True,
         "parity": reports,
         "models": saved,
+        "tau_candidate_only": candidate_tau,
         "tau_star": tau,
+        "matrix": MATRIX,
         "parity_max_abs_diff": reports["lr"]["max_abs_diff"],
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "gate0_parity.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({"passed": True, "parity_max_abs_diff": payload["parity_max_abs_diff"], "tau_star": tau["tau_star"], "run_arm4": tau["run_arm4"]}, indent=2))
+    print(json.dumps({"passed": True, "parity_max_abs_diff": payload["parity_max_abs_diff"], "tau_star": tau["tau_star"], "candidate_only": candidate_tau["tau_star"]}, indent=2))
     return payload
 
 
+MATRIX = ["arm1_lr", "arm2_hgb", "arm3_direct2_lr", "arm4_tau0.65"]
+ORDER = ["align_tau088", "smoke_lr"] + MATRIX
+
+
 def _require_gpu3():
-    if os.environ.get("CUDA_VISIBLE_DEVICES") != "3":
-        raise RuntimeError("use scripts/run_on_gpu3.sh")
+    import fcntl
+    import gate1a_287 as g1
+    if (os.environ.get("CUDA_VISIBLE_DEVICES") != g1.GPU_UUID or os.getenv("SKILL3D_GPU_INDEX") != "3"
+            or os.getenv("GATE3_SHARED_LOCK_FD") != "9"
+            or not os.path.samefile("/proc/self/fd/9", ROOT / "logs/gpu3.lock")):
+        raise RuntimeError("use scripts/run_gate3_shared_gpu3.sh")
+    fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    identity = g1.nvml_snapshot("3")
+    if (identity["uuid"] != g1.GPU_UUID or identity["pci_bus_id"] != g1.GPU_PCI
+            or identity["memory_free_mib"] < 8192):
+        raise RuntimeError(f"GPU 3 identity or memory mismatch {identity}")
+    return identity
 
 
-def _load_runtime():
+def _load_runtime(chain_ids):
     import torch
     from transformers import AutoModelForCausalLM, AutoProcessor
     import gate1a_287 as g1
+    from gate1b_real_loop import SharedDetectorBundle
+    from skill_handoff_3d import worker_session
     from skill_handoff_3d.flower_loader import _force_local_from_pretrained, build_cpu_flower, load_local_paths
     from smoke_flower_calvin import _enable_deterministic, load_annotations, val_transforms, _official_state
 
     _enable_deterministic()
-    torch.cuda.reset_peak_memory_stats()
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise RuntimeError("GPU 3 is not the only visible CUDA device")
-    identity = g1.nvml_snapshot()
-    if identity["uuid"] != g1.GPU_UUID or identity["pci_bus_id"] != g1.GPU_PCI:
-        raise RuntimeError(f"GPU identity mismatch {identity}")
+    torch.cuda.reset_peak_memory_stats()
+    worker_session.WORKER = ROOT / "scripts/gate3_closedloop/deferred_worker.py"
     config, train, natural, directed, union = g1.load_sets()
     g1.validate_source(config)
     calls = []
@@ -79,80 +98,136 @@ def _load_runtime():
     official, _ = val_transforms()
     annotations = load_annotations()
     policy = g1.GatePolicy(model)
-    shared = g1.SharedDetector(g1.MODEL_PATH, "cuda:0", threading.Lock())
+    shared = SharedDetectorBundle(g1.MODEL_PATH, "cuda:0", threading.Lock())
+    if shared.tau != .88:
+        raise RuntimeError("detector tau drift")
     ordered = sorted(union)
-    chain_index = {cid: int(train[cid].get("manifest_index", i)) for i, cid in enumerate(ordered)}
-    reset_states = {cid: _official_state(train[cid]) for cid in ordered}
+    chain_index = {cid: int(train[cid].get("manifest_index", ordered.index(cid))) for cid in chain_ids}
+    reset_states = {cid: _official_state(train[cid]) for cid in chain_ids}
     return {
-        "g1": g1, "train": train, "natural": natural, "directed": directed,
-        "policy": policy, "official": official, "annotations": annotations,
-        "shared": shared, "chain_index": chain_index, "reset_states": reset_states,
-        "identity": identity,
+        "train": train, "natural": natural, "directed": directed, "policy": policy,
+        "official": official, "annotations": annotations, "shared": shared,
+        "chain_index": chain_index, "reset_states": reset_states, "torch": torch,
     }
 
 
-def _scorer(arm: str):
+def _scorer(arm, gate0):
     from gate3_closedloop.models import load_bundle
+    from gate3_closedloop.contract import DIRECT_ARMS
     from gate3_closedloop.scorers import DetectorThresholdScorer, TabularDirect3Scorer
 
-    if arm == "align_tau088":
-        return DetectorThresholdScorer(0.88), ("direct_continue", "direct_handoff", "direct_repair")
-    if arm == "arm1_lr":
-        return TabularDirect3Scorer(load_bundle("fold0_no_peek_lr")), ("direct_continue", "direct_handoff", "direct_repair")
-    if arm == "arm2_hgb":
-        return TabularDirect3Scorer(load_bundle("fold0_no_peek_hgb")), ("direct_continue", "direct_handoff", "direct_repair")
-    if arm == "arm3_direct2_lr":
-        allowed = ("direct_continue", "direct_handoff")
-        return TabularDirect3Scorer(load_bundle("fold0_no_peek_lr"), allowed_arms=allowed), allowed
-    if arm.startswith("arm4_tau"):
-        tau = float(arm.split("arm4_tau", 1)[1])
-        return DetectorThresholdScorer(tau), ("direct_continue", "direct_handoff")
-    if arm == "smoke_lr":
-        return TabularDirect3Scorer(load_bundle("fold0_no_peek_lr")), ("direct_continue", "direct_handoff", "direct_repair")
-    raise RuntimeError(f"unknown arm {arm}")
+    if arm in ("align_tau088", "arm4_tau0.65"):
+        return DetectorThresholdScorer(.88 if arm == "align_tau088" else .65), DIRECT_ARMS[:2]
+    if arm not in ("arm1_lr", "arm2_hgb", "arm3_direct2_lr", "smoke_lr"):
+        raise RuntimeError(f"unknown arm {arm}")
+    name = "fold0_no_peek_hgb" if arm == "arm2_hgb" else "fold0_no_peek_lr"
+    bundle = load_bundle(name, gate0["models"][name]["sha256"])
+    allowed = DIRECT_ARMS[:2] if arm == "arm3_direct2_lr" else DIRECT_ARMS
+    return TabularDirect3Scorer(bundle, allowed), allowed
 
 
-def run_gpu(arm: str, chain_ids, out_dir: Path, workers: int, dump_snapshots: bool) -> int:
-    _require_gpu3()
+def source_revision():
+    import subprocess
+    status = subprocess.check_output(["git", "status", "--porcelain", "--", "scripts", "src", "tests",
+                                      "configs", "docs", ".gitignore", "outputs/gate3_fold0_closedloop/gate0_parity.json"],
+                                     cwd=ROOT, text=True)
+    if status:
+        raise RuntimeError(f"source or gate0 dirty: {status}")
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+
+
+def validate_prerequisites(arm, ids, plan, rev):
+    from gate3_closedloop.isolation import smoke_ids
+    if arm not in ORDER or sorted(ids) != sorted(smoke_ids(plan) if arm in ORDER[:2] else plan["fold0"]):
+        raise RuntimeError("invalid arm or chain set")
+    gate0 = json.loads((OUT / "gate0_parity.json").read_text())
+    if (gate0["passed"] is not True or gate0["fold0_n"] != 59 or not gate0["train_eval_disjoint"]
+            or gate0["matrix"] != MATRIX or gate0["tau_star"]["tau_star"] != .65
+            or not 0 <= gate0["parity_max_abs_diff"] < 1e-6):
+        raise RuntimeError("Gate 0 did not pass")
+    for family in ("lr", "hgb"):
+        p = gate0["parity"][family]
+        if not p["passed"] or not p["online_records_equal"] or p["n_fold0_candidates"] != 181 or p["action_mismatch"]:
+            raise RuntimeError("Gate 0 parity missing")
+    for previous in ORDER[:ORDER.index(arm)]:
+        folder = OUT / "runs" / previous
+        evidence = json.loads((folder / "summary.json").read_text())
+        wrapper = json.loads((folder / "wrapper.json").read_text())
+        expected = smoke_ids(plan) if previous in ORDER[:2] else plan["fold0"]
+        if (evidence["arm"] != previous or evidence["git_revision"] != rev or not evidence["passed"]
+                or evidence["oracle_online_reads"] or evidence["code_dirty"] or evidence["errors"]
+                or evidence["chain_ids"] != sorted(expected) or wrapper["exit"] != 0 or wrapper["git_revision"] != rev
+                or wrapper["arm"] != previous or wrapper["holder_before"] or wrapper["holder_after"]):
+            raise RuntimeError(f"gate not passed at this revision: {previous}")
+        if previous == "align_tau088" and (len(evidence["alignment"]) != 2 or
+                not all(check["passed"] for check in evidence["alignment"])):
+            raise RuntimeError("two-chain alignment missing")
+        if previous == "smoke_lr" and not evidence["snapshots_verified"]:
+            raise RuntimeError("LR snapshots missing")
+    return gate0
+
+
+def run_gpu(arm, chain_ids, out_dir, workers, dump_snapshots):
+    import time
     from gate3_closedloop.isolation import load_fold_plan
     from gate3_closedloop.runtime import Pool, atomic_write, compare_alignment, run_chain
 
+    start = time.perf_counter()
+    rev = source_revision()
     plan = load_fold_plan()
-    if arm not in {"align_tau088", "smoke_lr"}:
-        if sorted(chain_ids) != plan["fold0"]:
-            raise RuntimeError("Gate 2 evaluation set is not exactly Fold-0")
-    for cid in chain_ids:
-        if cid not in set(plan["fold0"]):
-            raise RuntimeError(f"chain outside Fold-0: {cid}")
-    ctx = _load_runtime()
-    scorer, allowed = _scorer(arm)
+    gate0 = validate_prerequisites(arm, chain_ids, plan, rev)
+    if workers not in range(1, 5) or not dump_snapshots:
+        raise RuntimeError("expected 1..4 workers and verified snapshots")
+    if any(out_dir.glob("*.json")):
+        raise RuntimeError("existing arm evidence")
+    scorer, allowed = _scorer(arm, gate0)
+    identity = _require_gpu3()
+    ctx = _load_runtime(chain_ids)
+    load_s = time.perf_counter() - start
+    print(f"{arm} loaded in {load_s:.1f}s", flush=True)
     out_dir.mkdir(parents=True, exist_ok=True)
-    records = {}
+    records, checks = {}, []
     lock = threading.Lock()
+    pool = Pool(min(workers, len(chain_ids)))
 
     def one(cid):
         rec = run_chain(
             ctx["train"][cid], ctx["chain_index"][cid], ctx["reset_states"][cid],
-            ctx["policy"], ctx["official"], ctx["annotations"], ctx["shared"].new_state(),
-            scorer, allowed, arm, dump_snapshots, ctx["natural"], ctx["directed"],
+            ctx["policy"], ctx["official"], ctx["annotations"], ctx["shared"].make_branch(),
+            scorer, allowed, arm, dump_snapshots, ctx["natural"], ctx["directed"], pool.cancel,
         )
+        rec["git_revision"] = rev
         atomic_write(out_dir / f"{cid}.json", rec)
+        if rec["oracle_online_reads"] != 0 or not rec["sealed"] or len(rec["attribution"]["counts"]) != 4:
+            raise RuntimeError("rollout integrity failure")
+        if arm == "align_tau088":
+            archived = json.loads((ROOT / "outputs/gate1a_287/chains" / f"{cid}.json").read_text())
+            check = dict(chain_id=cid, **compare_alignment(rec, archived))
+            with lock:
+                checks.append(check)
+            if not check["passed"]:
+                raise RuntimeError(f"alignment failed: {check}")
+        queries = sum(int(d["queried"]) for s in rec["subtasks"] for d in s["decisions"])
+        if rec["snapshots_verified"] != queries:
+            raise RuntimeError("missing on-policy snapshot")
         with lock:
             records[cid] = rec
-        print(f"gate3 {arm} done {len(records)}/{len(chain_ids)} {cid}", flush=True)
+            print(f"gate3 {arm} done {len(records)}/{len(chain_ids)} {cid}", flush=True)
 
-    pool = Pool(workers)
     errors = pool.run(list(chain_ids), one)
-    summary = {"arm": arm, "n": len(records), "errors": errors, "gpu": ctx["identity"], "passed": not errors and len(records) == len(chain_ids)}
-    if arm == "align_tau088":
-        checks = []
-        for cid in chain_ids:
-            archived = json.loads((ROOT / "outputs/gate1a_287/chains" / f"{cid}.json").read_text(encoding="utf-8"))
-            checks.append({"chain_id": cid, **compare_alignment(records[cid], archived)})
-        summary["alignment"] = checks
-        summary["passed"] = summary["passed"] and all(item["passed"] for item in checks)
+    snapshots = sum(r["snapshots_verified"] for r in records.values())
+    if arm == "smoke_lr" and not snapshots:
+        errors.append("LR smoke made no query")
+    if source_revision() != rev:
+        errors.append("revision changed during rollout")
+    summary = dict(arm=arm, n=len(records), errors=errors, gpu=identity, chain_ids=sorted(records),
+                   passed=not errors and len(records) == len(chain_ids), git_revision=rev, code_dirty=False,
+                   gate_dev_opened=False, locked_test_opened=False, oracle_online_reads=sum(
+                       r["oracle_online_reads"] for r in records.values()), snapshots_verified=snapshots,
+                   elapsed_seconds=time.perf_counter() - start, load_seconds=load_s, alignment=checks,
+                   peak_reserved_mib=ctx["torch"].cuda.max_memory_reserved() / 2**20)
     atomic_write(out_dir / "summary.json", summary)
-    print(json.dumps({"passed": summary["passed"], "arm": arm, "n": len(records)}, indent=2))
+    print(json.dumps(summary, indent=2), flush=True)
     return 0 if summary["passed"] else 1
 
 
@@ -176,12 +251,12 @@ def main():
         cpu_gate0()
         return 0
     if args.gpu_arm:
-        from gate3_closedloop.isolation import load_fold_plan
+        from gate3_closedloop.isolation import load_fold_plan, smoke_ids
         plan = load_fold_plan()
         if args.chains:
             chain_ids = [item for item in args.chains.split(",") if item]
         else:
-            chain_ids = list(plan["fold0"])
+            chain_ids = smoke_ids(plan) if args.gpu_arm in ORDER[:2] else list(plan["fold0"])
         out_dir = OUT / "runs" / args.gpu_arm
         return run_gpu(args.gpu_arm, chain_ids, out_dir, args.workers, args.dump_snapshots)
     raise SystemExit("specify --cpu-gate0, --gpu-arm, or --probe-t0")

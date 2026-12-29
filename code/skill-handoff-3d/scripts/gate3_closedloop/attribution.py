@@ -8,14 +8,19 @@ def attribute_subtask(item: dict) -> dict:
     premature = bool(handoff) and not cur_ok
     deferred = bool(item.get("deferred_high_score")) and handoff is None and int(item.get("t_phys", 0)) >= 360
     repair_events = item.get("repair_events") or []
-    repair_hurt = bool(repair_events) and not bool(item.get("completed_ok_final"))
+    # A missed rescue is not proof that repair damaged an already completed task.
+    repair_hurt = any(e["oracle_at_trigger"] and not item.get("oracle_at_final_step", cur_ok)
+                      for e in repair_events)
     repair_detail = []
     for event in repair_events:
         before = bool(event.get("oracle_at_trigger"))
         repair_detail.append({
             "t_phys": event.get("t_phys"),
             "oracle_at_trigger": before,
-            "kind": "broke_already_complete" if before else "failed_to_rescue_incomplete",
+            "kind": ("broke_already_complete" if repair_hurt else "retained_completion") if before else
+                    ("rescued" if cur_ok else "failed_to_rescue_incomplete"),
+            "after_retreat": event.get("oracle_after_retreat"),
+            "after_recovery": event.get("oracle_after_recovery"),
         })
     return {
         "premature_handoff": premature,
@@ -23,6 +28,7 @@ def attribute_subtask(item: dict) -> dict:
         "post_handoff_next_fail": False,
         "repair_hurt_cur": repair_hurt,
         "repair_detail": repair_detail,
+        "repair_without_correct_handoff": bool(repair_events) and not cur_ok,
         "subtask_idx": item.get("index"),
     }
 

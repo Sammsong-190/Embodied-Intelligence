@@ -172,11 +172,12 @@ class TestFSM(unittest.TestCase):
         self.assertEqual(decision.kind, "handoff")
         self.assertEqual(obs.subtask_idx, 4)
 
-    def test_online_oracle_read_raises(self):
-        oracle_guard._EVAL = False
+    def test_online_oracle_read_raises_and_eval_context_restores(self):
         with self.assertRaises(RuntimeError):
             oracle_guard._check("oracle.get_task_info")
         with oracle_guard.eval_only_oracle_context():
+            oracle_guard._check("oracle.get_task_info")
+        with self.assertRaises(RuntimeError):
             oracle_guard._check("oracle.get_task_info")
 
     def test_step_cap_times_out(self):
@@ -196,19 +197,188 @@ class TestIsolationAndParity(unittest.TestCase):
     def test_offline_to_online_parity(self):
         if os.environ.get("GATE3_SKIP_PARITY") == "1":
             self.skipTest("parity fitted separately")
+        import tempfile
         from gate3_closedloop.models import fit_fold0_family, parity_against_archive, save_bundle
         plan = load_fold_plan()
         lr = fit_fold0_family("lr", plan)
-        save_bundle(lr, "fold0_no_peek_lr")
+        with tempfile.TemporaryDirectory(prefix="gate3_test_models_") as tmpdir:
+            save_bundle(lr, "fold0_no_peek_lr", directory=tmpdir)
         lr_rep = parity_against_archive(lr, plan)
         self.assertTrue(lr_rep["passed"], lr_rep)
         self.assertLess(lr_rep["max_abs_diff"], 1e-6)
         self.assertEqual(set(lr.train_chains) & set(plan["fold0"]), set())
         hgb = fit_fold0_family("hgb", plan)
-        save_bundle(hgb, "fold0_no_peek_hgb")
+        with tempfile.TemporaryDirectory(prefix="gate3_test_models_") as tmpdir:
+            save_bundle(hgb, "fold0_no_peek_hgb", directory=tmpdir)
         hgb_rep = parity_against_archive(hgb, plan)
         self.assertTrue(hgb_rep["passed"], hgb_rep)
         self.assertEqual(hgb_rep["action_mismatch"], 0)
+
+
+class TestDeferredWorker(unittest.TestCase):
+    class FakeEnv:
+        def __init__(self):
+            self.steps = 0
+            self.cid = 0
+
+        def get_info(self):
+            return {"step": self.steps}
+
+        def get_obs(self):
+            return {"rgb_obs": {"rgb_static": np.zeros((200, 200, 3), np.uint8),
+                                "rgb_gripper": np.zeros((84, 84, 3), np.uint8)}}
+
+        def reset(self, **kwargs):
+            self.steps = 0
+
+        def step(self, command):
+            self.steps += 1
+            return self.get_obs(), 0.0, False, {}
+
+    class FakeTasks:
+        def __init__(self):
+            self.calls = []
+
+        def get_task_info(self, start, current):
+            self.calls.append(("all", start, current))
+            return set()
+
+        def get_task_info_for_set(self, start, current, tasks):
+            self.calls.append(("set", start, current, tasks))
+            return bool(current["step"] >= 1)
+
+    class FakeWorker:
+        def __init__(self):
+            self._handle = self.legacy_handle
+            self._header = self.legacy_header
+            self.events = []
+
+        @staticmethod
+        def command_from_bits(bits):
+            return np.asarray([np.frombuffer(int(x).to_bytes(4, "little"), dtype=np.float32)[0] for x in bits], dtype=np.float32)
+
+        @staticmethod
+        def command_sha256(command):
+            import hashlib
+            return hashlib.sha256(np.asarray(command, dtype=np.float32).tobytes()).hexdigest()
+
+        @staticmethod
+        def _images(rgb_obs):
+            return b"staticgripper", {"rgb_static": "a", "rgb_gripper": "b"}, {}, [200, 200, 3], [84, 84, 3], 120000
+
+        @staticmethod
+        def _public_and_privileged(state):
+            return {"lang_text": state.get("lang_text"), "robot_obs_b64": "public"}, {"scene_obs_b64": "secret"}
+
+        @staticmethod
+        def _apply_physics(env, actual):
+            env.steps += 1
+
+        @staticmethod
+        def _sync_buttons(_env):
+            return None
+
+        def legacy_header(self, state, include_images, rgb_obs=None, command=None):
+            # Like bullet_worker, this touches physics and private state while
+            # assembling the complete response. Gate 3 must never filter early.
+            response = {"ok": True, "physics": {"engine": {}}, "logic": {},
+                        "oracle": False, "events": {}, "privileged": {"secret": 1},
+                        "robot_b64": "secret", "scene_b64": "secret", "include_images": include_images,
+                        "backend": "mesa_surfaceless_egl", "effective": {}, "other_clients": [],
+                        "cuda_visible_devices": "", "plugins": [], "gl": {}, "fixed_links": [],
+                        "scales": {}, "float32_entry": True, "link_identity": {}, "lp_num_threads": "4",
+                        "cid": 0, "pid": 1, "static_shape": [200, 200, 3],
+                        "gripper_shape": [84, 84, 3], "static_nbytes": 120000,
+                        "rgb_sha256": {}, "rgb_stats": {}, "image_path": {}}
+            if command is not None:
+                response["command"] = {"bits": np.asarray(command, dtype=np.float32).view(np.uint32).tolist(),
+                                       "sha256": self.command_sha256(command), "dtype": "float32"}
+            payload = b""
+            if include_images:
+                payload = b"staticgripper"
+                response.update(static_nbytes=120000, static_shape=[200, 200, 3], gripper_shape=[84, 84, 3],
+                                public_obs={"lang_text": state.get("lang_text")})
+            return response, payload
+
+        def legacy_handle(self, state, cmd):
+            op = cmd["op"]
+            if op == "boot":
+                # Reproduce header['physics'] boot dependency after environment setup.
+                state["env"] = TestDeferredWorker.FakeEnv()
+                state["tasks"] = TestDeferredWorker.FakeTasks()
+                full, payload = self.legacy_header(state, True, self.get_obs(state)["rgb_obs"])
+                full["warm_starting_factor"] = full["physics"]["engine"].get("warmStartingFactor")
+                full["robot_b64"] = "secret"
+                full["scene_b64"] = "secret"
+                return full, payload
+            return {"ok": True}, b""
+
+        @staticmethod
+        def get_obs(state):
+            return state["env"].get_obs()
+
+    def setUp(self):
+        from gate3_closedloop import deferred_worker
+        self.adapter = deferred_worker
+        self.worker = self.FakeWorker()
+        self.adapter.install(self.worker, oracle_guard)
+        self.guard = oracle_guard.OracleGuard(TestDeferredWorker.FakeTasks())
+        self.state = {"env": None, "tasks": None, "effective": None,
+                      "task": None, "lang_text": None, "start_info": None}
+
+    def test_full_lifecycle_keeps_truth_child_local_until_finish(self):
+        boot, _ = self.worker._handle(self.state, {"op": "boot"})
+        self.assertTrue(boot["deferred_evaluation"])
+        self.assertNotIn("physics", boot)
+        self.assertNotIn("scene_b64", boot)
+        reset, _ = self.worker._handle(self.state, {"op": "reset", "robot_b64": "", "scene_b64": ""})
+        self.assertTrue(reset["ok"])
+        begin, _ = self.worker._handle(self.state, {"op": "begin_task", "task": "task", "lang_text": "do task"})
+        self.assertEqual(begin["public_obs"]["lang_text"], "do task")
+        observe, payload = self.worker._handle(self.state, {"op": "observe", "include_images": True})
+        self.assertTrue(observe["deferred_evaluation"])
+        self.assertNotIn("oracle", observe)
+        self.assertEqual(payload, b"staticgripper")
+        bits = np.asarray([0.1, 0.2, 0.3, 0, 0, 0, 1], dtype=np.float32).view(np.uint32).tolist()
+        step, _ = self.worker._handle(self.state, {"op": "step", "bits": bits, "include_images": True})
+        self.assertIn("command", step)
+        self.assertNotIn("events", step)
+        self.assertEqual(self.state["tasks"]._OracleGuard__payload.calls, [])
+        finish, _ = self.worker._handle(self.state, {"op": "finish_subtask", "steps": 1, "stop": "handoff"})
+        self.assertEqual(finish["oracle_steps"], [True])
+        self.assertEqual(len(self.state["tasks"]._OracleGuard__payload.calls), 1)
+        with self.assertRaises(RuntimeError):
+            self.worker._handle(self.state, {"op": "finish_subtask", "steps": 1, "stop": "handoff"})
+
+    def test_rejects_step_before_begin_and_bad_finish(self):
+        self.worker._handle(self.state, {"op": "boot"})
+        bits = np.zeros(7, dtype=np.float32).view(np.uint32).tolist()
+        with self.assertRaises(RuntimeError):
+            self.worker._handle(self.state, {"op": "step", "bits": bits})
+        self.worker._handle(self.state, {"op": "begin_task", "task": "task"})
+        with self.assertRaises(RuntimeError):
+            self.worker._handle(self.state, {"op": "finish_subtask", "steps": 0, "stop": "handoff"})
+
+    def test_oracle_context_restores_after_exception_and_blocks_other_thread(self):
+        from threading import Thread
+        result = []
+        thread = Thread(target=lambda: result.append(self._thread_oracle_blocked()))
+        with self.assertRaises(ValueError):
+            with oracle_guard.eval_only_oracle_context():
+                thread.start()
+                thread.join()
+                raise ValueError("test")
+        self.assertEqual(result, [True])
+        with self.assertRaises(RuntimeError):
+            oracle_guard._check("get_task_info")
+
+    @staticmethod
+    def _thread_oracle_blocked():
+        try:
+            oracle_guard._check("get_task_info")
+        except RuntimeError:
+            return True
+        raise AssertionError("thread inherited Oracle permission")
 
 
 if __name__ == "__main__":

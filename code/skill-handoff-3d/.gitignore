@@ -58,4 +58,10 @@ logs/*.lock
 /outputs/gate1b_natural_100/candidates/
 /outputs/gate1b_natural_100/peek_obs/
 /outputs/gate1b_natural_100/legacy_7b579d1_atoms/
-/outputs/gate3_fold0_closedloop/
+# Gate 3 summaries, protocol, parity and probe are reviewable.
+/outputs/gate3_fold0_closedloop/models/
+/outputs/gate3_fold0_closedloop/on_policy_snapshots/
+/outputs/gate3_fold0_closedloop/raw_chains/
+/outputs/gate3_fold0_closedloop/runs/*/*.json
+!/outputs/gate3_fold0_closedloop/runs/*/summary.json
+/outputs/gate3_fold0_closedloop/**/*.tmp

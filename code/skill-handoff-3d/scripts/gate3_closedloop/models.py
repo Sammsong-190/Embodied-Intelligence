@@ -5,6 +5,7 @@ import hashlib
 import json
 import pickle
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,7 @@ if str(SCRIPTS) not in sys.path:
 
 import gate2_offline_selector as g2  # noqa: E402
 import gate2_stage1_zero_fit as s1  # noqa: E402
+from gate3_closedloop.features import build_feature_record, online_matrix, public_block
 from gate3_closedloop.isolation import (  # noqa: E402
     assert_allowed_path,
     assert_train_eval_disjoint,
@@ -40,9 +42,9 @@ class ModelBundle:
         self.eval_chains = list(eval_chains)
         assert_train_eval_disjoint(self.train_chains, self.eval_chains)
 
-    def predict_record(self, record: dict) -> dict:
+    def predict_record(self, record: dict, t_phys=None) -> dict:
         g2.validate_record(record, "nopeek")
-        x = self.pipeline.transform([record], 1)
+        x = online_matrix(self.pipeline, record, record["t_phys"] if t_phys is None else t_phys)
         return {arm: float(self.heads[arm].predict_proba(x)[0]) for arm in g2.DIRECT_ACTIONS}
 
 
@@ -53,6 +55,8 @@ def _sha256(path: Path) -> str:
 def load_universe(plan) -> dict:
     """Structural Train-287 candidates. Outcome labels are not read here."""
     assert_allowed_path(ASSET_INDEX)
+    if _sha256(ASSET_INDEX) != g2.ASSET_INDEX_SHA256:
+        raise RuntimeError("candidate index drift")
     candidates = {}
     for line in ASSET_INDEX.read_text(encoding="utf-8").splitlines():
         if not line.strip():
@@ -134,19 +138,19 @@ def fit_fold0_family(family: str, plan=None) -> ModelBundle:
     )
     train_chains = sorted({cid for cid in chain_ids if plan["outer"]["fold_of"][cid] != 0})
     assert_train_eval_disjoint(train_chains, plan["fold0"])
-    assert_train_eval_disjoint(train_chains, plan["fold0"])
     bundle = ModelBundle(family, fit["pipeline"], fit["heads"], fit["selected"], train_chains, plan["fold0"])
-    bundle.fit_keys = list(universe["keys_871"])
-    bundle.fit_chain_ids = chain_ids
+    bundle.fit_keys = [k for k, cid in zip(universe["keys_871"], chain_ids) if cid in train_chains]
+    bundle.fit_chain_ids = [cid for cid in chain_ids if cid in train_chains]
     bundle.validation_rows = list(fit["validation_rows"])
     bundle.validation_probs = {arm: np.asarray(fit["probs"][arm], dtype=np.float64) for arm in g2.DIRECT_ACTIONS}
     bundle.validation_actions = list(fit["actions"])
     return bundle
 
 
-def save_bundle(bundle: ModelBundle, name: str) -> dict:
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    path = MODEL_DIR / f"{name}.pkl"
+def save_bundle(bundle: ModelBundle, name: str, directory=None) -> dict:
+    model_dir = Path(directory) if directory is not None else MODEL_DIR
+    model_dir.mkdir(parents=True, exist_ok=True)
+    path = model_dir / f"{name}.pkl"
     payload = {
         "family": bundle.family,
         "pipeline": bundle.pipeline,
@@ -156,11 +160,18 @@ def save_bundle(bundle: ModelBundle, name: str) -> dict:
         "eval_chains": bundle.eval_chains,
     }
     path.write_bytes(pickle.dumps(payload, protocol=4))
-    reloaded = load_bundle(name)
+    reloaded_payload = pickle.loads(path.read_bytes())
+    reloaded = ModelBundle(reloaded_payload["family"], reloaded_payload["pipeline"],
+                           reloaded_payload["heads"], reloaded_payload["selected"],
+                           reloaded_payload["train_chains"], reloaded_payload["eval_chains"])
     if reloaded.family != bundle.family:
         raise RuntimeError("bundle roundtrip family mismatch")
+    try:
+        display_path = str(path.relative_to(ROOT))
+    except ValueError:
+        display_path = str(path)
     return {
-        "path": str(path.relative_to(ROOT)),
+        "path": display_path,
         "sha256": _sha256(path),
         "family": bundle.family,
         "selected": bundle.selected,
@@ -169,9 +180,21 @@ def save_bundle(bundle: ModelBundle, name: str) -> dict:
     }
 
 
-def load_bundle(name: str) -> ModelBundle:
+def load_bundle(name: str, expected_sha=None) -> ModelBundle:
+    if name not in ("fold0_no_peek_lr", "fold0_no_peek_hgb"):
+        raise RuntimeError("unknown model")
     path = MODEL_DIR / f"{name}.pkl"
-    payload = pickle.loads(path.read_bytes())
+    raw = path.read_bytes()
+    if expected_sha and hashlib.sha256(raw).hexdigest() != expected_sha:
+        raise RuntimeError("bundle digest mismatch")
+    payload = pickle.loads(raw)
+    plan = load_fold_plan()
+    assert_train_eval_disjoint(payload["train_chains"], plan["fold0"])
+    u = load_universe(plan)
+    expected = {u["candidates"][k]["chain_id"] for k in u["keys_871"]} - set(plan["fold0"])
+    if (sorted(payload["eval_chains"]) != plan["fold0"] or sorted(payload["train_chains"]) != sorted(expected)
+            or payload["family"] != name.rsplit("_", 1)[-1] or payload["pipeline"].n_fit_records != 690):
+        raise RuntimeError("model split, family or training support drift")
     return ModelBundle(
         payload["family"], payload["pipeline"], payload["heads"], payload["selected"],
         payload["train_chains"], payload["eval_chains"],
@@ -205,8 +228,21 @@ def parity_against_archive(bundle: ModelBundle, plan=None) -> dict:
     max_abs = 0.0
     action_mismatch = 0
     compared = 0
-    for rec, key in zip(records, fold0_keys):
-        pred = bundle.predict_record(rec)
+    last_cid = None
+    for ref_rec, key in zip(records, fold0_keys):
+        candidate = universe["candidates"][key]
+        path = CHAIN_DIR / (candidate["chain_id"] + ".json")
+        if candidate["chain_id"] != last_cid:
+            source = json.loads(path.read_text())
+            last_cid = candidate["chain_id"]
+        si = candidate["subtask_index"]
+        sub = source["subtasks"][si]
+        blocks = [public_block(b, b["t_det"], j == 0) for j, b in enumerate(sub["blocks"])
+                  if b["t_phys"] <= candidate["t_phys"]]
+        rec = build_feature_record(sub["name"], si, si == 4, blocks)
+        if rec != ref_rec:
+            raise RuntimeError(f"online/offline feature record differs for {key}")
+        pred = bundle.predict_record(rec, candidate["t_phys"])
         archived = archive[key]
         if bundle.family == "lr":
             ref = archived["probs_lr"]["no_peek"]
@@ -220,6 +256,7 @@ def parity_against_archive(bundle: ModelBundle, plan=None) -> dict:
     passed = action_mismatch == 0 and (bundle.family != "lr" or max_abs < 1e-6)
     return {
         "family": bundle.family,
+        "online_records_equal": True,
         "n_fold0_candidates": compared,
         "max_abs_diff": None if bundle.family != "lr" else max_abs,
         "action_mismatch": action_mismatch,

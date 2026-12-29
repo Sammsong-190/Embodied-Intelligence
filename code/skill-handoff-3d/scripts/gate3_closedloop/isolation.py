@@ -1,6 +1,7 @@
 """Fold and split isolation. Fail closed before any fit or rollout."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -20,11 +21,16 @@ FORBIDDEN_MARKERS = (
 
 
 def load_fold_plan() -> dict:
-    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))["sets"]
+    raw = CONFIG.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != g2.CONFIG_SHA256:
+        raise RuntimeError("Train-287 configuration hash drift")
+    cfg = json.loads(raw)["sets"]
+    if len(set(cfg["union_ids"])) != 287 or set(cfg["union_ids"]) != set(cfg["natural_ids"]) | set(cfg["directed_ids"]):
+        raise RuntimeError("Train-287 union drift")
     outer = g2.build_outer_folds(cfg["natural_ids"], cfg["directed_ids"])
     fold0 = sorted(cid for cid, fold in outer["fold_of"].items() if fold == 0)
     train = sorted(cid for cid, fold in outer["fold_of"].items() if fold != 0)
-    if len(fold0) != 59:
+    if len(fold0) != 59 or len(train) != 228 or len(set(fold0) & set(cfg["natural_ids"])) != 21:
         raise RuntimeError(f"fold0 size {len(fold0)} != 59")
     if set(fold0) & set(train):
         raise RuntimeError("fold0 overlaps training chains")
@@ -67,3 +73,12 @@ def assert_allowed_path(path: Path) -> None:
     for marker in FORBIDDEN_MARKERS:
         if marker in text:
             raise RuntimeError(f"forbidden asset path: {path}")
+
+
+def smoke_ids(plan):
+    return [plan["natural_fold0"][0], plan["directed_nonoverlap_fold0"][0]]
+
+
+def assert_fold0(chain_id, plan=None):
+    if chain_id not in (plan or load_fold_plan())["fold0"]:
+        raise RuntimeError(f"chain outside Fold-0: {chain_id}")

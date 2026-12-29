@@ -1,0 +1,321 @@
+{
+  "fold0_n": 59,
+  "matrix": [
+    "arm1_lr",
+    "arm2_hgb",
+    "arm3_direct2_lr",
+    "arm4_tau0.65"
+  ],
+  "models": {
+    "fold0_no_peek_hgb": {
+      "family": "hgb",
+      "n_eval_chains": 59,
+      "n_train_chains": 224,
+      "path": "/tmp/gate3_gate0_4iqljzo6/fold0_no_peek_hgb.pkl",
+      "selected": {
+        "direct_continue": {
+          "loss": 0.5244937469702229,
+          "loss_key": "0.524493746970",
+          "params": {
+            "l2_regularization": 10.0,
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "random_state": 0
+          }
+        },
+        "direct_handoff": {
+          "loss": 0.515469562677684,
+          "loss_key": "0.515469562678",
+          "params": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_depth": 2,
+            "random_state": 0
+          }
+        },
+        "direct_repair": {
+          "loss": 0.5281742354459964,
+          "loss_key": "0.528174235446",
+          "params": {
+            "l2_regularization": 10.0,
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "random_state": 0
+          }
+        }
+      },
+      "sha256": "d4f1643ac2f1e0597922ae9b3a08635679e266afdc5370d800459df5bbb55aa1"
+    },
+    "fold0_no_peek_lr": {
+      "family": "lr",
+      "n_eval_chains": 59,
+      "n_train_chains": 224,
+      "path": "/tmp/gate3_gate0_4iqljzo6/fold0_no_peek_lr.pkl",
+      "selected": {
+        "direct_continue": {
+          "loss": 0.5232877683134265,
+          "loss_key": "0.523287768313",
+          "params": {
+            "C": 1.0
+          }
+        },
+        "direct_handoff": {
+          "loss": 0.5182091197930242,
+          "loss_key": "0.518209119793",
+          "params": {
+            "C": 1.0
+          }
+        },
+        "direct_repair": {
+          "loss": 0.5178231072673937,
+          "loss_key": "0.517823107267",
+          "params": {
+            "C": 0.1
+          }
+        }
+      },
+      "sha256": "85988aa10caeafcde462507ad42d8bf53c5f6c20fbd1c13e75bc130f213ce9e6"
+    }
+  },
+  "parity": {
+    "hgb": {
+      "action_mismatch": 0,
+      "family": "hgb",
+      "hgb_probabilities_archived": false,
+      "max_abs_diff": null,
+      "n_fold0_candidates": 181,
+      "online_records_equal": true,
+      "passed": true,
+      "train_eval_disjoint": true
+    },
+    "lr": {
+      "action_mismatch": 0,
+      "family": "lr",
+      "hgb_probabilities_archived": false,
+      "max_abs_diff": 3.3306690738754696e-16,
+      "n_fold0_candidates": 181,
+      "online_records_equal": true,
+      "passed": true,
+      "train_eval_disjoint": true
+    }
+  },
+  "parity_max_abs_diff": 3.3306690738754696e-16,
+  "passed": true,
+  "tau_candidate_only": {
+    "criterion": "maximize local_joint_ok of detector threshold policy on main-support candidates",
+    "fold0_labels_used": false,
+    "grid": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "n_candidates": 690,
+    "run_arm4": true,
+    "selection_folds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "skip_reason": null,
+    "table": [
+      {
+        "local_joint_ok_sum": 450,
+        "n": 690,
+        "rate": 0.6521739130434783,
+        "tau": 0.5
+      },
+      {
+        "local_joint_ok_sum": 453,
+        "n": 690,
+        "rate": 0.6565217391304348,
+        "tau": 0.55
+      },
+      {
+        "local_joint_ok_sum": 455,
+        "n": 690,
+        "rate": 0.6594202898550725,
+        "tau": 0.6
+      },
+      {
+        "local_joint_ok_sum": 454,
+        "n": 690,
+        "rate": 0.6579710144927536,
+        "tau": 0.65
+      },
+      {
+        "local_joint_ok_sum": 444,
+        "n": 690,
+        "rate": 0.6434782608695652,
+        "tau": 0.7
+      },
+      {
+        "local_joint_ok_sum": 438,
+        "n": 690,
+        "rate": 0.6347826086956522,
+        "tau": 0.75
+      },
+      {
+        "local_joint_ok_sum": 435,
+        "n": 690,
+        "rate": 0.6304347826086957,
+        "tau": 0.8
+      },
+      {
+        "local_joint_ok_sum": 429,
+        "n": 690,
+        "rate": 0.6217391304347826,
+        "tau": 0.85
+      },
+      {
+        "local_joint_ok_sum": 423,
+        "n": 690,
+        "rate": 0.6130434782608696,
+        "tau": 0.9
+      },
+      {
+        "local_joint_ok_sum": 421,
+        "n": 690,
+        "rate": 0.6101449275362318,
+        "tau": 0.95
+      }
+    ],
+    "tau_star": 0.6,
+    "tau_star_local_joint_ok_sum": 455,
+    "tie_break": "closest to 0.88, then smaller tau"
+  },
+  "tau_star": {
+    "criterion": "Maximize correct current handoffs at first crossing per archived subtask",
+    "fold0_labels_used": false,
+    "grid": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.88
+    ],
+    "limitation": "Gate 1A stops at 0.88. No downstream counterfactual is inferred.",
+    "n_chains": 228,
+    "selection_folds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "table": [
+      {
+        "correct": 884,
+        "earlier": 227,
+        "lost": 29,
+        "n": 1003,
+        "steps_saved": 17670,
+        "tau": 0.5,
+        "timeout": 47,
+        "won": 42,
+        "wrong": 72
+      },
+      {
+        "correct": 887,
+        "earlier": 215,
+        "lost": 26,
+        "n": 1003,
+        "steps_saved": 16950,
+        "tau": 0.55,
+        "timeout": 47,
+        "won": 42,
+        "wrong": 69
+      },
+      {
+        "correct": 890,
+        "earlier": 194,
+        "lost": 21,
+        "n": 1003,
+        "steps_saved": 14670,
+        "tau": 0.6,
+        "timeout": 51,
+        "won": 40,
+        "wrong": 62
+      },
+      {
+        "correct": 894,
+        "earlier": 166,
+        "lost": 15,
+        "n": 1003,
+        "steps_saved": 13410,
+        "tau": 0.65,
+        "timeout": 54,
+        "won": 38,
+        "wrong": 55
+      },
+      {
+        "correct": 889,
+        "earlier": 131,
+        "lost": 12,
+        "n": 1003,
+        "steps_saved": 10050,
+        "tau": 0.7,
+        "timeout": 64,
+        "won": 30,
+        "wrong": 50
+      },
+      {
+        "correct": 884,
+        "earlier": 104,
+        "lost": 9,
+        "n": 1003,
+        "steps_saved": 6510,
+        "tau": 0.75,
+        "timeout": 74,
+        "won": 22,
+        "wrong": 45
+      },
+      {
+        "correct": 880,
+        "earlier": 77,
+        "lost": 5,
+        "n": 1003,
+        "steps_saved": 5140,
+        "tau": 0.8,
+        "timeout": 79,
+        "won": 14,
+        "wrong": 44
+      },
+      {
+        "correct": 875,
+        "earlier": 36,
+        "lost": 2,
+        "n": 1003,
+        "steps_saved": 2370,
+        "tau": 0.85,
+        "timeout": 89,
+        "won": 6,
+        "wrong": 39
+      },
+      {
+        "correct": 871,
+        "earlier": 0,
+        "lost": 0,
+        "n": 1003,
+        "steps_saved": 0,
+        "tau": 0.88,
+        "timeout": 97,
+        "won": 0,
+        "wrong": 35
+      }
+    ],
+    "tau_star": 0.65,
+    "tie_break": "closest to 0.88, then smaller tau"
+  },
+  "train_eval_disjoint": true
+}

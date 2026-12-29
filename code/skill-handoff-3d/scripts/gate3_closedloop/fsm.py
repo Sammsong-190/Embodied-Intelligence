@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from gate3_closedloop.scorers import DetectorThresholdScorer
 from gate3_closedloop.contract import DIRECT_ARMS, BoundaryObservation
 
 MAX_INTERVENTIONS = 2
@@ -31,6 +32,7 @@ class Decision:
     legal_arms: tuple = ()
     scores: dict = field(default_factory=dict)
     reason: str = ""
+    factorized: dict = field(default_factory=dict)
 
 
 class BoundaryArbiterFSM:
@@ -76,7 +78,9 @@ class BoundaryArbiterFSM:
     def _choose(self, obs: BoundaryObservation) -> tuple:
         legal = self.legal_arms(obs)
         pred = self.scorer.score_arms(obs)
-        pred.validate()
+        pred.validate(legal)
+        if pred.p_cur is not None:
+            self.heads = {"p_cur": pred.p_cur, "p_next_given_cur": pred.p_next_given_cur}
         # Illegal arms do not participate. Ties: handoff > continue > repair.
         priority = {"direct_handoff": 0, "direct_continue": 1, "direct_repair": 2}
         best = max(pred.p_joint[arm] for arm in legal)
@@ -100,6 +104,7 @@ class BoundaryArbiterFSM:
             legal_arms=tuple(legal),
             scores=scores or {},
             reason=reason,
+            factorized=self.heads,
         )
 
     def _handoff(self, priority, queried, returned, legal=(), scores=None, reason="") -> Decision:
@@ -119,12 +124,24 @@ class BoundaryArbiterFSM:
         obs.assert_no_oracle()
         score = float(obs.detector_score)
 
-        # P0: step cap ends the subtask; score >= 0.98 hands off without the arbiter.
-        # Fold-0 Gate 1A never handed off at t=360, so the cap does not change the anchor replay.
-        if obs.t_phys >= EP_LEN:
-            return self._decision("timeout", None, "P0", False, False, reason="step_cap")
+        self.heads = {}
+        # Scalar controls are pure first-crossing policies, never queried or cooled down.
+        if isinstance(self.scorer, DetectorThresholdScorer):
+            pred = self.scorer.score_arms(obs)
+            pred.validate()
+            if pred.p_joint["direct_handoff"] == 1.0:
+                return self._handoff("threshold", False, False, reason="first_crossing")
+            if obs.t_phys < EP_LEN:
+                return self._continue("threshold", False, reason="below_threshold")
+            return self._decision("timeout", None, "threshold", False, False, reason="step_cap")
+
+        # The last OBSERVED boundary is still eligible for an unconditional handoff.
         if score >= TAU_HIGH:
             return self._handoff("P0", False, False, reason="tau_high")
+        if obs.t_phys >= EP_LEN:
+            if score >= TAU_DEFAULT and not self.suppress_088_left:
+                return self._handoff("P0", False, True, reason="final_default_088")
+            return self._decision("timeout", None, "P0", False, False, reason="step_cap")
 
         # P1 high-score suppression window.
         if self.suppress_088_left > 0:
@@ -135,12 +152,9 @@ class BoundaryArbiterFSM:
             if self.has_dipped and score >= TAU_DEFAULT:
                 self.suppress_088_left = 0
                 return self._p2(obs, score)
-            if self.suppress_088_left > 0:
-                return self._continue("P1", False, reason="suppress_hold")
-            self.trigger_armed = True
-            if score >= TAU_DEFAULT:
-                return self._p2(obs, score)
-            # Window ended below the default threshold: fall through.
+            if self.suppress_088_left == 0:
+                self.trigger_armed = True
+            return self._continue("P1", False, reason="suppress_hold")
 
         # P2 high band preempts the low-score query cooldown.
         if TAU_DEFAULT <= score < TAU_HIGH:
@@ -167,6 +181,7 @@ class BoundaryArbiterFSM:
         return self._continue("P4", False, reason="low_score")
 
     def _p2(self, obs: BoundaryObservation, score: float) -> Decision:
+        self.query_cooldown_left = 0
         if self.interventions_used >= MAX_INTERVENTIONS:
             self.default_088_returns += 1
             return self._handoff("P2", False, True, reason="budget_default_088")
@@ -181,6 +196,7 @@ class BoundaryArbiterFSM:
             self.has_dipped = False
             return self._decision("continue", "direct_continue", "P2", True, False, legal, scores, reason="suppress_088")
         if chosen == "direct_repair":
+            self.deferred_high_score = True
             self.interventions_used += 1
             self.repairs_used += 1
             return self._decision("repair", "direct_repair", "P2", True, False, legal, scores, reason="high_repair")

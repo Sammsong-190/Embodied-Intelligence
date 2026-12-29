@@ -71,7 +71,7 @@ class GuardedSession:
 
     def _public(self, raw):
         if set(raw) - {"ok", "command", "include_images", "rgb", "public_obs", "static_nbytes",
-                       "static_shape", "gripper_shape", "rgb_sha256"}:
+                       "static_shape", "gripper_shape", "rgb_sha256", "rgb_stats"}:
             raise RuntimeError("unexpected private worker field")
         return raw
 

@@ -1,0 +1,169 @@
+{
+  "archive_sha256": "aeeca5c8e9a492d92076094e3a75fbab1543f2dcdc5b31f8229abe23b84f9d96",
+  "autonomous_historical_alignment": "FAIL",
+  "command_replay_cpu": [
+    {
+      "boot_s": 2.3645944190211594,
+      "chain_id": "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9",
+      "cpu_only": true,
+      "elapsed_s": 8.72643022518605,
+      "exit": 0,
+      "n_blocks": 58,
+      "n_subtasks": 4,
+      "peak_abs_tcp": 0.0,
+      "rgb_both_matched": true,
+      "steps": 580,
+      "truth_matched": true,
+      "worker_timing": {
+        "n_physics_only": 522,
+        "n_render": 58,
+        "physics_only_s": 1.719689171295613,
+        "render_step_s": 4.111202638829127
+      }
+    },
+    {
+      "boot_s": 2.3611532899085432,
+      "chain_id": "037de1f96ebcf82161db1aed2ffdad5885a32117859f4924ce7fb168eb2ce73d",
+      "cpu_only": true,
+      "elapsed_s": 7.823777095880359,
+      "exit": 0,
+      "n_blocks": 45,
+      "n_subtasks": 5,
+      "peak_abs_tcp": 0.0,
+      "rgb_both_matched": true,
+      "steps": 450,
+      "truth_matched": true,
+      "worker_timing": {
+        "n_physics_only": 405,
+        "n_render": 45,
+        "physics_only_s": 1.3114725584164262,
+        "render_step_s": 3.5691873191390187
+      }
+    }
+  ],
+  "first_two_blocks": [
+    {
+      "detector_abs": 5.272837976617525e-07,
+      "gripper_same": false,
+      "max_abs_command": 5.960464477539063e-08,
+      "scalars": 70,
+      "static_same": true,
+      "t": 10,
+      "unequal_commands": 48
+    },
+    {
+      "detector_abs": 0.000601387272278469,
+      "gripper_same": false,
+      "max_abs_command": 4.971027374267578e-05,
+      "scalars": 70,
+      "static_same": false,
+      "t": 20,
+      "unequal_commands": 60
+    }
+  ],
+  "historical_revision": "61826ea8a5987b3a5500e39037bce72346a514c9",
+  "interpretation": "A small first-chunk action difference precedes the detector and arbiter. Physics and rendering reproduce given fixed commands. The historical initial frames and noise digests are unavailable, so the exact cause of autonomous drift is unresolved.",
+  "observed": {
+    "env_steps": 460,
+    "subtask_steps": [
+      160,
+      50,
+      80,
+      90,
+      80
+    ],
+    "true_completed_prefix_at_handoff": 5
+  },
+  "old": {
+    "env_steps": 450,
+    "subtask_steps": [
+      140,
+      60,
+      80,
+      90,
+      80
+    ],
+    "true_completed_prefix_at_handoff": 5
+  },
+  "record_sha256": "678e829eb22eb5536f02f2d60db2551f068be700a1f1afecd1aaea5b84dec8e5",
+  "registered_smoke_ids": [
+    "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9",
+    "037de1f96ebcf82161db1aed2ffdad5885a32117859f4924ce7fb168eb2ce73d"
+  ],
+  "stage": "align_tau088",
+  "summary": {
+    "alignment": [
+      {
+        "chain_id": "037de1f96ebcf82161db1aed2ffdad5885a32117859f4924ce7fb168eb2ce73d",
+        "diffs": [
+          "env_steps",
+          "t_phys_s0",
+          "t_det_s0",
+          "stop_s0",
+          "command_bits_s0_t10",
+          "rgb_gripper_sha256_s0_t10",
+          "command_bits_s0_t20",
+          "rgb_static_sha256_s0_t20",
+          "rgb_gripper_sha256_s0_t20",
+          "detector_score_s0_t20",
+          "delta_tcp_pos_prev_m_s0_t20",
+          "delta_tcp_orn_prev_rad_s0_t20",
+          "static_grid_l1_prev_s0_t20",
+          "gripper_grid_l1_prev_s0_t20",
+          "static_grid_l1_start_s0_t20",
+          "gripper_grid_l1_start_s0_t20",
+          "command_bits_s0_t30",
+          "rgb_static_sha256_s0_t30",
+          "rgb_gripper_sha256_s0_t30",
+          "detector_score_s0_t30"
+        ],
+        "max_abs_diff": 6.282268644655618,
+        "n_blocks": 46,
+        "n_diffs": 429,
+        "passed": false
+      }
+    ],
+    "arm": "align_tau088",
+    "chain_ids": [],
+    "code_dirty": false,
+    "deployment_sha256": "960813b0a2c7e403a4ce27ce644cf3c8f82401691e289d613626f85e3996c670",
+    "device_index": 3,
+    "elapsed_seconds": 55.477953627938405,
+    "errors": [
+      "Traceback (most recent call last):\n  File \"/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/gate3_closedloop/runtime.py\", line 356, in worker\n    fn(job)\n  File \"/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/gate3_fold0_closedloop.py\", line 225, in one\n    raise RuntimeError(f\"alignment failed: {check}\")\nRuntimeError: alignment failed: {'chain_id': '037de1f96ebcf82161db1aed2ffdad5885a32117859f4924ce7fb168eb2ce73d', 'passed': False, 'max_abs_diff': 6.282268644655618, 'diffs': ['env_steps', 't_phys_s0', 't_det_s0', 'stop_s0', 'command_bits_s0_t10', 'rgb_gripper_sha256_s0_t10', 'command_bits_s0_t20', 'rgb_static_sha256_s0_t20', 'rgb_gripper_sha256_s0_t20', 'detector_score_s0_t20', 'delta_tcp_pos_prev_m_s0_t20', 'delta_tcp_orn_prev_rad_s0_t20', 'static_grid_l1_prev_s0_t20', 'gripper_grid_l1_prev_s0_t20', 'static_grid_l1_start_s0_t20', 'gripper_grid_l1_start_s0_t20', 'command_bits_s0_t30', 'rgb_static_sha256_s0_t30', 'rgb_gripper_sha256_s0_t30', 'detector_score_s0_t30'], 'n_diffs': 429, 'n_blocks': 46}\n",
+      "Traceback (most recent call last):\n  File \"/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/gate3_closedloop/runtime.py\", line 356, in worker\n    fn(job)\n  File \"/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/gate3_fold0_closedloop.py\", line 210, in one\n    rec = run_chain(\n  File \"/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/gate3_closedloop/runtime.py\", line 170, in run_chain\n    raise RuntimeError(\"peer stopped\")\nRuntimeError: peer stopped\n"
+    ],
+    "gate_dev_opened": false,
+    "git_revision": "333f238ee78d3638aa68e2b56b1fe032653f85fb",
+    "gpu": {
+      "memory_free_mib": 42703,
+      "memory_used_mib": 5808,
+      "pci_bus_id": "00000000:5A:00.0",
+      "utilization_gpu_percent": 34,
+      "uuid": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da"
+    },
+    "load_seconds": 22.48411956196651,
+    "locked_test_opened": false,
+    "n": 0,
+    "oracle_online_reads": 0,
+    "passed": false,
+    "peak_reserved_mib": 4064.0,
+    "snapshots_verified": 0,
+    "source_check": "clean_git_export_verified",
+    "target": "10.28.0.197",
+    "workers": 2
+  },
+  "wrapper": {
+    "arm": "align_tau088",
+    "deployment_sha256": "960813b0a2c7e403a4ce27ce644cf3c8f82401691e289d613626f85e3996c670",
+    "end_utc": "2026-12-29T07:11:45Z",
+    "exit": 1,
+    "git_revision": "333f238ee78d3638aa68e2b56b1fe032653f85fb",
+    "gpu_after": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,1110,47401,62",
+    "gpu_before": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,5808,42703,33",
+    "holder_after": false,
+    "holder_before": false,
+    "restore": "not_applicable_no_takeover",
+    "start_utc": "2026-12-29T07:10:48Z"
+  }
+}

@@ -1,87 +1,124 @@
-"""Read-only probe of archived t0 visual state. Does not launch the simulator."""
+"""CPU-only t0 inventory. No simulator, resampling, or feature extraction."""
 from __future__ import annotations
 
+import collections
+import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CHAIN_DIR = ROOT / "outputs/gate1a_287/chains"
-NAT_CAND = ROOT / "outputs/gate1b_natural_100/candidates"
-DIR_CAND = ROOT / "outputs/gate1b_directed_187/candidates"
-NAT_PEEK = ROOT / "outputs/gate1b_natural_100/peek_obs"
-DIR_PEEK = ROOT / "outputs/gate1b_directed_187/peek_obs"
+sys.path.insert(0, str(ROOT / "scripts"))
+from gate3_closedloop.isolation import load_fold_plan
+from gate3_closedloop.models import CHAIN_DIR, load_universe
+
+CAND = {"natural": ROOT / "outputs/gate1b_natural_100/candidates",
+        "directed": ROOT / "outputs/gate1b_directed_187/candidates"}
 
 
-def _has_key(obj, name) -> bool:
-    if isinstance(obj, dict):
-        if name in obj:
-            return True
-        return any(_has_key(v, name) for v in obj.values())
-    if isinstance(obj, list):
-        return any(_has_key(v, name) for v in obj)
-    return False
+def _has_state(data):
+    if isinstance(data, dict):
+        return bool({"scene_obs", "reset_state", "scene_b64"} & data.keys()) or any(
+            _has_state(v) for v in data.values())
+    return isinstance(data, list) and any(_has_state(v) for v in data)
 
 
-def probe() -> dict:
-    chains = sorted(CHAIN_DIR.glob("*.json"))
-    block_scene = 0
-    boot_scene_meta = 0
-    boot_scene_b64 = 0
-    n_blocks = 0
-    command_bits_blocks = 0
-    for path in chains:
-        rec = json.loads(path.read_text(encoding="utf-8"))
-        boot = rec.get("boot") or {}
-        privileged = boot.get("privileged") or {}
-        if "scene_obs_sha256" in privileged:
-            boot_scene_meta += 1
-        if boot.get("scene_b64"):
-            boot_scene_b64 += 1
-        for sub in rec.get("subtasks") or []:
-            for block in sub.get("blocks") or []:
-                n_blocks += 1
-                if "scene_obs" in block or "reset_state" in block:
-                    block_scene += 1
-                if block.get("command_bits"):
-                    command_bits_blocks += 1
-    cand_scene = {"natural": 0, "directed": 0}
-    cand_n = {"natural": 0, "directed": 0}
-    for label, folder in (("natural", NAT_CAND), ("directed", DIR_CAND)):
-        for path in folder.glob("*.json"):
-            cand_n[label] += 1
-            rec = json.loads(path.read_text(encoding="utf-8"))
-            if _has_key(rec, "scene_obs") or _has_key(rec, "reset_state"):
-                cand_scene[label] += 1
+def _read(path, digest=None):
+    if not path.is_file() or path.is_symlink():
+        raise RuntimeError(f"missing or unsafe inventory path {path}")
+    raw = path.read_bytes()
+    if digest is not None and hashlib.sha256(raw).hexdigest() != digest:
+        raise RuntimeError(f"chain hash changed: {path}")
+    return json.loads(raw)
+
+
+def _index(file, plan):
+    records = _read(CHAIN_DIR.parent / file)["chains"]
+    by_id = {r["chain_id"]: r for r in records}
+    if sorted(by_id) != plan["union_ids"] or len(records) != len(by_id):
+        raise RuntimeError(f"Train-287 membership mismatch: {file}")
+    return by_id
+
+
+def probe():
+    plan = load_fold_plan()
+    universe = load_universe(plan)
+    summary = _index("summary.json", plan)
+    digests = _index("chain_sha256_manifest.json", plan)
+    goals = collections.defaultdict(set)
+    for key in universe["keys_871"]:
+        r = universe["candidates"][key]
+        goals[r["chain_id"]].add((r["subtask_index"], r["t_phys"]))
+    block_count = commands = states = boot_hash = boot_b64 = steps = 0
+    last = {}
+    hits = set()
+    for cid in plan["union_ids"]:
+        chain = _read(CHAIN_DIR / (cid + ".json"), digests[cid]["sha256"])
+        if chain["chain_id"] != cid or chain["sealed"] is not True or chain["worker_exit"] != 0:
+            raise RuntimeError("invalid historical chain")
+        boot = chain["boot"]
+        boot_hash += int(bool(boot.get("privileged", {}).get("scene_obs_sha256")))
+        boot_b64 += int(bool(boot.get("scene_b64")))
+        elapsed = 0
+        for i, sub in enumerate(chain["subtasks"]):
+            if (i != sub["index"] or sub["t_phys"] != summary[cid]["subtasks"][i]["t_phys"]
+                    or sub["t_phys"] != 10 * len(sub["blocks"])):
+                raise RuntimeError("invalid subtask clock")
+            for j, block in enumerate(sub["blocks"], 1):
+                if block["t_phys"] != j * 10:
+                    raise RuntimeError("missing boundary")
+                block_count += 1
+                states += int(_has_state(block))
+                bits = block["command_bits"]
+                checksum = hashlib.sha256(json.dumps(bits, separators=(",", ":")).encode()).hexdigest()
+                if (checksum != block["command_bits_sha256"] or len(bits) != 10
+                        or not all(len(cmd) == 7 for cmd in bits)):
+                    raise RuntimeError("command bits invalid")
+                commands += 1
+                if (i, j * 10) in goals.get(cid, ()):
+                    if not all(len(block["rgb_" + view + "_sha256"]) == 64 for view in ("static", "gripper")):
+                        raise RuntimeError("missing camera hash")
+                    hits.add(f"{cid}_s{i}_t{j * 10}")
+                    last[cid] = elapsed + j * 10
+            elapsed += sub["t_phys"]
+        if elapsed != chain["env_steps"] or elapsed != summary[cid]["env_steps"]:
+            raise RuntimeError("unverified chain length")
+        steps += elapsed
+    if hits != set(universe["keys_871"]) or set(last) != set(goals):
+        raise RuntimeError("missing t0 coverage")
+    found = dict.fromkeys(CAND, 0)
+    total = dict.fromkeys(CAND, 0)
+    for key in universe["ordered_keys"]:
+        row = universe["candidates"][key]
+        if key != "{chain_id}_s{subtask_index}_t{t_phys}".format(**row):
+            raise RuntimeError("invalid candidate key")
+        side = "natural" if row["in_natural"] else "directed"
+        candidate = _read(CAND[side] / (key + ".json"))
+        if candidate["chain_id"] != row["chain_id"]:
+            raise RuntimeError("candidate mismatch")
+        total[side] += 1
+        found[side] += int(_has_state(candidate))
+    n = len(hits)
+    need = sum(last.values())
+    if states or any(found.values()):
+        raise RuntimeError("state availability changed, review replay assumptions")
     return {
-        "gate1a_chains": len(chains),
-        "gate1a_blocks": n_blocks,
-        "gate1a_blocks_with_scene_obs_or_reset_state": block_scene,
-        "gate1a_blocks_with_command_bits": command_bits_blocks,
-        "gate1a_boot_scene_obs_sha256": boot_scene_meta,
-        "gate1a_boot_scene_b64": boot_scene_b64,
-        "scene_obs_storage": "chain-start boot metadata and scene_b64 only; not stored on each t0 block",
-        "candidate_json": cand_n,
-        "candidate_json_with_scene_obs_or_reset_state": cand_scene,
-        "peek_return_npz": {
-            "natural": len(list(NAT_PEEK.glob("*_return.npz"))),
-            "directed": len(list(DIR_PEEK.glob("*_return.npz"))),
-            "contents": "I_peek/I_return grids and valid_token_mean after the peek maneuver, not the no-peek t0 frame",
-        },
-        "per_candidate_reset_state_available": False,
+        "gate1a_chains": len(summary), "gate1a_blocks": block_count, "gate1a_steps": steps,
+        "gate1a_blocks_with_scene_obs_or_reset_state": states,
+        "gate1a_blocks_with_command_bits": commands, "gate1a_boot_scene_obs_sha256": boot_hash,
+        "gate1a_boot_scene_b64": boot_b64, "candidate_json": total,
+        "candidate_json_with_scene_obs_or_reset_state": found,
+        "per_candidate_reset_state_available": False, "simulator_started": False,
         "shortest_lossless_path": (
-            "Restore each Train-287 chain from the official manifest initial condition, "
-            "replay sealed Gate 1A command_bits once per chain, and at each of the 871 main-support "
-            "t0 boundaries save dual-view RGB plus one FLOWER encode of flower_valid_token_mean. "
-            "Peek npz files cannot replace this t0 dump."
-        ),
-        "estimated_replay": {
-            "chains": 287,
-            "candidates": 871,
-            "basis": "Gate 1A archived mean env_steps 465 and 4-worker elapsed 10254 s; command-bit replay avoids resampling but still renders and encodes",
-            "wall_clock_order": "about 1.5 to 3 hours on GPU 3 with 4 Mesa workers, not under 10 minutes",
-            "storage_order": "tokens about 1.8 MB fp16; dual JPEG-95 views on the order of tens of MB",
-        },
-        "simulator_started": False,
+            "boot precedes reset. Use the train manifest and _official_state, then sealed float32 "
+            "command_bits in order, once per target chain through its last t0. Render at the targets, "
+            "verify both raw RGB SHA-256 values before saving lossless PNG. Encode the current language "
+            "once per t0, retaining fp32 means and a derived fp16 cache. Do not sample actions or use "
+            "post-peek images. Additional verification frames and setup are excluded from step counts."),
+        "estimated_replay": dict(chains=len(last), candidates=n, steps=need, physics_only=need-n,
+                                 target_renders=n, encodes=n, skipped_steps=steps-need,
+                                 raw_rgb_bytes=n*(200**2+84**2)*3, fp16_bytes=n*1024*2,
+                                 fp32_bytes=n*1024*4),
     }
 
 

@@ -1,0 +1,32 @@
+{
+  "candidate_json": {
+    "directed": 591,
+    "natural": 283
+  },
+  "candidate_json_with_scene_obs_or_reset_state": {
+    "directed": 0,
+    "natural": 0
+  },
+  "estimated_replay": {
+    "candidates": 871,
+    "chains": 281,
+    "encodes": 871,
+    "fp16_bytes": 1783808,
+    "fp32_bytes": 3567616,
+    "physics_only": 97569,
+    "raw_rgb_bytes": 122957328,
+    "skipped_steps": 35070,
+    "steps": 98440,
+    "target_renders": 871
+  },
+  "gate1a_blocks": 13351,
+  "gate1a_blocks_with_command_bits": 13351,
+  "gate1a_blocks_with_scene_obs_or_reset_state": 0,
+  "gate1a_boot_scene_b64": 287,
+  "gate1a_boot_scene_obs_sha256": 287,
+  "gate1a_chains": 287,
+  "gate1a_steps": 133510,
+  "per_candidate_reset_state_available": false,
+  "shortest_lossless_path": "boot precedes reset. Use the train manifest and _official_state, then sealed float32 command_bits in order, once per target chain through its last t0. Render at the targets, verify both raw RGB SHA-256 values before saving lossless PNG. Encode the current language once per t0, retaining fp32 means and a derived fp16 cache. Do not sample actions or use post-peek images. Additional verification frames and setup are excluded from step counts.",
+  "simulator_started": false
+}

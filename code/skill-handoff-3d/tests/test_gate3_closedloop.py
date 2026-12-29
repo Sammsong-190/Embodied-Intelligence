@@ -503,5 +503,107 @@ class TestDeferredWorker(unittest.TestCase):
         raise AssertionError("thread inherited Oracle permission")
 
 
+class TestThresholdAudit(unittest.TestCase):
+    @staticmethod
+    def archive():
+        import json
+        from gate3_closedloop.isolation import smoke_ids
+        cid = smoke_ids(load_fold_plan())[0]
+        return json.loads((ROOT / "outputs/gate1a_287/chains" / (cid + ".json")).read_text())
+
+    def test_first_crossing_and_timeout(self):
+        from gate3_closedloop.threshold_audit import audit_threshold
+        rec = self.archive()
+        self.assertEqual(audit_threshold(rec, .88)["steps"], 580)
+        sub = rec["subtasks"][-1]
+        self.assertIsNone(sub["handoff"])
+        self.assertEqual(sub["t_phys"], 360)
+        sub["blocks"][-1].update(detector_score=.88, detector_first_trigger=True)
+        with self.assertRaises(RuntimeError):
+            audit_threshold(rec, .88)
+
+    def test_wrong_trigger_and_handoff(self):
+        from gate3_closedloop.threshold_audit import audit_threshold
+        for field in ("t", "score"):
+            rec = self.archive()
+            rec["subtasks"][0]["handoff"][field] = 0
+            with self.assertRaises(RuntimeError):
+                audit_threshold(rec, .88)
+        rec = self.archive()
+        rec["subtasks"][0]["blocks"][0].update(detector_score=.99, detector_first_trigger=True)
+        with self.assertRaises(RuntimeError):
+            audit_threshold(rec, .88)
+
+    def test_early_stop_and_nonfinite_rejected(self):
+        from gate3_closedloop.threshold_audit import audit_threshold
+        rec = self.archive()
+        rec["subtasks"][0]["blocks"][0]["detector_score"] = float("nan")
+        with self.assertRaises(RuntimeError):
+            audit_threshold(rec, .88)
+        rec = self.archive()
+        rec["subtasks"] = rec["subtasks"][:1]
+        sub = rec["subtasks"][0]
+        sub["blocks"][-1]["oracle_last"] = sub["oracle_at_handoff"] = False
+        rec.update(env_steps=sub["t_phys"], true_completed_prefix_at_handoff=0)
+        with self.assertRaises(RuntimeError):
+            audit_threshold(rec, .88)
+
+
+class TestCommonPrefix(unittest.TestCase):
+    def setUp(self):
+        import copy
+        self.ref = TestThresholdAudit.archive()
+        for s in self.ref["subtasks"]:
+            s["initial"] = {"rgb": "same", "feature_sha256": "same"}
+            for b in s["blocks"]:
+                b["sample"] = {"seed": "same"}
+        self.other = copy.deepcopy(self.ref)
+        for s in self.other["subtasks"]:
+            s["decisions"] = [
+                dict(t_phys=b["t_phys"], score=b["detector_score"], queried=True,
+                     kind="handoff" if b["detector_score"] >= .88 else
+                     ("timeout" if b["t_phys"] == 360 else "continue"))
+                for b in s["blocks"]]
+
+    def test_queries_are_not_policy_differences(self):
+        from gate3_closedloop.threshold_audit import compare_prefix
+        result = compare_prefix(self.other, self.ref)
+        self.assertTrue(result["full"])
+        self.assertEqual(result["blocks"], 58)
+
+    def test_include_first_decision_difference(self):
+        from gate3_closedloop.threshold_audit import compare_prefix
+        s = self.other["subtasks"][0]
+        s["decisions"][1]["kind"] = "repair"
+        s["blocks"][2]["rgb_static_sha256"] = "unrelated-after-repair"
+        self.assertEqual(compare_prefix(self.other, self.ref)["blocks"], 2)
+        with self.assertRaises(RuntimeError):
+            compare_prefix(self.other, self.ref, strict=True)
+        s["blocks"][1]["sample"]["seed"] = "unexpected"
+        with self.assertRaises(RuntimeError):
+            compare_prefix(self.other, self.ref)
+
+    def test_trace_and_first_pose_drift(self):
+        from gate3_closedloop.threshold_audit import compare_prefix
+        s = self.other["subtasks"][0]
+        s["initial"]["rgb"] = "wrong"
+        with self.assertRaises(RuntimeError):
+            compare_prefix(self.other, self.ref)
+        s["initial"]["rgb"] = "same"
+        s["blocks"][0]["tcp_pos"][0] += 2.e-6
+        with self.assertRaises(RuntimeError):
+            compare_prefix(self.other, self.ref)
+
+    def test_smoke_distinct_from_matrix(self):
+        import gate3_fold0_closedloop as g
+        from gate3_closedloop.isolation import smoke_ids
+        plan = load_fold_plan()
+        with self.assertRaises(RuntimeError):
+            g.validate_prerequisites(g.REFERENCE, plan["fold0"], plan, "test")
+        with self.assertRaises(RuntimeError):
+            g.validate_prerequisites(g.BASELINE, smoke_ids(plan), plan, "test")
+        self.assertEqual(g.ORDER[:4], ["reference_1a_2", "align_197_tau088", "smoke_lr", "baseline_197_tau088"])
+
+
 if __name__ == "__main__":
     unittest.main()

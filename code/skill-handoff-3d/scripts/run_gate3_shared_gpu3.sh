@@ -10,7 +10,7 @@ export SKILL3D_GPU_INDEX=3 SKILL3D_GPU_UUID=GPU-7646ea1a-3080-beee-86fd-8f30f1be
 py="$FLOWER_CONDA_PREFIX/bin/python"
 arm=${1:-}
 case "$arm" in
-  --preflight|align_tau088|smoke_lr|arm1_lr|arm2_hgb|arm3_direct2_lr|arm4_tau0.65) ;;
+  --preflight|reference_1a_2|align_197_tau088|smoke_lr|baseline_197_tau088|arm1_lr|arm2_hgb|arm3_direct2_lr|arm4_tau0.65) ;;
   *) echo 'expected a Gate 3 protocol arm or --preflight' >&2; exit 2 ;;
 esac
 mkdir -p logs

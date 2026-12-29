@@ -17,6 +17,7 @@ for extra in (ROOT / "scripts", ROOT / "src", ROOT):
     if text not in sys.path:
         sys.path.insert(0, text)
 
+from gate3_closedloop.threshold_audit import initial_trace, sample_trace
 from gate3_closedloop.attribution import attribute_chain  # noqa: E402
 from gate3_closedloop.contract import BoundaryObservation  # noqa: E402
 from gate3_closedloop.features import build_feature_record, public_block, stall_flag  # noqa: E402
@@ -161,6 +162,7 @@ def run_chain(chain, chain_index, reset_state, policy, official, annotations, de
             previous_grids = previous_feat = None
             goal = {"lang_text": lang}
             features, feat0 = policy.encode(policy.preprocess(raw, official), goal)
+            start_trace = initial_trace(raw, feat0)
             blocks, public_blocks, decisions, repairs = [], [], [], []
             t_phys = t_det = recover_left = 0
             handoff = None
@@ -198,7 +200,7 @@ def run_chain(chain, chain_index, reset_state, policy, official, annotations, de
                     command_bits, encode_seconds, lang, raw, initial_grids, previous_grids)
                 prev = blocks[-1] if blocks else None
                 last = command_from_bits(command_bits[-1])
-                block = dict(t_phys=t_phys, t_det=t_det, command_bits=command_bits,
+                block = dict(t_phys=t_phys, t_det=t_det, command_bits=command_bits, sample=sample_trace(chunk),
                     tcp_pos=robot[:3].tolist(), tcp_orn=robot[3:6].tolist(),
                     delta_tcp_pos_prev_m=None if not prev else (robot[:3] - np.asarray(prev["tcp_pos"])).tolist(),
                     delta_tcp_orn_prev_rad=None if not prev else (robot[3:6] - np.asarray(prev["tcp_orn"])).tolist(),
@@ -270,7 +272,7 @@ def run_chain(chain, chain_index, reset_state, policy, official, annotations, de
                     event["oracle_after_recovery"] = truth[event["t_phys"] + REPAIR_RETREAT_STEPS + event["recovery_steps"] - 1]
                 for b in blocks:
                     b["oracle_last"] = truth[b["t_phys"] - 1]
-                item = dict(index=si, name=task, lang=lang, blocks=blocks, handoff=handoff,
+                item = dict(index=si, name=task, lang=lang, initial=start_trace, blocks=blocks, handoff=handoff,
                     oracle_any=any(truth), oracle_at_handoff=ok, oracle_at_final_step=truth[-1],
                     completed_ok_final=ok, t_phys=t_phys, t_det=t_det, tail_steps=tail_steps,
                     detector_rows=len(detector.rows), state_machine="Handoff" if handoff else "Timeout",

@@ -1,0 +1,50 @@
+{
+  "alignment": [],
+  "arm": "smoke_lr",
+  "chain_ids": [
+    "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9",
+    "037de1f96ebcf82161db1aed2ffdad5885a32117859f4924ce7fb168eb2ce73d"
+  ],
+  "code_dirty": false,
+  "comparison": "same_gpu_independent_1a",
+  "deployment_sha256": "e5312c31116f53fcc2d022a6c10bc225a81104dfaa6699e0bf3b1719b4d924e0",
+  "device_index": 3,
+  "elapsed_seconds": 50.39036120194942,
+  "errors": [],
+  "gate_dev_opened": false,
+  "git_revision": "b876695e2d588fefc6052e5b0a4415c478e1839c",
+  "gpu": {
+    "capability": [
+      8,
+      9
+    ],
+    "cuda": "12.1",
+    "cudnn": 8902,
+    "deterministic": true,
+    "memory_free_mib": 42703,
+    "memory_used_mib": 5808,
+    "name": "NVIDIA GeForce RTX 4090",
+    "pci_bus_id": "00000000:5A:00.0",
+    "tf32": false,
+    "torch": "2.2.2+cu121",
+    "utilization_gpu_percent": 33,
+    "uuid": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da"
+  },
+  "historical_alignment": "failed_preserved",
+  "load_seconds": 22.756692874943838,
+  "locked_test_opened": false,
+  "n": 2,
+  "oracle_online_reads": 0,
+  "passed": true,
+  "peak_reserved_mib": 4064.0,
+  "prefix_checks": 2,
+  "record_sha256": {
+    "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9": "65b9a69001617749bb365b58efb81a633664cd5dea907b9d25925a15e9becfaf",
+    "037de1f96ebcf82161db1aed2ffdad5885a32117859f4924ce7fb168eb2ce73d": "d4538ba30e13d4e98995266234da487f02a693aa418d4799688070cd1c0b8081"
+  },
+  "repeat_checks": 0,
+  "snapshots_verified": 10,
+  "source_check": "clean_git_export_verified",
+  "target": "10.28.0.197",
+  "workers": 2
+}

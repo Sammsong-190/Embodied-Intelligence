@@ -1,0 +1,67 @@
+{
+  "alignment": [
+    {
+      "chain_id": "037de1f96ebcf82161db1aed2ffdad5885a32117859f4924ce7fb168eb2ce73d",
+      "diffs": [],
+      "max_abs_diff": 0.0,
+      "n_blocks": 46,
+      "n_diffs": 0,
+      "passed": true
+    },
+    {
+      "chain_id": "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9",
+      "diffs": [],
+      "max_abs_diff": 0.0,
+      "n_blocks": 58,
+      "n_diffs": 0,
+      "passed": true
+    }
+  ],
+  "arm": "align_197_tau088",
+  "chain_ids": [
+    "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9",
+    "037de1f96ebcf82161db1aed2ffdad5885a32117859f4924ce7fb168eb2ce73d"
+  ],
+  "code_dirty": false,
+  "comparison": "same_gpu_independent_1a",
+  "deployment_sha256": "e5312c31116f53fcc2d022a6c10bc225a81104dfaa6699e0bf3b1719b4d924e0",
+  "device_index": 3,
+  "elapsed_seconds": 57.3458235738799,
+  "errors": [],
+  "gate_dev_opened": false,
+  "git_revision": "b876695e2d588fefc6052e5b0a4415c478e1839c",
+  "gpu": {
+    "capability": [
+      8,
+      9
+    ],
+    "cuda": "12.1",
+    "cudnn": 8902,
+    "deterministic": true,
+    "memory_free_mib": 42703,
+    "memory_used_mib": 5808,
+    "name": "NVIDIA GeForce RTX 4090",
+    "pci_bus_id": "00000000:5A:00.0",
+    "tf32": false,
+    "torch": "2.2.2+cu121",
+    "utilization_gpu_percent": 37,
+    "uuid": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da"
+  },
+  "historical_alignment": "failed_preserved",
+  "load_seconds": 22.038530532969162,
+  "locked_test_opened": false,
+  "n": 2,
+  "oracle_online_reads": 0,
+  "passed": true,
+  "peak_reserved_mib": 4064.0,
+  "prefix_checks": 2,
+  "record_sha256": {
+    "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9": "128112b429d99d39e6b4c3fd3bd2a47c3fc828a918d8ce939111a4e86d60e7ac",
+    "037de1f96ebcf82161db1aed2ffdad5885a32117859f4924ce7fb168eb2ce73d": "0958d0dc0baec92d7d5029c3caa67a9347c5a5b7918907f702aa184b2c983842"
+  },
+  "repeat_checks": 0,
+  "snapshots_verified": 0,
+  "source_check": "clean_git_export_verified",
+  "target": "10.28.0.197",
+  "workers": 2
+}

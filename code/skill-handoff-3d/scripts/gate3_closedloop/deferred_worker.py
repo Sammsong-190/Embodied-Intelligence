@@ -1,8 +1,7 @@
 """Gate 3 protocol adapter with deferred, child-local Oracle evaluation.
 
-The adapter imports the established CALVIN worker implementation but does not
-use its request handler or header sender. It reuses only environment boot,
-reset, action conversion, physics stepping and observation/render helpers.
+Only the child imports bullet_worker. Reuse its boot and physics helpers,
+but dispatch task setup and steps without calling the legacy task header.
 """
 from __future__ import annotations
 
@@ -10,15 +9,15 @@ import copy
 import json
 import os
 import sys
+import time
 import traceback
-from pathlib import Path
 
 import numpy as np
 
-# The original worker is imported as an implementation library. Running this
-# adapter as __main__ ensures its normal protocol loop is never entered.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import bullet_worker as base
+if __name__ == "__main__":
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from gate3_closedloop import oracle_guard
 
 PUBLIC_FIELDS = frozenset({
@@ -103,7 +102,7 @@ def install(worker, guard):
             raise RuntimeError("no active subtask")
         if op not in ("boot", "reset", "begin_task", "step", "observe", "shutdown"):
             raise RuntimeError("unsupported operation")
-        started = __import__("time").perf_counter()
+        started = time.perf_counter()
         if op == "boot":
             # Original boot constructs the environment and calls its full header,
             # including private state. It stays inside this process and is never
@@ -174,9 +173,11 @@ def install(worker, guard):
             rgb_obs = state["env"].get_obs()["rgb_obs"] if cmd.get("include_images", True) else None
             return header(state, bool(cmd.get("include_images", True)), rgb_obs)
         else:
-            return {"ok": True, "shutdown": op == "shutdown"}, b""
+            # The request itself tells the parent that shutdown was requested.
+            # Keep the response inside the public IPC allowlist.
+            return {"ok": True}, b""
         if op == "step":
-            elapsed["physics_only_s" if skip else "render_step_s"] += __import__("time").perf_counter() - started
+            elapsed["physics_only_s" if skip else "render_step_s"] += time.perf_counter() - started
             elapsed["n_physics_only" if skip else "n_render"] += 1
         return _filter_for_ipc(result), payload
 
@@ -189,16 +190,15 @@ def install(worker, guard):
     worker._header = wrapped_header
 
 
-def main():
-    # Importing bullet_worker above performs no environment construction.
-    worker = base
+def serve(worker, source):
+    """Serve one child stream. Return an exit status even in in-process tests."""
     install(worker, oracle_guard)
     state = {"env": None, "tasks": None, "effective": None, "task": None,
              "lang_text": None, "start_info": None}
     while True:
-        line = sys.stdin.buffer.readline()
+        line = source.readline()
         if not line:
-            os._exit(0)
+            return 0
         try:
             cmd = json.loads(line)
             response, payload = worker._handle(state, cmd)
@@ -207,15 +207,17 @@ def main():
                 response = _filter_for_ipc(response)
             worker._send(response, payload)
             if cmd.get("op") == "shutdown":
-                os._exit(0)
+                return 0
         except Exception as exc:
             try:
                 worker._send({"ok": False, "error": f"{type(exc).__name__}: {exc}",
                               "trace": traceback.format_exc()}, b"")
             except Exception:
                 pass
-            os._exit(1)
+            return 1
 
 
 if __name__ == "__main__":
-    main()
+    # This import redirects stdout and hides CUDA. Never do it in a policy thread.
+    import bullet_worker
+    os._exit(serve(bullet_worker, sys.stdin.buffer))

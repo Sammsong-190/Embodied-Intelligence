@@ -11,7 +11,7 @@
       "family": "hgb",
       "n_eval_chains": 59,
       "n_train_chains": 224,
-      "path": "/tmp/gate3_gate0_4iqljzo6/fold0_no_peek_hgb.pkl",
+      "path": "outputs/gate3_fold0_closedloop/models/fold0_no_peek_hgb.pkl",
       "selected": {
         "direct_continue": {
           "loss": 0.5244937469702229,
@@ -50,7 +50,7 @@
       "family": "lr",
       "n_eval_chains": 59,
       "n_train_chains": 224,
-      "path": "/tmp/gate3_gate0_4iqljzo6/fold0_no_peek_lr.pkl",
+      "path": "outputs/gate3_fold0_closedloop/models/fold0_no_peek_lr.pkl",
       "selected": {
         "direct_continue": {
           "loss": 0.5232877683134265,

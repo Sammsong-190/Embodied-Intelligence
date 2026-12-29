@@ -180,10 +180,10 @@ def save_bundle(bundle: ModelBundle, name: str, directory=None) -> dict:
     }
 
 
-def load_bundle(name: str, expected_sha=None) -> ModelBundle:
+def load_bundle(name: str, expected_sha=None, directory=None) -> ModelBundle:
     if name not in ("fold0_no_peek_lr", "fold0_no_peek_hgb"):
         raise RuntimeError("unknown model")
-    path = MODEL_DIR / f"{name}.pkl"
+    path = (MODEL_DIR if directory is None else Path(directory)) / f"{name}.pkl"
     raw = path.read_bytes()
     if expected_sha and hashlib.sha256(raw).hexdigest() != expected_sha:
         raise RuntimeError("bundle digest mismatch")

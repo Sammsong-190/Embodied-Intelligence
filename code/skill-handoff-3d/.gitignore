@@ -62,6 +62,9 @@ logs/*.lock
 /outputs/gate3_fold0_closedloop/models/
 /outputs/gate3_fold0_closedloop/on_policy_snapshots/
 /outputs/gate3_fold0_closedloop/raw_chains/
-/outputs/gate3_fold0_closedloop/runs/*/*.json
-!/outputs/gate3_fold0_closedloop/runs/*/summary.json
+# Legacy local attempts on the first host remain in place for diagnosis.
+/outputs/gate3_fold0_closedloop/runs/
+/outputs/gate3_fold0_closedloop/runs_197/*/*.json
+!/outputs/gate3_fold0_closedloop/runs_197/*/summary.json
+!/outputs/gate3_fold0_closedloop/runs_197/*/wrapper.json
 /outputs/gate3_fold0_closedloop/**/*.tmp

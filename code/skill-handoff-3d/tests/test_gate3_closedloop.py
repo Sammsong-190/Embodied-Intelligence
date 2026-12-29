@@ -215,6 +215,94 @@ class TestIsolationAndParity(unittest.TestCase):
         self.assertEqual(hgb_rep["action_mismatch"], 0)
 
 
+class TestDeployment(unittest.TestCase):
+    def test_scalar_first_crossings_do_not_enter_cooldown(self):
+        for tau in (.65, .88):
+            fsm = BoundaryArbiterFSM(DetectorThresholdScorer(tau))
+            for t, score in ((10, .4), (20, tau - .001)):
+                d = fsm.decide(make_obs(score, t=t))
+                self.assertEqual((d.kind, d.queried, d.query_cooldown_left), ("continue", False, 0))
+            self.assertEqual(fsm.decide(make_obs(tau, t=30)).kind, "handoff")
+            self.assertEqual(fsm.decide(make_obs(tau, t=360)).kind, "handoff")
+            self.assertEqual(fsm.decide(make_obs(tau - .01, t=360)).kind, "timeout")
+
+    def test_six_full_blocks_and_forced_handoff(self):
+        fsm = BoundaryArbiterFSM(FixedScorer("direct_continue"))
+        for start in (40, 110):
+            self.assertEqual(fsm.decide(make_obs(.90, t=start)).reason, "suppress_088")
+            for k in range(1, 7):
+                dec = fsm.decide(make_obs(.90, t=start + 10*k))
+                self.assertEqual((dec.kind, dec.suppress_088_left, dec.queried), ("continue", 6-k, False))
+        d = fsm.decide(make_obs(.88, t=180))
+        self.assertTrue(d.returned_to_default_088)
+        self.assertEqual((d.kind, d.interventions_used), ("handoff", 2))
+        self.assertEqual(fsm.decide(make_obs(.98, t=360)).kind, "handoff")
+
+    def test_repair_cache_seed_clock_and_legal_boundary(self):
+        from types import SimpleNamespace
+        from threading import Lock
+        from gate3_closedloop.runtime import reset_after_retreat
+        from gate1b_real_loop import REPAIR_RETREAT_STEPS, REPAIR_DELTA_XYZ, REPAIR_RECOVER_BUDGET
+        self.assertEqual((REPAIR_RETREAT_STEPS, REPAIR_RECOVER_BUDGET, REPAIR_DELTA_XYZ), (4, 30, (0., 0., .01)))
+        fsm = BoundaryArbiterFSM(FixedScorer("direct_repair"))
+        self.assertNotIn("direct_repair", fsm.legal_arms(make_obs(.80, remaining=33)))
+        self.assertIn("direct_repair", fsm.legal_arms(make_obs(.80, remaining=34)))
+        lock = Lock()
+        model = SimpleNamespace(pred_action_seq="stale", rollout_step_counter=9,
+                                reset=lambda: self.assertTrue(lock.locked()))
+        detector = SimpleNamespace(triggered=True, rows=[1, 2, 3, 4])
+        detector.rearm_trigger = lambda: setattr(detector, "triggered", False)
+        slot = SimpleNamespace(chunk_idx=4)
+        discarded = reset_after_retreat(SimpleNamespace(model=model, lock=lock), slot, detector, 40)
+        self.assertEqual((discarded, slot.chunk_idx, model.pred_action_seq, model.rollout_step_counter),
+                         (4, 5, None, 0))
+        self.assertFalse(detector.triggered)
+        fsm.on_repair_finished(False)
+        for k in range(6):
+            self.assertFalse(fsm.decide(make_obs(.5, t=84+10*k)).queried)
+        self.assertTrue(fsm.decide(make_obs(.5, t=144)).queried)
+
+    def test_budget_correction_is_confined_to_separate_block(self):
+        import gate2_offline_selector as g2
+        from gate3_closedloop.features import online_matrix
+        recs = [g2.synthetic_boundary_record(t, "nopeek", seed=t) for t in (30, 40, 70)]
+        pipe = g2.FeaturePipeline("nopeek").fit(recs)
+        original = pipe.transform([recs[1]], 1)
+        np.testing.assert_array_equal(online_matrix(pipe, recs[1], 40), original)
+        corrected = online_matrix(pipe, recs[1], 44)
+        layout = next(b for b in pipe.layout if b["block"] == "budget_continuous")
+        target = np.array([[44., 316., recs[1]["subtask_index"]]])
+        wanted = pipe.scalers["budget_continuous"].transform(target, np.zeros_like(target, dtype=bool))
+        original[:, layout["start"]:layout["end"]] = wanted / np.sqrt(3)
+        np.testing.assert_array_equal(corrected, original)
+        with self.assertRaises(RuntimeError):
+            online_matrix(pipe, recs[1], 48)
+
+    def test_attribution_separates_missed_rescue_and_lost_completion(self):
+        from gate3_closedloop.attribution import attribute_chain
+        rows = [dict(index=3, handoff={"t": 50}, oracle_at_handoff=True, completed_ok_final=True),
+                dict(index=4, handoff=None, t_phys=360, deferred_high_score=True,
+                     oracle_at_final_step=False, repair_events=[{"oracle_at_trigger": False}])]
+        a = attribute_chain(rows)
+        self.assertEqual(a["counts"], dict(premature_handoff=0, deferred_timeout=1,
+                         post_handoff_next_fail=1, repair_hurt_cur=0))
+        self.assertFalse(a["chain_tail_subtask_4"][0]["post_handoff_next_fail"])
+        rows[1]["repair_events"][0]["oracle_at_trigger"] = True
+        self.assertEqual(attribute_chain(rows)["counts"]["repair_hurt_cur"], 1)
+
+    def test_factorized_contract_and_tail(self):
+        x = {k: .5 for k in DIRECT_ARMS}
+        pred = ArmPrediction({k: .25 for k in DIRECT_ARMS}, x, x)
+        pred.validate()
+        pred.p_joint[DIRECT_ARMS[0]] = .55
+        with self.assertRaises(RuntimeError):
+            pred.validate()
+        obs = make_obs(.9, subtask=4)
+        obs.lang_next = "unexpected"
+        with self.assertRaises(RuntimeError):
+            obs.assert_no_oracle()
+
+
 class TestDeferredWorker(unittest.TestCase):
     class FakeEnv:
         def __init__(self):
@@ -252,6 +340,10 @@ class TestDeferredWorker(unittest.TestCase):
             self._handle = self.legacy_handle
             self._header = self.legacy_header
             self.events = []
+            self.sent = []
+
+        def _send(self, response, payload):
+            self.sent.append((response, payload))
 
         @staticmethod
         def command_from_bits(bits):
@@ -349,6 +441,36 @@ class TestDeferredWorker(unittest.TestCase):
         self.assertEqual(len(self.state["tasks"]._OracleGuard__payload.calls), 1)
         with self.assertRaises(RuntimeError):
             self.worker._handle(self.state, {"op": "finish_subtask", "steps": 1, "stop": "handoff"})
+        shutdown, payload = self.worker._handle(self.state, {"op": "shutdown"})
+        self.assertEqual(payload, b"")
+        self.assertEqual(self.adapter._filter_for_ipc(shutdown), {"ok": True})
+
+    def test_main_shutdown_is_clean_exit(self):
+        import io
+        worker = self.FakeWorker()
+        source = io.BytesIO(b'{"op":"shutdown"}\n{"op":"invalid"}\n')
+        self.assertEqual(self.adapter.serve(worker, source), 0)
+        self.assertEqual(worker.sent, [({"ok": True}, b"")])
+        self.assertTrue(source.readline())  # must stop on shutdown, not EOF
+
+    def test_main_protocol_exception_exits_nonzero(self):
+        import io
+        worker = self.FakeWorker()
+        source = io.BytesIO(b'{"op":"invalid"}\n')
+        self.assertEqual(self.adapter.serve(worker, source), 1)
+        self.assertEqual(len(worker.sent), 1)
+        self.assertFalse(worker.sent[0][0]["ok"])
+        self.assertIn("unsupported operation", worker.sent[0][0]["error"])
+
+    def test_parent_does_not_import_simulator(self):
+        import subprocess
+        code = ("import sys, os; before = os.getenv('CUDA_VISIBLE_DEVICES'); "
+                "from gate3_closedloop.deferred_worker import PUBLIC_FIELDS; "
+                "assert 'bullet_worker' not in sys.modules and 'pybullet' not in sys.modules; "
+                "assert os.getenv('CUDA_VISIBLE_DEVICES') == before; print('parent OK')")
+        text = subprocess.check_output([sys.executable, "-c", code], cwd=ROOT / "scripts",
+                                       timeout=20, text=True)
+        self.assertEqual(text.strip(), "parent OK")
 
     def test_rejects_step_before_begin_and_bad_finish(self):
         self.worker._handle(self.state, {"op": "boot"})

@@ -26,7 +26,7 @@ PUBLIC_FIELDS = frozenset({
     "plugins", "gl", "fixed_links", "scales", "float32_entry",
     "warm_starting_factor", "link_identity", "lp_num_threads", "cid", "pid",
     "include_images", "static_shape", "gripper_shape", "static_nbytes",
-    "rgb_sha256", "rgb_stats", "image_path", "public_obs", "command",
+    "rgb_sha256", "image_path", "public_obs", "command",
     "rgb", "deferred_evaluation",
 })
 
@@ -62,9 +62,9 @@ def install(worker, guard):
         if include_images:
             if rgb_obs is None:
                 rgb_obs = state["env"].get_obs()["rgb_obs"]
-            payload, hashes, stats, static_shape, gripper_shape, nbytes = worker._images(rgb_obs)
+            payload, hashes, _stats, static_shape, gripper_shape, nbytes = worker._images(rgb_obs)
             public, _private = worker._public_and_privileged(state)
-            result.update(public_obs=public, rgb_sha256=hashes, rgb_stats=stats,
+            result.update(public_obs=public, rgb_sha256=hashes,
                           static_nbytes=nbytes, static_shape=static_shape,
                           gripper_shape=gripper_shape)
             result["rgb"] = True

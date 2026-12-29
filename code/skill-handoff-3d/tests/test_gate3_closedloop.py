@@ -594,6 +594,24 @@ class TestCommonPrefix(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             compare_prefix(self.other, self.ref)
 
+    def test_lr_repeat_live_and_json_preserves_arm_order_and_exact_scores(self):
+        import json
+        from gate3_closedloop.threshold_audit import compare_repeat
+        for s in self.other["subtasks"]:
+            s["repair_events"] = []
+            for d in s["decisions"]:
+                d["legal_arms"] = ("direct_handoff", "direct_continue")
+        disk = json.loads(json.dumps(self.other))
+        self.assertTrue(compare_repeat(self.other, disk)["passed"])
+        dec = self.other["subtasks"][0]["decisions"][0]
+        dec["legal_arms"] = tuple(reversed(dec["legal_arms"]))
+        with self.assertRaisesRegex(RuntimeError, "decisions"):
+            compare_repeat(self.other, disk)
+        dec["legal_arms"] = tuple(reversed(dec["legal_arms"]))
+        dec["score"] += 1.e-12
+        with self.assertRaisesRegex(RuntimeError, "decisions"):
+            compare_repeat(self.other, disk)
+
     def test_smoke_distinct_from_matrix(self):
         import gate3_fold0_closedloop as g
         from gate3_closedloop.isolation import smoke_ids

@@ -1,0 +1,111 @@
+{
+  "aborted_before_remaining_arms": true,
+  "archived_under": "outputs/gate3_fold0_closedloop/runs/attempt_70372be_20261229",
+  "chain_id": "008621b75310171b978fd7ae1e8ed77a527d9a210be457a86972ceff7f175ef9",
+  "equal_decisions": 39,
+  "excluded_from_final_matrix": true,
+  "failed_arm": "arm1_lr",
+  "first_error": "Traceback (most recent call last):\n  File \"/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/gate3_closedloop/runtime.py\", line 358, in worker\n    fn(job)\n  File \"/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/gate3_fold0_closedloop.py\", line 278, in one\n    rec[\"lr_repeat\"] = compare_repeat(rec, read_checked(\"smoke_lr\", cid))\n  File \"/home/songhaoxuan/embodied-nav/code/skill-handoff-3d/scripts/gate3_closedloop/threshold_audit.py\", line 130, in compare_repeat\n    raise RuntimeError(f\"LR nonrepeatable {field}\")\nRuntimeError: LR nonrepeatable decisions\n",
+  "observed_steps": 438,
+  "reason": "The in-memory legal_arms tuple was compared to its JSON list. Normalize that container only, keeping exact order and scores.",
+  "repeat_after_type_normalization": {
+    "diffs": [],
+    "max_abs_diff": 0.0,
+    "n_blocks": 43,
+    "n_diffs": 0,
+    "passed": true
+  },
+  "runs": {
+    "align_197_tau088": {
+      "n": 2,
+      "passed": true,
+      "summary_sha256": "7cd48bc73b0d1f8ea3cd23f891ab84a53cee9feb85ee1cb6a5746a397fbcc79e",
+      "wrapper": {
+        "arm": "align_197_tau088",
+        "deployment_sha256": "cbbbd00a2c3fc497d753f31c9d2c67290a1d8f7bb01d6342a2a8b8318016bff8",
+        "end_utc": "2026-12-29T07:27:20Z",
+        "exit": 0,
+        "git_revision": "70372be502399111a7f845e043c0f46ff842de59",
+        "gpu_after": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,1552,46959,76",
+        "gpu_before": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,1552,46959,78",
+        "holder_after": false,
+        "holder_before": false,
+        "restore": "not_applicable_no_takeover",
+        "start_utc": "2026-12-29T07:26:18Z"
+      }
+    },
+    "arm1_lr": {
+      "n": 1,
+      "passed": false,
+      "summary_sha256": "03207b039c3850c42360531661f88ddb4bfcd66feffdded9850c89a610f18df9",
+      "wrapper": {
+        "arm": "arm1_lr",
+        "deployment_sha256": "cbbbd00a2c3fc497d753f31c9d2c67290a1d8f7bb01d6342a2a8b8318016bff8",
+        "end_utc": "2026-12-29T07:45:14Z",
+        "exit": 1,
+        "git_revision": "70372be502399111a7f845e043c0f46ff842de59",
+        "gpu_after": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,5808,42703,83",
+        "gpu_before": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,5808,42703,34",
+        "holder_after": false,
+        "holder_before": false,
+        "restore": "not_applicable_no_takeover",
+        "start_utc": "2026-12-29T07:43:58Z"
+      }
+    },
+    "baseline_197_tau088": {
+      "n": 59,
+      "passed": true,
+      "summary_sha256": "f6c168fb61b9b676d00225434b14cf692628388cf538c977dd95c87dffe71120",
+      "wrapper": {
+        "arm": "baseline_197_tau088",
+        "deployment_sha256": "cbbbd00a2c3fc497d753f31c9d2c67290a1d8f7bb01d6342a2a8b8318016bff8",
+        "end_utc": "2026-12-29T07:43:26Z",
+        "exit": 0,
+        "git_revision": "70372be502399111a7f845e043c0f46ff842de59",
+        "gpu_after": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,5808,42703,48",
+        "gpu_before": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,2280,46231,0",
+        "holder_after": false,
+        "holder_before": false,
+        "restore": "not_applicable_no_takeover",
+        "start_utc": "2026-12-29T07:28:52Z"
+      }
+    },
+    "reference_1a_2": {
+      "n": 2,
+      "passed": true,
+      "summary_sha256": "79113c5f5c79551d5fddd3f9046d3f57d529ff5cee5a390d1f448deaf18a0025",
+      "wrapper": {
+        "arm": "reference_1a_2",
+        "deployment_sha256": "cbbbd00a2c3fc497d753f31c9d2c67290a1d8f7bb01d6342a2a8b8318016bff8",
+        "end_utc": "2026-12-29T07:25:59Z",
+        "exit": 0,
+        "git_revision": "70372be502399111a7f845e043c0f46ff842de59",
+        "gpu_after": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,1552,46959,78",
+        "gpu_before": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,1552,46959,79",
+        "holder_after": false,
+        "holder_before": false,
+        "restore": "not_applicable_no_takeover",
+        "start_utc": "2026-12-29T07:24:20Z"
+      }
+    },
+    "smoke_lr": {
+      "n": 2,
+      "passed": true,
+      "summary_sha256": "6bbeaace747cec533339bc26795c6976a132fea7179dd7cbb44f04d8dfc8bc60",
+      "wrapper": {
+        "arm": "smoke_lr",
+        "deployment_sha256": "cbbbd00a2c3fc497d753f31c9d2c67290a1d8f7bb01d6342a2a8b8318016bff8",
+        "end_utc": "2026-12-29T07:28:24Z",
+        "exit": 0,
+        "git_revision": "70372be502399111a7f845e043c0f46ff842de59",
+        "gpu_after": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,1552,46959,0",
+        "gpu_before": "GPU-7646ea1a-3080-beee-86fd-8f30f1bec3da,00000000:5A:00.0,1552,46959,75",
+        "holder_after": false,
+        "holder_before": false,
+        "restore": "not_applicable_no_takeover",
+        "start_utc": "2026-12-29T07:27:30Z"
+      }
+    }
+  },
+  "smoke_steps": 438
+}

@@ -125,7 +125,12 @@ def compare_repeat(got, prior):
     if not check["passed"]:
         raise RuntimeError(f"LR smoke did not repeat: {check}")
     for a, b in zip(got["subtasks"], prior["subtasks"]):
-        for field in ("initial", "repair_events", "decisions", "handoff"):
+        # Decision.legal_arms is an ordered tuple in memory, and a list after JSON round-trip.
+        # Normalize only this representation. Preserve order, scores and every other field exactly.
+        da, db = [[dict(d, legal_arms=list(d["legal_arms"])) for d in s["decisions"]] for s in (a, b)]
+        if da != db:
+            raise RuntimeError("LR nonrepeatable decisions")
+        for field in ("initial", "repair_events", "handoff"):
             if a[field] != b[field]:
                 raise RuntimeError(f"LR nonrepeatable {field}")
         if any(x["sample"] != y["sample"] for x, y in zip(a["blocks"], b["blocks"])):

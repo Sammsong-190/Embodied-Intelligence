@@ -70,8 +70,8 @@ class GuardedSession:
         return self._public(self._inner.step(command, include_images=image, skip_render=not image, timeout=300))
 
     def _public(self, raw):
-        if set(raw) - {"ok", "command", "include_images", "rgb", "public_obs", "static_nbytes",
-                       "static_shape", "gripper_shape", "rgb_sha256", "rgb_stats"}:
+        from gate3_closedloop.deferred_worker import PUBLIC_FIELDS
+        if set(raw) - PUBLIC_FIELDS:
             raise RuntimeError("unexpected private worker field")
         return raw
 

@@ -171,7 +171,9 @@ def run_gpu(arm, chain_ids, out_dir, workers, dump_snapshots):
     import time
     from gate3_closedloop.isolation import load_fold_plan
     from gate3_closedloop.runtime import Pool, atomic_write, compare_alignment, run_chain
+    from skill_handoff_3d import worker_session
 
+    worker_session.WORKER = ROOT / "scripts/gate3_closedloop/deferred_worker.py"
     start = time.perf_counter()
     rev = source_revision()
     plan = load_fold_plan()

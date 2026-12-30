@@ -73,3 +73,8 @@ logs/*.lock
 /outputs/phase0_1229/*
 !/outputs/phase0_1229/phase0_summary.md
 !/outputs/phase0_1229/phase0_summary.json
+
+# Keep Phase 1A trajectories, features, deployment exports and review logs local.
+/outputs/phase1a_1230/*
+!/outputs/phase1a_1230/phase1a_summary.md
+!/outputs/phase1a_1230/phase1a_summary.json

@@ -68,3 +68,8 @@ logs/*.lock
 !/outputs/gate3_fold0_closedloop/runs_197/*/summary.json
 !/outputs/gate3_fold0_closedloop/runs_197/*/wrapper.json
 /outputs/gate3_fold0_closedloop/**/*.tmp
+
+# Phase 0 raw rollouts, checkpoints, images and logs stay on the experiment hosts.
+/outputs/phase0_1229/*
+!/outputs/phase0_1229/phase0_summary.md
+!/outputs/phase0_1229/phase0_summary.json

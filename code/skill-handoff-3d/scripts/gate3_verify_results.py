@@ -10,7 +10,21 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from gate3_closedloop.isolation import load_fold_plan
-from gate2_offline_selector import TASK_FAMILY
+
+# Derive the 34 CALVIN task names from the grammar, independently of the
+# learned selector. Keep a closed vocabulary to fail on unknown task IDs.
+_COLORS = ("blue", "pink", "red")
+_TASKS = (
+    {f"{op}_{color}_block_{direction}" for op in ("rotate", "push")
+     for color in _COLORS for direction in ("left", "right")}
+    | {f"lift_{color}_block_{location}" for color in _COLORS
+       for location in ("drawer", "slider", "table")}
+    | {f"turn_{mode}_{device}" for mode in ("on", "off") for device in ("led", "lightbulb")}
+    | {"push_into_drawer", "place_in_drawer", "place_in_slider",
+       "move_slider_left", "move_slider_right", "open_drawer", "close_drawer",
+       "stack_block", "unstack_block"}
+)
+TASK_FAMILY = {task: task.split("_", 1)[0] for task in _TASKS}
 
 OUT = ROOT / "outputs/gate3_fold0_closedloop"
 OLD = "historical_tau088"
